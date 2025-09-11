@@ -502,7 +502,7 @@ $articles->save($entity);
 ```
 At the end, if the entity is converted back to an array you will obtain the
 following result
-```json
+```php
 [
     'title' => 'My title',
     'body' => 'The text',

@@ -58,7 +58,7 @@ Remember to have debug enabled in your **config/app_local.php** file before runn
 any tests.  Before running any tests you should be sure to add a ``test``
 datasource configuration to **config/app_local.php**. This configuration is used by
 CakePHP for fixture tables and data
-```
+```php
 'Datasources' => [
     'test' => [
         'datasource' => 'Cake\Database\Driver\Mysql',
@@ -425,7 +425,7 @@ time-consuming to maintain.
 
 Each table can define ``columns``, ``constraints``, and ``indexes``.
 An example table would be
-```
+```php
 return [
   'articles' => [
      'columns' => [

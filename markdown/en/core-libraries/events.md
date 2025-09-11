@@ -129,7 +129,7 @@ the need.
 To keep a list of events that are fired on a particular ``EventManager``, you
 can enable event tracking. To do so, simply attach an
 `Cake\Event\EventList` to the manager
-```css
+```php
 EventManager::instance()->setEventList(new EventList());
 ```
 After firing an event on the manager, you can retrieve it from the event list::

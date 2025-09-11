@@ -61,7 +61,7 @@ deprecated. We also recommend this system for use in your plugins and
 application code when useful. You can trigger deprecation warnings with
 ``deprecationWarning()``
 
-```
+```php
 deprecationWarning('5.0', 'The example() method is deprecated. Use getExample() instead.');
 ```
 When upgrading CakePHP or plugins you may encounter new deprecation warnings.
@@ -71,7 +71,7 @@ You can temporarily disable deprecation warnings in one of a few ways:
 ignore *all* deprecation warnings.
 #. Using the ``Error.ignoredDeprecationPaths`` configuration option to ignore
 deprecations with glob compatible expressions. For example
-```
+```php
 'Error' => [
     'ignoredDeprecationPaths' => [
         'vendors/company/contacts/*',
@@ -636,7 +636,7 @@ See `Cake\Network\Request::header()`
 All Http and Cake exceptions extend the Exception class, which has a method
 to add headers to the response. For instance when throwing a 405
 MethodNotAllowedException the rfc2616 says
-```
+```php
 "The response MUST include an Allow header containing a list of valid
 methods for the requested resource."
 ```

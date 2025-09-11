@@ -65,7 +65,7 @@ public function initialize(): void
 ```
 Whether your templates are in the primary application or a plugin, your
 templates file should look something like
-```html
+```php
 return [
     'number' => '<a href="{{url}}">{{text}}</a>',
 ];

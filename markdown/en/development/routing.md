@@ -492,7 +492,7 @@ echo $this->Html->link('CakePHP Rocks', [
 
 We talked about string targets above. The same also works for URL generation using
 ``Router::pathUrl()``
-```css
+```php
 echo Router::pathUrl('Articles::index');
 // outputs: /articles
 
@@ -1230,7 +1230,7 @@ Either of the above would output::
 
 When generating URLs, using a :term:`routing array` you add passed
 arguments as values without string keys in the array
-```json
+```php
 ['controller' => 'Articles', 'action' => 'view', 5]
 ```
 Since ``5`` has a numeric key, it is treated as a passed argument.
@@ -1656,7 +1656,7 @@ This will alter the following route::
     Router::url(['plugin' => 'MyPlugin', 'controller' => 'Languages', 'action' => 'view', 'es']);
 
 into this
-```css
+```php
 Router::url(['plugin' => 'MyPlugin', 'controller' => 'Locations', 'action' => 'index', 'language' => 'es']);
 ```
 

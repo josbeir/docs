@@ -209,7 +209,7 @@ present at the given path, then this method will return ``null``, just like it w
 
 Returns all uploaded files in a normalized array structure. For the above example with the file input name of
 ``attachment``, the structure would look like
-```json
+```php
 [
       'attachment' => object(Laminas\Diactoros\UploadedFile) {
           // ...
@@ -1094,7 +1094,7 @@ The ``CorsBuilder`` provides the following methods for configuring CORS:
 
 Set the list of allowed domains. You can use wildcards ``*.example.com`` to
 accept subdomains, or ``*`` to allow all domains
-```
+```php
 // Allow a specific domain
 ->allowOrigin('https://example.com')
 
@@ -1111,14 +1111,14 @@ accept subdomains, or ``*`` to allow all domains
 
 
 Set the list of allowed HTTP methods
-```sql
+```php
 ->allowMethods(['GET', 'POST', 'PUT', 'DELETE'])
 ```
 #### Method `Cake\Http\CorsBuilder::allowHeaders(array $headers)`
 
 
 Define which headers can be sent in CORS requests
-```
+```php
 ->allowHeaders(['X-CSRF-Token', 'Content-Type', 'Authorization'])
 ```
 #### Method `Cake\Http\CorsBuilder::allowCredentials()`
@@ -1133,7 +1133,7 @@ Enable cookies to be sent in CORS requests. This sets the
 
 
 Define which headers the client library/browser can expose to scripting
-```
+```php
 ->exposeHeaders(['X-Total-Count', 'Link'])
 ```
 #### Method `Cake\Http\CorsBuilder::maxAge(string|int $age)`

@@ -231,7 +231,7 @@ The above would setup paths for both the ``App`` and ``App\Controller``
 namespace. The first key will be searched, and if that path does not contain the
 class/file the second key will be searched. You can also map a single namespace
 to multiple directories with the following
-```json
+```php
 "autoload": {
     "psr-4": {
         "App\\": ["src/", "/path/to/directory/"]
@@ -243,7 +243,7 @@ to multiple directories with the following
 Since plugins, view templates and locales are not classes, they cannot have an
 autoloader configured. CakePHP provides three Configure variables to setup additional
 paths for these resources. In your **config/app.php** you can set these variables
-```
+```php
 return [
     // More configuration
     'App' => [
@@ -292,7 +292,7 @@ won't end up breaking the MVC structure CakePHP provides.
 
 
 Use ``write()`` to store data in the application's configuration
-```css
+```php
 Configure::write('Company.name', 'Pizza, Inc.');
 Configure::write('Company.slogan', 'Pizza for your body and soul');
 ```
@@ -301,7 +301,7 @@ Configure::write('Company.slogan', 'Pizza for your body and soul');
 > organize your configuration settings into logical groups.
 >
 The above example could also be written in a single call
-```css
+```php
 Configure::write('Company', [
     'name' => 'Pizza, Inc.',
     'slogan' => 'Pizza for your body and soul'
@@ -323,7 +323,7 @@ production modes on the fly.
 Used to read configuration data from the application. If a key is supplied, the
 data is returned. Using our examples from write() above, we can read that data
 back
-```css
+```php
 // Returns 'Pizza Inc.'
 Configure::read('Company.name');
 
@@ -345,7 +345,7 @@ If ``$key`` is left null, all values in Configure will be returned.
 Reads configuration data just like `Cake\Core\Configure::read()`
 but expects to find a key/value pair. In case the requested pair does not
 exist, a `RuntimeException` will be thrown
-```css
+```php
 Configure::readOrFail('Company.name');    // Yields: 'Pizza, Inc.'
 Configure::readOrFail('Company.geolocation');  // Will throw an exception
 
@@ -369,7 +369,7 @@ $exists = Configure::check('Company.name');
 
 
 Used to delete information from the application's configuration
-```css
+```php
 Configure::delete('Company.name');
 ```
 ### Reading & Deleting Configuration Data
@@ -386,7 +386,7 @@ combine reading and deleting values in a single operation.
 Consumes configuration data just like `Cake\Core\Configure::consume()`
 but expects to find a key/value pair. In case the requested pair does not
 exist, a `RuntimeException` will be thrown
-```css
+```php
 Configure::consumeOrFail('Company.name');    // Yields: 'Pizza, Inc.'
 Configure::consumeOrFail('Company.geolocation');  // Will throw an exception
 
@@ -420,7 +420,7 @@ You can have multiple engines attached to Configure, each reading different
 kinds or sources of configuration files. You can interact with attached engines
 using a few other methods on Configure. To check which engine aliases are
 attached you can use `Configure::configured()`
-```css
+```php
 // Get the array of aliases for attached engines.
 Configure::configured();
 
@@ -433,7 +433,7 @@ Configure::configured('default');
 You can also remove attached engines. ``Configure::drop('default')``
 would remove the default engine alias. Any future attempts to load configuration
 files with that engine would fail
-```css
+```php
 Configure::drop('default');
 ```
 <a id="loading-configuration-files"></a>
@@ -444,7 +444,7 @@ Configure::drop('default');
 
 Once you've attached a config engine to Configure you can load configuration
 files
-```css
+```php
 // Load my_file.php using the 'default' engine object.
 Configure::load('my_file', 'default');
 ```
@@ -456,7 +456,7 @@ will not ever overwrite the existing configuration.
 > [!WARNING]
 > When merging configuration files with `$merge = true`, dot notation in keys is
 > not expanded
-```
+```php
 // config1.php
 'Key1' => [
     'Key2' => [
@@ -489,7 +489,7 @@ a PHP configuration file loadable by the
 
 Given that the 'default' engine is an instance of PhpConfig.
 Save all data in Configure to the file `my_config.php`
-```css
+```php
 Configure::dump('my_config', 'default');
 ```
 Save only the error handling configuration::
@@ -508,7 +508,7 @@ You can also store runtime configuration values for use in a future request.
 Since configure only remembers values for the current request, you will
 need to store any modified configuration information if you want to
 use it in subsequent requests
-```css
+```php
 // Store the current configuration in the 'user_1234' key in the 'default' cache.
 Configure::store('user_1234', 'default');
 ```
@@ -522,7 +522,7 @@ Stored configuration data is persisted in the named cache configuration. See the
 
 Once you've stored runtime configuration, you'll probably need to restore it
 so you can access it again. ``Configure::restore()`` does exactly that
-```css
+```php
 // Restore runtime configuration from the cache.
 Configure::restore('user_1234', 'default');
 ```

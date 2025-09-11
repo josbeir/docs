@@ -6,7 +6,7 @@ First, check that your application is running on latest CakePHP 4.x version.
 
 Once your application is running on latest CakePHP 4.x, enable deprecation warnings in **config/app.php**
 
-```
+```php
 'Error' => [
     'errorLevel' => E_ALL,
 ]

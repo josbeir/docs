@@ -111,7 +111,7 @@ connection information defined in this file is fed into
 your application will be using. Sample connection information can be found in
 **config/app.default.php**. A sample connection configuration would look
 like
-```
+```php
 'Datasources' => [
     'default' => [
         'className' => 'Cake\Database\Connection',
@@ -150,7 +150,7 @@ ConnectionManager::setConfig('default', [
 ```
 Configuration options can also be provided as a :term:`DSN` string. This is
 useful when working with environment variables or :term:`PaaS` providers
-```css
+```php
 ConnectionManager::setConfig('default', [
     'url' => 'mysql://my_app:sekret@localhost/my_app?encoding=utf8&timezone=UTC&cacheMetadata=true',
 ]);
@@ -249,7 +249,7 @@ pastry\_stores, and savory\_cakes.
 > [!NOTE]
 > If your MySQL server is configured with ``skip-character-set-client-handshake``
 > then you MUST use the ``flags`` config to set your charset encoding. For example
-```
+```php
 'flags' => [\PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8']
 ```
 <a id="read-and-write-connections"></a>
@@ -265,7 +265,7 @@ Write roles are configured by providing a ``write`` key.
 Role configurations override the values in the shared connection config. If the read
 and write role configurations are the same, a single connection to the database is used
 for both
-```
+```php
 'default' => [
     'driver' => 'mysql',
     'username' => '...',
@@ -1058,7 +1058,7 @@ infrequently and can be expensive to access, it is typically cached. By default,
 metadata is stored in the ``_cake_model_`` cache configuration. You can define
 a custom cache configuration using the ``cacheMetatdata`` option in your
 datasource configuration
-```
+```php
 'Datasources' => [
     'default' => [
         // Other keys go here.

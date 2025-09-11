@@ -44,7 +44,7 @@ class names do not exist, ``false`` will be returned.
 
 
 The method returns paths set using ``App.paths`` app config
-```css
+```php
 // Get the templates path set using ``App.paths.templates`` app config.
 App::path('templates');
 ```
@@ -56,7 +56,7 @@ The same way you can retrieve paths for ``locales``, ``plugins``.
 
 
 Used to get locations for paths based on conventions
-```css
+```php
 // Get the path to Controller/ in your application
 App::classPath('Controller');
 ```
@@ -70,7 +70,7 @@ for.
 
 
 Used for finding the path to a package inside CakePHP
-```css
+```php
 // Get the path to Cache engines.
 App::core('Cache/Engine');
 ```
@@ -91,7 +91,7 @@ If you had a library called AcmeLib, you could install it into
 ``vendor/Acme/AcmeLib``. Assuming it did not use PSR-0 compatible classnames
 you could autoload the classes within it using ``classmap`` in your
 application's ``composer.json``
-```json
+```php
 "autoload": {
     "psr-4": {
         "App\\": "src/",
@@ -105,7 +105,7 @@ application's ``composer.json``
 If your vendor library does not use classes, and instead provides functions, you
 can configure Composer to load these files at the beginning of each request
 using the ``files`` autoloading strategy
-```json
+```php
 "autoload": {
     "psr-4": {
         "App\\": "src/",

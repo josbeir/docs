@@ -58,7 +58,7 @@ are basically of form ``<source script>:<target script>`` and you can specify
 multiple conversion pairs separated by ``;``. You can find more info about
 transliterator identifiers
 [here](https://unicode-org.github.io/icu/userguide/transforms/general/#transliterator-identifiers)
-```css
+```php
 // apple puree
 Text::transliterate('apple purée');
 
@@ -83,7 +83,7 @@ options are:
   If ``false`` no transliteration will be done, only non words will be removed.
 - ``preserve`` Specific non-word character to preserve. Defaults to ``null``.
   For example, this option can be set to '.' to generate clean file names
-```css
+```php
 // apple-puree
 Text::slug('apple purée');
 
@@ -101,7 +101,7 @@ Text::slug('foo bar.tar.gz', ['preserve' => '.']);
 The UUID method is used to generate unique identifiers as per :rfc:`4122`. The
 UUID is a 128-bit string in the format of
 ``485fc381-e790-47a3-9794-1337c0a8fe68``.
-```css
+```php
 Text::uuid(); // 485fc381-e790-47a3-9794-1337c0a8fe68
 ```
 ## Simple String Parsing
@@ -135,7 +135,7 @@ $int = Text::parseFileSize('2GB');
 
 The insert method is used to create string templates and to allow for key/value
 replacements
-```css
+```php
 Text::insert(
     'My name is :name and I am :age years old.',
     ['name' => 'Bob', 'age' => '65']
@@ -260,7 +260,7 @@ HTML tags will be respected and will not be cut off.
 
 ``$options`` is used to pass all extra parameters, and has the following
 possible keys by default, all of which are optional
-```json
+```php
 [
     'ellipsis' => '...',
     'exact' => true,
@@ -308,7 +308,7 @@ truncation would otherwise take place.
 
 ``$options`` is used to pass all extra parameters, and has the following
 possible keys by default, all of which are optional
-```json
+```php
 [
     'ellipsis' => '...',
     'exact' => true

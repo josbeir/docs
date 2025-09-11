@@ -115,7 +115,7 @@ learn more.
 
 The default locale can be set in your **config/app.php** file by setting
 ``App.defaultLocale``
-```
+```php
 'App' => [
     ...
     'defaultLocale' => env('APP_DEFAULT_LOCALE', 'en_US'),
@@ -143,13 +143,13 @@ CakePHP provides several functions that will help you internationalize your
 application. The most frequently used one is `__()`. This function
 is used to retrieve a single translation message or return the same string if no
 translation was found
-```
+```php
 echo __('Popular Articles');
 ```
 If you need to group your messages, for example, translations inside a plugin,
 you can use the `__d()` function to fetch messages from another
 domain
-```
+```php
 echo __d('my_plugin', 'Trending right now');
 ```
 > [!NOTE]
@@ -162,7 +162,7 @@ Sometimes translations strings can be ambiguous for people translating them.
 This can happen if two strings are identical but refer to different things. For
 example, 'letter' has multiple meanings in English. To solve that problem, you
 can use the `__x()` function
-```
+```php
 echo __x('written communication', 'He read the first letter');
 
 echo __x('alphabet learning', 'He read the first letter');
@@ -178,12 +178,12 @@ msgstr "Er las den ersten Brief"
 
 Translation functions allow you to interpolate variables into the messages using
 special markers defined in the message itself or in the translated string
-```css
+```php
 echo __("Hello, my name is {0}, I'm {1} years old", ['Sara', 12]);
 ```
 Markers are numeric, and correspond to the keys in the passed array. You can
 also pass variables as independent arguments to the function
-```css
+```php
 echo __("Small step for {0}, Big leap for {1}", 'Man', 'Humanity');
 ```
 All translation functions support placeholder replacements::
@@ -195,7 +195,7 @@ All translation functions support placeholder replacements::
 The ``'`` (single quote) character acts as an escape code in translation
 messages. Any variables between single quotes will not be replaced and is
 treated as literal text. For example
-```
+```php
 __("This variable '{0}' be replaced.", 'will not');
 ```
 By using two adjacent quotes your variables will be replaced properly::
@@ -206,7 +206,7 @@ These functions take advantage of the
 [ICU MessageFormatter](https://php.net/manual/en/messageformatter.format.php)
 so you can translate messages and localize dates, numbers and currency at the
 same time
-```css
+```php
 echo __(
     'Hi {0}, your balance on the {1,date} is {2,number,currency}',
     ['Charles', new DateTime('2014-01-13 11:12:00'), 1354.37]
@@ -217,7 +217,7 @@ Hi Charles, your balance on the Jan 13, 2014, 11:12 AM is $ 1,354.37
 ```
 Numbers in placeholders can be formatted as well with fine grain control of the
 output
-```css
+```php
 echo __(
     'You have traveled {0,number} kilometers in {1,number,integer} weeks',
     [5423.344, 5.1]
@@ -251,7 +251,7 @@ understands the same options as ``date``.
 You can also use named placeholders like ``{name}`` in the message strings.
 When using named placeholders, pass the placeholder and replacement in an array using key/value pairs,
 for example
-```css
+```php
 // echos:  Hi. My name is Sara. I'm 12 years old.
 echo __("Hi. My name is {name}. I'm {age} years old.", ['name' => 'Sara', 'age' => 12]);
 ```
@@ -401,7 +401,7 @@ translations can be found before any translation function is used. The absolute
 minimum that is required for creating a translator is that the loader function
 should return a ``Cake\I18n\Package`` object (prior to 4.2 it should be an ``Aura\Intl\Package`` object).
 Once the code is in place you can use the translation functions as usual
-```css
+```php
 I18n::setLocale('fr_FR');
 __d('animals', 'Dog'); // Returns "Chien"
 ```
@@ -410,7 +410,7 @@ pass the ``setMessages()`` method however you like: with inline code, including
 another file, calling another function, etc. CakePHP provides a few loader
 functions you can reuse if you just need to change where messages are loaded.
 For example, you can still use **.po** files, but loaded from another location
-```css
+```php
 use Cake\I18n\MessagesFileLoader as Loader;
 
 // Load messages from resources/locales/folder/sub_folder/filename.po
@@ -498,7 +498,7 @@ The arrays used for ``setMessages()`` can be crafted to instruct the translator
 to store messages under different domains or to trigger Gettext-style plural
 selection. The following is an example of storing translations for the same key
 in different contexts
-```css
+```php
 [
     'He reads the letter {0}' => [
         'alphabet' => 'Él lee la letra {0}',
@@ -508,7 +508,7 @@ in different contexts
 ```
 Similarly, you can express Gettext-style plurals using the messages array by
 having a nested array key per plural form
-```css
+```php
 [
     'I have read one book' => 'He leído un libro',
     'I have read {0} books' => [
@@ -537,7 +537,7 @@ __('Hello, my name is %s and I am %d years old', 'José', 29);
 It is possible to set the default formatter for all translators created by
 CakePHP before they are used for the first time. This does not include manually
 created translators using the ``setTranslator()`` and ``config()`` methods
-```css
+```php
 I18n::setDefaultFormatter('sprintf');
 ```
 ## Localizing Dates and Numbers

@@ -1091,7 +1091,7 @@ Finally, we put everything together::
 
 This could return a very large array if we don't clean stop words, but it could
 look something like this
-```json
+```php
 [
     'cakephp' => 100,
     'awesome' => 39,

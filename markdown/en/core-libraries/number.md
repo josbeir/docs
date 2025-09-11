@@ -108,7 +108,7 @@ output. The following options are available:
 If ``$currency`` value is ``null``, the default currency will be retrieved from
 `Cake\I18n\Number::defaultCurrency()`. To format currencies in an
 accounting format you should set the currency format
-```css
+```php
 Number::setDefaultCurrencyFormat(Number::FORMAT_CURRENCY_ACCOUNTING);
 ```
 ## Setting the Default Currency
@@ -279,7 +279,7 @@ echo Number::format('123456.7890', [
 This method will output an ordinal number.
 
 Examples
-```css
+```php
 echo Number::ordinal(1);
 // Output '1st'
 
@@ -358,7 +358,7 @@ This method allows you to configure formatter defaults which persist across call
 to various methods.
 
 Example
-```css
+```php
 Number::config('en_IN', \NumberFormatter::CURRENCY, [
     'pattern' => '#,##,##0'
 ]);

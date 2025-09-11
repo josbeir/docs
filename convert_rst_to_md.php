@@ -451,7 +451,53 @@ class RSTToMarkdownConverter
             preg_match('/public\s+function/', $codeText) ||
             preg_match('/private\s+function/', $codeText) ||
             preg_match('/protected\s+function/', $codeText) ||
-            preg_match('/use\s+[\w\\\\]+;/', $codeText)) {
+            preg_match('/use\s+[\w\\\\]+;/', $codeText) ||
+            // Enhanced PHP detection patterns
+            preg_match('/\$[a-zA-Z_][a-zA-Z0-9_]*\s*=/', $codeText) || // Variable assignment
+            preg_match('/\$[a-zA-Z_][a-zA-Z0-9_]*\[[\'"][^\'"]*[\'"]\]/', $codeText) || // Array access with quotes
+            preg_match('/\$[a-zA-Z_][a-zA-Z0-9_]*\[\$\w+\]/', $codeText) || // Array access with variable
+            preg_match('/\$\w+->\w+/', $codeText) || // Object method/property access
+            preg_match('/\w+::\w+/', $codeText) || // Static method/constant access
+            preg_match('/array\s*\(/', $codeText) || // array() syntax
+            preg_match('/\[\s*[\'"][^\'"]*[\'"]/', $codeText) || // Array syntax with quotes
+            preg_match('/\$_(GET|POST|SESSION|COOKIE|SERVER|REQUEST)\b/', $codeText) || // PHP superglobals
+            preg_match('/echo\s+/', $codeText) || // echo statement
+            preg_match('/print\s+/', $codeText) || // print statement
+            preg_match('/return\s+\$\w+/', $codeText) || // return with variable
+            preg_match('/if\s*\(\s*\$\w+/', $codeText) || // if statement with variable
+            preg_match('/foreach\s*\(\s*\$\w+/', $codeText) || // foreach with variable
+            preg_match('/\$this->\w+/', $codeText) || // $this usage
+            preg_match('/new\s+[A-Z]\w+/', $codeText) || // Object instantiation
+            preg_match('/instanceof\s+[A-Z]\w+/', $codeText) || // instanceof operator
+            preg_match('/\?\?\s*/', $codeText) || // Null coalescing operator
+            preg_match('/\?->\w+/', $codeText) || // Nullsafe operator (PHP 8)
+            preg_match('/fn\s*\(/', $codeText) || // Arrow functions
+            preg_match('/\.\s*[\'"]/', $codeText) || // String concatenation
+            preg_match('/[\'"].*[\'"]\./', $codeText) || // String concatenation with dot
+            preg_match('/implements\s+\w+/', $codeText) || // implements keyword
+            preg_match('/extends\s+\w+/', $codeText) || // extends keyword
+            preg_match('/\bconst\s+\w+/', $codeText) || // const keyword
+            preg_match('/\btrait\s+\w+/', $codeText) || // trait keyword
+            preg_match('/\binterface\s+\w+/', $codeText) || // interface keyword
+            preg_match('/\babstract\s+class/', $codeText) || // abstract class
+            preg_match('/\bfinal\s+class/', $codeText) || // final class
+            preg_match('/\|\|\s*/', $codeText) || // Logical OR
+            preg_match('/&&\s*/', $codeText) || // Logical AND
+            preg_match('/===\s*/', $codeText) || // Strict equality
+            preg_match('/!==\s*/', $codeText) || // Strict inequality
+            preg_match('/\bstatic\s+function/', $codeText) || // static function
+            preg_match('/\bstatic\s+\$\w+/', $codeText) || // static variable
+            preg_match('/\b__construct\b/', $codeText) || // Constructor
+            preg_match('/\b__destruct\b/', $codeText) || // Destructor
+            preg_match('/\b__(get|set|call|toString)\b/', $codeText) || // Magic methods
+            preg_match('/\btry\s*\{/', $codeText) || // try-catch blocks
+            preg_match('/\bcatch\s*\(/', $codeText) || // catch blocks
+            preg_match('/\bfinally\s*\{/', $codeText) || // finally blocks
+            preg_match('/\bthrow\s+new/', $codeText) || // throw exception
+            preg_match('/\binclude\s+/', $codeText) || // include statement
+            preg_match('/\brequire\s+/', $codeText) || // require statement
+            preg_match('/\binclude_once\s+/', $codeText) || // include_once statement
+            preg_match('/\brequire_once\s+/', $codeText)) { // require_once statement
             return 'php';
         }
         

@@ -27,7 +27,7 @@ bin/cake console
 ```
 Since your application has been bootstrapped you can also test routing using the
 REPL
-```css
+```php
 >>> Cake\Routing\Router::parse('/articles/view/1');
 // [
 //   'controller' => 'Articles',

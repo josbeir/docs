@@ -405,7 +405,7 @@ send messages via PHP's ``mail()`` function, SMTP servers, or not at all which
 is useful for debugging. Configuring transports allows you to keep configuration
 data out of your application code and makes deployment simpler as you can simply
 change the configuration data. An example transport configuration looks like
-```
+```php
 // In config/app.php
 'EmailTransport' => [
     // Sample Mail configuration
@@ -479,7 +479,7 @@ $mailer->setTransport(new \Cake\Mailer\Transport\DebugTransport());
 >
 Configuration options can also be provided as a :term:`DSN` string. This is
 useful when working with environment variables or :term:`PaaS` providers
-```css
+```php
 TransportFactory::setConfig('default', [
     'url' => 'smtp://my@gmail.com:secret@smtp.gmail.com:587?tls=true',
 ]);

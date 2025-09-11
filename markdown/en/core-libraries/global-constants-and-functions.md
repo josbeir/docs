@@ -22,7 +22,7 @@ convenience wrappers for other CakePHP functionality, such as debugging and
 translating content. By default only namespaced functions are autoloaded,
 however you can optionally load global aliases by adding
 
-```
+```php
 require CAKE . 'functions.php';
 ```
 To your application's ``config/bootstrap.php``. Doing this will load global

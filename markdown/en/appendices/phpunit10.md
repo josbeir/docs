@@ -34,7 +34,7 @@ to::
 
 You can convert the removed ``->withConsecutive()`` method to a
 working interim solution like you can see here
-```
+```php
 ->withConsecutive(['firstCallArg'], ['secondCallArg'])
 ```
 should be converted to::

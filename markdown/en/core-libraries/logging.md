@@ -70,14 +70,14 @@ the configuration and re-create it using `Cake\Log\Log::drop()` and
 It is also possible to create loggers by providing a closure. This is useful
 when you need full control over how the logger object is built. The closure
 has to return the constructed logger instance. For example
-```css
+```php
 Log::setConfig('special', function () {
     return new \Cake\Log\Engine\FileLog(['path' => LOGS, 'file' => 'log']);
 });
 ```
 Configuration options can also be provided as a :term:`DSN` string. This is
 useful when working with environment variables or :term:`PaaS` providers
-```css
+```php
 Log::setConfig('error', [
     'url' => 'file:///full/path/to/logs/?levels[]=warning&levels[]=error&file=error',
 ]);
@@ -97,7 +97,7 @@ information.
 
 Writing to the log files can be done in two different ways. The first
 is to use the static `Cake\Log\Log::write()` method
-```css
+```php
 Log::write('debug', 'Something did not work');
 ```
 The second is to use the ``log()`` shortcut function available on any
@@ -123,7 +123,7 @@ Log::write('error', 'Could not process for userid={user}', ['user' => $user->id]
 ```
 Placeholders that do not have keys defined will not be replaced. If you need to
 use a literal braced word, you must escape the placeholder
-```css
+```php
 // Will log `No {replace}`
 Log::write('error', 'No \\{replace}', ['replace' => 'no']);
 ```
@@ -196,7 +196,7 @@ Log::warning('this gets written to both shops.log and payments.log', ['scope' =>
 ```
 Scopes can also be passed as a single string or a numerically indexed array.
 Note that using this form will limit the ability to pass more data as context
-```css
+```php
 Log::warning('This is a warning', ['orders']);
 Log::warning('This is a warning', 'payments');
 ```
@@ -224,7 +224,7 @@ order for logging to work correctly.
 You can configure additional/alternate FileLog locations when configuring
 a logger. FileLog accepts a ``path`` which allows for
 custom paths to be used
-```css
+```php
 Log::setConfig('custom_path', [
     'className' => 'File',
     'path' => '/path/to/custom/place/'
@@ -257,7 +257,7 @@ Using syslog is pretty much like using the default FileLog engine, you just need
 to specify ``Syslog`` as the engine to be used for logging. The following
 configuration snippet will replace the default logger with syslog, this should
 be done in the **config/bootstrap.php** file
-```css
+```php
 Log::setConfig('default', [
     'engine' => 'Syslog'
 ]);
@@ -288,7 +288,7 @@ plugins. If for example you had a database logger called
 **plugins/LoggingPack/src/Log/Engine/DatabaseLog.php**. To configure log
 engine you should use `Cake\Log\Log::setConfig()`.  For example
 configuring our DatabaseLog would look like
-```css
+```php
 // For src/Log
 Log::setConfig('otherFile', [
     'className' => 'Database',

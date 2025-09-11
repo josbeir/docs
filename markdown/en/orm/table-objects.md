@@ -511,7 +511,7 @@ string values but objects. The connection will take an object of
 You can also pre-configure the registry using the ``setConfig()`` method.
 Configuration data is stored *per alias*, and can be overridden by an object's
 ``initialize()`` method
-```css
+```php
 FactoryLocator::get('Table')->setConfig('Users', ['table' => 'my_users']);
 ```
 > [!NOTE]
@@ -526,7 +526,7 @@ FactoryLocator::get('Table')->setConfig('Users', ['table' => 'my_users']);
 
 During test cases you may want to flush the registry. Doing so is often useful
 when you are using mock objects, or modifying a table's dependencies
-```css
+```php
 FactoryLocator::get('Table')->clear();
 ```
 ### Configuring the Namespace to Locate ORM classes

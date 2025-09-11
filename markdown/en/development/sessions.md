@@ -45,7 +45,7 @@ protocols, then you might have problems with sessions being lost. If you need
 access to the session on both SSL and non-SSL domains you will want to disable
 this
 
-```css
+```php
 Configure::write('Session', [
     'defaults' => 'php',
     'ini' => [
@@ -56,7 +56,7 @@ Configure::write('Session', [
 CakePHP also sets the [SameSite](https://owasp.org/www-community/SameSite) attribute to ``Lax``
 by default for session cookies, which helps protect against CSRF attacks.
 You can change the default value by setting ``session.cookie_samesite`` php.ini config
-```css
+```php
 Configure::write('Session', [
     'defaults' => 'php',
     'ini' => [
@@ -67,7 +67,7 @@ Configure::write('Session', [
 The session cookie path defaults to app's base path. To change this you can use
 the ``session.cookie_path`` ini value. For example if you want your session to
 persist across all subdomains you can do
-```css
+```php
 Configure::write('Session', [
     'defaults' => 'php',
     'ini' => [
@@ -80,7 +80,7 @@ By default PHP sets the session cookie to expire as soon as the browser is
 closed, regardless of the configured ``Session.timeout`` value. The cookie
 timeout is controlled by the ``session.cookie_lifetime`` ini value and can be
 configured using
-```css
+```php
 Configure::write('Session', [
     'defaults' => 'php',
     'ini' => [
@@ -106,14 +106,14 @@ these as the basis for your session configuration, or you can create a fully
 custom solution. To use defaults, simply set the 'defaults' key to the name of
 the default you want to use. You can then override any sub setting by declaring
 it in your Session config
-```css
+```php
 Configure::write('Session', [
     'defaults' => 'php'
 ]);
 ```
 The above will use the built-in 'php' session configuration. You could augment
 part or all of it by doing the following
-```css
+```php
 Configure::write('Session', [
     'defaults' => 'php',
     'cookie' => 'my_app',
@@ -141,7 +141,7 @@ native PHP ``SessionHandlerInterface``. Implementing this interface will allow
 Cache and Database session handlers use this method for saving sessions.
 Additional settings for the handler should be placed inside the handler array.
 You can then read those values out from inside your handler
-```
+```php
 'Session' => [
     'handler' => [
         'engine' => 'DatabaseSession',
@@ -160,7 +160,7 @@ from inside plugins. By setting the engine to ``MyPlugin.PluginSessionHandler``.
 ### Database Sessions
 
 If you need to use a database to store your session data, configure as follows
-```
+```php
 'Session' => [
     'defaults' => 'database'
 ]
@@ -179,7 +179,7 @@ PRIMARY KEY (`id`)
 You can find a copy of the schema for the sessions table in the [application skeleton](https://github.com/cakephp/app) in **config/schema/sessions.sql**.
 
 You can also use your own ``Table`` class to handle the saving of the sessions
-```
+```php
 'Session' => [
     'defaults' => 'database',
     'handler' => [
@@ -200,7 +200,7 @@ using cache sessions, in that if you exhaust the cache space, sessions will
 start to expire as records are evicted.
 
 To use Cache based sessions you can configure you Session config like
-```css
+```php
 Configure::write('Session', [
     'defaults' => 'cache',
     'handler' => [
@@ -215,7 +215,7 @@ configuration to use. The default cache configuration is ``'default'``.
 ### Session Locking
 
 The app skeleton comes preconfigured with a session config like this
-```
+```php
 'Session' => [
     'defaults' => 'php',
 ],
@@ -244,7 +244,7 @@ exposes the ability to customize the ini settings for both default
 configurations, as well as custom ones. The ``ini`` key in the session settings,
 allows you to specify individual configuration values. For example you can use
 it to control settings like ``session.gc_divisor``
-```css
+```php
 Configure::write('Session', [
     'defaults' => 'php',
     'ini' => [
@@ -321,7 +321,7 @@ all of its logic and behavior. We wrap each operation with
 a `Cake\Cache\Cache` operation. This lets us fetch sessions from
 the fast cache, and not have to worry about what happens when we fill the cache.
 In **config/app.php** make the session block look like
-```
+```php
 'Session' => [
     'defaults' => 'database',
     'handler' => [

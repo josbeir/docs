@@ -95,7 +95,7 @@ In short:
 
 Control structures are for example "``if``", "``for``", "``foreach``",
 "``while``", "``switch``" etc. Below, an example with "``if``"
-```css
+```php
 if ((expr_1) || (expr_2)) {
     // action_1;
 } elseif (!(expr_3) && (expr_4)) {

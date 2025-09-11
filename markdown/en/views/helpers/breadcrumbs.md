@@ -178,7 +178,7 @@ echo $this->Breadcrumbs->render(
 The BreadcrumbsHelper internally uses the ``StringTemplateTrait``, which gives
 the ability to easily customize output of various HTML strings.
 It includes four templates, with the following default declaration
-```html
+```php
 [
     'wrapper' => '<ul{{attrs}}>{{content}}</ul>',
     'item' => '<li{{attrs}}><a href="{{url}}"{{innerAttrs}}>{{title}}</a></li>{{separator}}',

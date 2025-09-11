@@ -63,7 +63,7 @@ Using multiple engine configurations also lets you incrementally change the
 storage as needed. For example in your **config/app.php** you could put the
 following
 
-```
+```php
 // ...
 'Cache' => [
     'short' => [
@@ -84,7 +84,7 @@ following
 ```
 Configuration options can also be provided as a :term:`DSN` string. This is
 useful when working with environment variables or :term:`PaaS` providers
-```css
+```php
 Cache::setConfig('short', [
     'url' => 'memcached://user:password@cache-host/?timeout=3600&prefix=myapp_',
 ]);
@@ -93,7 +93,7 @@ When using a DSN string you can define any additional parameters/options as
 query string arguments.
 
 You can also configure Cache engines at runtime
-```css
+```php
 // Using a short name
 Cache::setConfig('short', [
     'className' => 'File',
@@ -204,7 +204,7 @@ cache failure.
 
 You can configure Cache configurations to fall back to a specified config using
 the ``fallback`` configuration key
-```css
+```php
 Cache::setConfig('redis', [
     'className' => 'Redis',
     'duration' => '+1 hours',
@@ -221,7 +221,7 @@ engine would fall back once again to the ``NullEngine`` and prevent the applicat
 from throwing an uncaught exception.
 
 You can turn off cache fallbacks with ``false``
-```css
+```php
 Cache::setConfig('redis', [
     'className' => 'Redis',
     'duration' => '+1 hours',
@@ -397,13 +397,13 @@ $result = Cache::readMany([
 
 ``Cache::delete()`` will allow you to completely remove a cached
 object from the store
-```css
+```php
 // Remove a key
 Cache::delete('my_key');
 ```
 As of 4.4.0, the ``RedisEngine`` also provides a ``deleteAsync()`` method
 which uses the ``UNLINK`` operation to remove cache keys
-```css
+```php
 Cache::pool('redis')->deleteAsync('my_key');
 ```
 ### Deleting Multiple Keys at Once
@@ -432,13 +432,13 @@ Destroy all cached values for a cache configuration. In engines like: Apcu,
 Memcached, the cache configuration's prefix is used to remove
 cache entries. Make sure that different cache configurations have different
 prefixes
-```css
+```php
 // Will clear all keys.
 Cache::clear();
 ```
 As of 4.4.0, the ``RedisEngine`` also provides a ``clearBlocking()`` method
 which uses the ``UNLINK`` operation to remove cache keys
-```css
+```php
 Cache::pool('redis')->clearBlocking();
 ```
 > [!NOTE]
@@ -462,7 +462,7 @@ lower the value by one, resulting in an incorrect value.
 
 After setting an integer value you can manipulate it using ``increment()`` and
 ``decrement()``
-```css
+```php
 Cache::write('initial_count', 10);
 
 // Later on
@@ -490,7 +490,7 @@ Sometimes you will want to mark multiple cache entries to belong to certain
 group or namespace. This is a common requirement for mass-invalidating keys
 whenever some information changes that is shared among all entries in the same
 group. This is possible by declaring the groups in cache configuration
-```css
+```php
 Cache::setConfig('site_home', [
     'className' => 'Redis',
     'duration' => '+999 days',
@@ -551,7 +551,7 @@ choose a common prefix for all your configs.
 You may need to disable all Cache read & writes when trying to figure out cache
 expiration related issues. You can do this using ``enable()`` and
 ``disable()``
-```css
+```php
 // Disable all cache reads, and cache writes.
 Cache::disable();
 ```
@@ -561,7 +561,7 @@ Once disabled, all reads and writes will return ``null``.
 
 
 Once disabled, you can use ``enable()`` to re-enable caching
-```css
+```php
 // Re-enable all cache reads, and cache writes.
 Cache::enable();
 ```
@@ -579,7 +579,7 @@ it would be placed in either **src/Cache/Engine/MyCustomCacheEngine.php**.
 Or in **plugins/MyPlugin/src/Cache/Engine/MyCustomCacheEngine.php** as
 part of a plugin. Cache configs from plugins need to use the plugin
 dot syntax
-```css
+```php
 Cache::setConfig('custom', [
     'className' => 'MyPlugin.MyCustomCache',
     // ...

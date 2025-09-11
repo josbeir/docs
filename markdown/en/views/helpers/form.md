@@ -1750,7 +1750,7 @@ event attributes to your fields, for example
 If you want to manually set those events with custom JavaScript, you can set the ``autoSetCustomValidity``
 option to ``false`` and use the special ``customValidityMessage`` template variable instead. This
 template variable is added when a field is required
-```html
+```php
 // example template
 [
     'input' => '<input type="{{type}}" name="{{name}}" data-error-message="{{customValidityMessage}}" {{attrs}}/>',
@@ -2063,7 +2063,7 @@ $this->loadHelper('Form', [
 ```
 This would load the tags found in **config/app_form.php**. This file should
 contain an array of templates *indexed by name*
-```html
+```php
 // in config/app_form.php
 return [
     'inputContainer' => '<div class="form-control">{{content}}</div>',

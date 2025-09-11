@@ -113,7 +113,7 @@ object(Car) {
 When dumping data with ``Debugger`` or rendering error pages, you may want to
 hide sensitive keys like passwords or API keys. In your **config/bootstrap.php**
 you can mask specific keys
-```css
+```php
 Debugger::setOutputMask([
     'password' => 'xxxxx',
     'awsKey' => 'yyyyy',
@@ -141,7 +141,7 @@ writable by the web server for ``log()`` to work correctly.
 Returns the current stack trace. Each line of the trace includes
 the calling method, including which file and line the call
 originated from
-```css
+```php
 // In PostsController::index()
 pr(Debugger::trace());
 

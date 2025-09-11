@@ -191,7 +191,7 @@ public function setErrors($errors)
 ```
 According to how the validator class would have returned the errors, ``$errors``
 must be in this format
-```json
+```php
 ['fieldName' => ['validatorName' => 'The error message to display']]
 ```
 Now you will be able to invalidate form fields by setting the fieldName, then
