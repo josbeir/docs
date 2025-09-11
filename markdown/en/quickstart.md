@@ -7,8 +7,7 @@ keywords: "folder structure,table names,initial request,database table,organizat
 
 The best way to experience and learn CakePHP is to sit down and build something.
 To start off we'll build a simple Content Management application.
-
-.. include:: /tutorials-and-examples/cms/installation.rst
-.. include:: /tutorials-and-examples/cms/database.rst
-.. include:: /tutorials-and-examples/cms/articles-model.rst
-.. include:: /tutorials-and-examples/cms/articles-controller.rst
+<!--@include: ./tutorials-and-examples/cms/installation.md-->
+<!--@include: ./tutorials-and-examples/cms/database.md-->
+<!--@include: ./tutorials-and-examples/cms/articles-model.md-->
+<!--@include: ./tutorials-and-examples/cms/articles-controller.md-->

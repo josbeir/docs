@@ -149,7 +149,7 @@ cakephp/foo-bar
 your-name/cakephp-foo-bar
 ```
 
-See `awesome list recommendations](https://github.com/FriendsOfCake/awesome-cakephp/blob/master/CONTRIBUTING.md#tips-for-creating-cakephp-plugins.md)__
+See [awesome list recommendations](https://github.com/FriendsOfCake/awesome-cakephp/blob/master/CONTRIBUTING.md#tips-for-creating-cakephp-plugins)
 for details.
 
 ## Summarized

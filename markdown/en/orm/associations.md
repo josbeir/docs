@@ -9,11 +9,8 @@ types in CakePHP are: hasOne, hasMany, belongsTo, and belongsToMany.
 | Relationship | Association Type | Example |
 | --- | --- | --- |
 | one to one | hasOne | A user has one profile. |
-| ------------- --------------------- --------------------------------------- |  |  |
 | one to many | hasMany | A user can have multiple articles. |
-| ------------- --------------------- --------------------------------------- |  |  |
 | many to one | belongsTo | Many articles belong to a user. |
-| ------------- --------------------- --------------------------------------- |  |  |
 | many to many | belongsToMany | Tags belong to many articles. |
 
 
@@ -140,7 +137,6 @@ called 'user_id'. The basic pattern is:
 | Relation | Schema |
 | --- | --- |
 | Users hasOne Addresses addresses.user\_id |  |
-| ---------------------- ------------------ |  |
 | Doctors hasOne Mentors mentors.doctor\_id |  |
 
 
@@ -264,7 +260,6 @@ convention:
 | Relation | Schema |
 | --- | --- |
 | Addresses belongsTo Users addresses.user\_id |  |
-| ------------------------- ------------------ |  |
 | Mentors belongsTo Doctors mentors.doctor\_id |  |
 
 
@@ -346,9 +341,7 @@ convention:
 | Relation | Schema |
 | --- | --- |
 | Articles hasMany Comments | Comments.article\_id |
-| -------------------------- -------------------- |  |
 | Products hasMany Options | Options.product\_id |
-| -------------------------- -------------------- |  |
 | Doctors hasMany Patients | Patients.doctor\_id |
 
 
@@ -498,7 +491,6 @@ names.
 | Relationship | Join Table Fields |
 | --- | --- |
 | Articles belongsToMany Tags | articles_tags.id, articles_tags.tag_id, articles_tags.article_id |
-| ------------------------------ ---------------------------------------------------------------- |  |
 | Patients belongsToMany Doctors doctors_patients.id, doctors_patients.doctor_id, |  |
 | doctors_patients.patient_id. |  |
 

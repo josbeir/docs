@@ -985,15 +985,10 @@ json and rss. These routes are HTTP Request Method sensitive.
 | HTTP format URL.format | Controller action invoked |
 | --- | --- |
 | GET | /recipes.format |
-| ----------- --------------------- ------------------------------ |  |
 | GET | /recipes/123.format |
-| ----------- --------------------- ------------------------------ |  |
 | POST | /recipes.format |
-| ----------- --------------------- ------------------------------ |  |
 | PUT | /recipes/123.format |
-| ----------- --------------------- ------------------------------ |  |
 | PATCH | /recipes/123.format |
-| ----------- --------------------- ------------------------------ |  |
 | DELETE | /recipes/123.format |
 
 
@@ -1073,13 +1068,9 @@ The default **route name and controller action used** are as follows:
 | Route name | Controller action used |
 | --- | --- |
 | create | add |
-| ----------- ----------------------- |  |
 | update | edit |
-| ----------- ----------------------- |  |
 | view | view |
-| ----------- ----------------------- |  |
 | index | index |
-| ----------- ----------------------- |  |
 | delete | delete |
 
 

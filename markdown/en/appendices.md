@@ -15,7 +15,7 @@ introduced in each version and the migration path between versions.
 ## Backwards Compatibility Shimming
 
 If you need/want to shim 4.x behavior, or partially migrate in steps, check out
-the `Shim plugin](https://github.com/dereuromark/cakephp-shim.md)__ that can help mitigate some BC breaking changes.
+the [Shim plugin](https://github.com/dereuromark/cakephp-shim) that can help mitigate some BC breaking changes.
 
 ## Forwards Compatibility Shimming
 

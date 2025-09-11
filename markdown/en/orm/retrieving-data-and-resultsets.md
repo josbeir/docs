@@ -147,7 +147,7 @@ $query = $articles->find('all',
 
 ```
 
-If your finder options are in an array, you can use the `splat operator](https://www.php.net/manual/en/functions.arguments.php#functions.variable-arg-list.md)_ (`...`)
+If your finder options are in an array, you can use the [splat operator](https://www.php.net/manual/en/functions.arguments.php#functions.variable-arg-list) (`...`)
 to pass them into `find()`
 ```php
 $options = [

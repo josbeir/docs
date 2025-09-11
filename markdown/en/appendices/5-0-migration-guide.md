@@ -42,7 +42,7 @@ changes made:
 
 ### Auth
 
-- `Auth` has been removed. Use the `cakephp/authentication](https://book.cakephp.org/authentication/3/en/index.html.md)__ and
+- `Auth` has been removed. Use the [cakephp/authentication](https://book.cakephp.org/authentication/3/en/index.html) and
   [cakephp/authorization](https://book.cakephp.org/authorization/3/en/index.html) plugins instead.
 
 ### Cache
@@ -259,7 +259,7 @@ features will continue to function in 5.x and will be removed in 6.0.
 
 ### ORM
 
-- Calling `Table::find()` with options array is deprecated. Use `named arguments](https://www.php.net/manual/en/functions.arguments.php#functions.named-arguments.md)__
+- Calling `Table::find()` with options array is deprecated. Use [named arguments](https://www.php.net/manual/en/functions.arguments.php#functions.named-arguments)
   instead. For e.g. instead of `find('all', ['conditions' => $array])` use
   `find('all', conditions: $array)`. Similarly for custom finder options, instead
   of `find('list', ['valueField' => 'name'])` use `find('list', valueField: 'name')`

@@ -92,7 +92,6 @@ Output::
     <p>For more information<br />
     regarding our world-famous pastries and desserts.</p>
     <p>contact info@example.com</p>
-
-.. include:: /core-libraries/text.rst
+<!--@include: ./core-libraries/text.md-->
 :start-after: start-text
 :end-before: end-text

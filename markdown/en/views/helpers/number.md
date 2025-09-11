@@ -17,8 +17,7 @@ numbers in common formats in your views. These methods include ways
 to format currency, percentages, data sizes, format numbers to
 specific precisions and also to give you more flexibility with
 formatting numbers.
-
-.. include:: /core-libraries/number.rst
+<!--@include: ./core-libraries/number.md-->
 :start-after: start-cakenumber
 :end-before: end-cakenumber
 

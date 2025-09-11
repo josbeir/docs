@@ -1377,14 +1377,12 @@ with the minimum amount of queries possible. To be able to fetch associated
 data, you first need to setup associations between the tables as described in
 the [orm/associations](orm/associations.md) section. This technique of combining queries
 to fetch associated data from other tables is called **eager loading**.
-
-.. include:: ./retrieving-data-and-resultsets.rst
+<!--@include: ././retrieving-data-and-resultsets.md-->
 :start-after: start-contain
 :end-before: end-contain
 
 ### Filtering by Associated Data
-
-.. include:: ./retrieving-data-and-resultsets.rst
+<!--@include: ././retrieving-data-and-resultsets.md-->
 :start-after: start-filtering
 :end-before: end-filtering
 <a id="adding-joins"></a>

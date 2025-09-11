@@ -12,8 +12,7 @@ not specific to any one model. It is these kinds of scenarios that behaviors are
 a perfect fit for.
 
 ## Using Behaviors
-
-.. include:: ./table-objects.rst
+<!--@include: ././table-objects.md-->
 :start-after: start-behaviors
 :end-before: end-behaviors
 

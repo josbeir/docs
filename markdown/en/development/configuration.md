@@ -534,8 +534,8 @@ information is merged on top of the existing runtime configuration.
 ### Configuration Engines
 
 CakePHP provides the ability to load configuration files from a number of
-different sources, and features a pluggable system for `creating your own
-configuration engines](https://api.cakephp.org/5.x/interface-Cake.Core.Configure.ConfigEngineInterface.html.md)__.
+different sources, and features a pluggable system for [creating your own
+configuration engines](https://api.cakephp.org/5.x/interface-Cake.Core.Configure.ConfigEngineInterface.html).
 The built in configuration engines are:
 
 - [JsonConfig](https://api.cakephp.org/5.x/class-Cake.Core.Configure.Engine.JsonConfig.html)

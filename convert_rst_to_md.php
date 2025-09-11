@@ -368,6 +368,21 @@ class RSTToMarkdownConverter
         return $content;
     }
 
+    public function convertIncludes(string $content): string
+    {
+        // Convert .. include:: /path/to/file.rst to <!--@include: ./path/to/file.md-->
+        $content = preg_replace_callback('/^\s*\.\.\s+include::\s*(.+)$/m', function($matches) {
+            $includePath = trim($matches[1]);
+            // Remove leading slash to make path relative
+            $includePath = ltrim($includePath, '/');
+            // Convert .rst extension to .md
+            $includePath = preg_replace('/\.rst$/', '.md', $includePath);
+            return "<!--@include: ./{$includePath}-->";
+        }, $content);
+        
+        return $content;
+    }
+
     public function convertMiscDirectives(string $content): string
     {
         // Convert .. versionchanged:: and similar directives (but not versionadded - handled separately)
@@ -953,9 +968,10 @@ class RSTToMarkdownConverter
 
     private function isTableBorderLine(string $line): bool
     {
-        // Check for RST table border lines like +---+---+ or ===== ===== 
+        // Check for RST table border lines like +---+---+ or ===== ===== or ----- -----
         return preg_match('/^\s*\+[-=]+(\+[-=]+)*\+\s*$/', $line) || 
-               preg_match('/^\s*=+\s+=+(\s+=+)*\s*$/', $line);
+               preg_match('/^\s*=+\s+=+(\s+=+)*\s*$/', $line) ||
+               preg_match('/^\s*-+\s+-+(\s+-+)*\s*$/', $line);
     }
 
     private function processTable(array $lines, int $startIndex): ?array
@@ -1083,7 +1099,15 @@ class RSTToMarkdownConverter
         while ($i < count($lines)) {
             $line = $lines[$i];
             
-            if ($this->isTableBorderLine($line)) {
+            // Skip dash separator lines (row separators within the table)
+            if (preg_match('/^\s*-+\s+-+(\s+-+)*\s*$/', $line)) {
+                $i++;
+                continue;
+            }
+            
+            // Check for table end (equals border line or grid border)
+            if (preg_match('/^\s*=+\s+=+(\s+=+)*\s*$/', $line) || 
+                preg_match('/^\s*\+[-=]+(\+[-=]+)*\+\s*$/', $line)) {
                 $i++;
                 break;
             }
@@ -1159,6 +1183,21 @@ class RSTToMarkdownConverter
         // Split by multiple spaces (RST simple table column separator)
         $cells = preg_split('/\s{2,}/', trim($line));
         return array_map('trim', $cells);
+    }
+
+    public function fixBrokenMarkdownLinks(string $content): string
+    {
+        // Fix broken markdown links patterns like:
+        // `text](url.md)_ -> [text](url)
+        // `text](url.md)__ -> [text](url)
+        $content = preg_replace('/`([^`]+)\]\(([^)]+)\.md\)_+/', '[$1]($2)', $content);
+        
+        // Also fix cases without .md extension:
+        // `text](url)_ -> [text](url)
+        // `text](url)__ -> [text](url)
+        $content = preg_replace('/`([^`]+)\]\(([^)]+)\)_+/', '[$1]($2)', $content);
+        
+        return $content;
     }
 
     public function normalizeIndentation(string $content): string
@@ -1347,6 +1386,7 @@ class RSTToMarkdownConverter
         $content = $this->handleMetaDirective($content);
         $content = $this->convertReferenceLabels($content);
         $content = $this->convertVersionAdded($content);
+        $content = $this->convertIncludes($content);
         $content = $this->convertMiscDirectives($content);
         $content = $this->convertHeadings($content);
         $content = $this->convertPhpDirectives($content);
@@ -1361,6 +1401,7 @@ class RSTToMarkdownConverter
         $content = $this->convertLinks($content);
         $content = $this->convertLists($content);
         $content = $this->fixAbsolutePaths($content);
+        $content = $this->fixBrokenMarkdownLinks($content);
         $content = $this->normalizeIndentation($content);
 
         // Calculate output file path
