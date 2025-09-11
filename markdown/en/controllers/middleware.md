@@ -10,14 +10,14 @@ composable layers of Request handling, or response building logic. Visually,
 your application ends up at the center, and middleware is wrapped around the app
 like an onion. Here we can see an application wrapped with Routes, Assets,
 Exception Handling and CORS header middleware.
-![](/_static/img/middleware-setup.png)
+![](_static/img/middleware-setup.png)
 
 When a request is handled by your application it enters from the outermost
 middleware. Each middleware can either delegate the request/response to the next
 layer, or return a response. Returning a response prevents lower layers from
 ever seeing the request. An example of that is the AssetMiddleware handling
 a request for a plugin image during development.
-![](/_static/img/middleware-request.png)
+![](_static/img/middleware-request.png)
 
 If no middleware take action to handle the request, a controller will be located
 and have its action invoked, or an exception will be raised generating an error

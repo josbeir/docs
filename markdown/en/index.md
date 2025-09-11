@@ -17,7 +17,7 @@ contribute any additions, deletions, or corrections to the documentation.
 ---
 
 **Read the Book Anywhere**
-![](/_static/img/read-the-book.jpg)
+![](_static/img/read-the-book.jpg)
 
 Enjoy the CakePHP book almost anywhere. Available as both a PDF and
 EPUB, you can now read it on more devices, as well as offline.

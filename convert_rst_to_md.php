@@ -719,8 +719,13 @@ class RSTToMarkdownConverter
 
     public function convertImages(string $content): string
     {
-        // Convert .. image:: path to ![alt](path)
-        $content = preg_replace('/^\s*\.\.\s+image::\s*(.+)$/m', '![]($1)', $content);
+        // Convert .. image:: path to ![alt](path) with relative path
+        $content = preg_replace_callback('/^\s*\.\.\s+image::\s*(.+)$/m', function($matches) {
+            $imagePath = trim($matches[1]);
+            // Remove leading slash to make path relative
+            $imagePath = ltrim($imagePath, '/');
+            return "![]({$imagePath})";
+        }, $content);
         
         return $content;
     }
@@ -728,8 +733,9 @@ class RSTToMarkdownConverter
     public function convertLinks(string $content): string
     {
         // Convert RST-style inline links with double underscore: `link text <URL>`__ to [link text](URL)
+        // Use negative lookbehind to avoid matching :ref:, :doc:, :php: patterns
         $content = preg_replace_callback(
-            '/`([^`<]+)\s*<([^>]+)>`__/',
+            '/(?<![:\w])`([^`<]+)\s*<([^>]+)>`__/',
             function ($matches) {
                 $linkText = trim($matches[1]);
                 $url = trim($matches[2]);
@@ -740,7 +746,7 @@ class RSTToMarkdownConverter
 
         // Convert RST-style inline links with single underscore: `link text <URL>`_ to [link text](URL)
         $content = preg_replace_callback(
-            '/`([^`<]+)\s*<([^>]+)>`_/',
+            '/(?<![:\w])`([^`<]+)\s*<([^>]+)>`_(?![_`])/',
             function ($matches) {
                 $linkText = trim($matches[1]);
                 $url = trim($matches[2]);
@@ -751,7 +757,7 @@ class RSTToMarkdownConverter
 
         // Also handle the case where the link text might contain backticks (with double underscore)
         $content = preg_replace_callback(
-            '/`([^<]+)<([^>]+)>`__/',
+            '/(?<![:\w])`([^<]+)<([^>]+)>`__/',
             function ($matches) {
                 $linkText = trim($matches[1]);
                 $url = trim($matches[2]);
@@ -762,7 +768,7 @@ class RSTToMarkdownConverter
 
         // Also handle the case where the link text might contain backticks (with single underscore)
         $content = preg_replace_callback(
-            '/`([^<]+)<([^>]+)>`_/',
+            '/(?<![:\w])`([^<]+)<([^>]+)>`_(?![_`])/',
             function ($matches) {
                 $linkText = trim($matches[1]);
                 $url = trim($matches[2]);
@@ -920,6 +926,10 @@ class RSTToMarkdownConverter
         // Convert absolute paths to relative paths in markdown links
         // Pattern: [text](/path) -> [text](path)
         $content = preg_replace('/\[([^\]]+)\]\(\/([^)]+)\)/', '[$1]($2)', $content);
+        
+        // Convert absolute paths to relative paths in markdown images
+        // Pattern: ![alt](/path) -> ![alt](path)
+        $content = preg_replace('/!\[([^\]]*)\]\(\/([^)]+)\)/', '![$1]($2)', $content);
         
         return $content;
     }
