@@ -25,11 +25,12 @@ CakePHP offers two forms of CSRF protection:
 > only one.  If you use both approaches together, a CSRF token mismatch error
 > will occur on every `PUT` and `POST` request
 <a id="csrf-middleware"></a>
-### Cross Site Request Forgery (CSRF) Middleware
+## Cross Site Request Forgery (CSRF) Middleware
 
 CSRF protection can be applied to your entire application, or to specific
 routing scopes. By applying a CSRF middleware to your Application middleware
 stack you protect all the actions in application
+
 ```php
 // in src/Application.php
 // For Cookie based CSRF tokens.
@@ -73,7 +74,7 @@ $routes->scope('/', function (RouteBuilder $routes) {
     $routes->applyMiddleware('csrf');
 });
 ```
-#### Cookie based CSRF middleware options
+### Cookie based CSRF middleware options
 
 The available configuration options are:
 
@@ -90,7 +91,7 @@ The available configuration options are:
 - ``field`` The form field to check. Defaults to ``_csrfToken``. Changing this
   will also require configuring FormHelper.
 
-#### Session based CSRF middleware options
+### Session based CSRF middleware options
 
 The available configuration options are:
 
@@ -106,10 +107,12 @@ $token = $this->request->getAttribute('csrfToken');
 Should you need to rotate or replace the session CSRF token you can do so with::
 
     $this->request = SessionCsrfProtectionMiddleware::replaceToken($this->request);
-> **versionadded:** 4.3.0
-    The ``replaceToken`` method was added.
 
-#### Skipping CSRF checks for specific actions
+> [!IMPORTANT]
+> Added in version 4.3.0
+> The ``replaceToken`` method was added.
+>
+### Skipping CSRF checks for specific actions
 
 Both CSRF middleware implementations allow you to the skip check callback
 feature for more fine grained control over URLs for which CSRF token check
@@ -143,7 +146,7 @@ public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
 > affected by CSRF so the middleware does not need to be applied for those
 > routes.
 >
-#### Integration with FormHelper
+### Integration with FormHelper
 
 The ``CsrfProtectionMiddleware`` integrates seamlessly with ``FormHelper``. Each
 time you create a form with ``FormHelper``, it will insert a hidden field containing
@@ -154,7 +157,7 @@ the CSRF token.
 > ``FormHelper``. If you do not, you will need to manually create hidden inputs in
 > each of your forms.
 >
-#### CSRF Protection and AJAX Requests
+### CSRF Protection and AJAX Requests
 
 In addition to request data parameters, CSRF tokens can be submitted through
 a special ``X-CSRF-Token`` header. Using a header often makes it easier to

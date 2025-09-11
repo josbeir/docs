@@ -16,12 +16,13 @@ culture) requirements (i.e. a "locale"). Internationalization and localization
 are often abbreviated as i18n and l10n respectively; 18 and 10 are the number
 of characters between the first and last character.
 
-### Setting Up Translations
+## Setting Up Translations
 
 There are only a few steps to go from a single-language application to a
 multi-lingual application, the first of which is to make use of the
 `__()` function in your code. Below is an example of some code for a
 single-language application
+
 ```html
 <h2>Popular Articles</h2>
 ```
@@ -35,7 +36,7 @@ will both send the same content to the browser. The `__()` function
 will translate the passed string if a translation is available, or return it
 unmodified.
 
-#### Language Files
+### Language Files
 
 Translations can be made available by using language files stored in the
 application. The default format for CakePHP translation files is the
@@ -85,7 +86,7 @@ both the language and the country where it is spoken.
 
 See https://www.localeplanet.com/icu/ for the full list of locales.
 > **versionchanged:** 4.5.0
-    As of 4.5.0 plugins can contain multiple translation domains. Use
+  As of 4.5.0 plugins can contain multiple translation domains. Use
    ``MyPlugin.additional`` to reference plugin domains.
 
 An example translation file could look like this:
@@ -103,14 +104,14 @@ msgstr "J'ai {0,number} ans"
 > ``bin/cake cache clear _cake_core_``, or manually clear the ``tmp/cache/persistent``
 > folder (if using file based caching).
 >
-#### Extract Pot Files with I18n Shell
+### Extract Pot Files with I18n Shell
 
 To create the pot files from `__()` and other internationalized types of
 messages that can be found in the application code, you can use the i18n command.
 Please read the [following chapter ](/console-commands/i18n.md) to
 learn more.
 
-#### Setting the Default Locale
+### Setting the Default Locale
 
 The default locale can be set in your **config/app.php** file by setting
 ``App.defaultLocale``
@@ -125,7 +126,7 @@ This will control several aspects of the application, including the default
 translations language, the date format, number format and currency whenever any
 of those is displayed using the localization libraries that CakePHP provides.
 
-#### Changing the Locale at Runtime
+### Changing the Locale at Runtime
 
 To change the language for translated strings you can call this method
 ```php
@@ -136,7 +137,7 @@ I18n::setLocale('de_DE');
 This will also change how numbers and dates are formatted when using one of the
 localization tools.
 
-### Using Translation Functions
+## Using Translation Functions
 
 CakePHP provides several functions that will help you internationalize your
 application. The most frequently used one is `__()`. This function
@@ -173,7 +174,7 @@ msgctxt "written communication"
 msgid "He read the first letter"
 msgstr "Er las den ersten Brief"
 ```
-#### Using Variables in Translation Messages
+### Using Variables in Translation Messages
 
 Translation functions allow you to interpolate variables into the messages using
 special markers defined in the message itself or in the translated string
@@ -254,14 +255,13 @@ for example
 // echos:  Hi. My name is Sara. I'm 12 years old.
 echo __("Hi. My name is {name}. I'm {age} years old.", ['name' => 'Sara', 'age' => 12]);
 ```
-#### Plurals
+### Plurals
 
 One crucial part of internationalizing your application is getting your messages
 pluralized correctly depending on the language they are shown. CakePHP provides
 a couple ways to correctly select plurals in your messages.
 
-Using ICU Plural Selection
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+#### Using ICU Plural Selection
 
 The first one is taking advantage of the ``ICU`` message format that comes by
 default in the translation functions. In the translations file you could have
@@ -333,8 +333,7 @@ Make sure you read the
 [Language Plural Rules Guide](https://unicode-org.github.io/cldr-staging/charts/37/supplemental/language_plural_rules.html)
 to get a complete overview of the aliases you can use for each language.
 
-Using Gettext Plural Selection
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#### Using Gettext Plural Selection
 
 The second plural selection format accepted is using the built-in capabilities
 of Gettext. In this case, plurals will be stored in the ``.po``
@@ -372,7 +371,7 @@ msgstr[2] "{0} datoteka je uklonjeno"
 Please visit the [Launchpad languages page](https://translations.launchpad.net/+languages)
 for a detailed explanation of the plural form numbers for each language.
 
-### Creating Your Own Translators
+## Creating Your Own Translators
 
 If you need to diverge from CakePHP conventions regarding where and how
 translation messages are stored, you can create your own translation message
@@ -421,7 +420,7 @@ I18n::setTranslator(
     'fr_FR'
 );
 ```
-#### Creating Message Parsers
+### Creating Message Parsers
 
 It is possible to continue using the same conventions CakePHP uses, but use
 a message parser other than ``PoFileParser``. For example, if you wanted to load
@@ -456,7 +455,7 @@ And finally, configure the translation loader for the domain and locale::
         'fr_FR'
     );
 <a id="creating-generic-translators"></a>
-#### Creating Generic Translators
+### Creating Generic Translators
 
 Configuring translators by calling ``I18n::setTranslator()`` for each domain and
 locale you need to support can be tedious, specially if you need to support more
@@ -493,7 +492,7 @@ I18n::config('_fallback', function ($domain, $locale) {
     // Custom code that yields a package here.
 });
 ```
-#### Plurals and Context in Custom Translators
+### Plurals and Context in Custom Translators
 
 The arrays used for ``setMessages()`` can be crafted to instruct the translator
 to store messages under different domains or to trigger Gettext-style plural
@@ -518,7 +517,7 @@ having a nested array key per plural form
     ],
 ]
 ```
-#### Using Different Formatters
+### Using Different Formatters
 
 In previous examples we have seen that Packages are built using ``default`` as
 first argument, and it was indicated with a comment that it corresponded to the
@@ -541,7 +540,7 @@ created translators using the ``setTranslator()`` and ``config()`` methods
 ```css
 I18n::setDefaultFormatter('sprintf');
 ```
-### Localizing Dates and Numbers
+## Localizing Dates and Numbers
 
 When outputting Dates and Numbers in your application, you will often need that
 they are formatted according to the preferred format for the country or region
@@ -569,7 +568,7 @@ By default dates returned for the ORM results use the ``Cake\I18n\DateTime`` cla
 so displaying them directly in you application will be affected by changing the
 current locale.
 <a id="parsing-localized-dates"></a>
-#### Parsing Localized Datetime Data
+### Parsing Localized Datetime Data
 
 When accepting localized data from the request, it is nice to accept datetime
 information in a user's localized format. In a controller, or
@@ -590,7 +589,7 @@ TypeFactory::build('datetime')->useLocaleParser()
 ```
 The default parsing format is the same as the default string format.
 <a id="converting-request-data-from-user-timezone"></a>
-#### Converting Request Data from the User's Timezone
+### Converting Request Data from the User's Timezone
 
 When handling data from users in different timezones you will need to convert
 the datetimes in request data into your application's timezone. You can use
@@ -635,7 +634,7 @@ class DatetimeMiddleware implements MiddlewareInterface
     }
 }
 ```
-### Automatically Choosing the Locale Based on Request Data
+## Automatically Choosing the Locale Based on Request Data
 
 By using the ``LocaleSelectorMiddleware`` in your application, CakePHP will
 automatically set the locale based on the current user
@@ -657,6 +656,6 @@ The ``LocaleSelectorMiddleware`` will use the ``Accept-Language`` header to
 automatically set the user's preferred locale. You can use the locale list
 option to restrict which locales will automatically be used.
 
-### Translate Content/Entities
+## Translate Content/Entities
 
 If you want to translate content/entities then you should look at the :doc:`Translate Behavior ](/orm/behaviors/translate.md).

@@ -8,10 +8,11 @@ keywords lang=en: plugin,assets,tool,load,unload
 The plugin tool allows you to load and unload plugins via the command prompt.
 If you need help, run:
 
+
 ```bash
 bin/cake plugin --help
 ```
-#### Loading Plugins
+### Loading Plugins
 
 Via the ``Load`` task you are able to load plugins in your
 **config/bootstrap.php**. You can do this by running:
@@ -24,7 +25,7 @@ This will add the following to your **src/Application.php**::
     $this->addPlugin('MyPlugin');
 
 
-#### Unloading Plugins
+### Unloading Plugins
 
 You can unload a plugin by specifying its name:
 ```bash
@@ -33,7 +34,7 @@ bin/cake plugin unload MyPlugin
 This will remove the line ``$this->addPlugin('MyPlugin',...)`` from
 **src/Application.php**.
 
-#### Plugin Assets
+### Plugin Assets
 
 CakePHP by default serves plugins assets using the ``AssetMiddleware`` middleware.
 While this is a good convenience, it is recommended to symlink / copy

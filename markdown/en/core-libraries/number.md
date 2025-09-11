@@ -9,11 +9,12 @@ keywords lang=en: number helper,currency,number format,number precision,format f
 **Namespace:** `Cake\I18n`
 
 
-### Class `Number`
+### Class `Cake\I18n\Number`
 
 
 If you need `NumberHelper` functionalities outside of a ``View``,
 use the ``Number`` class
+
 ```php
 namespace App\Controller;
 
@@ -43,9 +44,9 @@ class UsersController extends AppController
 All of these functions return the formatted number; they do not
 automatically echo the output into the view.
 
-### Formatting Currency Values
+## Formatting Currency Values
 
-#### Method `currency(mixed $value, string $currency = null, array $options = [])`
+#### Method `Cake\I18n\Number::currency(mixed $value, string $currency = null, array $options = [])`
 
 
 This method is used to display a number in common currency formats
@@ -110,9 +111,9 @@ accounting format you should set the currency format
 ```css
 Number::setDefaultCurrencyFormat(Number::FORMAT_CURRENCY_ACCOUNTING);
 ```
-### Setting the Default Currency
+## Setting the Default Currency
 
-#### Method `setDefaultCurrency($currency)`
+#### Method `Cake\I18n\Number::setDefaultCurrency($currency)`
 
 
 Setter for the default currency. This removes the need to always pass the
@@ -120,18 +121,18 @@ currency to `Cake\I18n\Number::currency()` and change all
 currency outputs by setting other default. If ``$currency`` is set to ``null``,
 it will clear the currently stored value.
 
-### Getting the Default Currency
+## Getting the Default Currency
 
-#### Method `getDefaultCurrency()`
+#### Method `Cake\I18n\Number::getDefaultCurrency()`
 
 
 Getter for the default currency. If default currency was set earlier using
 ``setDefaultCurrency()``, then that value will be returned. By default, it will
 retrieve the ``intl.default_locale`` ini value if set and ``'en_US'`` if not.
 
-### Formatting Floating Point Numbers
+## Formatting Floating Point Numbers
 
-#### Method `precision(float $value, int $precision = 3, array $options = [])`
+#### Method `Cake\I18n\Number::precision(float $value, int $precision = 3, array $options = [])`
 
 
 This method displays a number with the specified amount of
@@ -147,9 +148,9 @@ echo $this->Number->precision(456.91873645, 2);
 // Called as Number
 echo Number::precision(456.91873645, 2);
 ```
-### Formatting Percentages
+## Formatting Percentages
 
-#### Method `toPercentage(mixed $value, int $precision = 2, array $options = [])`
+#### Method `Cake\I18n\Number::toPercentage(mixed $value, int $precision = 2, array $options = [])`
 
 
 +---------------------+----------------------------------------------------+
@@ -175,9 +176,9 @@ echo Number::toPercentage(0.45691, 1, [
     'multiply' => true
 ]);
 ```
-### Interacting with Human Readable Values
+## Interacting with Human Readable Values
 
-#### Method `toReadableSize(string $size)`
+#### Method `Cake\I18n\Number::toReadableSize(string $size)`
 
 
 This method formats data sizes in human readable forms. It provides
@@ -198,9 +199,9 @@ echo Number::toReadableSize(1024); // 1 KB
 echo Number::toReadableSize(1321205.76); // 1.26 MB
 echo Number::toReadableSize(5368709120); // 5 GB
 ```
-### Formatting Numbers
+## Formatting Numbers
 
-#### Method `format(mixed $value, array $options = [])`
+#### Method `Cake\I18n\Number::format(mixed $value, array $options = [])`
 
 
 This method gives you much more control over the formatting of
@@ -272,7 +273,7 @@ echo Number::format('123456.7890', [
 ]);
 // Output '123 456,79 !'
 ```
-#### Method `ordinal(mixed $value, array $options = [])`
+#### Method `Cake\I18n\Number::ordinal(mixed $value, array $options = [])`
 
 
 This method will output an ordinal number.
@@ -293,9 +294,9 @@ echo Number::ordinal(2, [
 echo Number::ordinal(410);
 // Output '410th'
 ```
-### Format Differences
+## Format Differences
 
-#### Method `formatDelta(mixed $value, array $options = [])`
+#### Method `Cake\I18n\Number::formatDelta(mixed $value, array $options = [])`
 
 
 This method displays differences in value as a signed number
@@ -348,9 +349,9 @@ echo Number::formatDelta('123456.7890', [
 ```
 .. end-cakenumber
 
-### Configure formatters
+## Configure formatters
 
-#### Method `config(string $locale, int $type = NumberFormatter::DECIMAL, array $options = [])`
+#### Method `Cake\I18n\Number::config(string $locale, int $type = NumberFormatter::DECIMAL, array $options = [])`
 
 
 This method allows you to configure formatter defaults which persist across calls

@@ -8,7 +8,7 @@ keywords lang=en: controller actions,default routes,mod rewrite,code index,strin
 **Namespace:** `Cake\Routing`
 
 
-### Class `RouterBuilder`
+### Class `Cake\Routing\RouterBuilder`
 
 
 Routing provides you tools that map URLs to controller actions. By defining
@@ -22,11 +22,12 @@ your code.
 
 .. index:: routes.php
 
-### Quick Tour
+## Quick Tour
 
 This section will teach you by example the most common uses of the CakePHP
 Router. Typically you want to display something as a landing page, so you add
 this to your **config/routes.php** file
+
 ```php
 /** @var \Cake\Routing\RouteBuilder $routes */
 $routes->connect('/', ['controller' => 'Articles', 'action' => 'index']);
@@ -110,7 +111,7 @@ added your own routes, you can remove the default routes if you don't need them.
 .. index:: greedy star, trailing star
 <a id="connecting-routes"></a>
 <a id="routes-configuration"></a>
-### Connecting Routes
+## Connecting Routes
 
 To keep your code :term:`DRY` you should use 'routing scopes'. Routing
 scopes not only let you keep your code DRY, they also help Router optimize its
@@ -271,7 +272,7 @@ will go to the 'update' action. There are HTTP helper methods for:
 All of these methods return the route instance allowing you to leverage the
 [fluent setters <route-fluent-methods>](#fluent setters <route-fluent-methods>) to further configure your route.
 <a id="route-elements"></a>
-#### Route Elements
+### Route Elements
 
 You can specify your own route elements and doing so gives you the
 power to define places in the URL where parameters for controller
@@ -376,7 +377,7 @@ Once defined, this route will match ``/articles/2007/02/01``,
 the ``index()`` actions of their respective controllers, with the date
 parameters in ``$this->request->getParam()``.
 
-#### Reserved Route Elements
+### Reserved Route Elements
 
 There are several route elements that have special meaning in
 CakePHP, and should not be used unless you want the special meaning
@@ -403,7 +404,7 @@ CakePHP, and should not be used unless you want the special meaning
 - ``_name`` Name of route. If you have setup named routes, you can use this key
   to specify it.
 <a id="route-fluent-methods"></a>
-#### Configuring Route Options
+### Configuring Route Options
 
 There are a number of route options that can be set on each route. After
 connecting a route you can use its fluent builder methods to further configure
@@ -435,7 +436,7 @@ $routes->connect(
 // Set lang to be a persistent parameter
 ->setPersist(['lang']);
 ```
-#### Passing Parameters to Action
+### Passing Parameters to Action
 
 When connecting routes using [route-elements](#route-elements) you may want to have routed
 elements be passed arguments instead. The ``pass`` option indicates which route
@@ -487,7 +488,7 @@ echo $this->Html->link('CakePHP Rocks', [
 ]);
 ```
 <a id="path-routing"></a>
-#### Using Path Routing
+### Using Path Routing
 
 We talked about string targets above. The same also works for URL generation using
 ``Router::pathUrl()``
@@ -501,7 +502,7 @@ echo Router::pathUrl('MyBackend.Admin/Articles::view', [3]);
 > [!TIP]
 > IDE support for Path Routing autocomplete can be enabled with [CakePHP IdeHelper Plugin](https://github.com/dereuromark/cakephp-ide-helper).
 <a id="named-routes"></a>
-#### Using Named Routes
+### Using Named Routes
 
 Sometimes you'll find typing out all the URL parameters for a route too verbose,
 or you'd like to take advantage of the performance improvements that named
@@ -576,9 +577,9 @@ named. Nameless routes will not have the ``_namePrefix`` applied to them.
 
 .. index:: admin routing, prefix routing
 <a id="prefix-routing"></a>
-#### Prefix Routing
+### Prefix Routing
 
-#### Static Method `prefix($name, $callback)`
+#### Static Method `Cake\Routing\RouterBuilder::prefix($name, $callback)`
 
 
 Many applications require an administration section where
@@ -680,7 +681,7 @@ echo $this->Html->link(
 ```
 .. index:: plugin routing
 
-#### Creating Links to Prefix Routes
+### Creating Links to Prefix Routes
 
 You can create links that point to a prefix, by adding the prefix key to your
 URL array
@@ -704,9 +705,9 @@ This would link to a controller with the namespace ``App\Controller\Admin\MyPref
 > The prefix is always CamelCased here, even if the routing result is dashed.
 > The route itself will do the inflection if necessary.
 >
-#### Plugin Routing
+### Plugin Routing
 
-#### Static Method `plugin($name, $options = [], $callback)`
+#### Static Method `Cake\Routing\RouterBuilder::plugin($name, $options = [], $callback)`
 
 
 Routes for [/plugins](/plugins.md) should be created using the ``plugin()``
@@ -739,7 +740,7 @@ The above would create a route that looks like ``/admin/debug-kit/{controller}``
 It would have the ``prefix``, and ``plugin`` route elements set. The
 [plugin-routes](#plugin-routes) section has more information on building plugin routes.
 
-#### Creating Links to Plugin Routes
+### Creating Links to Plugin Routes
 
 You can create links that point to a plugin, by adding the plugin key to your
 URL array
@@ -760,7 +761,7 @@ echo $this->Html->link(
 By setting ``'plugin' => null`` you tell the Router that you want to
 create a link that is not part of a plugin.
 
-#### SEO-Friendly Routing
+### SEO-Friendly Routing
 
 Some developers prefer to use dashes in URLs, as it's perceived to give
 better search engine rankings. The ``DashedRoute`` class can be used in your
@@ -777,7 +778,7 @@ $routes->plugin('ToDo', ['path' => 'to-do'], function (RouteBuilder $routes) {
     $routes->fallbacks(DashedRoute::class);
 });
 ```
-#### Matching Specific HTTP Methods
+### Matching Specific HTTP Methods
 
 Routes can match specific HTTP methods using the HTTP verb helper methods
 ```php
@@ -809,7 +810,7 @@ $url = Router::url([
     '_method' => 'POST',
 ]);
 ```
-#### Matching Specific Hostnames
+### Matching Specific Hostnames
 
 Routes can use the ``_host`` option to only match specific hosts. You can use
 the ``*.`` wildcard to match any subdomain
@@ -848,9 +849,9 @@ echo Router::url([
 ```
 .. index:: file extensions
 <a id="file-extensions"></a>
-#### Routing File Extensions
+### Routing File Extensions
 
-#### Static Method `extensions(string|array|null $extensions, $merge = true)`
+#### Static Method `Cake\Routing\RouterBuilder::extensions(string|array|null $extensions, $merge = true)`
 
 
 To handle different file extensions in your URLs, you can define the extensions
@@ -891,7 +892,7 @@ Then to create links which map back to the routes simply use::
         ['controller' => 'Pages', 'action' => 'view', 'title' => 'super-article', '_ext' => 'html']
     );
 <a id="route-scoped-middleware"></a>
-### Route Scoped Middleware
+## Route Scoped Middleware
 
 While Middleware can be applied to your entire application, applying middleware
 to specific routing scopes offers more flexibility, as you can apply middleware
@@ -948,7 +949,7 @@ In the above example, the two uses of the ``/blog`` scope do not share
 middleware. However, both of these scopes will inherit middleware defined in
 their enclosing scopes.
 
-#### Grouping Middleware
+### Grouping Middleware
 
 To help keep your route code :abbr:`DRY (Do not Repeat Yourself)` middleware can
 be combined into groups. Once combined groups can be applied like middleware
@@ -963,7 +964,7 @@ $routes->middlewareGroup('web', ['cookie', 'auth', 'csrf']);
 $routes->applyMiddleware('web');
 ```
 <a id="resource-routes"></a>
-### RESTful Routing
+## RESTful Routing
 
 Router helps generate RESTful routes for your controllers. RESTful routes are
 helpful when you are creating API endpoints for your application. If we wanted
@@ -1013,7 +1014,7 @@ REST client (or anything else that can do POST). Just set
 the value of ``_method`` to the name of the HTTP request method you
 wish to emulate.
 
-#### Creating Nested Resource Routes
+### Creating Nested Resource Routes
 
 Once you have connected resources in a scope, you can connect routes for
 sub-resources as well. Sub-resource routes will be prepended by the original
@@ -1054,7 +1055,7 @@ compatible with [prefix-routing](#prefix-routing).
 > While you can nest resources as deeply as you require, it is not recommended
 > to nest more than 2 resources together.
 >
-#### Limiting the Routes Created
+### Limiting the Routes Created
 
 By default CakePHP will connect 6 routes for each resource. If you'd like to
 only connect specific resource routes you can use the ``only`` option
@@ -1083,7 +1084,7 @@ delete      delete
 =========== =======================
 
 
-#### Changing the Controller Actions Used
+### Changing the Controller Actions Used
 
 You may need to change the controller action names that are used when connecting
 routes. For example, if your ``edit()`` action is called ``put()`` you can
@@ -1096,7 +1097,7 @@ $routes->resources('Articles', [
 The above would use ``put()`` for the ``edit()`` action, and ``add()``
 instead of ``create()``.
 
-#### Mapping Additional Resource Routes
+### Mapping Additional Resource Routes
 
 You can map additional resource methods using the ``map`` option
 ```php
@@ -1129,7 +1130,7 @@ $routes->resources('Articles', [
 If you define 'only' and 'map', make sure that your mapped methods are also in
 the 'only' list.
 
-#### Prefixed Resource Routing
+### Prefixed Resource Routing
 
 Resource routes can be connected to controllers in routing prefixes by
 connecting routes within a prefixed scope or by using the ``prefix`` option
@@ -1139,7 +1140,7 @@ $routes->resources('Articles', [
 ]);
 ```
 <a id="custom-rest-routing"></a>
-#### Custom Route Classes for Resource Routes
+### Custom Route Classes for Resource Routes
 
 You can provide ``connectOptions`` key in the ``$options`` array for
 ``resources()`` to provide custom setting used by ``connect()``
@@ -1152,7 +1153,7 @@ $routes->scope('/', function (RouteBuilder $routes) {
     ];
 });
 ```
-#### URL Inflection for Resource Routes
+### URL Inflection for Resource Routes
 
 By default, multi-worded controllers' URL fragments are the dashed
 form of the controller's name. For example, ``BlogPostsController``'s URL fragment
@@ -1168,7 +1169,7 @@ $routes->scope('/', function (RouteBuilder $routes) {
 ```
 The above will generate URLs styled like: **/blog_posts**.
 
-#### Changing the Path Element
+### Changing the Path Element
 
 By default resource routes use an inflected form of the resource name for the
 URL segment. You can set a custom URL segment with the ``path`` option
@@ -1179,7 +1180,7 @@ $routes->scope('/', function (RouteBuilder $routes) {
 ```
 .. index:: passed arguments
 <a id="passed-arguments"></a>
-### Passed Arguments
+## Passed Arguments
 
 Passed arguments are additional arguments or path segments that are
 used when making a request. They are often used to pass parameters
@@ -1234,11 +1235,11 @@ arguments as values without string keys in the array
 ```
 Since ``5`` has a numeric key, it is treated as a passed argument.
 
-### Generating URLs
+## Generating URLs
 
-#### Static Method `url($url = null, $full = false)`
+#### Static Method `Cake\Routing\RouterBuilder::url($url = null, $full = false)`
 
-#### Static Method `reverse($params, $full = false)`
+#### Static Method `Cake\Routing\RouterBuilder::reverse($params, $full = false)`
 
 
 Generating URLs or Reverse routing is a feature in CakePHP that is used to
@@ -1274,7 +1275,7 @@ generated URLs.
 The choice of technique is determined by how well you can predict the routing
 array elements.
 
-#### Using ``Router::url()``
+### Using ``Router::url()``
 
 ``Router::url()`` allows you to use :term:`routing arrays <routing array>` in
 situations where the array elements required are fixed or easily deduced.
@@ -1327,7 +1328,7 @@ You can also use any of the special route elements when generating URLs:
 - ``_name`` Name of route. If you have setup named routes, you can use this key
   to specify it.
 
-#### Using ``Router::reverse()``
+### Using ``Router::reverse()``
 
 ``Router::reverse()`` allows you to use the [request-parameters](#request-parameters) in cases
 where the current URL with some modification is the basis for the destination
@@ -1371,7 +1372,7 @@ parameters depending on the structure of the current URL. And the code
 would work for any future URL, for example, if you started using
 pathPrefixes or if you added more pass parameters.
 
-#### Routing Arrays vs Request Parameters
+### Routing Arrays vs Request Parameters
 
 The significant difference between the two arrays and their use in these
 reverse routing methods is in the way they include pass parameters.
@@ -1397,7 +1398,7 @@ Request parameters include pass parameters on the 'pass' key of the array::
 So it is possible, if you wish, to convert the request parameters into
 a routing array or vice versa.
 <a id="asset-routing"></a>
-### Generating Asset URLs
+## Generating Asset URLs
 
 The ``Asset`` class provides methods for generating URLs to your application's
 css, javascript, images and other static asset files
@@ -1439,7 +1440,7 @@ To generate asset URLs for files in plugins use :term:`plugin syntax`::
     // Generates `/debug_kit/img/cake.png`
     $img = Asset::imageUrl('DebugKit.cake.png');
 <a id="redirect-routing"></a>
-### Redirect Routing
+## Redirect Routing
 
 Redirect routing allows you to issue HTTP status 30x redirects for
 incoming routes, and point them at different URLs. This is useful
@@ -1473,7 +1474,7 @@ $routes->scope('/', function (RouteBuilder $routes) {
 This would redirect ``/articles/*`` to ``http://google.com`` with a
 HTTP status of 302.
 <a id="entity-routing"></a>
-### Entity Routing
+## Entity Routing
 
 Entity routing allows you to use an entity, an array or object implement
 ``ArrayAccess`` as the source of routing parameters. This allows you to refactor
@@ -1516,7 +1517,7 @@ Now we can generate URLs using the ``_entity`` key::
 This will extract both the ``id`` property and the ``slug`` property out of the
 provided entity.
 <a id="custom-route-classes"></a>
-### Custom Route Classes
+## Custom Route Classes
 
 Custom route classes allow you to extend and change how individual routes parse
 requests and handle reverse routing. Route classes have a few conventions:
@@ -1556,9 +1557,9 @@ This route would create an instance of ``SlugRoute`` and allow you
 to implement custom parameter handling. You can use plugin route classes using
 standard :term:`plugin syntax`.
 
-#### Default Route Class
+### Default Route Class
 
-#### Static Method `setRouteClass($routeClass = null)`
+#### Static Method `Cake\Routing\RouterBuilder::setRouteClass($routeClass = null)`
 
 
 If you want to use an alternate route class for your routes besides the
@@ -1573,9 +1574,9 @@ $routes->setRouteClass(DashedRoute::class);
 will cause all routes connected after this to use the ``DashedRoute`` route class.
 Calling the method without an argument will return current default route class.
 
-#### Fallbacks Method
+### Fallbacks Method
 
-#### Method `fallbacks($routeClass = null)`
+#### Method `Cake\Routing\RouterBuilder::fallbacks($routeClass = null)`
 
 
 The fallbacks method is a simple shortcut for defining default routes. The
@@ -1608,7 +1609,7 @@ Is equivalent to the following explicit calls::
 > As your application grows, it is recommended to move away from fallback URLs
 > and explicitly define the routes in your application.
 >
-### Creating Persistent URL Parameters
+## Creating Persistent URL Parameters
 
 You can hook into the URL generation process using URL filter functions. Filter
 functions are called *before* the URLs are matched against the routes, this

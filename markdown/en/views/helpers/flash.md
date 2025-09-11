@@ -3,7 +3,7 @@
 **Namespace:** `Cake\View\Helper`
 
 
-### Class `FlashHelper(View $view, array $config = [])`
+### Class `Cake\View\Helper\FlashHelper(View $view, array $config = [])`
 
 
 FlashHelper provides a way to render flash messages that were set in
@@ -14,10 +14,11 @@ the **templates/element/flash** directory.  You'll notice that CakePHP's App
 template comes with three flash elements: **success.php**, **default.php**, and
 **error.php**.
 
-### Rendering Flash Messages
+## Rendering Flash Messages
 
 To render a flash message, you can simply use FlashHelper's ``render()``
 method in your template file
+
 ```php
 <?= $this->Flash->render() ?>
 ```
@@ -54,14 +55,14 @@ You can also override any of the options that were set in FlashComponent::
 For more information about the available array options, please refer to the
 [FlashComponent ](/controllers/components/flash.md) section.
 
-### Routing Prefix and Flash Messages
+## Routing Prefix and Flash Messages
 
 If you have a Routing prefix configured, you can now have your Flash elements
 stored in **templates/{Prefix}/element/flash**. This way, you can have
 specific messages layouts for each part of your application. For instance, using
 different layouts for your front-end and admin section.
 
-### Flash Messages and Themes
+## Flash Messages and Themes
 
 The FlashHelper uses normal elements to render the messages and will therefore
 obey any theme you might have specified. So when your theme has a

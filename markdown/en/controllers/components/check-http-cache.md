@@ -1,4 +1,4 @@
-### Checking HTTP Cache
+## Checking HTTP Cache
 
 ### Class `CheckHttpCacheComponent(ComponentCollection $collection, array $config = [])`
 
@@ -8,6 +8,7 @@ also known as reverse proxies, to determine if they can serve a stored copy of
 a response to the client. Under this model, you mostly save bandwidth, but when
 used correctly you can also save some CPU processing, reducing response
 times
+
 ```php
 // in a Controller
 public function initialize(): void

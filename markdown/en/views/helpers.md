@@ -17,11 +17,12 @@ numbers, and can even speed up AJAX functionality. For more information on the
 helpers included in CakePHP, check out the chapter for each helper:
 
 <a id="configuring-helpers"></a>
-### Configuring Helpers
+## Configuring Helpers
 
 You configure helpers in CakePHP by declaring them in a view class. An ``AppView``
 class comes with every CakePHP application and is the ideal place to add
 helpers for global use
+
 ```php
 class AppView extends View
 {
@@ -49,7 +50,7 @@ From within a plugin's views, plugin helpers can also be lazily loaded. For
 example, view templates in the 'Blog' plugin, can lazily load helpers from the
 same plugin.
 
-#### Conditionally Loading Helpers
+### Conditionally Loading Helpers
 
 You can use the current action name to conditionally add helpers
 ```php
@@ -75,7 +76,7 @@ You can also use your controller's ``beforeRender`` method to add helpers::
         }
     }
 
-#### Configuration options
+### Configuration options
 
 You can pass configuration options to helpers. These options can be used to set
 attribute values or modify the behavior of a helper
@@ -141,7 +142,7 @@ class PostsController extends AppController
 }
 ```
 <a id="aliasing-helpers"></a>
-#### Aliasing Helpers
+### Aliasing Helpers
 
 One common setting to use is the ``className`` option, which allows you to
 create aliased helpers in your views. This feature is useful when you want to
@@ -175,7 +176,7 @@ The above would *alias* ``MyHtmlHelper`` to ``$this->Html`` in your views.
 > Aliasing a helper replaces that instance anywhere that helper is used,
 > including inside other Helpers.
 >
-### Using Helpers
+## Using Helpers
 
 Once you've configured which helpers you want to use in your controller,
 each helper is exposed as a public property in the view. For example, if you
@@ -187,7 +188,7 @@ echo $this->Html->css('styles');
 The above would call the ``css()`` method on the HtmlHelper. You can
 access any loaded helper using ``$this->{$helperName}``.
 
-#### Loading Helpers On The Fly
+### Loading Helpers On The Fly
 
 There may be situations where you need to dynamically load a helper from inside
 a view.  You can use the view's `Cake\View\HelperRegistry` to
@@ -200,13 +201,13 @@ $mediaHelper = $this->helpers()->load('Media', $mediaConfig);
 The HelperRegistry is a [registry ](/core-libraries/registry-objects.md) and
 supports the registry API used elsewhere in CakePHP.
 
-### Callback Methods
+## Callback Methods
 
 Helpers feature several callbacks that allow you to augment the view rendering
 process. See the [helper-api](#helper-api) and the
 [/core-libraries/events](/core-libraries/events.md) documentation for more information.
 
-### Creating Helpers
+## Creating Helpers
 
 You can create custom helper classes for use in your application or plugins.
 Like most components of CakePHP, helper classes have a few conventions:
@@ -232,7 +233,7 @@ class LinkHelper extends Helper
     }
 }
 ```
-#### Including Other Helpers
+### Including Other Helpers
 
 You may wish to use some functionality already existing in another helper. To do
 so, you can specify helpers you wish to use with a ``$helpers`` array, formatted
@@ -260,7 +261,7 @@ class LinkHelper extends Helper
 }
 ```
 <a id="using-helpers"></a>
-#### Using Your Helper
+### Using Your Helper
 
 Once you've created your helper and placed it in **src/View/Helper/**, you can
 load it in your views
@@ -284,7 +285,7 @@ matching view property
 > The ``HelperRegistry`` will attempt to lazy load any helpers not
 > specifically identified in your ``Controller``.
 >
-#### Accessing View Variables Inside Your Helper
+### Accessing View Variables Inside Your Helper
 
 If you would like to access a View variable inside a helper, you can use
 ``$this->getView()->get()`` like
@@ -302,7 +303,7 @@ class AwesomeHelper extends Helper
     }
 }
 ```
-#### Rendering A View Element Inside Your Helper
+### Rendering A View Element Inside Your Helper
 
 If you would like to render an Element inside your Helper you can use
 ``$this->getView()->element()`` like
@@ -320,12 +321,12 @@ class AwesomeHelper extends Helper
 ```
 
 <a id="helper-api"></a>
-### Helper Class
+## Helper Class
 
 ### Class `Helper`
 
 
-#### Callbacks
+### Callbacks
 
 By implementing a callback method in a helper, CakePHP will automatically
 subscribe your helper to the relevant event. Unlike previous versions of CakePHP
@@ -335,37 +336,37 @@ does not implement any of the callback methods.
 #### Method `beforeRenderFile(EventInterface $event, $viewFile)`
 
 
-    Is called before each view file is rendered. This includes elements,
-    views, parent views and layouts.
+  Is called before each view file is rendered. This includes elements,
+  views, parent views and layouts.
 
 #### Method `afterRenderFile(EventInterface $event, $viewFile, $content)`
 
 
-    Is called after each view file is rendered. This includes elements, views,
-    parent views and layouts. A callback can modify and return ``$content`` to
-    change how the rendered content will be displayed in the browser.
+  Is called after each view file is rendered. This includes elements, views,
+  parent views and layouts. A callback can modify and return ``$content`` to
+  change how the rendered content will be displayed in the browser.
 
 #### Method `beforeRender(EventInterface $event, $viewFile)`
 
 
-    The beforeRender method is called after the controller's beforeRender method
-    but before the controller renders view and layout. Receives the file being
-    rendered as an argument.
+  The beforeRender method is called after the controller's beforeRender method
+  but before the controller renders view and layout. Receives the file being
+  rendered as an argument.
 
 #### Method `afterRender(EventInterface $event, $viewFile)`
 
 
-    Is called after the view has been rendered but before layout rendering has
-    started.
+  Is called after the view has been rendered but before layout rendering has
+  started.
 
 #### Method `beforeLayout(EventInterface $event, $layoutFile)`
 
 
-    Is called before layout rendering starts. Receives the layout filename as an
-    argument.
+  Is called before layout rendering starts. Receives the layout filename as an
+  argument.
 
 #### Method `afterLayout(EventInterface $event, $layoutFile)`
 
 
-    Is called after layout rendering is complete. Receives the layout filename
-    as an argument.
+  Is called after layout rendering is complete. Receives the layout filename
+  as an argument.

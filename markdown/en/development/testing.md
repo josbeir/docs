@@ -11,7 +11,7 @@ offered by PHPUnit, CakePHP offers some additional features to make testing
 easier. This section will cover installing PHPUnit, and getting started with
 Unit Testing, and how you can use the extensions that CakePHP offers.
 
-### Installing PHPUnit
+## Installing PHPUnit
 
 CakePHP uses PHPUnit as its underlying test framework. PHPUnit is the de-facto
 standard for unit testing in PHP. It offers a deep and powerful set of features
@@ -19,9 +19,10 @@ for making sure your code does what you think it does. PHPUnit can be installed
 through using either a [PHAR package](https://phpunit.de/#download) or
 [Composer](https://getcomposer.org).
 
-#### Install PHPUnit with Composer
+### Install PHPUnit with Composer
 
 To install PHPUnit with Composer:
+
 
 ```bash
 $ php composer.phar require --dev phpunit/phpunit:"^10.1"
@@ -33,7 +34,7 @@ You can now run PHPUnit using:
 ```bash
 $ vendor/bin/phpunit
 ```
-#### Using the PHAR File
+### Using the PHAR File
 
 After you have downloaded the **phpunit.phar** file, you can use it to run your
 tests:
@@ -49,9 +50,9 @@ sudo mv phpunit.phar /usr/local/bin/phpunit
 phpunit --version
 ```
 Please refer to the PHPUnit documentation for instructions regarding
-    [Globally installing the PHPUnit PHAR on Windows](https://phpunit.de/manual/current/en/installation.html#installation.phar.windows).
+  [Globally installing the PHPUnit PHAR on Windows](https://phpunit.de/manual/current/en/installation.html#installation.phar.windows).
 
-### Test Database Setup
+## Test Database Setup
 
 Remember to have debug enabled in your **config/app_local.php** file before running
 any tests.  Before running any tests you should be sure to add a ``test``
@@ -73,7 +74,7 @@ CakePHP for fixture tables and data
 > It's a good idea to make the test database and your actual database
 > different databases. This will prevent embarrassing mistakes later.
 >
-### Checking the Test Setup
+## Checking the Test Setup
 
 After installing PHPUnit and setting up your ``test`` datasource configuration
 you can make sure you're ready to write and run your own tests by running your
@@ -98,7 +99,7 @@ and number passed.
 > [!NOTE]
 > If you are on a Windows system you probably won't see any colors.
 >
-### Test Case Conventions
+## Test Case Conventions
 
 Like most things in CakePHP, test cases have some conventions. Concerning
 tests:
@@ -115,7 +116,7 @@ tests:
    assertion) should begin with ``test``, as in ``testPublished()``.
    You can also use the ``@test`` annotation to mark methods as test methods.
 
-### Creating Your First Test Case
+## Creating Your First Test Case
 
 In the following example, we'll create a test case for a very simple helper
 method. The helper we're going to test will be formatting progress bar HTML.
@@ -209,7 +210,7 @@ the creation of new bugs.
 > multiple tests at once, you will lose your event listeners that were
 > registered in config/bootstrap.php as the bootstrap is only executed once.
 <a id="running-tests"></a>
-### Running Tests
+## Running Tests
 
 Once you have PHPUnit installed and some test cases written, you'll want to run
 the test cases very frequently. It's a good idea to run tests before committing
@@ -246,7 +247,7 @@ cd debug_kit
 php ~/composer.phar install
 php ~/phpunit.phar
 ```
-#### Filtering Test Cases
+### Filtering Test Cases
 
 When you have larger test cases, you will often want to run a subset of the test
 methods when you are trying to work on a single failing case. With the
@@ -257,7 +258,7 @@ $ phpunit --filter testSave tests/TestCase/Model/Table/ArticlesTableTest
 The filter parameter is used as a case-sensitive regular expression for
 filtering which test methods to run.
 
-#### Generating Code Coverage
+### Generating Code Coverage
 
 You can generate code coverage reports from the command line using PHPUnit's
 built-in code coverage tools. PHPUnit will generate a set of static HTML files
@@ -275,7 +276,7 @@ You can also use ``phpdbg`` to generate coverage instead of xdebug.
 ```bash
 $ phpdbg -qrr phpunit --coverage-html webroot/coverage tests/TestCase/Model/Table/ArticlesTableTest
 ```
-#### Combining Test Suites for Plugins
+### Combining Test Suites for Plugins
 
 Often times your application will be composed of several plugins. In these
 situations it can be pretty tedious to run tests for each plugin. You can make
@@ -307,7 +308,7 @@ fixture namespace to the autoload section. Example
     }
 },
 ```
-### Test Case Lifecycle Callbacks
+## Test Case Lifecycle Callbacks
 
 Test cases have a number of lifecycle callbacks you can use when doing testing:
 
@@ -321,7 +322,7 @@ Test cases have a number of lifecycle callbacks you can use when doing testing:
 - ``tearDownAfterClass`` is called once after test methods in a case are started.
   This method must be *static*.
 <a id="test-fixtures"></a>
-### Fixtures
+## Fixtures
 
 When testing code that depends on models and the database, one can use
 **fixtures** as a way to create initial state for your application's tests.
@@ -344,7 +345,7 @@ CakePHP performs the following during the course of a test run:
 The schema for fixtures is created at the beginning of a test run via migrations
 or a SQL dump file.
 
-#### Test Connections
+### Test Connections
 
 By default CakePHP will alias each connection in your application. Each
 connection defined in your application's bootstrap that does not start with
@@ -355,7 +356,7 @@ if you use the 'default' connection, instead you will get the ``test``
 connection in test cases. If you use the 'replica' connection, the test suite
 will attempt to use 'test_replica'.
 <a id="fixture-phpunit-configuration"></a>
-#### PHPUnit Configuration
+### PHPUnit Configuration
 
 Before you can use fixtures you should double check that your ``phpunit.xml``
 contains the fixture extension:
@@ -369,13 +370,13 @@ contains the fixture extension:
 The extension is included in your application and plugins generated by ``bake``
 by default.
 <a id="creating-test-database-schema"></a>
-#### Creating Schema in Tests
+### Creating Schema in Tests
 
 You can generate test database schema either via CakePHP's migrations, loading
 a SQL dump file or using another external schema management tool. You should
 create your schema in your application's ``tests/bootstrap.php`` file.
 
-#### Creating Schema with Migrations
+### Creating Schema with Migrations
 
 If you use CakePHP's [migrations plugin](https://book.cakephp.org/migrations) to manage your
 application's schema, you can reuse those migrations to generate your test
@@ -415,7 +416,7 @@ migrations if your current migration head differs from the applied migrations.
 You can also configure how migrations should be run in tests in your datasources
 configuration. See the [migrations docs ](/migrations.md) for more information.
 
-#### Creating Schema with Abstract Schema
+### Creating Schema with Abstract Schema
 
 For plugins that need to define schema in tests, but don't need or want to have
 dependencies on migrations, you can define schema as a structured array of
@@ -468,7 +469,7 @@ you can load it in your ``tests/bootstrap.php`` with
 $loader = new SchemaLoader();
 $loader->loadInternalFile($pathToSchemaFile);
 ```
-#### Creating Schema with SQL Dump Files
+### Creating Schema with SQL Dump Files
 
 To load a SQL dump file you can use the following
 ```php
@@ -481,7 +482,7 @@ use Cake\TestSuite\Fixture\SchemaLoader;
 At the beginning of each test run ``SchemaLoader`` will drop all tables in the
 connection and rebuild tables based on the provided schema file.
 
-#### Creating Fixtures
+### Creating Fixtures
 
 Fixtures defines the records that will be inserted into the test database at the
 beginning of each test. Let's create our first fixture, that will be
@@ -559,11 +560,13 @@ class ArticlesFixture extends TestFixture
 ```
 The ``strictFields`` mode can be useful in catching typos or when you want to
 enforce stricter maintenance of test data.
-> **versionadded:** 5.2.0
-    ``TestFixture::$strictFields`` was added.
 
-
-#### Dynamic Data
+> [!IMPORTANT]
+> Added in version 5.2.0
+> ``TestFixture::$strictFields`` was added.
+>
+>
+### Dynamic Data
 
 To use functions or other dynamic data in your fixture records you can define
 your records in the fixture's ``init()`` method
@@ -592,7 +595,7 @@ class ArticlesFixture extends TestFixture
 > [!NOTE]
 > When overriding ``init()`` remember to always call ``parent::init()``.
 >
-#### Loading Fixtures in your Test Cases
+### Loading Fixtures in your Test Cases
 
 After you've created your fixtures, you'll want to use them in your test cases.
 In each test case you should load the fixtures you will need. You should load a
@@ -654,7 +657,7 @@ public function getFixtures(): array
 }
 ```
 <a id="fixture-state-management"></a>
-#### Fixture State Managers
+### Fixture State Managers
 
 By default CakePHP resets fixture state at the end of each test by truncating
 all the tables in the database. This operation can become expensive as your
@@ -690,7 +693,7 @@ To switch out the general default strategy, use Configure key ``TestSuite.fixtur
 
 The recommended strategy for medium and large applications is the ``TransactionStrategy``, as using rollbacks to undo changes from tests is simpler to maintain, and reduces the chances of cross-contamination and side-effects between tests.
 
-#### Fixture Factories
+### Fixture Factories
 
 As your application grows, so does the number and the size of your test
 fixtures. You might find it difficult to maintain them and to keep track of
@@ -728,7 +731,7 @@ Note that the fixture factories do not require any fixture creation or
 declaration. Still, they are fully compatible with the fixtures that come with
 cakephp. You will find additional insights and documentation [here](https://github.com/vierge-noire/cakephp-fixture-factories).
 
-### Loading Routes in Tests
+## Loading Routes in Tests
 
 If you are testing mailers, controller components or other classes that require
 routes and resolving URLs, you will need to load routes. During
@@ -745,7 +748,7 @@ This method will build an instance of your ``Application`` and call the
 ``routes()`` method on it. If your ``Application`` class requires specialized
 constructor parameters you can provide those to ``loadRoutes($constructorArgs)``.
 
-#### Creating Routes in Tests
+### Creating Routes in Tests
 
 Sometimes it may be be necessary to dynamically add routes in tests, for example
 when developing plugins, or applications that are extensible.
@@ -784,7 +787,7 @@ This will create a new route builder instance that will merge connected routes
 into the same route collection used by all other route builder instances that
 may already exist, or are yet to be created in the environment.
 
-#### Loading Plugins in Tests
+### Loading Plugins in Tests
 
 If your application would dynamically load plugins, you can use
 ``loadPlugins()`` to load one or more plugins during tests
@@ -795,7 +798,7 @@ public function testMethodUsingPluginResources()
     // Test logic that requires Company/Cms to be loaded.
 }
 ```
-### Testing Table Classes
+## Testing Table Classes
 
 Let's say we already have our Articles Table class defined in
 **src/Model/Table/ArticlesTable.php**, and it looks like
@@ -835,7 +838,7 @@ In our test cases' variable ``$fixtures`` we define the set of fixtures that
 we'll use. You should remember to include all the fixtures that will have
 queries run against them.
 
-#### Creating a Test Method
+### Creating a Test Method
 
 Let's now add a method to test the function ``published()`` in the Articles
 table. Edit the file **tests/TestCase/Model/Table/ArticlesTableTest.php** so it
@@ -911,7 +914,7 @@ No fixtures need to be loaded. The 5 articles created will exist only in this te
 static method ``::find()`` will query the database without using the table ``ArticlesTable``
 and it's events.
 
-#### Mocking Model Methods
+### Mocking Model Methods
 
 There will be times you'll want to mock methods on models when testing them. You
 should use ``getMockForModel`` to create testing mocks of table classes. It
@@ -931,7 +934,7 @@ In your ``tearDown()`` method be sure to remove the mock with::
 
     $this->getTableLocator()->clear();
 <a id="integration-testing"></a>
-### Controller Integration Testing
+## Controller Integration Testing
 
 While you can test controller classes in a similar fashion to Helpers, Models,
 and Components, CakePHP offers a specialized ``IntegrationTestTrait`` trait.
@@ -1051,7 +1054,7 @@ that allows you to send a request body. After dispatching a request you can use
 the various assertions provided by ``IntegrationTestTrait`` or PHPUnit to
 ensure your request had the correct side-effects.
 
-#### Setting up the Request
+### Setting up the Request
 
 The ``IntegrationTestTrait`` trait comes with a number of helpers to
 to configure the requests you will send to your application under test
@@ -1073,10 +1076,12 @@ $this->replaceRequest([
 ]);
 ```
 The state set by these helper methods is reset in the ``tearDown()`` method.
-> **versionadded:** 5.1.0
-    ``replaceRequest()`` was added.
 
-#### Testing Actions Protected by CsrfProtectionMiddleware or FormProtectionComponent
+> [!IMPORTANT]
+> Added in version 5.1.0
+> ``replaceRequest()`` was added.
+>
+### Testing Actions Protected by CsrfProtectionMiddleware or FormProtectionComponent
 
 When testing actions protected by either ``CsrfProtectionMiddleware`` or ``FormProtectionComponent`` you
 can enable automatic token generation to ensure your tests won't fail due to
@@ -1104,7 +1109,7 @@ If your action requires unlocked fields you can declare them with
 ```php
 $this->setUnlockedFields(['dynamic_field']);
 ```
-#### Integration Testing PSR-7 Middleware
+### Integration Testing PSR-7 Middleware
 
 Integration testing can also be used to test your entire PSR-7 application and
 [/controllers/middleware`. By default ``IntegrationTestTrait`` will
@@ -1124,7 +1129,7 @@ any plugins containing events/routes. Doing so will ensure that your
 events/routes are connected for each test case. Alternatively if you wish to
 load plugins manually in a test you can use the ``loadPlugins()`` method.
 
-#### Testing with Encrypted Cookies
+### Testing with Encrypted Cookies
 
 If you use the [encrypted-cookie-middleware](#encrypted-cookie-middleware) in your
 application, there are helper methods for setting encrypted cookies in your
@@ -1138,7 +1143,7 @@ $this->get('/articles/index');
 
 $this->assertCookieEncrypted('An updated value', 'my_cookie');
 ```
-#### Testing Flash Messages
+### Testing Flash Messages
 
 If you want to assert the presence of flash messages in the session and not the
 rendered HTML, you can use ``enableRetainFlashMessages()`` in your tests to
@@ -1165,7 +1170,7 @@ $this->assertFlashElement('Flash/error');
 // Assert the second flash message element
 $this->assertFlashElementAt(1, 'Flash/error');
 ```
-#### Testing a JSON Responding Controller
+### Testing a JSON Responding Controller
 
 JSON is a friendly and common format to use when building a web service.
 Testing the endpoints of your web service is very simple with CakePHP. Let us
@@ -1216,7 +1221,7 @@ class MarkersControllerTest extends IntegrationTestCase
 We use the ``JSON_PRETTY_PRINT`` option as CakePHP's built in JsonView will use
 that option when ``debug`[is enabled.
 
-#### Testing with file uploads
+### Testing with file uploads
 
 Simulating file uploads is straightforward when you use the default
 "[uploaded files as objects ](request-file-uploads.md)" mode. You can simply
@@ -1392,7 +1397,7 @@ public function testAddWithInvalidUploads(): void
     $this->assertFileNotExists('/path/to/uploads/attachment.exe');
 }
 ```
-#### Disabling Error Handling Middleware in Tests
+### Disabling Error Handling Middleware in Tests
 
 When debugging tests that are failing because your application is encountering
 errors it can be helpful to temporarily disable the error handling middleware to
@@ -1410,7 +1415,7 @@ In the above example, the test would fail and the underlying exception message
 and stack trace would be displayed instead of the rendered error page being
 checked.
 
-#### Assertion methods
+### Assertion methods
 
 The ``IntegrationTestTrait`` trait provides a number of assertion methods that
 make testing responses much simpler. Some examples are
@@ -1495,7 +1500,7 @@ In addition to the above assertion methods, you can also use all of the
 assertions in [TestSuite](https://api.cakephp.org/5.x/class-Cake.TestSuite.TestCase.html) and those
 found in [PHPUnit](https://phpunit.de/manual/current/en/appendixes.assertions.html).
 
-#### Comparing test results to a file
+### Comparing test results to a file
 
 For some types of test, it may be easier to compare the result of a test to the
 contents of a file - for example, when testing the rendered output of a view.
@@ -1548,20 +1553,20 @@ git status
 #
 #   modified:   tests/comparisons/example.php
 ```
-### Console Integration Testing
+## Console Integration Testing
 
 See [console-integration-testing](#console-integration-testing) for how to test console commands.
 
-### Mocking Injected Dependencies
+## Mocking Injected Dependencies
 
 See [mocking-services-in-tests](#mocking-services-in-tests) for how to replace services injected with
 the dependency injection container in your integration tests.
 
-### Mocking HTTP Client Responses
+## Mocking HTTP Client Responses
 
 See [httpclient-testing](#httpclient-testing) to know how to create mock responses to external APIs.
 
-### Testing Views
+## Testing Views
 
 Generally most applications will not directly test their HTML code. Doing so is
 often results in fragile, difficult to maintain test suites that are prone to
@@ -1571,7 +1576,7 @@ you can inspect the rendered view content by setting the ``return`` option to
 a more robust and maintainable integration/view testing can be accomplished
 using tools like [Selenium webdriver](https://www.selenium.dev/).
 
-### Testing Components
+## Testing Components
 
 Let's pretend we have a component called PagematronComponent in our application.
 This component helps us set the pagination limit value across all the
@@ -1667,7 +1672,7 @@ class PagematronComponentTest extends TestCase
     }
 }
 ```
-### Testing Helpers
+## Testing Helpers
 
 Since a decent amount of logic resides in Helper classes, it's
 important to make sure those classes are covered by test cases.
@@ -1740,7 +1745,7 @@ indicating 1 pass and 4 assertions.
 When you are testing a Helper which uses other helpers, be sure to mock the
 View clases ``loadHelpers`` method.
 <a id="testing-events"></a>
-### Testing Events
+## Testing Events
 
 The [/core-libraries/events](/core-libraries/events.md) is a great way to decouple your application
 code, but sometimes when testing, you tend to test the results of events in the
@@ -1835,15 +1840,15 @@ global events does not require passing the event manager
 $this->assertEventFired('My.Global.Event');
 $this->assertEventFiredWith('My.Global.Event', 'user', 1);
 ```
-### Testing Email
+## Testing Email
 
 See [email-testing](#email-testing) for information on testing email.
 
-### Testing Logging
+## Testing Logging
 
 See [log-testing](#log-testing) for information on testing log messages.
 
-### Creating Test Suites
+## Creating Test Suites
 
 If you want several of your tests to run at the same time, you can create a test
 suite. A test suite is composed of several test cases.  You can either create
@@ -1858,7 +1863,7 @@ would be:
   </testsuite>
 </testsuites>
 ```
-### Creating Tests for Plugins
+## Creating Tests for Plugins
 
 Tests for plugins are created in their own directory inside the plugins
 folder.
@@ -1913,7 +1918,7 @@ following is present in your **composer.json** file
 > Remember to run ``composer.phar dumpautoload`` when adding new autoload
 > mappings.
 >
-### Generating Tests with Bake
+## Generating Tests with Bake
 
 If you use [bake ](/bake/usage.md) to
 generate scaffolding, it will also generate test stubs. If you need to

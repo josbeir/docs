@@ -3,7 +3,7 @@
 **Namespace:** `Cake\ORM\Behavior`
 
 
-### Class `TranslateBehavior`
+### Class `Cake\ORM\Behavior\TranslateBehavior`
 
 
 The Translate behavior allows you to create and retrieve translated copies
@@ -13,7 +13,7 @@ of your entities in multiple languages.
 > The TranslateBehavior does not support composite primary keys at this point
 > in time.
 >
-### Translation Strategies
+## Translation Strategies
 
 The behavior offers two strategies for how the translations are stored.
 
@@ -23,10 +23,11 @@ The behavior offers two strategies for how the translations are stored.
 2. Eav Strategy: This strategy uses a ``i18n`` table where it stores the
    translation for each of the fields of any given Table object that it's bound to.
 
-### Shadow Table Strategy
+## Shadow Table Strategy
 
 Let's assume we have an ``articles`` table and we want it's ``title`` and ``body``
 fields to be translated. For that we create a shadow table ``articles_translations``:
+
 
 ```sql
 CREATE TABLE `articles_translations` (
@@ -58,7 +59,7 @@ So it's recommended to use either the two letter ISO code of the language like
 ``en``, ``fr``, ``de`` or the full locale name such as ``fr_FR``, ``es_AR``,
 ``da_DK`` which contains both the language and the country where it is spoken.
 
-### Eav Strategy
+## Eav Strategy
 
 In order to use the Eav strategy, you need to create a ``i18n`` table with the
 correct schema. Currently the only way of loading the ``i18n`` table is by
@@ -78,7 +79,7 @@ CREATE TABLE i18n (
 ```
 The schema is also available as sql file in **/config/schema/i18n.sql**.
 
-### Attaching the Translate Behavior to Your Tables
+## Attaching the Translate Behavior to Your Tables
 
 Attaching the behavior can be done in the ``initialize()`` method in your Table
 class
@@ -127,7 +128,7 @@ class ArticlesTable extends Table
     }
 }
 ```
-### Quick tour
+## Quick tour
 
 Regardless of the datastructure strategy you choose the behavior provides the
 same API to manage translations.
@@ -181,7 +182,7 @@ If you want to go deeper on how it works or how to tune the
 behavior for your needs, keep on reading the rest of this chapter.
 
 
-#### Using a Separate Translations Table for Eav strategy
+### Using a Separate Translations Table for Eav strategy
 
 If you wish to use a table other than ``i18n`` for translating a particular
 repository, you can specify the name of the table class name for your custom
@@ -203,7 +204,7 @@ class ArticlesTable extends Table
 You need to make sure that any custom table you use has the columns ``field``,
 ``foreign_key``, ``locale`` and ``model``.
 
-### Reading Translated Content
+## Reading Translated Content
 
 As shown above you can use the ``setLocale()`` method to choose the active
 translation for entities that are loaded
@@ -229,7 +230,7 @@ $data = $this->Articles->find('list')->toArray();
 // Change the locale to french for a single find call
 $data = $this->Articles->find('list', locale: 'fr')->toArray();
 ```
-#### Retrieve All Translations For An Entity
+### Retrieve All Translations For An Entity
 
 When building interfaces for updating translated content, it is often helpful to
 show one or more translation(s) at the same time. You can use the
@@ -271,7 +272,7 @@ echo $article->translation('en')->title;
 // Adds a new translation data entity to the article
 $article->translation('de')->title = 'Wunderbar';
 ```
-#### Limiting the Translations to be Retrieved
+### Limiting the Translations to be Retrieved
 
 You can limit the languages that are fetched from the database for a particular
 set of records
@@ -281,7 +282,7 @@ $article = $results->first();
 $spanishTranslation = $article->translation('es');
 $englishTranslation = $article->translation('en');
 ```
-#### Preventing Retrieval of Empty Translations
+### Preventing Retrieval of Empty Translations
 
 Translation records can contain any string, if a record has been translated
 and stored as an empty string ('') the translate behavior will take and use
@@ -303,7 +304,7 @@ class ArticlesTable extends Table
 ```
 The above would only load translated data that had content.
 
-#### Retrieving All Translations For Associations
+### Retrieving All Translations For Associations
 
 It is also possible to find translations for any association in a single find
 operation
@@ -321,7 +322,7 @@ This assumes that ``Categories`` has the TranslateBehavior attached to it. It
 simply uses the query builder function for the ``contain`` clause to use the
 ``translations`` custom finder in the association.
 <a id="retrieving-one-language-without-using-i18n-locale"></a>
-#### Retrieving one language without using I18n::setLocale
+### Retrieving one language without using I18n::setLocale
 
 calling ``I18n::setLocale('es');`` changes the default locale for all translated
 finds, there may be times you wish to retrieve translated content without
@@ -350,7 +351,7 @@ $data = $this->Articles->find('all', contain: ['Categories']);
 This example also assumes that ``Categories`` has the TranslateBehavior attached
 to it.
 
-#### Querying Translated Fields
+### Querying Translated Fields
 
 TranslateBehavior does not substitute find conditions by default. You need to use
 ``translationField()`` method to compose find conditions on translated fields
@@ -360,7 +361,7 @@ $query = $this->Articles->find()->where([
     $this->Articles->translationField('title') => 'Otro Título'
 ]);
 ```
-### Saving in Another Language
+## Saving in Another Language
 
 The philosophy behind the TranslateBehavior is that you have an entity
 representing the default language, and multiple translations that can override
@@ -428,7 +429,7 @@ Setting the language directly in the table is useful when you need to both
 retrieve and save entities for the same language or when you need to save
 multiple entities at once.
 <a id="saving-multiple-translations"></a>
-### Saving Multiple Translations
+## Saving Multiple Translations
 
 It is a common requirement to be able to add or edit multiple translations to
 any database record at the same time. This can be done using the
@@ -479,7 +480,7 @@ This will result in your article, the french and spanish translations all being
 persisted. You'll need to remember to add ``_translations`` into the
 ``$_accessible`` fields of your entity as well.
 
-#### Validating Translated Entities
+### Validating Translated Entities
 
 When attaching ``TranslateBehavior`` to a model, you can define the validator
 that should be used when translation records are created/modified by the

@@ -6,6 +6,7 @@ keywords lang=en: html attributes,array class,array controller,glossary glossary
 # Glossary
 
 .. glossary
+
 ```
 CDN
     Content Delivery Network. A 3rd party vendor you can pay to help

@@ -5,6 +5,7 @@ CakePHP handle HTTP requests and execute business logic contained in model
 methods, to prepare the response. We'll place this new controller in a file
 called **ArticlesController.php** inside the **src/Controller** directory.
 Here's what the basic controller should look like
+
 ```php
 <?php
 // src/Controller/ArticlesController.php
@@ -53,7 +54,7 @@ conventions. It then uses ``set()`` to pass the articles into the Template (whic
 we'll create soon). CakePHP will automatically render the template after our
 controller action completes.
 
-### Create the Article List Template
+## Create the Article List Template
 
 Now that we have our controller pulling data from the model, and preparing our
 view context, let's create a view template for our index action.
@@ -115,7 +116,7 @@ At this point, you should be able to point your browser to
 **http://localhost:8765/articles/index**. You should see your list view,
 correctly formatted with the title and table listing of the articles.
 
-### Create the View Action
+## Create the View Action
 
 If you were to click one of the 'view' links in our Articles list page, you'd
 see an error page saying that action hasn't been implemented. Lets fix that now
@@ -136,7 +137,7 @@ At this point, you should be able to point your browser to
 **http://localhost:8765/articles/index**. You should see your list view,
 correctly formatted with the title and table listing of the articles.
 
-### Create the View Action
+## Create the View Action
 
 If you were to click one of the 'view' links in our Articles list page, you'd
 see an error page saying that action hasn't been implemented. Lets fix that now
@@ -161,7 +162,7 @@ passed as ``$slug`` by CakePHP's routing and dispatching layers.  If we
 reload our browser with our new action saved, we'd see another CakePHP error
 page telling us we're missing a view template; let's fix that.
 
-### Create the View Template
+## Create the View Template
 
 Let's create the view for our new 'view' action and place it in
 **templates/Articles/view.php**
@@ -177,7 +178,7 @@ You can verify that this is working by trying the links at ``/articles/index`` o
 manually requesting an article by accessing URLs like
 ``/articles/view/first-post``.
 
-### Adding Articles
+## Adding Articles
 
 With the basic read views created, we need to make it possible for new articles
 to be created. Start by creating an ``add()`` action in the
@@ -260,7 +261,7 @@ articles list. The param ``['action' => 'index']`` translates to URL
 to `Cake\Routing\Router::url()` function on the [API](https://api.cakephp.org) to see the formats in which you can specify a URL
 for various CakePHP functions.
 
-### Create Add Template
+## Create Add Template
 
 Here's our add view template:
 ```php
@@ -301,7 +302,7 @@ the following line
 ```php
 <?= $this->Html->link('Add Article', ['action' => 'add']) ?>
 ```
-### Adding Simple Slug Generation
+## Adding Simple Slug Generation
 
 If we were to save an Article right now, saving would fail as we are not
 creating a slug attribute, and the column is ``NOT NULL``. Slug values are
@@ -332,7 +333,7 @@ public function beforeSave(EventInterface $event, $entity, $options): void
 This code is simple, and doesn't take into account duplicate slugs. But we'll
 fix that later on.
 
-### Add Edit Action
+## Add Edit Action
 
 Our application can now save articles, but we can't edit them. Lets rectify that
 now. Add the following action to your ``ArticlesController``
@@ -370,7 +371,7 @@ it is, then we use the POST/PUT data to update our article entity by using the
 ``patchEntity()`` method.  Finally, we call ``save()``, set the appropriate flash
 message, and either redirect or display validation errors.
 
-### Create Edit Template
+## Create Edit Template
 
 The edit template should look like this:
 ```php
@@ -421,7 +422,7 @@ articles:
 
 </table>
 ```
-### Update Validation Rules for Articles
+## Update Validation Rules for Articles
 
 Up until this point our Articles had no input validation done. Lets fix that by
 using [a validator <validating-request-data>](#a validator <validating-request-data>)
@@ -461,7 +462,7 @@ an article with an empty title or body to see how it works.  Since we've used th
 create our form elements, our validation error messages will be shown
 automatically.
 
-### Add Delete Action
+## Add Delete Action
 
 Next, let's make a way for users to delete articles. Start with a
 ``delete()`` action in the ``ArticlesController``
@@ -555,7 +556,7 @@ Prior to CakePHP 5.2 you need to use ``postLink()`` instead.
 /bin/cake bake controller articles
 ```
 
-    However, this does not build the **templates/Articles/*.php** files.
+  However, this does not build the **templates/Articles/*.php** files.
 
 With a basic articles management setup, we'll create the [basic actions
 for our Tags and Users tables ](/tutorials-and-examples/cms/tags-and-users.md).

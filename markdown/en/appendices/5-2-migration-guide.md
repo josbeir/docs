@@ -4,7 +4,7 @@ The 5.2.0 release is a backwards compatible with 5.0. It adds new functionality
 and introduces new deprecations. Any functionality deprecated in 5.x will be
 removed in 6.0.0.
 
-### Behavior Changes
+## Behavior Changes
 
 - ``ValidationSet::add()`` will now raise errors when a rule is added with
   a name that is already defined. This change aims to prevent rules from being
@@ -16,14 +16,14 @@ removed in 6.0.0.
   being filterable from logging.
 - ``NumericPaginator::paginate()`` now uses the ``finder`` option even when a ``SelectQuery`` instance is passed to it.
 
-### Deprecations
+## Deprecations
 
-#### Console
+### Console
 
 - ``Arguments::getMultipleOption()`` is deprecated. Use ``getArrayOption()``
   instead.
 
-#### Datasource
+### Datasource
 
 - The ability to cast an ``EntityInterface`` instance to string has been deprecated.
   You should ``json_encode()`` the entity instead.
@@ -33,21 +33,21 @@ removed in 6.0.0.
   ``$entity->set(['field1' => 'value1', 'field2' => 'value2'])`` to
   ``$entity->patch(['field1' => 'value1', 'field2' => 'value2'])``.
 
-#### Event
+### Event
 
 - Returning values from event listeners / callbacks is deprecated. Use ``$event->setResult()``
   instead or ``$event->stopPropogation()`` to just stop the event propogation.
 
-#### View
+### View
 
 - The ``errorClass`` option of ``FormHelper`` has been deprecated in favour of
   using a template string. To upgrade move your ``errorClass`` definition to
   a template set. See [customizing-templates](#customizing-templates).
 
 
-### New Features
+## New Features
 
-#### Console
+### Console
 
 - The ``cake counter_cache`` command was added. This command can be used to
   regenerate counters for models that use ``CounterCacheBehavior``.
@@ -69,7 +69,7 @@ removed in 6.0.0.
   were added. These methods allow you to read ``separator`` delimitered
   positional arguments as arrays.
 
-#### Database
+### Database
 
 - The ``nativeuuid`` type was added. This type enables ``uuid`` columns to be
   used in Mysql connections with MariaDB. In all other drivers, ``nativeuuid``
@@ -84,18 +84,18 @@ removed in 6.0.0.
   quote values to be used in SQL queries where prepared statements cannot be
   used.
 
-#### Datasource
+### Datasource
 
 - Application rules can now use ``Closure`` to define the validation message.
   This allows you to create dynamic validation messages based on the entity
   state and validation rule options.
 
-#### Error
+### Error
 
 - Custom exceptions can have specific error handling logic defined in
   ``ErrorController``.
 
-#### ORM
+### ORM
 
 - ``CounterCacheBehavior::updateCounterCache()`` has been added. This method
   allows you to update the counter cache values for all records of the configured
@@ -105,13 +105,13 @@ removed in 6.0.0.
   used to hydrate junction table records.
 - ``Table::findOrCreate()`` now accepts an array as second argument to directly pass data in.
 
-#### TestSuite
+### TestSuite
 
 - ``TestFixture::$strictFields`` was added. Enabling this property will make
   fixtures raise an error if a fixture's record list contains fields that do not
   exist in the schema.
 
-#### View
+### View
 
 - ``FormHelper::deleteLink()`` has been added as convenience wrapper for delete links in
   templates using ``DELETE`` method.

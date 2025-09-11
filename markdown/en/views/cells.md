@@ -4,18 +4,19 @@ View cells are small mini-controllers that can invoke view logic and render out
 templates. The idea of cells is borrowed from [cells in Ruby](https://github.com/trailblazer/cells), where they fulfill a similar role and
 purpose.
 
-### When to use Cells
+## When to use Cells
 
 Cells are ideal for building reusable page components that require interaction
 with models, view logic, and rendering logic. A simple example would be the
 cart in an online store, or a data-driven navigation menu in a CMS.
 
-### Creating a Cell
+## Creating a Cell
 
 To create a cell, define a class in **src/View/Cell** and a template in
 **templates/cell/**. In this example, we'll be making a cell to display the
 number of messages in a user's notification inbox. First, create the class file.
 Its contents should look like
+
 ```php
 namespace App\View\Cell;
 
@@ -47,7 +48,7 @@ bin/cake bake cell Inbox
 ```
 Would generate the code we created above.
 
-### Implementing the Cell
+## Implementing the Cell
 
 Assume that we are working on an application that allows users to send messages
 to each other. We have a ``Messages`` model, and we want to show the count of
@@ -83,7 +84,7 @@ following
 > controller action or other cells. Hence they are unaware of any helper calls
 > made or blocks set in the action's template / layout and vice versa.
 >
-### Loading Cells
+## Loading Cells
 
 Cells can be loaded from views using the ``cell()`` method and works the same in
 both contexts
@@ -115,7 +116,7 @@ class DashboardsController extends AppController
     // More code.
 }
 ```
-### Passing Arguments to a Cell
+## Passing Arguments to a Cell
 
 You will often want to parameterize cell methods to make cells more flexible.
 By using the second and third arguments of ``cell()``, you can pass action
@@ -129,7 +130,7 @@ The above would match the following function signature::
     {
     }
 
-### Rendering a Cell
+## Rendering a Cell
 
 Once a cell has been loaded and executed, you'll probably want to render it. The
 easiest way to render a cell is to echo it
@@ -148,7 +149,7 @@ within a cell template if required.
 > obtain a meaningful error message, it is recommended to use the
 > ``Cell::render()`` method, for example ``<?= $cell->render() ?>``.
 >
-#### Rendering Alternate Templates
+### Rendering Alternate Templates
 
 By convention cells render templates that match the action they are executing.
 If you need to render a different view template, you can specify the template
@@ -163,7 +164,7 @@ $cell->viewBuilder()->setTemplate('messages');
 
 echo $cell;
 ```
-#### Caching Cell Output
+### Caching Cell Output
 
 When rendering a cell you may want to cache the rendered output if the contents
 don't change often or to help improve performance of your application. You can
@@ -189,7 +190,7 @@ name will be used.
 > self-contained and only has access to variables passed as arguments to the
 > ``View::cell()`` call.
 >
-### Paginating Data inside a Cell
+## Paginating Data inside a Cell
 
 Creating a cell that renders a paginated result set can be done by leveraging
 a paginator class of the ORM. An example of paginating a user's favorite
@@ -232,7 +233,7 @@ The above cell would paginate the ``Messages`` model using [scoped
 pagination parameters <paginating-multiple-queries>](#scoped
 pagination parameters <paginating-multiple-queries>).
 
-### Cell Options
+## Cell Options
 
 Cells can declare constructor options that are converted into properties when
 creating a cell object
@@ -264,7 +265,7 @@ $cell = $this->cell('Favorites', [$user->id], ['limit' => 10])
 Cell options are handy when you want data available as properties allowing you
 to override default values.
 
-### Using Helpers inside a Cell
+## Using Helpers inside a Cell
 
 Cells have their own context and their own View instance but Helpers loaded inside your
 ``AppView::initialize()`` function are still loaded as usual.
@@ -284,10 +285,13 @@ class FavoritesCell extends Cell
 }
 ```
 
-### Cell Events
+## Cell Events
 
 Cells trigger the following events around the cell action:
 
 - ``Cell.beforeAction``
 - ``Cell.afterAction``
-> **versionadded:** 5.1.0
+
+> [!IMPORTANT]
+> Added in version 5.1.0
+>

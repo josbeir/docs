@@ -2,18 +2,19 @@
 
 **Namespace:** `Cake\Console`
 
-### Class `ConsoleIo`
+### Class `Cake\Console\ConsoleIo`
 
 
 CakePHP provides the ``ConsoleIo`` object to commands so that they can
 interactively read user input and output information to the user.
 <a id="command-helpers"></a>
-### Command Helpers
+## Command Helpers
 
 Formatting console output can be tedious and lead to maintenance issues. To
 enable better re-use and testability of console formatting code, CakePHP command
 helpers provide 'macros' for console formatting logic. Command Helpers can be
 accessed and used from any command
+
 ```php
 // Output some data as a table.
 $io->helper('Table')->output($data);
@@ -29,7 +30,7 @@ $progress = $io->helper('Progress');
 $progress->increment(10);
 $progress->draw();
 ```
-### Creating Helpers
+## Creating Helpers
 
 While CakePHP comes with a few command helpers you can create more in your
 application or plugins. As an example, we'll create a simple helper to generate
@@ -66,9 +67,9 @@ implement additional methods that take any form of arguments.
 > [!NOTE]
 > Helpers can also live in ``src/Shell/Helper`` for backwards compatibility.
 >
-### Built-In Helpers
+## Built-In Helpers
 
-#### Table Helper
+### Table Helper
 
 The TableHelper assists in making well formatted ASCII art tables. Using it is
 pretty simple
@@ -104,7 +105,7 @@ $io->helper('Table')->output($data);
 | Cake Mix |        1.50 |
 +----------+-------------+
 ```
-#### Progress Helper
+### Progress Helper
 
 The ProgressHelper can be used in two different ways. The simple mode lets you
 provide a callback that is invoked until the progress is complete
@@ -146,7 +147,7 @@ $progress->init([
 $progress->increment(4);
 $progress->draw();
 ```
-#### Banner Helper
+### Banner Helper
 
 The ``BannerHelper`` can be used to format one or more lines of text into
 a banner with a background and horizontal padding
@@ -156,12 +157,13 @@ $io->helper('Banner')
     ->withStyle('success.bg')
     ->output(['Work complete']);
 ```
-> **versionadded:** 5.1.0
+> [!IMPORTANT]
+> Added in version 5.1.0
    The ``BannerHelper`` was added in 5.1
 
-### Getting User Input
+## Getting User Input
 
-#### Method `ask($question, $choices = null, $default = null)`
+#### Method `Cake\Console\ConsoleIo::ask($question, $choices = null, $default = null)`
 
 
 When building interactive console applications you'll need to get user input.
@@ -175,9 +177,9 @@ $selection = $io->askChoice('Red or Green?', ['R', 'G'], 'R');
 ```
 Selection validation is case-insensitive.
 
-### Creating Files
+## Creating Files
 
-#### Method `createFile($path, $contents)`
+#### Method `Cake\Console\ConsoleIo::createFile($path, $contents)`
 
 
 Creating files is often important part of many console commands that help
@@ -190,7 +192,7 @@ $io->createFile('bower.json', $stuff);
 // Force overwriting without asking
 $io->createFile('bower.json', $stuff, true);
 ```
-### Creating Output
+## Creating Output
 
 .. php:method:out($message, $newlines, $level)
 .. php:method:err($message, $newlines)
@@ -253,7 +255,7 @@ for ($i = 9; $i > 0; $i--) {
 > It is important to remember, that you cannot overwrite text
 > once a new line has been output.
 <a id="shell-output-level"></a>
-### Output Levels
+## Output Levels
 
 Console applications often need different levels of verbosity. For example, when
 running as a cron job, most output is un-necessary. You can use output levels to
@@ -292,7 +294,7 @@ stdout/stderr. When ``--verbose`` is used, debug logs will be output to stdout.
 When ``--quiet`` is used, only warning and higher log messages will be output to
 stderr.
 
-### Styling Output
+## Styling Output
 
 Styling output is done by including tags - just like HTML - in your output.
 These tags will be replaced with the correct ansi code sequence, or
@@ -341,9 +343,9 @@ truthy value enables them.
 Adding a style makes it available on all instances of ConsoleOutput as well,
 so you don't have to redeclare styles for both stdout and stderr objects.
 > **versionchanged:** 5.1.0
-    The ``info.bg``, ``warning.bg``, ``error.bg``, and ``success.bg`` were added.
+  The ``info.bg``, ``warning.bg``, ``error.bg``, and ``success.bg`` were added.
 
-### Turning Off Coloring
+## Turning Off Coloring
 
 Although coloring is pretty, there may be times when you want to turn it off,
 or force it on

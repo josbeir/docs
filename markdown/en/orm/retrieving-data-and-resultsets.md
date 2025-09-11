@@ -3,7 +3,7 @@
 **Namespace:** `Cake\ORM`
 
 
-### Class `Table`
+### Class `Cake\ORM\Table`
 
 
 While table objects provide an abstraction around a 'repository' or collection
@@ -12,7 +12,7 @@ While this section discusses the different ways you can find and load entities,
 you should read the [/orm/entities` section for more information on
 entities.
 
-### Debugging Queries and ResultSets
+## Debugging Queries and ResultSets
 
 Since the ORM now returns Collections and Entities, debugging these objects can
 be more complicated than in previous CakePHP versions. There are now various
@@ -27,13 +27,14 @@ ways to inspect the data returned by the ORM.
 - ``debug($query->first())`` Show the properties of a single entity.
 - ``debug((string)$query->first())`` Show the properties of a single entity as JSON.
 
-### Getting a Single Entity by Primary Key
+## Getting a Single Entity by Primary Key
 
-#### Method `get($id, $options = [])`
+#### Method `Cake\ORM\Table::get($id, $options = [])`
 
 
 It is often convenient to load a single entity from the database when editing or
 viewing entities and their related data. You can do this by using ``get()``
+
 ```php
 // In a controller or table method.
 
@@ -86,9 +87,9 @@ The list of options supported by get() are:
 - ``join`` define additional custom joins.
 
 
-### Using Finders to Load Data
+## Using Finders to Load Data
 
-#### Method `find($type, mixed ...$args)`
+#### Method `Cake\ORM\Table::find($type, mixed ...$args)`
 
 
 Before you can work with entities, you'll need to load them. The easiest way to
@@ -183,7 +184,7 @@ $query->disableHydration();
 $data = $query->all();
 ```
 <a id="table-find-first"></a>
-### Getting the First Result
+## Getting the First Result
 
 The ``first()`` method allows you to fetch only the first row from a query. If
 the query has not been executed, a ``LIMIT 1`` clause will be applied
@@ -199,7 +200,7 @@ key.
 > [!NOTE]
 > The ``first()`` method will return ``null`` if no results are found.
 >
-### Getting a Count of Results
+## Getting a Count of Results
 
 Once you have created a query object, you can use the ``count()`` method to get
 a result count of that query
@@ -210,7 +211,7 @@ $number = $query->count();
 ```
 See [query-count](#query-count) for additional usage of the ``count()`` method.
 <a id="table-find-list"></a>
-### Finding Key/Value Pairs
+## Finding Key/Value Pairs
 
 It is often useful to generate an associative array of data from your
 application's data. For example, this is very useful when creating ``<select>``
@@ -280,7 +281,7 @@ The ``keyField``, ``valueField``, and ``groupField`` expression will operate on
 entity attribute paths not the database columns. This means that you can use
 virtual fields in the results of ``find(list)``.
 
-#### Customize Key-Value Output
+### Customize Key-Value Output
 
 Lastly it is possible to use closures to access entity accessor methods in your
 list finds.
@@ -311,7 +312,7 @@ You can also fetch the label in the list directly using. ::
     // In your finders/controller:
     $query = $authors->find('list'); // Will utilize AuthorsTable::getDisplayField()
 <a id="finding-threaded-data"></a>
-### Finding Threaded Data
+## Finding Threaded Data
 
 The ``find('threaded')`` finder returns nested entities that are threaded
 together through a key field. By default this field is ``parent_id``. This
@@ -339,7 +340,7 @@ threading will occur on.
 > If you need to manage more advanced trees of data, consider using
 > [/orm/behaviors/tree](/orm/behaviors/tree.md) instead.
 <a id="custom-find-methods"></a>
-### Custom Finder Methods
+## Custom Finder Methods
 
 The examples above show how to use the built-in ``all`` and ``list`` finders.
 However, it is possible and recommended that you implement your own finder
@@ -378,7 +379,7 @@ If you need to modify the results after they have been fetched you should use
 a [map-reduce](#map-reduce) function to modify the results. The map reduce features
 replace the 'afterFind' callback found in previous versions of CakePHP.
 <a id="dynamic-finders"></a>
-### Dynamic Finders
+## Dynamic Finders
 
 CakePHP's ORM provides dynamically constructed finder methods which allow you to
 express simple queries with no additional code. For example if you wanted to
@@ -417,7 +418,7 @@ Once you have a query object from a dynamic finder, you'll need to call
 > amount of overhead. You cannot call ``findBy`` methods from a query object.
 > When using a finder chain the dynamic finder must be called first.
 >
-### Retrieving Associated Data
+## Retrieving Associated Data
 
 When you want to grab associated data, or filter based on associated data, there
 are two ways:
@@ -439,7 +440,7 @@ a specific tag on them. For more details on the ``matching()``, look at
 If you prefer to use join functions, you can look at
 [adding-joins](#adding-joins) for more information.
 <a id="eager-loading-associations"></a>
-### Eager Loading Associations Via Contain
+## Eager Loading Associations Via Contain
 
 By default CakePHP does not load **any** associated data when using ``find()``.
 You need to 'contain' or eager-load each association you want loaded in your
@@ -531,7 +532,7 @@ $query->contain(['Authors', 'Comments'], true);
 > use ``contain('Users')`` and not ``contain('users')`` or ``contain('user')``.
 >
 >
-#### Passing Conditions to Contain
+### Passing Conditions to Contain
 
 When using ``contain()`` you are able to restrict the data returned by the
 associations and filter them by conditions. To specify conditions, pass an anonymous
@@ -619,7 +620,7 @@ Alternatively, you can use ``enableAutoFields()`` in an anonymous function::
             return $q->enableAutoFields();
         }]);
 
-#### Sorting Contained Associations
+### Sorting Contained Associations
 
 When loading HasMany and BelongsToMany associations, you can use the ``sort``
 option to sort the data in those associations
@@ -632,7 +633,7 @@ $query->contain([
 ```
 .. end-contain
 <a id="filtering-by-associated-data"></a>
-### Filtering by Associated Data Via Matching And Joins
+## Filtering by Associated Data Via Matching And Joins
 
 .. start-filtering
 
@@ -684,7 +685,7 @@ The data from the association that is 'matched' will be available on the
 association, you can expect to get both the ``_matchingData`` and standard
 association properties in your results.
 
-#### Using innerJoinWith
+### Using innerJoinWith
 
 Sometimes you need to match specific associated data but without actually
 loading the matching records like ``matching()``. You can create just the
@@ -726,15 +727,15 @@ $query
     ->innerJoinWith('Countries');
 ```
 If you don't use an alias, you will see the data in ``_matchingData`` as described
-    by ``matching()`` above.  This is an edge case from ``matching()`` not knowing you
-    manually selected the field.
+  by ``matching()`` above.  This is an edge case from ``matching()`` not knowing you
+  manually selected the field.
 
 > [!WARNING]
 > You should not combine ``innerJoinWith()`` and ``matching()`` with the same association.
 > This will produce multiple ``INNER JOIN`` statements and might not create the query you
 > expected.
 >
-#### Using notMatching
+### Using notMatching
 
 The opposite of ``matching()`` is ``notMatching()``. This function will change
 the query so that it filters results that have no relation to the specified
@@ -789,7 +790,7 @@ $query = $articlesTable
 Keep in mind that contrary to the ``matching()`` function, ``notMatching()``
 will not add any data to the ``_matchingData`` property in the results.
 
-#### Using leftJoinWith
+### Using leftJoinWith
 
 On certain occasions you may want to calculate a result based on an association,
 without having to load all the records for it. For example, if you wanted to
@@ -823,7 +824,7 @@ result set.
 
 .. end-filtering
 
-### Changing Fetching Strategies
+## Changing Fetching Strategies
 
 As mentioned in earlier, you can customize the ``strategy``
 used by an association in a ``contain()``.
@@ -847,7 +848,7 @@ in ``Table::initialize()``, but you can permanently change the strategy manually
 ```php
 $articles->Comments->setStrategy('select');
 ```
-#### Fetching With The Subquery Strategy
+### Fetching With The Subquery Strategy
 
 As your tables grow in size, fetching associations from them can become
 slower, especially if you are querying big batches at once. A good way of
@@ -869,14 +870,14 @@ particular it will allow to fetch big chunks of data at the same time in
 databases that limit the amount of bound parameters per query, such as
 **Microsoft SQL Server**.
 
-### Lazy Loading Associations
+## Lazy Loading Associations
 
 While CakePHP uses eager loading to fetch your associations, there may be cases
 where you need to lazy-load associations. You should refer to the
 [lazy-load-associations](#lazy-load-associations) and [loading-additional-associations](#loading-additional-associations)
 sections for more information.
 
-### Working with Result Sets
+## Working with Result Sets
 
 Once a query is executed with ``all()``, you will get an instance of
 `Cake\ORM\ResultSet`. This object offers powerful ways to manipulate
@@ -939,7 +940,7 @@ The [/core-libraries/collections](/core-libraries/collections.md) chapter has mo
 done with result sets using the collections features. The [format-results](#format-results)
 section show how you can add calculated fields, or replace the result set.
 
-#### Getting the First & Last Record From a ResultSet
+### Getting the First & Last Record From a ResultSet
 
 You can use the ``first()`` and ``last()`` methods to get the respective records
 from a result set
@@ -950,7 +951,7 @@ $result = $articles->find('all')->all();
 $row = $result->first();
 $row = $result->last();
 ```
-#### Getting an Arbitrary Index From a ResultSet
+### Getting an Arbitrary Index From a ResultSet
 
 You can use ``skip()`` and ``first()`` to get an arbitrary record from
 a ResultSet
@@ -960,7 +961,7 @@ $result = $articles->find('all')->all();
 // Get the 5th record
 $row = $result->skip(4)->first();
 ```
-#### Checking if a ResultSet is Empty
+### Checking if a ResultSet is Empty
 
 You can use the ``isEmpty()`` method on a ResultSet object to see if it
 has any rows in it.
@@ -970,7 +971,7 @@ $results = $query->all();
 $results->isEmpty();
 ```
 <a id="loading-additional-associations"></a>
-#### Loading Additional Associations
+### Loading Additional Associations
 
 Once you've created a result set, you may need to load
 additional associations. This is the perfect time to lazily eager load data. You
@@ -991,7 +992,7 @@ $withMore = $this->Users->loadInto($user, ['Posts' => function (Query $query) {
 You can eager load additional data into a single entity, or a collection of
 entities.
 <a id="map-reduce"></a>
-### Modifying Results with Map/Reduce
+## Modifying Results with Map/Reduce
 
 More often than not, find operations require post-processing the data that is
 found in the database. While entities' getter methods can take care of most of
@@ -1160,7 +1161,7 @@ This would return an array similar to this
 The resulting array means, for example, that user with id ``1`` follows users
 ``2`` and ``4``, but those do not follow ``1`` back.
 
-#### Stacking Multiple Operations
+### Stacking Multiple Operations
 
 Using ``mapReduce`` in a query will not execute it immediately. The operation will
 be registered to be run as soon as the first result is attempted to be fetched.
@@ -1214,7 +1215,7 @@ $mapper = function ($count, $word, $mr) {
 
 $articles->find('commonWords')->mapReduce($mapper)->all();
 ```
-#### Removing All Stacked Map-reduce Operations
+### Removing All Stacked Map-reduce Operations
 
 Under some circumstances you may want to modify a ``SelectQuery`` object so that no
 ``mapReduce`` operations are executed at all. This can be done by

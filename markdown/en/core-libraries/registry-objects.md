@@ -12,10 +12,11 @@ Helpers, Tasks, and Behaviors.
 While the examples below will use Components, the same behavior can be expected
 for Helpers, Behaviors, and Tasks in addition to Components.
 
-### Loading Objects
+## Loading Objects
 
 Objects can be loaded on-the-fly using add<registry-object>()
 Example
+
 ```php
 $this->loadComponent('Acl.Acl');
 $this->addHelper('Flash')
@@ -34,13 +35,13 @@ components
 $this->Flash = $this->loadComponent('Flash', ['className' => 'MyCustomFlash']);
 $this->Flash->error(); // Actually using MyCustomFlash::error();
 ```
-### Triggering Callbacks
+## Triggering Callbacks
 
 Callbacks are not provided by registry objects. You should use the
 [events system ](/core-libraries/events.md) to dispatch any events/callbacks
 for your application.
 
-### Disabling Callbacks
+## Disabling Callbacks
 
 In previous versions, collection objects provided a ``disable()`` method to disable
 objects from receiving callbacks. You should use the features in the events system to

@@ -28,7 +28,7 @@ request and response interfaces. CakePHP also supports the PSR-15 standard for
 server request handlers so you can use any PSR-15 compatible middleware available
 on [The Packagist](https://packagist.org).
 
-### Middleware in CakePHP
+## Middleware in CakePHP
 
 CakePHP provides several middleware to handle common tasks in web applications:
 
@@ -68,7 +68,7 @@ CakePHP provides several middleware to handle common tasks in web applications:
   makes it possible to add security related headers like .md)`X-Frame-Options`` to
   responses.
 <a id="using-middleware"></a>
-### Using Middleware
+## Using Middleware
 
 Middleware can be applied to your application globally, to individual
 routing scopes, or to specific controllers.
@@ -77,6 +77,7 @@ To apply middleware to all requests, use the ``middleware`` method of your
 ``App\Application`` class. Your application's ``middleware`` hook method will be
 called at the beginning of the request process, you can use the
 ``MiddlewareQueue`` object to attach middleware
+
 ```php
 namespace App;
 
@@ -137,7 +138,7 @@ If your middleware is only applicable to a subset of routes or individual
 controllers you can use [Route scoped middleware <route-scoped-middleware>](#Route scoped middleware <route-scoped-middleware>),
 or [Controller middleware <controller-middleware>](#Controller middleware <controller-middleware>).
 
-#### Adding Middleware from Plugins
+### Adding Middleware from Plugins
 
 Plugins can use their ``middleware`` hook method to apply any middleware they
 have to the application's middleware queue
@@ -159,7 +160,7 @@ class Plugin extends BasePlugin
     }
 }
 ```
-### Creating Middleware
+## Creating Middleware
 
 Middleware can either be implemented as anonymous functions (Closures), or classes
 which extend ``Psr\Http\Server\MiddlewareInterface``. While Closures are suitable
@@ -232,7 +233,7 @@ class Application
 }
 ```
 <a id="routing-middleware"></a>
-### Routing Middleware
+## Routing Middleware
 
 Routing middleware is responsible for applying your application's routes and
 resolving the plugin, controller, and action a request is going to
@@ -245,7 +246,7 @@ public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
 }
 ```
 <a id="encrypted-cookie-middleware"></a>
-### Encrypted Cookie Middleware
+## Encrypted Cookie Middleware
 
 If your application has cookies that contain data you want to obfuscate and
 protect against user tampering, you can use CakePHP's encrypted cookie
@@ -269,7 +270,7 @@ $middlewareQueue->add($cookies);
 The encryption algorithms and padding style used by the cookie middleware are
 backwards compatible with ``CookieComponent`` from earlier versions of CakePHP.
 <a id="body-parser-middleware"></a>
-### Body Parser Middleware
+## Body Parser Middleware
 
 If your application accepts JSON, XML or other encoded request bodies, the
 ``BodyParserMiddleware`` will let you decode those requests into an array that

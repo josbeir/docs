@@ -8,15 +8,15 @@ keywords lang=en: array php,xml class,xml objects,post xml,xml object,string url
 **Namespace:** `Cake\Utility`
 
 
-### Class `Xml`
+### Class `Cake\Utility\Xml`
 
 
 The Xml class allows you to transform arrays into SimpleXMLElement or
 DOMDocument objects, and back into arrays again.
 
-### Loading XML documents
+## Loading XML documents
 
-#### Static Method `build($input, array $options = [])`
+#### Static Method `Cake\Utility\Xml::build($input, array $options = [])`
 
 
 You can load XML-ish data using ``Xml::build()``. Depending on your
@@ -24,6 +24,7 @@ You can load XML-ish data using ``Xml::build()``. Depending on your
 or DOMDocument object. You can use ``Xml::build()`` to build XML
 objects from a variety of sources.  For example, you can load XML from
 strings
+
 ```php
 $text = '<?xml version="1.0" encoding="utf-8"?>
 <post>
@@ -63,7 +64,7 @@ If your input is invalid, the Xml class will throw an exception::
 > [SimpleXML](https://php.net/simplexml) implement different APIs.
 > Be sure to use the correct methods on the object you request from Xml.
 >
-### Loading HTML documents
+## Loading HTML documents
 
 HTML documents can be parsed into ``SimpleXmlElement`` or ``DOMDocument``
 objects with ``loadHtml()``
@@ -73,9 +74,9 @@ $html = Xml::loadHtml($htmlString, ['return' => 'domdocument']);
 By default entity loading and huge document parsing are disabled. These modes
 can be enabled with the ``loadEntities`` and ``parseHuge`` options respectively.
 
-### Transforming a XML String in Array
+## Transforming a XML String in Array
 
-#### Static Method `toArray($obj)`
+#### Static Method `Cake\Utility\Xml::toArray($obj)`
 
 
 Converting XML strings into arrays is simple with the Xml class as well. By
@@ -86,7 +87,7 @@ $xmlArray = Xml::toArray(Xml::build($xmlString));
 ```
 If your XML is invalid a ``Cake\Utility\Exception\XmlException`` will be raised.
 
-### Transforming an Array into a String of XML
+## Transforming an Array into a String of XML
 ```php
 $xmlArray = ['root' => ['child' => 'value']];
 // You can use Xml::build() too.
@@ -127,7 +128,7 @@ The content of ``$xmlString`` will be::
     <?xml version="1.0"?>
     <project id="1">Value of project<name>Name of project, as tag</name></project>
 
-#### Using Namespaces
+### Using Namespaces
 
 To use XML Namespaces, create a key in your array with the name ``xmlns:``
 in a generic namespace or input the prefix ``xmlns:`` in a custom namespace. See
@@ -162,7 +163,7 @@ The value of ``$xml1`` and ``$xml2`` will be, respectively::
     <?xml version="1.0"?>
     <root><tag xmlns:pref="https://cakephp.org"><pref:item>item 1</pref:item><pref:item>item 2</pref:item></tag></root>
 
-#### Creating a Child
+### Creating a Child
 
 After you have created your XML document, you just use the native interfaces for
 your document type to add, remove, or manipulate child nodes

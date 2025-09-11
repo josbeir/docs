@@ -9,13 +9,13 @@ keywords lang=en: breadcrumbs helper,cakephp crumbs
 **Namespace:** `Cake\View\Helper`
 
 
-### Class `BreadcrumbsHelper(View $view, array $config = [])`
+### Class `Cake\View\Helper\BreadcrumbsHelper(View $view, array $config = [])`
 
 
 BreadcrumbsHelper provides a way to easily deal with the creation and rendering
 of a breadcrumbs trail for your app.
 
-### Creating a Breadcrumbs Trail
+## Creating a Breadcrumbs Trail
 
 You can add a crumb to the list using the ``add()`` method. It takes three
 arguments:
@@ -28,6 +28,7 @@ arguments:
   ](defining_attributes_item.md) for more information.
 
 In addition to adding to the end of the trail, you can do a variety of operations
+
 ```php
 // Add at the end of the trail
 $this->Breadcrumbs->add(
@@ -84,7 +85,7 @@ rendering process. Since templates and layouts are rendered from the inside out
 (meaning, included elements are rendered first), this allows you to define
 precisely where you want to add a breadcrumb.
 
-### Rendering the Breadcrumbs Trail
+## Rendering the Breadcrumbs Trail
 
 After adding crumbs to the trail, you can easily render it using the
 ](#defining attributes for the item
@@ -147,7 +148,7 @@ rendering process. Since templates and layouts are rendered from the inside out
 (meaning, included elements are rendered first), this allows you to define
 precisely where you want to add a breadcrumb.
 
-### Rendering the Breadcrumbs Trail
+## Rendering the Breadcrumbs Trail
 
 After adding crumbs to the trail, you can easily render it using the
 )`render()`` method. This method accepts two array arguments:
@@ -161,9 +162,9 @@ After adding crumbs to the trail, you can easily render it using the
 
   - ``separator`` The string to be displayed as a separator
   - ``innerAttrs`` To provide attributes in case your separator is divided
-    in two elements
+  in two elements
   - ``templateVars`` Allows the insertion of custom template variable in the
-    template
+  template
 
   All other properties will be converted as HTML attributes and will replace
   the ``attrs`` key in the template. If you use the default for this option
@@ -176,7 +177,7 @@ echo $this->Breadcrumbs->render(
     ['separator' => '<i class="fa fa-angle-right"></i>']
 );
 ```
-#### Customizing the Output
+### Customizing the Output
 
 The BreadcrumbsHelper internally uses the ``StringTemplateTrait``, which gives
 the ability to easily customize output of various HTML strings.
@@ -217,7 +218,7 @@ $this->Breadcrumbs->add(
 );
 ```
 <a id="defining_attributes_item"></a>
-#### Defining Attributes for the Item
+### Defining Attributes for the Item
 
 If you want to apply specific HTML attributes to both the item and its sub-item
 , you can leverage the ``innerAttrs`` key, which the ``$options`` argument
@@ -242,7 +243,7 @@ $this->Breadcrumbs->add(
     <a href="/products/index" class="inner-products-crumb" id="the-products-crumb">Products</a>
 </li>
 ```
-### Clearing the Breadcrumbs
+## Clearing the Breadcrumbs
 
 You can clear the bread crumbs using the ``reset()`` method. This can be useful
 when you want to transform the crumbs and overwrite the list

@@ -15,11 +15,12 @@ negotiation allows clients of your application to send requests with serialize
 data and receive responses with serialized data via the ``Accept`` and
 ``Content-Type`` headers, or URL extensions.
 
-### Getting Started
+## Getting Started
 
 To get started with adding a REST API to your application, we'll first need
 a controller containing actions that we want to expose as an API. A basic
 controller might look something like this
+
 ```php
 // src/Controller/RecipesController.php
 use Cake\View\JsonView;
@@ -107,7 +108,7 @@ These routes will enable URLs like ``/recipes.json`` to return a JSON encoded
 response. Clients could also make a request to ``/recipes`` with the
 ``Content-Type: application/json`` header as well.
 
-### Encoding Response Data
+## Encoding Response Data
 
 In the above controller, we're defining a ``viewClasses()`` method. This method
 defines which views your controller has available for content-negotitation.
@@ -127,7 +128,7 @@ the REST templates for our RecipesController inside **templates/Recipes/json**.
 See the [controller-viewclasses](#controller-viewclasses) for more information on how CakePHP's
 response negotiation functionality.
 
-### Parsing Request Bodies
+## Parsing Request Bodies
 
 Creating the logic for the edit action requires another step. Because our
 resources are serialized as JSON it would be ergonomic if our requests also

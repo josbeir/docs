@@ -3,7 +3,7 @@
 **Namespace:** `Cake\Controller\Component`
 
 
-### Class `FlashComponent(ComponentCollection $collection, array $config = [])`
+### Class `Cake\Controller\Component\FlashComponent(ComponentCollection $collection, array $config = [])`
 
 
 FlashComponent provides a way to set one-time notification messages to be
@@ -12,7 +12,7 @@ messages as "flash messages". FlashComponent writes flash messages to
 ``$_SESSION``, to be rendered in a View using
 [FlashHelper ](/views/helpers/flash.md).
 
-### Setting Flash Messages
+## Setting Flash Messages
 
 FlashComponent provides two ways to set flash messages: its ``__call()`` magic
 method and its ``set()`` method.  To furnish your application with verbosity,
@@ -20,6 +20,7 @@ FlashComponent's ``__call()`` magic method allows you use a method name that
 maps to an element located under the **templates/element/flash** directory.
 By convention, camelcased methods will map to the lowercased and underscored
 element name
+
 ```php
 // Uses templates/element/flash/success.php
 $this->Flash->success('This was successful');
@@ -87,7 +88,7 @@ message.
 > need to pass the ``escape`` option and adjust your flash message templates
 > to allow disabling escaping when the escape option is passed.
 >
-### HTML in Flash Messages
+## HTML in Flash Messages
 
 It is possible to output HTML in flash messages by using the ``'escape'`` option
 key

@@ -8,7 +8,7 @@ keywords lang=en: entity, entities, single row, individual record
 **Namespace:** `Cake\ORM`
 
 
-### Class `Entity`
+### Class `Cake\ORM\Entity`
 
 
 While [/orm/table-objects](/orm/table-objects.md) represent and provide access to a collection of
@@ -20,12 +20,13 @@ Entities are created for you each time you iterate the query instance returned
 by ``find()`` of a table object or when you call ``all()`` or ``first()`` method
 of the query instance.
 
-### Creating Entity Classes
+## Creating Entity Classes
 
 You don't need to create entity classes to get started with the ORM in CakePHP.
 However, if you want to have custom logic in your entities you will need to
 create classes. By convention entity classes live in **src/Model/Entity/**. If
 our application had an ``articles`` table we could create the following entity
+
 ```php
 // src/Model/Entity/Article.php
 namespace App\Model\Entity;
@@ -42,7 +43,7 @@ articles table, we'll get instances of this class.
 > [!NOTE]
 > If you don't define an entity class CakePHP will use the basic Entity class.
 >
-### Creating Entities
+## Creating Entities
 
 Entities can be directly instantiated
 ```php
@@ -81,7 +82,7 @@ $article = $this->fetchTable('Articles')->newEntity([
 > Prior to CakePHP 4.3 you need to use ``$this->getTableLocator->get('Articles')``
 > to get the table instance.
 >
-### Accessing Entity Data
+## Accessing Entity Data
 
 Entities provide a few ways to access the data they contain. Most commonly you
 will access the data in an entity using object notation
@@ -94,10 +95,10 @@ echo $article->title;
 ```
 You can also use the ``get()`` and ``set()`` methods.
 
-#### Method `set($field, $value = null, array $options = [])`
+#### Method `Cake\ORM\Entity::set($field, $value = null, array $options = [])`
 
 
-#### Method `get($field)`
+#### Method `Cake\ORM\Entity::get($field)`
 
 
 For example
@@ -105,7 +106,7 @@ For example
 $article->set('title', 'This is my first post');
 echo $article->get('title');
 ```
-#### Method `patch(array $fields, array $options = [])`
+#### Method `Cake\ORM\Entity::patch(array $fields, array $options = [])`
 
 
 Using ``patch()`` you can mass assign multiple fields at once
@@ -168,13 +169,13 @@ $article->requireFieldPresence();
 Once enabled, accessing properties that are not defined will raise
 a `Cake\ORM\MissingPropertyException`.
 
-### Accessors & Mutators
+## Accessors & Mutators
 
 In addition to the simple get/set interface, entities allow you to provide
 accessors and mutator methods. These methods let you customize how fields
 are read or set.
 
-#### Accessors
+### Accessors
 
 Accessors let you customize how fields are read. They use the convention of
 ``_get(FieldName)`` with ``(FieldName)`` being the CamelCased version (multiple
@@ -212,7 +213,7 @@ echo $article->get('title'); // returns FOO instead of foo
 > Accessors will be used when saving entities, so be careful when defining methods
 > that format data, as the formatted data will be persisted.
 >
-#### Mutators
+### Mutators
 
 You can customize how fields get set by defining a mutator. They use the
 convention of ``_set(FieldName)`` with ``(FieldName)`` being the CamelCased version
@@ -251,7 +252,7 @@ $user->set('title', 'foo'); // sets slug field and stores FOO instead of foo
   If you want to transform fields but not persist that transformation,
   we recommend using virtual fields as those are not persisted.
 <a id="entities-virtual-fields"></a>
-#### Creating Virtual Fields
+### Creating Virtual Fields
 
 By defining accessors you can provide access to fields that do not
 actually exist. For example if your users table has ``first_name`` and
@@ -279,9 +280,9 @@ Do bear in mind that virtual fields cannot be used in finds. If you want
 them to be part of JSON or array representations of your entities,
 see [exposing-virtual-fields](#exposing-virtual-fields).
 
-### Checking if an Entity Has Been Modified
+## Checking if an Entity Has Been Modified
 
-#### Method `dirty($field = null, $dirty = null)`
+#### Method `Cake\ORM\Entity::dirty($field = null, $dirty = null)`
 
 
 You may want to make code conditional based on whether or not fields have
@@ -322,7 +323,7 @@ To get a list of all dirty fields of an ``Entity`` you may call::
 
     $dirtyFields = $entity->getDirty();
 
-### Validation Errors
+## Validation Errors
 
 After you [save an entity <saving-entities>](#save an entity <saving-entities>) any validation errors will be
 stored on the entity itself. You can access any validation errors using the
@@ -350,7 +351,7 @@ $user->setErrors([
 ]);
 ```
 <a id="entities-mass-assignment"></a>
-### Mass Assignment
+## Mass Assignment
 
 While setting fields to entities in bulk is simple and convenient, it can
 create significant security issues. Bulk assigning user data from the request
@@ -393,7 +394,7 @@ class Article extends Entity
 > [!NOTE]
 > If the ``*`` field is not defined it will default to ``false``.
 >
-#### Avoiding Mass Assignment Protection
+### Avoiding Mass Assignment Protection
 
 When creating a new entity using the ``new`` keyword you can tell it to not
 protect itself against mass assignment
@@ -402,7 +403,7 @@ use App\Model\Entity\Article;
 
 $article = new Article(['id' => 1, 'title' => 'Foo'], ['guard' => false]);
 ```
-#### Modifying the Guarded Fields at Runtime
+### Modifying the Guarded Fields at Runtime
 
 You can modify the list of guarded fields at runtime using the ``setAccess()``
 method
@@ -421,7 +422,7 @@ When using the ``newEntity()`` and ``patchEntity()`` methods in the ``Table``
 objects you can customize mass assignment protection with options. Please refer
 to the [changing-accessible-fields](#changing-accessible-fields) section for more information.
 
-#### Bypassing Field Guarding
+### Bypassing Field Guarding
 
 There are some situations when you want to allow mass-assignment to guarded
 fields
@@ -431,7 +432,7 @@ $article->patch($fields, ['guard' => false]);
 By setting the ``guard`` option to ``false``, you can ignore the accessible
 field list for a single call to ``patch()``.
 
-#### Checking if an Entity was Persisted
+### Checking if an Entity was Persisted
 
 It is often necessary to know if an entity represents a row that is already
 in the database. In those situations use the ``isNew()`` method
@@ -448,7 +449,7 @@ $article->setNew(false);
 $article->setNew(true);
 ```
 <a id="lazy-load-associations"></a>
-### Lazy Loading Associations
+## Lazy Loading Associations
 
 While eager loading associations is generally the most efficient way to access
 your associations, there may be times when you need to lazily load associated
@@ -456,17 +457,17 @@ data. Before we get into how to lazy load associations, we should discuss the
 differences between eager loading and lazy loading associations:
 
 Eager loading
-    Eager loading uses joins (where possible) to fetch data from the
-    database in as *few* queries as possible. When a separate query is required,
-    like in the case of a HasMany association, a single query is emitted to
-    fetch *all* the associated data for the current set of objects.
+  Eager loading uses joins (where possible) to fetch data from the
+  database in as *few* queries as possible. When a separate query is required,
+  like in the case of a HasMany association, a single query is emitted to
+  fetch *all* the associated data for the current set of objects.
 Lazy loading
-    Lazy loading defers loading association data until it is absolutely
-    required. While this can save CPU time because possibly unused data is not
-    hydrated into objects, it can result in many more queries being emitted to
-    the database. For example looping over a set of articles & their comments
-    will frequently emit N queries where N is the number of articles being
-    iterated.
+  Lazy loading defers loading association data until it is absolutely
+  required. While this can save CPU time because possibly unused data is not
+  hydrated into objects, it can result in many more queries being emitted to
+  the database. For example looping over a set of articles & their comments
+  will frequently emit N queries where N is the number of articles being
+  iterated.
 
 While lazy loading is not included by CakePHP's ORM, you can just use one of the
 community plugins to do so. We recommend [the LazyLoad Plugin](https://github.com/jeremyharris/cakephp-lazyload)
@@ -480,7 +481,7 @@ foreach ($article->comments as $comment) {
     echo $comment->body;
 }
 ```
-### Creating Re-usable Code with Traits
+## Creating Re-usable Code with Traits
 
 You may find yourself needing the same logic in multiple entity classes. PHP's
 traits are a great fit for this. You can put your application's traits in
@@ -518,7 +519,7 @@ class Article extends Entity
     use SoftDeleteTrait;
 }
 ```
-### Converting to Arrays/JSON
+## Converting to Arrays/JSON
 
 When building APIs, you may often need to convert entities into arrays or JSON
 data. CakePHP makes this simple
@@ -536,7 +537,7 @@ applied. Entities are recursively converted to JSON as well. This means that if 
 eager loaded entities and their associations CakePHP will correctly handle
 converting the associated data into the correct format.
 <a id="exposing-virtual-fields"></a>
-#### Exposing Virtual Fields
+### Exposing Virtual Fields
 
 By default virtual fields are not exported when converting entities to
 arrays or JSON. In order to expose virtual fields you need to make them
@@ -556,7 +557,7 @@ This list can be modified at runtime using the ``setVirtual()`` method::
 
     $user->setVirtual(['full_name', 'is_admin']);
 
-#### Hiding Fields
+### Hiding Fields
 
 There are often fields you do not want exported in JSON or array formats. For
 example it is often unwise to expose password hashes or account recovery
@@ -577,7 +578,7 @@ This list can be modified at runtime using the ``setHidden()`` method::
 
     $user->setHidden(['password', 'recovery_question']);
 
-### Storing Complex Types
+## Storing Complex Types
 
 Accessor & Mutator methods on entities are not intended to contain the logic for
 serializing and unserializing complex data coming from the database. Refer to

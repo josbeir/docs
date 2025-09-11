@@ -8,7 +8,7 @@ keywords lang=en: uniform api,cache engine,cache system,atomic operations,php cl
 **Namespace:** `Cake\Cache`
 
 
-### Class `Cache`
+### Class `Cake\Cache\Cache`
 
 
 Caching can be used to make reading from expensive or slow resources faster, by
@@ -44,9 +44,9 @@ build your own backend. The built-in caching engines are:
 Regardless of the CacheEngine you choose to use, your application interacts with
 `Cake\Cache\Cache`.
 <a id="cache-configuration"></a>
-### Configuring Cache Engines
+## Configuring Cache Engines
 
-#### Static Method `setConfig($key, $config = null)`
+#### Static Method `Cake\Cache\Cache::setConfig($key, $config = null)`
 
 
 Your application can configure any number of 'engines' during its bootstrap
@@ -62,6 +62,7 @@ For optimal performance CakePHP requires two cache engines to be defined.
 Using multiple engine configurations also lets you incrementally change the
 storage as needed. For example in your **config/app.php** you could put the
 following
+
 ```
 // ...
 'Cache' => [
@@ -134,7 +135,7 @@ Cache::setConfig('long', ['className' => $myCache]);
 > When using the FileEngine you might need to use the ``mask`` option to
 > ensure cache files are made with the correct permissions.
 >
-#### Engine Options
+### Engine Options
 
 Each engine accepts the following options:
 
@@ -147,7 +148,7 @@ Each engine accepts the following options:
 - ``probability`` Probability of hitting a cache gc cleanup. Setting to 0 will disable
   ``Cache::gc()`` from ever being called automatically.
 
-#### FileEngine Options
+### FileEngine Options
 
 FileEngine uses the following engine specific options:
 
@@ -156,7 +157,7 @@ FileEngine uses the following engine specific options:
 - ``mask`` The mask used for created files
 - ``path`` Path to where cachefiles should be saved. Defaults to system's temp dir.
 <a id="caching-redisengine"></a>
-#### RedisEngine Options
+### RedisEngine Options
 
 RedisEngine uses the following engine specific options:
 
@@ -171,10 +172,12 @@ RedisEngine uses the following engine specific options:
 - ``ssl_key`` The ssl private key used for TLS connections.
 - ``ssl_ca`` The ssl certificate authority file for TLS connections.
 - ``ssl_cert`` The ssl certificate used for TLS connections.
-> **versionadded:** 5.1.0
-    TLS connections were added in 5.1
 
-#### MemcacheEngine Options
+> [!IMPORTANT]
+> Added in version 5.1.0
+> TLS connections were added in 5.1
+>
+### MemcacheEngine Options
 
 - ``compress`` Whether to compress data.
 - ``username`` Login to access the Memcache server.
@@ -191,7 +194,7 @@ RedisEngine uses the following engine specific options:
 - ``options`` Additional options for the memcached client. Should be an array of option => value.
   Use the ``\Memcached::OPT_*`` constants as keys.
 <a id="cache-configuration-fallback"></a>
-#### Configuring Cache Fallbacks
+### Configuring Cache Fallbacks
 
 In the event that an engine is not available, such as the ``FileEngine`` trying
 to write to an unwritable folder or the ``RedisEngine`` failing to connect to
@@ -230,9 +233,9 @@ Cache::setConfig('redis', [
 ```
 When there is no fallback cache failures will be raised as exceptions.
 
-#### Removing Configured Cache Engines
+### Removing Configured Cache Engines
 
-#### Static Method `drop($key)`
+#### Static Method `Cake\Cache\Cache::drop($key)`
 
 
 Once a configuration is created you cannot change it. Instead you should drop
@@ -240,9 +243,9 @@ the configuration and re-create it using `Cake\Cache\Cache::drop()` and
 `Cake\Cache\Cache::setConfig()`. Dropping a cache engine will remove
 the config and destroy the adapter if it was constructed.
 
-### Writing to a Cache
+## Writing to a Cache
 
-#### Static Method `write($key, $value, $config = 'default')`
+#### Static Method `Cake\Cache\Cache::write($key, $value, $config = 'default')`
 
 
 ``Cache::write()`` will write a $value to the Cache. You can read or
@@ -266,9 +269,9 @@ of trips made to the database to fetch posts.
 > it is better to use the built-in cache capabilities of the Query object
 > as described in the [caching-query-results](#caching-query-results) section
 >
-#### Writing Multiple Keys at Once
+### Writing Multiple Keys at Once
 
-#### Static Method `writeMany($data, $config = 'default')`
+#### Static Method `Cake\Cache\Cache::writeMany($data, $config = 'default')`
 
 
 You may find yourself needing to write multiple cache keys at once. While you
@@ -284,9 +287,9 @@ $result = Cache::writeMany([
 // $result will contain
 ['article-first-post' => true, 'article-first-post-comments' => true]
 ```
-#### Atomic writes
+### Atomic writes
 
-#### Static Method `add($key, $value $config = 'default')`
+#### Static Method `Cake\Cache\Cache::add($key, $value $config = 'default')`
 
 
 Using ``Cache::add()`` will let you atomically set a key to a value if the key
@@ -306,9 +309,9 @@ Cache::delete($lockKey);
 > [!WARNING]
    File based caching does not support atomic writes.
 
-#### Read Through Caching
+### Read Through Caching
 
-#### Static Method `remember($key, $callable, $config = 'default')`
+#### Static Method `Cake\Cache\Cache::remember($key, $callable, $config = 'default')`
 
 
 Cache helps with read-through caching. If the named cache key exists,
@@ -328,9 +331,9 @@ class IssueService
     }
 }
 ```
-### Reading From a Cache
+## Reading From a Cache
 
-#### Static Method `read($key, $config = 'default')`
+#### Static Method `Cake\Cache\Cache::read($key, $config = 'default')`
 
 
 ``Cache::read()`` is used to read the cached value stored under
@@ -370,9 +373,9 @@ if ($cloud === null) {
 
 return $cloud;
 ```
-#### Reading Multiple Keys at Once
+### Reading Multiple Keys at Once
 
-#### Static Method `readMany($keys, $config = 'default')`
+#### Static Method `Cake\Cache\Cache::readMany($keys, $config = 'default')`
 
 
 After you've written multiple keys at once, you'll probably want to read them as
@@ -387,9 +390,9 @@ $result = Cache::readMany([
 // $result will contain
 ['article-first-post' => '...', 'article-first-post-comments' => '...']
 ```
-### Deleting From a Cache
+## Deleting From a Cache
 
-#### Static Method `delete($key, $config = 'default')`
+#### Static Method `Cake\Cache\Cache::delete($key, $config = 'default')`
 
 
 ``Cache::delete()`` will allow you to completely remove a cached
@@ -403,9 +406,9 @@ which uses the ``UNLINK`` operation to remove cache keys
 ```css
 Cache::pool('redis')->deleteAsync('my_key');
 ```
-#### Deleting Multiple Keys at Once
+### Deleting Multiple Keys at Once
 
-#### Static Method `deleteMany($keys, $config = 'default')`
+#### Static Method `Cake\Cache\Cache::deleteMany($keys, $config = 'default')`
 
 
 After you've written multiple keys at once, you may want to delete them.  While
@@ -420,9 +423,9 @@ $result = Cache::deleteMany([
 // $result will contain
 ['article-first-post' => true, 'article-first-post-comments' => true]
 ```
-### Clearing Cached Data
+## Clearing Cached Data
 
-#### Static Method `clear($config = 'default')`
+#### Static Method `Cake\Cache\Cache::clear($config = 'default')`
 
 
 Destroy all cached values for a cache configuration. In engines like: Apcu,
@@ -442,12 +445,12 @@ Cache::pool('redis')->clearBlocking();
 > Because APCu uses isolated caches for webserver and CLI they
 > have to be cleared separately (CLI cannot clear webserver and vice versa).
 >
-### Using Cache to Store Counters
+## Using Cache to Store Counters
 
-#### Static Method `increment($key, $offset = 1, $config = 'default')`
+#### Static Method `Cake\Cache\Cache::increment($key, $offset = 1, $config = 'default')`
 
 
-#### Static Method `decrement($key, $offset = 1, $config = 'default')`
+#### Static Method `Cake\Cache\Cache::decrement($key, $offset = 1, $config = 'default')`
 
 
 Counters in your application are good candidates for storage in a cache.  As an
@@ -472,7 +475,7 @@ Cache::increment('initial_count');
 > Incrementing and decrementing do not work with FileEngine. You should use
 > APCu, Redis or Memcached instead.
 >
-### Using Cache to Store Common Query Results
+## Using Cache to Store Common Query Results
 
 You can greatly improve the performance of your application by putting results
 that infrequently change, or that are subject to heavy reads into the cache.
@@ -481,7 +484,7 @@ A perfect example of this are the results from
 results using the ``cache()`` method. See the [caching-query-results](#caching-query-results) section
 for more information.
 <a id="cache-groups"></a>
-### Using Groups
+## Using Groups
 
 Sometimes you will want to mark multiple cache entries to belong to certain
 group or namespace. This is a common requirement for mass-invalidating keys
@@ -494,7 +497,7 @@ Cache::setConfig('site_home', [
     'groups' => ['comment', 'article'],
 ]);
 ```
-#### Method `clearGroup($group, $config = 'default')`
+#### Method `Cake\Cache\Cache::clearGroup($group, $config = 'default')`
 
 
 Let's say you want to store the HTML generated for your homepage in cache, but
@@ -514,7 +517,7 @@ public function afterSave($event, $entity, $options = [])
     }
 }
 ```
-#### Static Method `groupConfigs($group = null)`
+#### Static Method `Cake\Cache\Cache::groupConfigs($group = null)`
 
 
 ``groupConfigs()`` can be used to retrieve mapping between group and
@@ -540,9 +543,9 @@ Groups are shared across all cache configs using the same engine and same
 prefix. If you are using groups and want to take advantage of group deletion,
 choose a common prefix for all your configs.
 
-### Globally Enable or Disable Cache
+## Globally Enable or Disable Cache
 
-#### Static Method `disable()`
+#### Static Method `Cake\Cache\Cache::disable()`
 
 
 You may need to disable all Cache read & writes when trying to figure out cache
@@ -554,7 +557,7 @@ Cache::disable();
 ```
 Once disabled, all reads and writes will return ``null``.
 
-#### Static Method `enable()`
+#### Static Method `Cake\Cache\Cache::enable()`
 
 
 Once disabled, you can use ``enable()`` to re-enable caching
@@ -562,12 +565,12 @@ Once disabled, you can use ``enable()`` to re-enable caching
 // Re-enable all cache reads, and cache writes.
 Cache::enable();
 ```
-#### Static Method `enabled()`
+#### Static Method `Cake\Cache\Cache::enabled()`
 
 
 If you need to check on the state of Cache, you can use ``enabled()``.
 
-### Creating a Cache Engine
+## Creating a Cache Engine
 
 You can provide custom ``Cache`` engines in ``App\Cache\Engine`` as well
 as in plugins using ``$plugin\Cache\Engine``. Cache engines must be in a cache
@@ -589,60 +592,60 @@ methods.
 
 The required API for a CacheEngine is
 
-### Class `CacheEngine`
+### Class `Cake\Cache\CacheEngine`
 
 
-    The base class for all cache engines used with Cache.
+  The base class for all cache engines used with Cache.
 
-#### Method `write($key, $value)`
+#### Method `Cake\Cache\CacheEngine::write($key, $value)`
 
 
-    :return: boolean for success.
+  :return: boolean for success.
 
-    Write value for a key into cache, Return ``true``
+  Write value for a key into cache, Return ``true``
     if the data was successfully cached, ``false`` on failure.
 
-#### Method `read($key)`
+#### Method `Cake\Cache\CacheEngine::read($key)`
 
 
-    :return: The cached value or ``null`` for failure.
+  :return: The cached value or ``null`` for failure.
 
-    Read a key from the cache. Return ``null`` to indicate
-    the entry has expired or does not exist.
+  Read a key from the cache. Return ``null`` to indicate
+  the entry has expired or does not exist.
 
-#### Method `delete($key)`
-
-
-    :return: Boolean ``true`` on success.
-
-    Delete a key from the cache. Return ``false`` to indicate that
-    the entry did not exist or could not be deleted.
-
-#### Method `clear($check)`
+#### Method `Cake\Cache\CacheEngine::delete($key)`
 
 
-    :return: Boolean ``true`` on success.
+  :return: Boolean ``true`` on success.
 
-    Delete all keys from the cache. If $check is ``true``, you should
-    validate that each value is actually expired.
+  Delete a key from the cache. Return ``false`` to indicate that
+  the entry did not exist or could not be deleted.
 
-#### Method `clearGroup($group)`
-
-
-    :return: Boolean ``true`` on success.
-
-    Delete all keys from the cache belonging to the same group.
-
-#### Method `decrement($key, $offset = 1)`
+#### Method `Cake\Cache\CacheEngine::clear($check)`
 
 
-    :return: Boolean ``true`` on success.
+  :return: Boolean ``true`` on success.
 
-    Decrement a number under the key and return decremented value
+  Delete all keys from the cache. If $check is ``true``, you should
+  validate that each value is actually expired.
 
-#### Method `increment($key, $offset = 1)`
+#### Method `Cake\Cache\CacheEngine::clearGroup($group)`
 
 
-    :return: Boolean ``true`` on success.
+  :return: Boolean ``true`` on success.
 
-    Increment a number under the key and return incremented value
+  Delete all keys from the cache belonging to the same group.
+
+#### Method `Cake\Cache\CacheEngine::decrement($key, $offset = 1)`
+
+
+  :return: Boolean ``true`` on success.
+
+  Decrement a number under the key and return decremented value
+
+#### Method `Cake\Cache\CacheEngine::increment($key, $offset = 1)`
+
+
+  :return: Boolean ``true`` on success.
+
+  Increment a number under the key and return incremented value

@@ -8,6 +8,7 @@ keywords lang=en: security, content security policy, csp, middleware, cross-site
 The ``CspMiddleware`` makes it simpler to add Content-Security-Policy headers in
 your application. Before using it you should install ``paragonie/csp-builder``:
 
+
 ```bash
 composer require paragonie/csp-builder
 ```

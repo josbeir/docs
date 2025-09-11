@@ -9,6 +9,7 @@ you explore some CakePHP and your application in an interactive console.
 >
 You can start the interactive console using:
 
+
 ```bash
 bin/cake console
 ```

@@ -6,14 +6,15 @@ plugin. We'll start off by ensuring passwords are stored securely in
 our database. Then we are going to provide a working login and logout, and
 enable new users to register.
 
-### Installing Authentication Plugin
+## Installing Authentication Plugin
 
 Use composer to install the Authentication Plugin:
+
 
 ```bash
 composer require "cakephp/authentication:~3.0"
 ```
-#### Adding Password Hashing
+### Adding Password Hashing
 
 You need to have created the ``Controller``, ``Table``, ``Entity`` and
 templates for the ``users`` table in your database. You can do this manually
@@ -76,7 +77,7 @@ is the [recommended password hash algorithm for PHP](https://www.php.net/manual/
 > Note bcrypt will generate a different hash even for the same password saved twice.
 >
 >
-### Adding Login
+## Adding Login
 
 Now it's time to configure the Authentication Plugin.
 The Plugin will handle the authentication process using 3 different classes:
@@ -266,7 +267,7 @@ Try it out by visiting ``/articles/add`` before logging in! Since this action is
 allowed, you will be redirected to the login page. After logging in
 successfully, CakePHP will automatically redirect you back to ``/articles/add``.
 
-### Logout
+## Logout
 
 Add the logout action to the ``UsersController`` class
 ```php
@@ -285,7 +286,7 @@ public function logout()
 Now you can visit ``/users/logout`` to log out. You should then be sent to the login
 page.
 
-### Enabling Registrations
+## Enabling Registrations
 
 If you try to visit **/users/add** without being logged in, you will be
 redirected to the login page. We should fix that as we want to allow people to

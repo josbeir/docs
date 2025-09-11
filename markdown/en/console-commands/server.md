@@ -5,6 +5,7 @@ webserver. While this server is *not* intended for production use it can
 be handy in development when you want to quickly try an idea out and don't want
 to spend time configuring Apache or Nginx. You can start the server command with:
 
+
 ```bash
 bin/cake server
 ```
@@ -16,7 +17,7 @@ terminal.
 > [!NOTE]
 > Try ``bin/cake server -H 0.0.0.0`` if the server is unreachable from other hosts.
 >
-### Changing the Port and Document Root
+## Changing the Port and Document Root
 
 You can customize the port and document root using options:
 ```bash

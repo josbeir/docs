@@ -10,7 +10,7 @@ of dealing with relational databases such as, keeping connections to the server,
 building queries, preventing SQL injections, inspecting and altering schemas,
 and with debugging and profiling queries sent to the database.
 
-### Quick Tour
+## Quick Tour
 
 The functions described in this chapter illustrate what is possible to do with
 the lower-level database access API. If instead you want to learn more about the
@@ -18,6 +18,7 @@ complete ORM, you can read the [/orm/query-builder` and
 [/orm/table-objects](/orm/table-objects.md) sections.
 
 The easiest way to create a database connection is using a ``DSN`` string
+
 ```php
 use Cake\Datasource\ConnectionManager;
 
@@ -31,7 +32,7 @@ Once created, you can access the connection object to start using it::
 > [!NOTE]
 > For supported databases, see [installation notes ](/installation.md).
 <a id="running-select-statements"></a>
-#### Running Select Statements
+### Running Select Statements
 
 Running raw SQL queries is a breeze
 ```php
@@ -70,7 +71,7 @@ Instead of writing the SQL manually, you can use the query builder::
         ->execute()
         ->fetchAll('assoc');
 
-#### Running Insert Statements
+### Running Insert Statements
 
 Inserting rows in the database is usually a matter of a couple lines
 ```php
@@ -83,7 +84,7 @@ $connection->insert('articles', [
     'created' => new DateTime('now')
 ], ['created' => 'datetime']);
 ```
-#### Running Update Statements
+### Running Update Statements
 
 Updating rows in the database is equally intuitive, the following example will
 update the article with **id** 10
@@ -92,11 +93,11 @@ use Cake\Datasource\ConnectionManager;
 $connection = ConnectionManager::get('default');
 $connection->update('articles', ['title' => 'New title'], ['id' => 10]);
 ```
-#### Running Delete Statements
+### Running Delete Statements
 
 Similarly, the ](installation notes ](/installation.md).
 <a id="running-select-statements"></a>
-#### Running Select Statements
+### Running Select Statements
 
 Running raw SQL queries is a breeze
 ```php
@@ -135,7 +136,7 @@ Instead of writing the SQL manually, you can use the query builder::
         ->execute()
         ->fetchAll('assoc');
 
-#### Running Insert Statements
+### Running Insert Statements
 
 Inserting rows in the database is usually a matter of a couple lines
 ```php
@@ -148,7 +149,7 @@ $connection->insert('articles', [
     'created' => new DateTime('now')
 ], ['created' => 'datetime']);
 ```
-#### Running Update Statements
+### Running Update Statements
 
 Updating rows in the database is equally intuitive, the following example will
 update the article with **id** 10
@@ -157,7 +158,7 @@ use Cake\Datasource\ConnectionManager;
 $connection = ConnectionManager::get('default');
 $connection->update('articles', ['title' => 'New title'], ['id' => 10]);
 ```
-#### Running Delete Statements
+### Running Delete Statements
 
 Similarly, the .md)`delete()`` method is used to delete rows from the database, the
 following example deletes the article with **id** 10
@@ -167,7 +168,7 @@ $connection = ConnectionManager::get('default');
 $connection->delete('articles', ['id' => 10]);
 ```
 <a id="database-configuration"></a>
-### Configuration
+## Configuration
 
 By convention database connections are configured in **config/app.php**. The
 connection information defined in this file is fed into
@@ -229,76 +230,76 @@ There are a number of keys supported in database configuration. A full list is
 as follows:
 
 className
-    The fully namespaced class name of the class that represents the connection to a database server.
-    This class is responsible for loading the database driver, providing SQL
-    transaction mechanisms and preparing SQL statements among other things.
+  The fully namespaced class name of the class that represents the connection to a database server.
+  This class is responsible for loading the database driver, providing SQL
+  transaction mechanisms and preparing SQL statements among other things.
 driver
-    The class name of the driver used to implement all specificities for
-    a database engine. This can either be a short classname using :term:`plugin syntax`,
-    a fully namespaced name, or a constructed driver instance.
-    Examples of short classnames are Mysql, Sqlite, Postgres, and Sqlserver.
+  The class name of the driver used to implement all specificities for
+  a database engine. This can either be a short classname using :term:`plugin syntax`,
+  a fully namespaced name, or a constructed driver instance.
+  Examples of short classnames are Mysql, Sqlite, Postgres, and Sqlserver.
 persistent
-    Whether or not to use a persistent connection to the database. This option
-    is not supported by SqlServer. An exception is thrown if you attempt to set
-    ``persistent`` to ``true`` with SqlServer.
+  Whether or not to use a persistent connection to the database. This option
+  is not supported by SqlServer. An exception is thrown if you attempt to set
+  ``persistent`` to ``true`` with SqlServer.
 host
-    The database server's hostname (or IP address).
+  The database server's hostname (or IP address).
 username
-    The username for the account.
+  The username for the account.
 password
-    The password for the account.
+  The password for the account.
 database
-    The name of the database for this connection to use. Avoid using ``.`` in
-    your database name. Because of how it complicates identifier quoting CakePHP
-    does not support ``.`` in database names. The path to your SQLite database
-    should be an absolute path (for example, ``ROOT . DS . 'my_app.db'``) to avoid
-    incorrect paths caused by relative paths.
+  The name of the database for this connection to use. Avoid using ``.`` in
+  your database name. Because of how it complicates identifier quoting CakePHP
+  does not support ``.`` in database names. The path to your SQLite database
+  should be an absolute path (for example, ``ROOT . DS . 'my_app.db'``) to avoid
+  incorrect paths caused by relative paths.
 port (*optional*)
-    The TCP port or Unix socket used to connect to the server.
+  The TCP port or Unix socket used to connect to the server.
 encoding
-    Indicates the character set to use when sending SQL statements to
-    the server. This defaults to the database's default encoding for
-    all databases other than DB2.
+  Indicates the character set to use when sending SQL statements to
+  the server. This defaults to the database's default encoding for
+  all databases other than DB2.
 timezone
-    Server timezone to set.
+  Server timezone to set.
 schema
-    Used in PostgreSQL database setups to specify which schema to use.
+  Used in PostgreSQL database setups to specify which schema to use.
 unix_socket
-    Used by drivers that support it to connect via Unix socket files. If you are
-    using PostgreSQL and want to use Unix sockets, leave the host key blank.
+  Used by drivers that support it to connect via Unix socket files. If you are
+  using PostgreSQL and want to use Unix sockets, leave the host key blank.
 ssl_key
-    The file path to the SSL key file. (Only supported by MySQL).
+  The file path to the SSL key file. (Only supported by MySQL).
 ssl_cert
-    The file path to the SSL certificate file. (Only supported by MySQL).
+  The file path to the SSL certificate file. (Only supported by MySQL).
 ssl_ca
-    The file path to the SSL certificate authority. (Only supported by MySQL).
+  The file path to the SSL certificate authority. (Only supported by MySQL).
 init
-    A list of queries that should be sent to the database server as
-    when the connection is created.
+  A list of queries that should be sent to the database server as
+  when the connection is created.
 log
-    Set to ``true`` to enable query logging. When enabled queries will be logged
-    at a ``debug`` level with the ``queriesLog`` scope.
+  Set to ``true`` to enable query logging. When enabled queries will be logged
+  at a ``debug`` level with the ``queriesLog`` scope.
 quoteIdentifiers
-    Set to ``true`` if you are using reserved words or special characters in
-    your table or column names. Enabling this setting will result in queries
-    built using the [/orm/query-builder](/orm/query-builder.md) having identifiers quoted when
-    creating SQL. It should be noted that this decreases performance because
-    each query needs to be traversed and manipulated before being executed.
+  Set to ``true`` if you are using reserved words or special characters in
+  your table or column names. Enabling this setting will result in queries
+  built using the [/orm/query-builder](/orm/query-builder.md) having identifiers quoted when
+  creating SQL. It should be noted that this decreases performance because
+  each query needs to be traversed and manipulated before being executed.
 flags
-    An associative array of PDO constants that should be passed to the
-    underlying PDO instance. See the PDO documentation for the flags supported
-    by the driver you are using.
+  An associative array of PDO constants that should be passed to the
+  underlying PDO instance. See the PDO documentation for the flags supported
+  by the driver you are using.
 cacheMetadata
-    Either boolean ``true``, or a string containing the cache configuration to
-    store meta data in. Having metadata caching disabled by setting it to ``false``
-    is not advised and can result in very poor performance. See the
-    [database-metadata-cache](#database-metadata-cache) section for more information.
+  Either boolean ``true``, or a string containing the cache configuration to
+  store meta data in. Having metadata caching disabled by setting it to ``false``
+  is not advised and can result in very poor performance. See the
+  [database-metadata-cache](#database-metadata-cache) section for more information.
 mask
-    Set the permissions on the generated database file. (Only supported by SQLite)
+  Set the permissions on the generated database file. (Only supported by SQLite)
 cache
-    The ``cache`` flag to send to SQLite.
+  The ``cache`` flag to send to SQLite.
 mode
-    The ``mode`` flag value to send to SQLite.
+  The ``mode`` flag value to send to SQLite.
 
 
 At this point, you might want to take a look at the
@@ -317,7 +318,7 @@ pastry\_stores, and savory\_cakes.
 'flags' => [\PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8']
 ```
 <a id="read-and-write-connections"></a>
-### Read and Write Connections
+## Read and Write Connections
 
 Connections can have separate read and write roles. Read
 roles are expected to represent read-only replicas and write roles are expected
@@ -349,18 +350,18 @@ multiple connections to the database.
 **Namespace:** `Cake\Datasource`
 
 
-### Managing Connections
+## Managing Connections
 
-### Class `ConnectionManager`
+### Class `Cake\Datasource\ConnectionManager`
 
 
 The ``ConnectionManager`` class acts as a registry to access database
 connections your application has. It provides a place that other objects can get
 references to existing connections.
 
-#### Accessing Connections
+### Accessing Connections
 
-#### Static Method `get($name)`
+#### Static Method `Cake\Datasource\ConnectionManager::get($name)`
 
 
 Once configured connections can be fetched using
@@ -374,7 +375,7 @@ $connection = ConnectionManager::get('default');
 ```
 Attempting to load connections that do not exist will throw an exception.
 
-#### Creating Connections at Runtime
+### Creating Connections at Runtime
 
 Using ``setConfig()`` and ``get()`` you can create new connections that are not
 defined in your configuration files at runtime
@@ -388,9 +389,9 @@ data used when creating connections.
 **Namespace:** `Cake\Database`
 
 
-### Data Types
+## Data Types
 
-### Class `TypeFactory`
+### Class `Cake\Database\TypeFactory`
 
 
 Since not every database vendor includes the same set of data types, or
@@ -398,78 +399,78 @@ the same names for similar data types, CakePHP provides a set of abstracted
 data types for use with the database layer. The types CakePHP supports are:
 
 string
-    Maps to ``VARCHAR`` type. In SQL Server the ``NVARCHAR`` types are used.
+  Maps to ``VARCHAR`` type. In SQL Server the ``NVARCHAR`` types are used.
 char
-    Maps to ``CHAR`` type. In SQL Server the ``NCHAR`` type is used.
+  Maps to ``CHAR`` type. In SQL Server the ``NCHAR`` type is used.
 text
-    Maps to ``TEXT`` types.
+  Maps to ``TEXT`` types.
 uuid
-    Maps to the UUID type if a database provides one, otherwise this will
-    generate a ``CHAR(36)`` field.
+  Maps to the UUID type if a database provides one, otherwise this will
+  generate a ``CHAR(36)`` field.
 binaryuuid
-    Maps to the UUID type if the database provides one, otherwise this will
-    generate a ``BINARY(16)`` column. Binary UUIDs provide more efficient storage
-    compared to string UUIDs by storing the UUID as 16 bytes of binary data rather
-    than a 36-character string. This type automatically handles conversion between
-    string UUID format (with dashes) and binary format.
+  Maps to the UUID type if the database provides one, otherwise this will
+  generate a ``BINARY(16)`` column. Binary UUIDs provide more efficient storage
+  compared to string UUIDs by storing the UUID as 16 bytes of binary data rather
+  than a 36-character string. This type automatically handles conversion between
+  string UUID format (with dashes) and binary format.
 nativeuuid
-    Maps to the UUID type in MySQL with MariaDb. In all other databases,
-    ``nativeuuid`` is an alias for ``uuid``.
+  Maps to the UUID type in MySQL with MariaDb. In all other databases,
+  ``nativeuuid`` is an alias for ``uuid``.
 integer
-    Maps to the ``INTEGER`` type provided by the database. BIT is not yet supported
-    at this moment.
+  Maps to the ``INTEGER`` type provided by the database. BIT is not yet supported
+  at this moment.
 smallinteger
-    Maps to the ``SMALLINT`` type provided by the database.
+  Maps to the ``SMALLINT`` type provided by the database.
 tinyinteger
-    Maps to the ``TINYINT`` or ``SMALLINT`` type provided by the database. In MySQL
-    ``TINYINT(1)`` is treated as a boolean.
+  Maps to the ``TINYINT`` or ``SMALLINT`` type provided by the database. In MySQL
+  ``TINYINT(1)`` is treated as a boolean.
 biginteger
-    Maps to the ``BIGINT`` type provided by the database.
+  Maps to the ``BIGINT`` type provided by the database.
 float
-    Maps to either ``DOUBLE`` or ``FLOAT`` depending on the database. The ``precision``
-    option can be used to define the precision used.
+  Maps to either ``DOUBLE`` or ``FLOAT`` depending on the database. The ``precision``
+  option can be used to define the precision used.
 decimal
-    Maps to the ``DECIMAL`` type. Supports the ``length`` and  ``precision``
-    options. Values for decimal type ares be represented as strings (not as float
-    as some might expect). This is because decimal types are used to represent
-    exact numeric values in databases and using float type for them in PHP can
-    potentially lead to precision loss.
+  Maps to the ``DECIMAL`` type. Supports the ``length`` and  ``precision``
+  options. Values for decimal type ares be represented as strings (not as float
+  as some might expect). This is because decimal types are used to represent
+  exact numeric values in databases and using float type for them in PHP can
+  potentially lead to precision loss.
 
-    If you want the values to be `float` in your PHP code then consider using
-    `FLOAT` or `DOUBLE` type columns in your database. Also, depending on your use
-    case you can explicitly map your decimal columns to `float` type in your table
-    schema.
+  If you want the values to be `float` in your PHP code then consider using
+  `FLOAT` or `DOUBLE` type columns in your database. Also, depending on your use
+  case you can explicitly map your decimal columns to `float` type in your table
+  schema.
 boolean
-    Maps to ``BOOLEAN`` except in MySQL, where ``TINYINT(1)`` is used to represent
-    booleans. ``BIT(1)`` is not yet supported at this moment.
+  Maps to ``BOOLEAN`` except in MySQL, where ``TINYINT(1)`` is used to represent
+  booleans. ``BIT(1)`` is not yet supported at this moment.
 binary
-    Maps to the ``BLOB`` or ``BYTEA`` type provided by the database.
+  Maps to the ``BLOB`` or ``BYTEA`` type provided by the database.
 date
-    Maps to a native ``DATE`` column type. The return value of this column
-    type is `Cake\I18n\Date` which emulates the date related
-    methods of PHP's ``DateTime`` class.
+  Maps to a native ``DATE`` column type. The return value of this column
+  type is `Cake\I18n\Date` which emulates the date related
+  methods of PHP's ``DateTime`` class.
 datetime
     See [datetime-type](#datetime-type).
 datetimefractional
     See [datetime-type](#datetime-type).
 timestamp
-    Maps to the ``TIMESTAMP`` type.
+  Maps to the ``TIMESTAMP`` type.
 timestampfractional
-    Maps to the ``TIMESTAMP(N)`` type.
+  Maps to the ``TIMESTAMP(N)`` type.
 time
-    Maps to a ``TIME`` type in all databases.
+  Maps to a ``TIME`` type in all databases.
 json
-    Maps to a ``JSON`` type if it's available, otherwise it maps to ``TEXT``.
+  Maps to a ``JSON`` type if it's available, otherwise it maps to ``TEXT``.
 enum
     See [enum-type](#enum-type).
 geometry
-    Maps to a generic geometry storage type.
+  Maps to a generic geometry storage type.
 point
-    Maps to a single point in geospatial storage.
+  Maps to a single point in geospatial storage.
 linestring
-    Maps to a single line in geospatial storage.
+  Maps to a single line in geospatial storage.
 polygon
-    Maps to a single polygon in geospatial storage.
+  Maps to a single polygon in geospatial storage.
 
 These types are used in both the schema reflection features that CakePHP
 provides, and schema generation features CakePHP uses when using test fixtures.
@@ -484,18 +485,18 @@ handles, and generate file handles when reading data.
    The ``geometry``, ``point``, ``linestring``, and ``polygon`` types were
    added.
 > **versionchanged:** 5.2.0
-    The ``nativeuuid`` type was added.
+  The ``nativeuuid`` type was added.
 <a id="datetime-type"></a>
-#### DateTime Type
+### DateTime Type
 
-### Class `DateTimeType`
+### Class `Cake\Database\DateTimeType`
 
 
 Maps to a native ``DATETIME`` column type. In PostgreSQL and SQL Server this
 turns into a ``TIMESTAMP`` type. The default return value of this column type is
 `Cake\I18n\DateTime` which extends [Chronos](https://github.com/cakephp/chronos) and the native ``DateTimeImmutable``.
 
-#### Method `setTimezone(string|\DateTimeZone|null $timezone)`
+#### Method `Cake\Database\DateTimeType::setTimezone(string|\DateTimeZone|null $timezone)`
 
 
 If your database server's timezone does not match your application's PHP timezone
@@ -503,7 +504,7 @@ then you can use this method to specify your database's timezone. This timezone
 will then used when converting PHP objects to database's datetime string and
 vice versa.
 
-### Class `DateTimeFractionalType`
+### Class `Cake\Database\DateTimeFractionalType`
 
 
 Can be used to map datetime columns that contain microseconds such as
@@ -516,7 +517,7 @@ use Cake\Database\Type\DateTimeFractionalType;
 // Overwrite the default datetime type with a more precise one.
 TypeFactory::map('datetime', DateTimeFractionalType::class);
 ```
-### Class `DateTimeTimezoneType`
+### Class `Cake\Database\DateTimeTimezoneType`
 
 
 Can be used to map datetime columns that contain time zones such as
@@ -530,9 +531,9 @@ use Cake\Database\Type\DateTimeTimezoneType;
 TypeFactory::map('datetime', DateTimeTimezoneType::class);
 ```
 <a id="enum-type"></a>
-#### Enum Type
+### Enum Type
 
-### Class `EnumType`
+### Class `Cake\Database\EnumType`
 
 
 Maps a [BackedEnum](https://www.php.net/manual/en/language.enumerations.backed.php) to a string or integer column.
@@ -597,20 +598,22 @@ CakePHP recommends a few conventions for enums:
 - Enums should implement the ``Cake\Database\Type\EnumLabelInterface`` to
   improve compatibility with bake, and ``FormHelper``.
 
-#### Geospatial Types
+### Geospatial Types
 
 The ``geometry``, ``point``, ``linestring``, and ``polygon`` types are also known
 as the "geospatial types". CakePHP offers limited support for geospatial
 columns. Currently they can be defined in migrations, read in schema reflection,
 and have values set as text.
-> **versionadded:** 5.1.0
+
+> [!IMPORTANT]
+> Added in version 5.1.0
    Geospatial schema types were added.
 <a id="adding-custom-database-types"></a>
-#### Adding Custom Types
+### Adding Custom Types
 
-### Class `TypeFactory`
+### Class `Cake\Database\TypeFactory`
 
-#### Static Method `map($name, $class)`
+#### Static Method `Cake\Database\TypeFactory::map($name, $class)`
 
 
 If you need to use vendor specific types that are not built into CakePHP you can
@@ -684,7 +687,7 @@ class PointMutationType extends BaseType
 By default the ``toStatement()`` method will treat values as strings which will
 work for our new type.
 
-#### Connecting Custom Datatypes to Schema Reflection and Generation
+### Connecting Custom Datatypes to Schema Reflection and Generation
 
 Once we've created our new type, we need to add it into
 the type mapping. During our application bootstrap we should do the following
@@ -778,7 +781,7 @@ no value for the current database driver:
 - ``precision`` The precision of the column if available.
 - ``scale`` Can be included for SQLServer connections.
 <a id="mapping-custom-datatypes-to-sql-expressions"></a>
-#### Mapping Custom Datatypes to SQL Expressions
+### Mapping Custom Datatypes to SQL Expressions
 
 The previous example maps a custom datatype for a 'point_mutation' column type
 which is easily represented as a string in a SQL statement. Complex SQL data
@@ -893,9 +896,9 @@ Once we've built our custom type, we'll need to [connect our type
 to our table class <saving-complex-types>](#connect our type
 to our table class <saving-complex-types>).
 
-### Connection Classes
+## Connection Classes
 
-### Class `Connection`
+### Class `Cake\Database\Connection`
 
 
 Connection classes provide a simple interface to interact with database
@@ -903,9 +906,9 @@ connections in a consistent way. They are intended as a more abstract interface 
 the driver layer and provide features for executing queries, logging queries, and doing
 transactional operations.
 <a id="database-queries"></a>
-#### Executing Queries
+### Executing Queries
 
-#### Method `execute(string $sql, array $params = [], array $types = []): \Cake\Database\StatementInterface`
+#### Method `Cake\Database\Connection::execute(string $sql, array $params = [], array $types = []): \Cake\Database\StatementInterface`
 
 
 Once you've gotten a connection object, you'll probably want to issue some
@@ -934,7 +937,7 @@ $statement = $connection->execute(
     ['date', 'integer']
 );
 ```
-#### Method `selectQuery()`
+#### Method `Cake\Database\Connection::selectQuery()`
 
 
 These methods allow you to use rich data types in your applications and properly convert
@@ -958,7 +961,7 @@ foreach ($query as $row) {
 > Instead of iterating the ``$query`` you can also call it's ``all()`` method
 > to get the results.
 >
-#### Method `updateQuery()`
+#### Method `Cake\Database\Connection::updateQuery()`
 
 
 This method provides you a builder for ``UPDATE`` queries
@@ -968,7 +971,7 @@ $query = $connection->updateQuery('articles')
     ->where(['id' => 2]);
 $statement = $query->execute();
 ```
-#### Method `insertQuery()`
+#### Method `Cake\Database\Connection::insertQuery()`
 
 
 This method provides you a builder for ``INSERT`` queries
@@ -979,7 +982,7 @@ $query->into('articles')
     ->values(['1st article']);
 $statement = $query->execute();
 ```
-#### Method `deleteQuery()`
+#### Method `Cake\Database\Connection::deleteQuery()`
 
 
 This method provides you a builder for ``DELETE`` queries
@@ -989,7 +992,7 @@ $query->delete('articles')
     ->where(['id' => 2]);
 $statement = $query->execute();
 ```
-#### Using Transactions
+### Using Transactions
 
 The connection objects provide you a few simple ways you do database
 transactions. The most basic way of doing transactions is through the ``begin()``,
@@ -1000,7 +1003,7 @@ $connection->execute('UPDATE articles SET published = ? WHERE id = ?', [true, 2]
 $connection->execute('UPDATE articles SET published = ? WHERE id = ?', [false, 4]);
 $connection->commit();
 ```
-#### Method `transactional(callable $callback)`
+#### Method `Cake\Database\Connection::transactional(callable $callback)`
 
 
 In addition to this interface connection instances also provide the
@@ -1023,14 +1026,14 @@ do the following:
 - If the closure returns ``false``, a rollback will be issued.
 - If the closure executes successfully, the transaction will be committed.
 
-### Interacting with Statements
+## Interacting with Statements
 
 When using the lower level database API, you will often encounter statement
 objects. These objects allow you to manipulate the underlying prepared statement
 from the driver. After creating and executing a query object, or using
 ``execute()`` you will have a ``StatementInterface`` instance.
 
-#### Executing & Fetching Rows
+### Executing & Fetching Rows
 
 Once a query is executed using ``execute()``, results can be fetched using
 ``fetch()``, ``fetchAll()``
@@ -1043,13 +1046,13 @@ $row = $statement->fetch('assoc');
 // Read all rows.
 $rows = $statement->fetchAll('assoc');
 ```
-#### Getting affected Row Counts
+### Getting affected Row Counts
 
 After executing a statement, you can fetch the number of affected rows
 ```php
 $rowCount = $statement->rowCount();
 ```
-#### Checking Error Codes
+### Checking Error Codes
 
 If your query was not successful, you can get related error information
 using the ``errorCode()`` and ``errorInfo()`` methods. These methods work the
@@ -1059,7 +1062,7 @@ $code = $statement->errorCode();
 $info = $statement->errorInfo();
 ```
 <a id="database-query-logging"></a>
-### Query Logging
+## Query Logging
 
 Query logging can be enabled when configuring your connection by setting the
 ``log`` option to ``true``.
@@ -1092,7 +1095,7 @@ Log::setConfig('queries', [
 > never leave query logging on in production as it will negatively impact the
 > performance of your application.
 <a id="identifier-quoting"></a>
-### Identifier Quoting
+## Identifier Quoting
 
 By default CakePHP does **not** quote identifiers in generated SQL queries. The
 reason for this is identifier quoting has a few drawbacks:
@@ -1113,7 +1116,7 @@ converts all identifiers into ``IdentifierExpression`` objects.
 > [!NOTE]
 > SQL snippets contained in QueryExpression objects will not be modified.
 <a id="database-metadata-cache"></a>
-### Metadata Caching
+## Metadata Caching
 
 CakePHP's ORM uses database reflection to determine the schema, indexes and
 foreign keys your application contains. Because this metadata changes
@@ -1146,7 +1149,7 @@ $connection->cacheMetadata('orm_metadata');
 CakePHP also includes a CLI tool for managing metadata caches. See the
 [/console-commands/schema-cache](/console-commands/schema-cache.md) chapter for more information.
 
-### Creating Databases
+## Creating Databases
 
 If you want to create a connection without selecting a database you can omit
 the database name

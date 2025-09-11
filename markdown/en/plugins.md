@@ -23,11 +23,12 @@ Plugin should define their own top-level namespace. For example:
 If you'd like to use a different namespace, you can configure the plugin
 namespace, when plugins are loaded.
 
-### Installing a Plugin With Composer
+## Installing a Plugin With Composer
 
 Many plugins are available on [Packagist](https://packagist.org)
 and can be installed with ``Composer``. To install DebugKit, you
 would do the following:
+
 
 ```bash
 php composer.phar require cakephp/debug_kit
@@ -36,7 +37,7 @@ This would install the latest version of DebugKit and update your
 **composer.json**, **composer.lock** file, update
 **vendor/cakephp-plugins.php**, and update your autoloader.
 
-### Manually Installing a Plugin
+## Manually Installing a Plugin
 
 If the plugin you want to install is not available on
 packagist.org, you can clone or copy the plugin code into your **plugins**
@@ -44,7 +45,7 @@ directory. Assuming you want to install a plugin named 'ContactManager', you
 should have a folder in **plugins** named 'ContactManager'. In this directory
 are the plugin's src, tests and any other directories.
 <a id="autoloading-plugin-classes"></a>
-#### Manually Autoloading Plugin Classes
+### Manually Autoloading Plugin Classes
 
 If you install your plugins via ``composer`` or ``bake`` you shouldn't need to
 configure class autoloading for your plugins.
@@ -72,7 +73,7 @@ before running the above composer command:
 }
 ```
 <a id="loading-a-plugin"></a>
-### Loading a Plugin
+## Loading a Plugin
 
 If you want to use a plugin's routes, console commands, middlewares, event
 listeners, templates or webroot assets you will need to load the plugin.
@@ -88,7 +89,7 @@ bin/cake plugin load ContactManager
 This would update the array in your application's ``config/plugins.php`` with
 an entry similar to ``'ContactManager' => []``.
 <a id="plugin-configuration"></a>
-### Plugin Hook Configuration
+## Plugin Hook Configuration
 
 Plugins offer several hooks that allow a plugin to inject itself into the
 appropriate parts of your application. The hooks are:
@@ -114,7 +115,7 @@ bin/cake plugin load ContactManager --no-routes
 This would update the array in your application's ``config/plugins.php`` with
 an entry similar to ``'ContactManager' => ['routes' => false]``.
 
-### Plugin Loading Options
+## Plugin Loading Options
 
 Apart from the options for plugin hooks the ``plugin load`` command has the
 following options to control plugin loading:
@@ -123,7 +124,7 @@ following options to control plugin loading:
 - ``--only-cli`` Load the plugin only for CLI.
 - ``--optional`` Do not throw an error if the plugin is not available.
 
-### Loading plugins through ``Application::bootstrap()``
+## Loading plugins through ``Application::bootstrap()``
 
 Apart from the config array in ``config/plugins.php``, plugins can also be
 loaded in your application's ``bootstrap()`` method
@@ -174,7 +175,7 @@ Plugin classes also know their names and path information::
     $path = $plugin->getConfigPath();
     $path = $plugin->getClassPath();
 
-### Using Plugin Classes
+## Using Plugin Classes
 
 You can reference a plugin's controllers, models, components, behaviors, and
 helpers by prefixing the name of the plugin.
@@ -204,7 +205,7 @@ $this->loadComponent('AppFlash');
 $this->addBehavior('OtherPlugin.AuditLog');
 ```
 <a id="plugin-create-your-own"></a>
-### Creating Your Own Plugins
+## Creating Your Own Plugins
 
 As a working example, let's begin to create the ContactManager
 plugin referenced above. To start out, we'll set up our plugin's
@@ -244,7 +245,7 @@ omit the 'templates' directory.
 A plugin can also have basically any of the other directories that your
 application can, such as Config, Console, webroot, etc.
 
-#### Creating a Plugin Using Bake
+### Creating a Plugin Using Bake
 
 The process of creating plugins can be greatly simplified by using bake.
 
@@ -265,7 +266,7 @@ autoloader once you've created your plugin:
 php composer.phar dumpautoload
 ```
 <a id="plugin-objects"></a>
-### Plugin Classes
+## Plugin Classes
 
 Plugin classes allow a plugin author to define set-up logic, define default
 hooks, load routes, middleware and console commands. Plugin classes live in
@@ -338,7 +339,7 @@ class ContactManagerPlugin extends BasePlugin
 }
 ```
 <a id="plugin-routes"></a>
-### Plugin Routes
+## Plugin Routes
 
 Plugins can provide routes files containing their routes. Each plugin can
 contain a **config/routes.php** file. This routes file can be loaded when the
@@ -377,7 +378,7 @@ $routes->scope('/', function ($routes) {
 ```
 The above would result in URLs like ``/backend/contact-manager/contacts``.
 
-### Plugin Controllers
+## Plugin Controllers
 
 Controllers for our ContactManager plugin will be stored in
 **plugins/ContactManager/src/Controller/**. Since the main thing we'll
@@ -436,7 +437,7 @@ also connect routes that use the following pattern
 See the section on [plugin-configuration](#plugin-configuration) for information on how to load
 plugin specific route files.
 <a id="plugin-models"></a>
-### Plugin Models
+## Plugin Models
 
 Models for the plugin are stored in **plugins/ContactManager/src/Model**.
 We've already defined a ContactsController for this plugin, so let's
@@ -503,7 +504,7 @@ use Cake\ORM\Locator\LocatorAwareTrait;
 
 $contacts = $this->fetchTable('ContactManager.Contacts');
 ```
-### Plugin Templates
+## Plugin Templates
 
 Views behave exactly as they do in normal applications. Just place them in the
 right folder inside of the ``plugins/[PluginName]/templates/`` folder. For our
@@ -523,7 +524,7 @@ $this->viewBuilder()->setLayout('ContactManager.admin');
 ```
 If the plugin prefix is omitted, the layout/view file will be located normally.
 
-#### Plugin Elements
+### Plugin Elements
 
 To render an element from a plugin, use the :term:`plugin syntax` to reference
 a plugin. You do not need to use plugin syntax for elements in the current active plugin.
@@ -552,7 +553,7 @@ echo $this->element('Contacts.sidebar/helpbox');
 > See [view-elements](#view-elements) for more information on rendering elements.
 >
 >
-#### Overriding Plugin Templates from Inside Your Application
+### Overriding Plugin Templates from Inside Your Application
 
 You can override any plugin views from inside your app using special paths. If
 you have a plugin called 'ContactManager' you can override the template files of the
@@ -587,7 +588,7 @@ plugin implemented an 'Admin' prefix the overriding path would be
 templates/plugin/ContactManager/Admin/ContactManager/index.php
 ```
 <a id="plugin-assets"></a>
-### Plugin Assets
+## Plugin Assets
 
 A plugin's web assets (but not PHP files) can be served through the plugin's
 ``webroot`` directory, just like the main application's assets
@@ -606,7 +607,7 @@ You may put any type of file in any directory, just like a regular webroot.
 > through the Dispatcher is very inefficient. See [symlink-assets](#symlink-assets)
 > for more information.
 >
-#### Linking to Assets in Plugins
+### Linking to Assets in Plugins
 
 You can use the :term:`plugin syntax` when linking to plugin assets using the
 `Cake\View\Helper\HtmlHelper`'s script, image, or css methods
@@ -629,7 +630,7 @@ of the URL for an asset within that plugin to serve it. Linking to
 '/contact_manager/js/some_file.js' would serve the asset
 **plugins/ContactManager/webroot/js/some_file.js**.
 
-### Components, Helpers and Behaviors
+## Components, Helpers and Behaviors
 
 A plugin can have Components, Helpers and Behaviors just like a CakePHP
 application. You can even create plugins that consist only of Components,
@@ -660,7 +661,7 @@ public function initialize(): void
 ```
 The same technique applies to Helpers and Behaviors.
 <a id="plugin-commands"></a>
-### Commands
+## Commands
 
 Plugins can register their commands inside the ``console()`` hook. By default
 all console commands in the plugin are auto-discovered and added to the
@@ -682,14 +683,14 @@ public function console($commands)
 }
 ```
 
-### Testing your Plugin
+## Testing your Plugin
 
 If you are testing controllers or generating URLs, make sure your
 plugin connects routes ``tests/bootstrap.php``.
 
 For more information see [testing plugins ](/development/testing.md) page.
 
-### Publishing your Plugin
+## Publishing your Plugin
 
 CakePHP plugins should be published to [the packagist](https://packagist.org). This way other people can use it as composer
 dependency.  You can also propose your plugin to the [awesome-cakephp list](https://github.com/FriendsOfCake/awesome-cakephp).
@@ -707,7 +708,7 @@ respectively.
 
 .. index:: vendor/cakephp-plugins.php
 
-### Plugin Map File
+## Plugin Map File
 
 When installing plugins via Composer, you may notice that
 **vendor/cakephp-plugins.php** is created. This configuration file contains
@@ -719,7 +720,7 @@ won't need to edit this file by hand, as Composer and the ``plugin-installer``
 package will manage it for you.
 
 
-### Manage Your Plugins using Mixer
+## Manage Your Plugins using Mixer
 
 Another way to discover and manage plugins into your CakePHP application is
 [Mixer](https://github.com/CakeDC/mixer). It is a CakePHP plugin which helps

@@ -19,25 +19,25 @@ detailed information for developers using CakePHP, and for developers working on
 CakePHP that helps set expectations of what can be done in minor releases. Major
 releases can have as many breaking changes as required.
 
-### Migration Guides
+## Migration Guides
 
 For each major and minor release, the CakePHP team will provide a migration
 guide. These guides explain the new features and any breaking changes that are
 in each release. They can be found in the [/appendices](/appendices.md) section of the
 cookbook.
 
-### Using CakePHP
+## Using CakePHP
 
 If you are building your application with CakePHP, the following guidelines
 explain the stability you can expect.
 
-#### Interfaces
+### Interfaces
 
 Outside of major releases, interfaces provided by CakePHP will **not** have any
 existing methods changed. New methods may be added, but no existing methods will
 be changed.
 
-#### Classes
+### Classes
 
 Classes provided by CakePHP can be constructed and have their public methods and
 properties used by application code and outside of major releases backwards
@@ -94,7 +94,7 @@ expect from CakePHP:
 | argument                      |                          |
 +-------------------------------+--------------------------+
 
-### Working on CakePHP
+## Working on CakePHP
 
 If you are helping make CakePHP even better please keep the following guidelines
 in mind when adding/changing functionality:
@@ -159,18 +159,19 @@ In a minor release you can:
 .. [1] Your code *may* be broken by minor releases. Check the migration guide
        for details.
 .. [2] You can change a class/method name as long as the old name remains
-       available. This is generally avoided unless renaming has significant
-       benefit.
+  available. This is generally avoided unless renaming has significant
+  benefit.
 .. [3] Avoid whenever possible. Any removals need to be documented in
-       the migration guide.
+  the migration guide.
 
-### Deprecations
+## Deprecations
 
 In each minor release, features may be deprecated. If features are deprecated,
 API documentation and runtime warnings will be added. Runtime errors help you
 locate code that needs to be updated before it breaks. If you wish to disable
 runtime warnings you can do so using the ``Error.errorLevel`` configuration
 value
+
 ```
 // in config/app.php
 // ...
@@ -182,7 +183,7 @@ value
 
 Will disable runtime deprecation warnings.
 <a id="experimental-features"></a>
-### Experimental Features
+## Experimental Features
 
 Experimental features are **not included** in the above backwards compatibility
 promises. Experimental features can have breaking changes made in minor releases

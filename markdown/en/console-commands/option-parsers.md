@@ -2,16 +2,17 @@
 
 **Namespace:** `Cake\Console`
 
-### Class `ConsoleOptionParser`
+### Class `Cake\Console\ConsoleOptionParser`
 
 
 Console applications typically take options and arguments as the primary way to
 get information from the terminal into your commands.
 
-### Defining an OptionParser
+## Defining an OptionParser
 
 Commands and Shells provide a ``buildOptionParser($parser)`` hook method that
 you can use to define the options and arguments for your commands
+
 ```php
 protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
 {
@@ -35,9 +36,9 @@ public function getOptionParser()
     return $parser;
 }
 ```
-### Using Arguments
+## Using Arguments
 
-#### Method `addArgument($name, $params = [])`
+#### Method `Cake\Console\ConsoleOptionParser::addArgument($name, $params = [])`
 
 
 Positional arguments are frequently used in command line tools,
@@ -64,12 +65,14 @@ You can use the following options when creating an argument:
 Arguments that have been marked as required will throw an exception when
 parsing the command if they have been omitted. So you don't have to
 handle that in your shell.
-> **versionadded:** 5.2.0
-    The ``separator`` option was added.
 
-#### Adding Multiple Arguments
+> [!IMPORTANT]
+> Added in version 5.2.0
+> The ``separator`` option was added.
+>
+### Adding Multiple Arguments
 
-#### Method `addArguments(array $args)`
+#### Method `Cake\Console\ConsoleOptionParser::addArguments(array $args)`
 
 
 If you have an array with multiple arguments you can use
@@ -83,7 +86,7 @@ $parser->addArguments([
 As with all the builder methods on ConsoleOptionParser, addArguments
 can be used as part of a fluent method chain.
 
-#### Validating Arguments
+### Validating Arguments
 
 When creating positional arguments, you can use the ``required`` flag, to
 indicate that an argument must be present when a shell is called.
@@ -100,9 +103,9 @@ The above will create an argument that is required and has validation on the
 input. If the argument is either missing, or has an incorrect value an exception
 will be raised and the shell will be stopped.
 
-### Using Options
+## Using Options
 
-#### Method `addOption($name, array $options = [])`
+#### Method `Cake\Console\ConsoleOptionParser::addOption($name, array $options = [])`
 
 
 Options or flags are used in command line tools to provide unordered key/value
@@ -147,12 +150,15 @@ of the option:
 - ``choices`` - An array of valid choices for this option. If left empty all
   values are valid. An exception will be raised when parse() encounters an
   invalid value.
-> **versionadded:** 5.2.0
-    The ``separator`` option was added.
 
-#### Adding Multiple Options
 
-#### Method `addOptions(array $options)`
+> [!IMPORTANT]
+> Added in version 5.2.0
+> The ``separator`` option was added.
+>
+### Adding Multiple Options
+
+#### Method `Cake\Console\ConsoleOptionParser::addOptions(array $options)`
 
 
 If you have an array with multiple options you can use ``$parser->addOptions()``
@@ -166,7 +172,7 @@ $parser->addOptions([
 As with all the builder methods on ConsoleOptionParser, addOptions can be used
 as part of a fluent method chain.
 
-#### Validating Options
+### Validating Options
 
 Options can be provided with a set of choices much like positional arguments
 can be. When an option has defined choices, those are the only valid choices
@@ -177,7 +183,7 @@ $parser->addOption('accept', [
     'choices' => ['working', 'theirs', 'mine'],
 ]);
 ```
-#### Using Boolean Options
+### Using Boolean Options
 
 Options can be defined as boolean options, which are useful when you need to
 create some flag options. Like options with defaults, boolean options always
@@ -193,9 +199,9 @@ The following option would always have a value in the parsed parameter. When not
 included its default value would be ``false``, and when defined it will be
 ``true``.
 
-#### Building a ConsoleOptionParser from an Array
+### Building a ConsoleOptionParser from an Array
 
-#### Method `buildFromArray($spec)`
+#### Method `Cake\Console\ConsoleOptionParser::buildFromArray($spec)`
 
 
 Option parsers can also be defined as arrays. Within the array, you can define
@@ -221,9 +227,9 @@ public function getOptionParser()
     ]);
 }
 ```
-#### Merging Option Parsers
+### Merging Option Parsers
 
-#### Method `merge($spec)`
+#### Method `Cake\Console\ConsoleOptionParser::merge($spec)`
 
 
 When building a group command, you maybe want to combine several parsers for
@@ -235,7 +241,7 @@ Note that the order of arguments for each parser must be the same, and that
 options must also be compatible for it work. So do not use keys for different
 things.
 
-### Getting Help from Shells
+## Getting Help from Shells
 
 By defining your options and arguments with the option parser CakePHP can
 automatically generate rudimentary help information and add a ``--help`` and
@@ -253,7 +259,7 @@ bin/cake bake model -h
 ```
 The above would get you the help specific to bake's model command.
 
-#### Getting Help as XML
+### Getting Help as XML
 
 When building automated tools or development tools that need to interact with
 CakePHP shell commands, it's nice to have help available in a machine parse-able format.
@@ -314,14 +320,14 @@ look like:
     </arguments>
 </shell>
 ```
-### Customizing Help Output
+## Customizing Help Output
 
 You can further enrich the generated help content by adding a description, and
 epilog.
 
-#### Set the Description
+### Set the Description
 
-#### Method `setDescription($text)`
+#### Method `Cake\Console\ConsoleOptionParser::setDescription($text)`
 
 
 The description displays above the argument and option information. By passing
@@ -333,9 +339,9 @@ $parser->setDescription(['line one', 'line two']);
 // Read the current value
 $parser->getDescription();
 ```
-#### Set the Epilog
+### Set the Epilog
 
-#### Method `setEpilog($text)`
+#### Method `Cake\Console\ConsoleOptionParser::setEpilog($text)`
 
 
 Gets or sets the epilog for the option parser. The epilog is displayed after the

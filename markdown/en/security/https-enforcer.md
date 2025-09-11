@@ -7,6 +7,7 @@ keywords lang=en: security, https, require https
 
 If you want your application to only be available via HTTPS connections you can
 use the ``HttpsEnforcerMiddleware``
+
 ```php
 use Cake\Http\Middleware\HttpsEnforcerMiddleware;
 
@@ -42,7 +43,7 @@ NOTE: The Strict-Transport-Security header is ignored by the browser when your s
 accessed using HTTP. Once your site is accessed over HTTPS with no certificate errors, the browser 
 knows your site is HTTPS capable and will honor the Strict-Transport-Security header.
 
-### Adding Strict-Transport-Security
+## Adding Strict-Transport-Security
 
 When your application requires SSL it is a good idea to set the
 ``Strict-Transport-Security`` header. This header value is cached in the

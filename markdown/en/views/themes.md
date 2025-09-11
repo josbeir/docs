@@ -14,6 +14,7 @@ theme, you will need to continue using the :term:`plugin syntax`.
 
 First ensure your theme plugin is loaded in your application's ``bootstrap``
 method. For example
+
 ```php
 // Load our plugin theme residing in the folder /plugins/Modern
 $this->addPlugin('Modern');
@@ -47,7 +48,7 @@ If a view file can't be found in the theme, CakePHP will try to locate the view
 file in the **templates/** folder. This way, you can create master template files
 and simply override them on a case-by-case basis within your theme folder.
 
-### Theme Assets
+## Theme Assets
 
 Because themes are standard CakePHP plugins, they can include any necessary
 assets in their webroot directory. This allows for packaging and

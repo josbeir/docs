@@ -9,7 +9,7 @@ Patches and pull requests are a great way to contribute code back to CakePHP.
 Pull requests can be created in GitHub, and are preferred over patch files in
 ticket comments.
 
-### Initial Setup
+## Initial Setup
 
 Before working on patches for CakePHP, it's a good idea to get your environment
 setup. You'll need the following software:
@@ -19,6 +19,7 @@ setup. You'll need the following software:
 - PHPUnit 5.7.0 or greater
 
 Set up your user information with your name/handle and working email address
+
 ```
 git config --global user.name 'Bob Barker'
 git config --global user.email 'bob.barker@example.com'
@@ -48,7 +49,7 @@ Now that you have CakePHP setup you should be able to define a ``$test``
 [database connection <database-configuration>](#database connection <database-configuration>), and
 [run all the tests <running-tests>](#run all the tests <running-tests>).
 
-### Working on a Patch
+## Working on a Patch
 
 Each time you want to work on a bug, feature or enhancement create a topic
 branch.
@@ -79,7 +80,7 @@ following:
 - Keep your commits logical, and write clear commit messages that provide
   context on what you changed and why.
 
-### Submitting a Pull Request
+## Submitting a Pull Request
 
 Once your changes are done and you're ready for them to be merged into CakePHP,
 you'll want to update your branch
@@ -111,7 +112,7 @@ git push --force origin <branch-name>
 
 Once your branch is on GitHub, you can submit a pull request on GitHub.
 
-#### Choosing Where Your Changes will be Merged Into
+### Choosing Where Your Changes will be Merged Into
 
 When making pull requests you should make sure you select the correct base
 branch, as you cannot edit it once the pull request is created.

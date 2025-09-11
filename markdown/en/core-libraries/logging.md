@@ -22,12 +22,13 @@ Logging data in CakePHP is done with the ``log()`` function. It is provided by t
 context is a CakePHP class (Controller, Component, View,...), you can log your
 data.  You can also use ``Log::write()`` directly.  See [writing-to-logs](#writing-to-logs).
 <a id="log-configuration"></a>
-### Logging Configuration
+## Logging Configuration
 
 Configuring ``Log`` should be done during your application's bootstrap phase.
 The **config/app.php** file is intended for just this.  You can define
 as many or as few loggers as your application needs.  Loggers should be
 configured using `Cake\Log\Log`. An example would be
+
 ```php
 use Cake\Log\Engine\FileLog;
 use Cake\Log\Log;
@@ -84,7 +85,7 @@ Log::setConfig('error', [
 > [!WARNING]
 > If you do not configure logging engines, log messages will not be stored.
 >
-### Error and Exception Logging
+## Error and Exception Logging
 
 Errors and Exceptions can also be logged. By configuring the corresponding
 values in your **config/app.php** file.  Errors will be displayed when debug is
@@ -92,7 +93,7 @@ values in your **config/app.php** file.  Errors will be displayed when debug is
 ``log`` option to ``true``. See [/development/configuration](/development/configuration.md) for more
 information.
 <a id="writing-to-logs"></a>
-### Writing to Logs
+## Writing to Logs
 
 Writing to the log files can be done in two different ways. The first
 is to use the static `Cake\Log\Log::write()` method
@@ -111,7 +112,7 @@ All configured log streams are written to sequentially each time
 logging engines ``log()`` will return ``false`` and no log messages will be
 written.
 
-#### Using Placeholders in Messages
+### Using Placeholders in Messages
 
 If you need to log dynamically defined data, you can use placeholders in your
 log messages and provide an array of key/value pairs in the ``$context``
@@ -133,7 +134,7 @@ one of the following methods:
 - ``toArray()``
 - ``__debugInfo()``
 <a id="logging-levels"></a>
-#### Using Levels
+### Using Levels
 
 CakePHP supports the standard POSIX set of logging levels. Each level represents
 an increasing level of severity:
@@ -157,7 +158,7 @@ exception.
 > When ``levels`` is set to an empty value in a logger's configuration, it
 > will take messages of any level.
 <a id="logging-scopes"></a>
-#### Logging Scopes
+### Logging Scopes
 
 Often times you'll want to configure different logging behavior for different
 subsystems or parts of your application. Take for example an e-commerce shop.
@@ -204,7 +205,7 @@ Log::warning('This is a warning', 'payments');
 > configuration, it will take messages of any scope. Setting it to ``false``
 > will only match messages without scope.
 <a id="file-log"></a>
-### Logging to Files
+## Logging to Files
 
 As its name implies ``FileLog`` writes log messages to files. The level of log
 message being written determines the name of the file the message is stored in.
@@ -244,7 +245,7 @@ Log::setConfig('custom_path', [
 > Missing directories will be automatically created to avoid
 > unnecessary errors thrown when using the FileEngine.
 <a id="syslog-log"></a>
-### Logging to Syslog
+## Logging to Syslog
 
 In production environments it is highly recommended that you setup your system to
 use syslog instead of the file logger. This will perform much better as any
@@ -278,7 +279,7 @@ following keys:
 - ``facility``: The logging slot to use in syslog. By default ``LOG_USER`` is
   used. See ``syslog`` documentation for more options
 
-### Creating Log Engines
+## Creating Log Engines
 
 Log engines can be part of your application, or part of
 plugins. If for example you had a database logger called
@@ -327,7 +328,7 @@ CakePHP requires that all logging engine implement ``Psr\Log\LoggerInterface``.
 The class `Cake\Log\Engine\BaseLog` is an easy way to satisfy the
 interface as it only requires you to implement the ``log()`` method.
 <a id="logging-formatters"></a>
-### Logging Formatters
+## Logging Formatters
 
 Logging formatters allow you to control how log messages are formatted
 independent of the storage engine. Each core provided logging engine comes with
@@ -358,7 +359,7 @@ To implement your own logging formatter you need to extend
 method you need to implement is ``format($level, $message, $context)`` which is
 responsible for formatting log messages.
 <a id="log-testing"></a>
-### Testing Logs
+## Testing Logs
 
 To test logging, add ``Cake\TestSuite\LogTestTrait`` to your test case. The
 ``LogTestTrait`` uses PHPUnit hooks to attach log engines that intercept the log
@@ -404,89 +405,89 @@ the contents of logs, or the absence of them:
 The ``LogTestTrait`` will automatically clean up any loggers that were
 configured.
 
-### Log API
+## Log API
 
 **Namespace:** `Cake\Log`
 
 
-### Class `Log`
+### Class `Cake\Log\Log`
 
 
-    A simple class for writing to logs.
+  A simple class for writing to logs.
 
-#### Static Method `setConfig($key, $config)`
-
-
-    :param string $name: Name for the logger being connected, used
-        to drop a logger later on.
-    :param array $config: Array of configuration information and
-        constructor arguments for the logger.
-
-    Get or set the configuration for a Logger. See [log-configuration](#log-configuration) for
-    more information.
-
-#### Static Method `configured()`
+#### Static Method `Cake\Log\Log::setConfig($key, $config)`
 
 
-    :returns: An array of configured loggers.
+  :param string $name: Name for the logger being connected, used
+  to drop a logger later on.
+  :param array $config: Array of configuration information and
+  constructor arguments for the logger.
 
-    Get the names of the configured loggers.
+  Get or set the configuration for a Logger. See [log-configuration](#log-configuration) for
+  more information.
 
-#### Static Method `drop($name)`
-
-
-    :param string $name: Name of the logger you wish to no longer receive
-        messages.
-
-#### Static Method `write($level, $message, $scope = [])`
+#### Static Method `Cake\Log\Log::configured()`
 
 
-    Write a message into all the configured loggers.
-    ``$level`` indicates the level of log message being created.
-    ``$message`` is the message of the log entry being written to.
-    ``$scope`` is the scope(s) a log message is being created in.
+  :returns: An array of configured loggers.
 
-#### Static Method `levels()`
+  Get the names of the configured loggers.
+
+#### Static Method `Cake\Log\Log::drop($name)`
+
+
+  :param string $name: Name of the logger you wish to no longer receive
+  messages.
+
+#### Static Method `Cake\Log\Log::write($level, $message, $scope = [])`
+
+
+  Write a message into all the configured loggers.
+  ``$level`` indicates the level of log message being created.
+  ``$message`` is the message of the log entry being written to.
+  ``$scope`` is the scope(s) a log message is being created in.
+
+#### Static Method `Cake\Log\Log::levels()`
 
 
 Call this method without arguments, eg: `Log::levels()` to obtain current
 level configuration.
 
-#### Convenience Methods
+### Convenience Methods
 
 The following convenience methods were added to log `$message` with the
 appropriate log level.
 
-#### Static Method `emergency($message, $scope = [])`
+#### Static Method `Cake\Log\Log::emergency($message, $scope = [])`
 
-#### Static Method `alert($message, $scope = [])`
+#### Static Method `Cake\Log\Log::alert($message, $scope = [])`
 
-#### Static Method `critical($message, $scope = [])`
+#### Static Method `Cake\Log\Log::critical($message, $scope = [])`
 
-#### Static Method `error($message, $scope = [])`
+#### Static Method `Cake\Log\Log::error($message, $scope = [])`
 
-#### Static Method `warning($message, $scope = [])`
+#### Static Method `Cake\Log\Log::warning($message, $scope = [])`
 
-#### Static Method `notice($message, $scope = [])`
+#### Static Method `Cake\Log\Log::notice($message, $scope = [])`
 
-#### Static Method `info($message, $scope = [])`
+#### Static Method `Cake\Log\Log::info($message, $scope = [])`
 
-#### Static Method `debug($message, $scope = [])`
+#### Static Method `Cake\Log\Log::debug($message, $scope = [])`
 
 
-### Logging Trait
+## Logging Trait
 
 .. php:trait:: LogTrait
 
-    A trait that provides shortcut methods for logging
+  A trait that provides shortcut methods for logging
 
-#### Method `log($msg, $level = LOG_ERR)`
+#### Method `Cake\Log\Log::log($msg, $level = LOG_ERR)`
 
 
-    Log a message to the logs.  By default messages are logged as
-    ERROR messages.
+  Log a message to the logs.  By default messages are logged as
+  ERROR messages.
 
-### Using Monolog
+## Using Monolog
 
 Monolog is a popular logger for PHP. Since it implements the same interfaces as
 the CakePHP loggers, you can use them in your application as the default

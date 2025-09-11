@@ -15,6 +15,7 @@ Here's what you'll need:
 
 Before starting you should make sure that you're using a supported PHP version:
 
+
 ```bash
 php -v
 ```
@@ -22,7 +23,7 @@ You should at least have got installed PHP |minphpversion| (CLI) or higher.
 Your webserver's PHP version must also be of |minphpversion| or higher, and
 should be the same version your command line interface (CLI) PHP is.
 
-### Getting CakePHP
+## Getting CakePHP
 
 The easiest way to install CakePHP is to use Composer. Composer is a simple way
 of installing CakePHP from your terminal or command line prompt. First, you'll
@@ -84,7 +85,7 @@ If you get lost during this tutorial, you can see the finished result `on GitHub
 > with the manual code examples to understand how the pieces fit together and
 > how to add your application logic.
 >
-### Checking our Installation
+## Checking our Installation
 
 We can quickly check that our installation is correct, by checking the default
 home page. Before you can do that, you'll need to start the development server:

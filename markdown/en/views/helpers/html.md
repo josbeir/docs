@@ -9,7 +9,7 @@ keywords lang=en: html helper,cakephp css,cakephp script,content type,html image
 **Namespace:** `Cake\View\Helper`
 
 
-### Class `HtmlHelper(View $view, array $config = [])`
+### Class `Cake\View\Helper\HtmlHelper(View $view, array $config = [])`
 
 
 The role of the HtmlHelper in CakePHP is to make HTML-related
@@ -22,6 +22,7 @@ Many HtmlHelper methods include a ``$attributes`` parameter,
 that allow you to tack on any extra attributes on your tags. Here
 are a few examples of how to use the ``$attributes`` parameter:
 
+
 ```html
 Desired attributes: <tag class="someClass" />
 Array parameter: ['class' => 'someClass']
@@ -29,15 +30,15 @@ Array parameter: ['class' => 'someClass']
 Desired attributes: <tag name="foo" value="bar" />
 Array parameter:  ['name' => 'foo', 'value' => 'bar']
 ```
-### Inserting Well-Formatted Elements
+## Inserting Well-Formatted Elements
 
 The most important task the HtmlHelper accomplishes is creating
 well formed markup. This section will cover some of the
 methods of the HtmlHelper and how to use them.
 
-#### Creating Charset Tags
+### Creating Charset Tags
 
-#### Method `charset($charset=null)`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::charset($charset=null)`
 
 
 Used to create a meta tag specifying the document's character. The default value
@@ -57,9 +58,9 @@ Will output:
 ```html
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
 ```
-#### Linking to CSS Files
+### Linking to CSS Files
 
-#### Method `css(mixed $path, array $options = [])`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::css(mixed $path, array $options = [])`
 
 
 Creates a link(s) to a CSS style-sheet. If the ``block`` option is set to
@@ -102,9 +103,9 @@ and also wanted to include **webroot/css/Blog.common.css**, you would
 ```php
 echo $this->Html->css('Blog.common.css', ['plugin' => false]);
 ```
-#### Creating CSS Programatically
+### Creating CSS Programatically
 
-#### Method `style(array $data, boolean $oneline = true)`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::style(array $data, boolean $oneline = true)`
 
 
 Builds CSS style definitions based on the keys and values of the
@@ -121,9 +122,9 @@ Will output::
 
     background:#633; border-bottom:1px solid #000; padding:10px;
 
-#### Creating meta Tags
+### Creating meta Tags
 
-#### Method `meta(string|array $type, string $url = null, array $options = [])`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::meta(string|array $type, string $url = null, array $options = [])`
 
 
 This method is handy for linking to external resources like RSS/Atom feeds
@@ -213,9 +214,9 @@ generated link tag.
 > **versionchanged:** 5.1.0
    The ``csrfToken`` type was added.
 
-#### Linking to Images
+### Linking to Images
 
-#### Method `image(string $path, array $options = [])`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::image(string $path, array $options = [])`
 
 
 Creates a formatted image tag. The path supplied should be relative
@@ -270,9 +271,9 @@ Will output:
 ```html
 <img src="logo.jpg" alt="" />
 ```
-#### Creating Links
+### Creating Links
 
-#### Method `link($title, $url = null, array $options = [])`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::link($title, $url = null, array $options = [])`
 
 
 General purpose method for creating HTML links. Use ``$options`` to
@@ -366,7 +367,7 @@ Will output:
 Also check `Cake\View\Helper\UrlHelper::build()` method
 for more examples of different types of URLs.
 
-#### Method `linkFromPath(string $title, string $path, array $params = [], array $options = [])`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::linkFromPath(string $title, string $path, array $params = [], array $options = [])`
 
 
 If you want to use route path strings, you can do that using this method
@@ -377,9 +378,9 @@ echo $this->Html->linkFromPath('Index', 'Articles::index');
 echo $this->Html->linkFromPath('View', 'MyBackend.Admin/Articles::view', [3]);
 // outputs: <a href="/admin/my-backend/articles/view/3">View</a>
 ```
-#### Linking to Videos and Audio Files
+### Linking to Videos and Audio Files
 
-#### Method `media(string|array $path, array $options)`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::media(string|array $path, array $options)`
 
 
 Options:
@@ -409,9 +410,9 @@ Returns a formatted audio/video tag:
 <video src="http://www.somehost.com/files/video.mp4">Fallback text</video>
 ```
 <?= $this->Html->media(
-        ['video.mp4', ['src' => 'video.ogg', 'type' => "video/ogg; codecs='theora, vorbis'"]],
-        ['autoplay']
-    ) ?>
+  ['video.mp4', ['src' => 'video.ogg', 'type' => "video/ogg; codecs='theora, vorbis'"]],
+  ['autoplay']
+  ) ?>
 
     // Output
     <video autoplay="autoplay">
@@ -420,9 +421,9 @@ Returns a formatted audio/video tag:
             codecs='theora, vorbis'"/>
     </video>
 
-#### Linking to Javascript Files
+### Linking to Javascript Files
 
-#### Method `script(mixed $url, mixed $options)`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::script(mixed $url, mixed $options)`
 
 
 Include a script file(s), contained either locally or as a remote URL.
@@ -495,9 +496,9 @@ and also wanted to include **webroot/js/Blog.plugins.js**, you would
 ```php
 echo $this->Html->script('Blog.plugins.js', ['plugin' => false]);
 ```
-#### Creating Inline Javascript Blocks
+### Creating Inline Javascript Blocks
 
-#### Method `scriptBlock(string $code, array $options = [])`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::scriptBlock(string $code, array $options = [])`
 
 
 To generate Javascript blocks from PHP view code, you can use one of the script
@@ -509,9 +510,9 @@ $this->Html->scriptBlock('alert("hi")', ['defer' => true]);
 // Buffer a script block to be output later.
 $this->Html->scriptBlock('alert("hi")', ['block' => true]);
 ```
-#### Method `scriptStart(array $options = [])`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::scriptStart(array $options = [])`
 
-#### Method `scriptEnd()`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::scriptEnd()`
 
 
 You can use the ``scriptStart()`` method to create a capturing block that will
@@ -529,9 +530,9 @@ Once you have buffered javascript, you can output it as you would any other
 // In your layout
 echo $this->fetch('script');
 ```
-#### Creating Javascript Importmap
+### Creating Javascript Importmap
 
-#### Method `importmap(array $map, array $options = []): string`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::importmap(array $map, array $options = []): string`
 
 
 Creates an `importmap` script tag for your JavaScript files
@@ -585,9 +586,9 @@ Will output:
     }
 }</script>
 ```
-#### Creating Nested Lists
+### Creating Nested Lists
 
-#### Method `nestedList(array $list, array $options = [], array $itemOptions = [])`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::nestedList(array $list, array $options = [], array $itemOptions = [])`
 
 
 Build a nested list (UL/OL) out of an associative array
@@ -624,9 +625,9 @@ Output:
     </li>
 </ul>
 ```
-#### Creating Table Headings
+### Creating Table Headings
 
-#### Method `tableHeaders(array $names, array $trOptions = null, array $thOptions = null)`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::tableHeaders(array $names, array $trOptions = null, array $thOptions = null)`
 
 
 Creates a row of table header cells to be placed inside of <table>
@@ -675,9 +676,9 @@ Output:
     <th class="sortable">Date</th>
 </tr>
 ```
-#### Creating Table Cells
+### Creating Table Cells
 
-#### Method `tableCells(array $data, array $oddTrOptions = null, array $evenTrOptions = null, $useCount = false, $continueOddEven = true)`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::tableCells(array $data, array $oddTrOptions = null, array $evenTrOptions = null, $useCount = false, $continueOddEven = true)`
 
 
 Creates table cells, in rows, assigning <tr> attributes differently
@@ -757,9 +758,9 @@ Output:
 <tr><td>Orange</td><td>Orange</td></tr>
 <tr class="darker"><td>Yellow</td><td>Banana</td></tr>
 ```
-### Changing the Tags Output by HtmlHelper
+## Changing the Tags Output by HtmlHelper
 
-#### Method `setTemplates(array $templates)`
+#### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::setTemplates(array $templates)`
 
 
 Load an array of templates to add/replace templates

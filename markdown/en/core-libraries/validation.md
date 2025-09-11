@@ -7,15 +7,16 @@ The validation package in CakePHP provides features to build validators that can
 validate arbitrary arrays of data with ease. You can find a [list of available
 Validation rules in the API](https://api.cakephp.org/5.x/class-Cake.Validation.Validation.html).
 <a id="creating-validators"></a>
-### Creating Validators
+## Creating Validators
 
-### Class `Validator`
+### Class `Cake\Validation\Validator`
 
 
 Validator objects define the rules that apply to a set of fields.
 Validator objects contain a mapping between fields and validation sets. In
 turn, the validation sets contain a collection of rules that apply to the field
 they are attached to. Creating a validator is simple
+
 ```php
 use Cake\Validation\Validator;
 
@@ -50,7 +51,7 @@ There were a few methods called in the example above, so let's go over the
 various features. The ``add()`` method allows you to add new rules to
 a validator. You can either add rules individually or in groups as seen above.
 
-#### Requiring Field Presence
+### Requiring Field Presence
 
 The ``requirePresence()`` method requires the field to be present in any
 validated array. If the field is absent, validation will fail. The
@@ -86,7 +87,7 @@ If you have multiple fields that are required, you can define them as a list::
         ],
     ]);
 
-#### Allowing Empty Fields
+### Allowing Empty Fields
 
 Validators offer several methods to control which fields accept empty values and
 which empty values are accepted and not forwarded to other validation rules for
@@ -127,7 +128,7 @@ $validator->allowEmptyDateTime('published')
     ->allowEmptyFile('header_image', 'update');
     ->allowEmptyDateTime('posted', 'update');
 ```
-#### Adding Validation Rules
+### Adding Validation Rules
 
 The ``Validator`` class provides methods that make building validators simple
 and expressive. For example adding validation rules to a username could look
@@ -142,7 +143,7 @@ $validator
 See the [Validator API documentation](https://api.cakephp.org/5.x/class-Cake.Validation.Validator.html) for the
 full set of validator methods.
 <a id="custom-validation-rules"></a>
-#### Using Custom Validation Rules
+### Using Custom Validation Rules
 
 In addition to using methods on the ``Validator``, and coming from providers, you
 can also use any callable, including anonymous functions, as validation rules
@@ -191,7 +192,7 @@ return boolean false or for a custom error message return a string, see the
 [Conditional/Dynamic Error Messages <dynamic_validation_error_messages>](#Conditional/Dynamic Error Messages <dynamic_validation_error_messages>)
 section for further details.
 <a id="dynamic_validation_error_messages"></a>
-#### Conditional/Dynamic Error Messages
+### Conditional/Dynamic Error Messages
 
 Validation rule methods, being it [custom callables <custom-validation-rules>](#custom callables <custom-validation-rules>),
 or [methods supplied by providers <adding-validation-providers>](#methods supplied by providers <adding-validation-providers>), can either
@@ -222,7 +223,7 @@ $validator->add('length', 'custom', [
 ]);
 ```
 <a id="conditional-validation"></a>
-#### Conditional Validation
+### Conditional Validation
 
 When defining validation rules, you can use the ``on`` key to define when
 a validation rule should be applied. If left undefined, the rule will always be
@@ -293,7 +294,7 @@ following keys:
 - ``providers`` The validation providers attached to the current validator.
 
 
-#### Marking Rules as the Last to Run
+### Marking Rules as the Last to Run
 
 When fields have multiple rules, each validation rule will be run even if the
 previous one has failed. This allows you to collect as many validation errors as
@@ -317,7 +318,7 @@ $validator
 If the minLength rule fails in the example above, the maxLength rule will not be
 run.
 
-### Make Rules 'last' by default
+## Make Rules 'last' by default
 
 You can have the ``last`` option automatically applied to each rule you can use
 the ``setStopOnFailure()`` method to enable this behavior
@@ -337,7 +338,7 @@ When enabled all fields will stop validation on the first failing rule instead
 of checking all possible rules. In this case only a single error message will
 appear under the form field.
 <a id="adding-validation-providers"></a>
-#### Adding Validation Providers
+### Adding Validation Providers
 
 The ``Validator``, ``ValidationSet`` and ``ValidationRule`` classes do not
 provide any validation methods themselves. Validation rules come from
@@ -418,7 +419,7 @@ phone() to check a phone number
 postal() to check a postal code
 personId() to check a country specific person ID
 ```
-#### Nesting Validators
+### Nesting Validators
 
 When validating [/core-libraries/form](/core-libraries/form.md) with nested data, or when working
 with models that contain array data types, it is necessary to validate the
@@ -462,7 +463,7 @@ $validator->addNestedMany(
 ```
 The error message for a nested validator can be found in the ``_nested`` key.
 <a id="reusable-validators"></a>
-#### Creating Reusable Validators
+### Creating Reusable Validators
 
 While defining validators inline where they are used makes for good example
 code, it doesn't lead to maintainable applications. Instead, you should
@@ -482,7 +483,7 @@ class ContactValidator extends Validator
     }
 }
 ```
-### Validating Data
+## Validating Data
 
 Now that you've created a validator and added the rules you want to it, you can
 start using it to validate data. Validators are able to validate array
@@ -533,7 +534,7 @@ if (!$errors) {
 > `Cake\ORM\Table::patchEntities()`
 > as they are designed for that.
 >
-### Validating Entity Data
+## Validating Entity Data
 
 Validation is meant for checking request data coming from forms or other user
 interfaces used to populate the entities.
@@ -576,7 +577,7 @@ where it came from is important. To solve this problem CakePHP offers a second
 level of validation which is called "application rules". You can read more about
 them in the [Applying Application Rules <application-rules>](#Applying Application Rules <application-rules>) section.
 
-### Core Validation Rules
+## Core Validation Rules
 
 CakePHP provides a basic suite of validation methods in the ``Validation``
 class. The Validation class contains a variety of static methods that provide

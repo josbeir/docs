@@ -23,7 +23,7 @@ Before we get started exploring the ORM, make sure you [configure your
 database connections <database-configuration>](#configure your
 database connections <database-configuration>).
 
-### Quick Example
+## Quick Example
 
 To get started you don't have to write any code. If you've followed the
 [CakePHP conventions for your database tables
@@ -32,6 +32,7 @@ To get started you don't have to write any code. If you've followed the
 if we wanted to load some data from our ``articles`` table we would start off
 creating our ``Articles`` table class. Create
 **src/Model/Table/ArticlesTable.php** with the following code
+
 ```php
 <?php
 namespace App\Model\Table;
@@ -104,4 +105,4 @@ you need to customize which entity a table uses you can use the
 See the chapters on [/orm/table-objects](/orm/table-objects.md) and [/orm/entities](/orm/entities.md) for more
 information on how to use table objects and entities in your application.
 
-### More Information
+## More Information

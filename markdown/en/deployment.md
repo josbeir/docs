@@ -7,7 +7,7 @@ keywords lang=en: stack traces,application extensions,set document,installation 
 
 Once your app is ready to be deployed there are a few things you should do.
 
-### Moving files
+## Moving files
 
 You can clone your repository onto your production server and then checkout the
 commit/tag you want to run. Then, run ``composer install``.  While this requires
@@ -21,7 +21,7 @@ folder permissions.
 You can also use this deployment technique to setup a staging or demo-server
 (pre-production) and keep it in sync with your local environment.
 
-### Adjusting Configuration
+## Adjusting Configuration
 
 You'll want to make a few adjustments to your application's configuration for
 a production environment. The value of ``debug`` is extremely important.
@@ -46,6 +46,7 @@ between environments. This will avoid deploying an application with debug
 before deploying to a production environment.
 
 For example, you can set an environment variable in your Apache configuration
+
 ```
 SetEnv CAKEPHP_DEBUG 1
 ```
@@ -63,7 +64,7 @@ of your application's environments in **config/app.php**. For configuration that
 varies between environments either use **config/app_local.php** or environment
 variables.
 
-### Check Your Security
+## Check Your Security
 
 If you're throwing your application out into the wild, it's a good idea to make
 sure it doesn't have any obvious leaks:
@@ -78,7 +79,7 @@ sure it doesn't have any obvious leaks:
   secrets (such as your app salt, and any security keys) are private and unique
   as well.
 
-### Set Document Root
+## Set Document Root
 
 Setting the document root correctly on your application is an important step to
 keeping your code secure and your application safer. CakePHP applications
@@ -92,7 +93,7 @@ In all cases you will want to set the virtual host/domain's document to be
 ``webroot/``. This removes the possibility of files outside of the webroot
 directory being executed.
 <a id="symlink-assets"></a>
-### Improve Your Application's Performance
+## Improve Your Application's Performance
 
 Class loading can take a big share of your application's processing time.
 In order to avoid this problem, it is recommended that you run this command in
@@ -128,7 +129,7 @@ Skipping code generation for ``assert()`` will yield faster runtime performance,
 and is recommended for applications that have good test coverage or that are
 using a static analyzer.
 
-### Deploying an update
+## Deploying an update
 
 On each deploy you'll likely have a few tasks to co-ordinate on your web server. Some typical ones
 are:

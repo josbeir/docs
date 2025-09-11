@@ -13,10 +13,11 @@ These view classes are most commonly used alongside `Cake\Controller\Controller:
 There are two ways you can generate data views. The first is by using the
 ``serialize`` option, and the second is by creating normal template files.
 
-### Defining View Classes to Negotiate With
+## Defining View Classes to Negotiate With
 
 In your ``AppController`` or in an individual controller you can implement the
 ``viewClasses()`` method and provide all of the views you want to support
+
 ```php
 use Cake\View\JsonView;
 use Cake\View\XmlView;
@@ -36,7 +37,7 @@ header in the request is used for selecting which type of format should be rende
 user. An example ``Accept`` format that is used to render ``JSON`` responses is
 ``application/json``.
 
-### Using Data Views with the Serialize Key
+## Using Data Views with the Serialize Key
 
 The ``serialize`` option indicates which view variable(s) should be
 serialized when using a data view. This lets you skip defining template files
@@ -99,7 +100,7 @@ If you use a string value for ``serialize`` and XmlView, make sure that your
 view variable has a single top-level element. Without a single top-level
 element the Xml will fail to generate.
 
-### Using a Data View with Template Files
+## Using a Data View with Template Files
 
 You should use template files if you need to manipulate your view
 content before creating the final output. For example, if we had articles with a field containing generated HTML, we would probably want to omit that from a
@@ -125,7 +126,7 @@ You can do more complex manipulations, or use helpers to do formatting as well.
 The data view classes don't support layouts. They assume that the view file will
 output the serialized content.
 
-### Creating XML Views
+## Creating XML Views
 
 ### Class `XmlView`
 
@@ -172,7 +173,7 @@ public function sitemap()
     ]);
 }
 ```
-### Creating JSON Views
+## Creating JSON Views
 
 ### Class `JsonView`
 
@@ -190,7 +191,7 @@ $this->viewBuilder()
     ->setOption('serialize', ['errors'])
     ->setOption('jsonOptions', JSON_FORCE_OBJECT);
 ```
-#### JSONP Responses
+### JSONP Responses
 
 When using ``JsonView`` you can use the special view variable ``jsonp`` to
 enable returning a JSONP response. Setting it to ``true`` makes the view class
@@ -199,7 +200,7 @@ response in the function name provided. If you want to use a custom query string
 parameter name instead of "callback" set ``jsonp`` to required name instead of
 ``true``.
 
-### Choosing a View Class
+## Choosing a View Class
 
 While you can use the ``viewClasses`` hook method most of the time, if you want
 total control over view class selection you can directly choose the view class

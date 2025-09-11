@@ -14,14 +14,15 @@ database-wide and individual Table object features respectively.
 The primary use of the schema system is for [test-fixtures](#test-fixtures). However, it
 can also be used in your application if required.
 
-### Schema\\TableSchema Objects
+## Schema\\TableSchema Objects
 
-### Class `TableSchema`
+### Class `Cake\Database\Schema\TableSchema`
 
 
 The schema subsystem provides a simple TableSchema object to hold data about a
 table in a database. This object is returned by the schema reflection
 features
+
 ```php
 use Cake\Database\Schema\TableSchema;
 
@@ -58,7 +59,7 @@ $schema->addColumn('title', [
 While equivalent, the 2nd form allows more detail and control. This emulates
 the existing features available in Schema files + the fixture schema in 2.x.
 
-#### Accessing Column Data
+### Accessing Column Data
 
 Columns are either added as constructor arguments, or via `addColumn()`. Once
 fields are added information can be fetched using `column()` or `columns()`
@@ -69,7 +70,7 @@ $c = $schema->column('title');
 // Get the list of all columns.
 $cols = $schema->columns();
 ```
-#### Indexes and Constraints
+### Indexes and Constraints
 
 Indexes are added using the ``addIndex()``. Constraints are added using
 ``addConstraint()``.  Indexes and constraints cannot be added for columns that do
@@ -145,7 +146,7 @@ $schema->addColumn('id', [
 The ``autoIncrement`` option only works with ``integer`` and ``biginteger``
 columns.
 
-#### Reading Indexes and Constraints
+### Reading Indexes and Constraints
 
 Indexes and constraints can be read out of a table object using accessor
 methods. Assuming that ``$schema`` is a populated TableSchema instance you could do the
@@ -165,7 +166,7 @@ $indexes = $schema->indexes()
 // Get data about a single index.
 $index = $schema->index('author_id_idx')
 ```
-#### Adding Table Options
+### Adding Table Options
 
 Some drivers (primarily MySQL) support and require additional table metadata. In
 the case of MySQL the ``CHARSET``, ``COLLATE`` and ``ENGINE`` properties are
@@ -180,7 +181,7 @@ $schema->options([
 Platform dialects only handle the keys they are interested in
 and ignore the rest. Not all options are supported on all platforms.
 
-#### Converting Tables into SQL
+### Converting Tables into SQL
 
 Using the ``createSql()`` or ``dropSql()`` you can get
 platform specific SQL for creating or dropping a specific table
@@ -204,9 +205,9 @@ queries required to create a table and the required indexes. Some platforms may
 require multiple statements to create tables with comments and/or indexes. An
 array of queries is always returned.
 
-### Schema Collections
+## Schema Collections
 
-### Class `Collection`
+### Class `Cake\Database\Schema\Collection`
 
 
 ``Collection`` provides access to the various tables available on a connection.

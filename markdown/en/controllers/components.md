@@ -17,12 +17,13 @@ For more information on the components included in CakePHP, check out the
 chapter for each component:
 
 <a id="configuring-components"></a>
-### Configuring Components
+## Configuring Components
 
 Many of the core components require configuration. One example would be
 the [/controllers/components/form-protection](/controllers/components/form-protection.md). Configuration for these components,
 and for components in general, is usually done via ``loadComponent()`` in your
 Controller's ``initialize()`` method or via the ``$components`` array
+
 ```php
 class PostsController extends AppController
 {
@@ -58,7 +59,7 @@ As with helpers, components will automatically merge their ``$_defaultConfig``
 property with constructor configuration to create the ``$_config`` property
 which is accessible with ``getConfig()`` and  ``setConfig()``.
 
-#### Aliasing Components
+### Aliasing Components
 
 One common setting to use is the ``className`` option, which allows you to
 alias components. This feature is useful when you want to
@@ -91,7 +92,7 @@ controllers.
 > Aliasing a component replaces that instance anywhere that component is used,
 > including inside other Components.
 >
-#### Loading Components on the Fly
+### Loading Components on the Fly
 
 You might not need all of your components available on every controller
 action. In situations like this you can load a component at runtime using the
@@ -107,7 +108,7 @@ $time = $this->OneTimer->getTime();
 > callbacks being called, you may need to call them manually depending on when
 > you load your component.
 >
-### Using Components
+## Using Components
 
 Once you've included some components in your controller, using them is pretty
 simple. Each component you use is exposed as a property on your controller. If
@@ -136,9 +137,9 @@ class PostsController extends AppController
 > properties they share the same 'namespace'. Be sure to not give a
 > component and a model the same name.
 > **versionchanged:** 5.1.0
-    Components are able to use [/development/dependency-injection](/development/dependency-injection.md) to receive services.
+  Components are able to use [/development/dependency-injection](/development/dependency-injection.md) to receive services.
 <a id="creating-a-component"></a>
-### Creating a Component
+## Creating a Component
 
 Suppose our application needs to perform a complex mathematical operation in
 many different parts of the application.  We could create a component to house
@@ -187,7 +188,7 @@ class SsoComponent extends Component
 .. versionadded: 5.1.0
    DI container support for Components was added.
 
-#### Including your Component in your Controllers
+### Including your Component in your Controllers
 
 Once our component is finished, we can use it in the application's
 controllers by loading it during the controller's ``initialize()`` method.
@@ -223,7 +224,7 @@ public function initialize(): void
 The above would pass the array containing precision and randomGenerator to
 ``MathComponent::initialize()`` in the ``$config`` parameter.
 
-#### Using Other Components in your Component
+### Using Other Components in your Component
 
 Sometimes one of your components may need to use another component.
 You can load other components by adding them to the `$components` property
@@ -267,14 +268,14 @@ class ExistingComponent extends Component
 > In contrast to a component included in a controller
 > no callbacks will be triggered on a component's component.
 >
-#### Accessing a Component's Controller
+### Accessing a Component's Controller
 
 From within a Component you can access the current controller through the
 registry
 ```php
 $controller = $this->getController();
 ```
-### Component Callbacks
+## Component Callbacks
 
 Components also offer a few request life-cycle callbacks that allow them to
 augment the request cycle.
@@ -282,37 +283,37 @@ augment the request cycle.
 #### Method `beforeFilter(EventInterface $event)`
 
 
-    Is called before the controller's
+  Is called before the controller's
     beforeFilter() method, but *after* the controller's initialize() method.
 
 #### Method `startup(EventInterface $event)`
 
 
-    Is called after the controller's beforeFilter()
-    method but before the controller executes the current action
-    handler.
+  Is called after the controller's beforeFilter()
+  method but before the controller executes the current action
+  handler.
 
 #### Method `beforeRender(EventInterface $event)`
 
 
-    Is called after the controller executes the requested action's logic,
-    but before the controller renders views and layout.
+  Is called after the controller executes the requested action's logic,
+  but before the controller renders views and layout.
 
 #### Method `afterFilter(EventInterface $event)`
 
 
-    Is called during the ``Controller.shutdown`` event, before output is sent to the browser.
+  Is called during the ``Controller.shutdown`` event, before output is sent to the browser.
 
 #### Method `beforeRedirect(EventInterface $event, $url, Response $response)`
 
 
-    Is invoked when the controller's redirect
-    method is called but before any further action. If this method
-    returns ``false`` the controller will not continue on to redirect the
-    request. The $url, and $response parameters allow you to inspect and modify
-    the location or any other headers in the response.
+  Is invoked when the controller's redirect
+  method is called but before any further action. If this method
+  returns ``false`` the controller will not continue on to redirect the
+  request. The $url, and $response parameters allow you to inspect and modify
+  the location or any other headers in the response.
 <a id="redirect-component-events"></a>
-### Using Redirects in Component Events
+## Using Redirects in Component Events
 
 To redirect from within a component callback method you can use the following
 ```php

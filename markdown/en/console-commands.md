@@ -17,7 +17,7 @@ CakePHP provides several console tools for interacting with CakePHP features
 like i18n and routing that enable you to introspect your application and
 generate related files.
 
-### The CakePHP Console
+## The CakePHP Console
 
 The CakePHP Console uses a dispatcher-type system to load commands, parse
 their arguments and invoke the correct command. While the examples below use
@@ -25,6 +25,7 @@ bash the CakePHP console is compatible with any \*nix shell and windows.
 
 A CakePHP application contains **src/Command** directory that contain its commands.
 It also comes with an executable in the **bin** directory:
+
 
 ```bash
 $ cd /path/to/app
@@ -51,7 +52,7 @@ plugins provide a command with the same name, the first loaded plugin will get
 the short alias. You can always use the ``plugin.command`` format to
 unambiguously reference a command.
 
-### Console Applications
+## Console Applications
 
 By default CakePHP will automatically discover all the commands in your
 application and its plugins. You may want to reduce the number of exposed
@@ -91,7 +92,7 @@ your plugins.
 <a id="renaming-commands"></a>
 .. index:: nested commands, subcommands
 
-### Renaming Commands
+## Renaming Commands
 
 There are cases where you will want to rename commands, to create nested
 commands or subcommands.  While the default auto-discovery of commands will not
@@ -119,14 +120,14 @@ If you need to rename/remove any attached commands, you can use the
 ``Console.buildCommands`` event on your application event manager to modify the
 available commands.
 
-### Commands
+## Commands
 
 See the [/console-commands/commands](/console-commands/commands.md) chapter on how to create your first
 command. Then learn more about commands:
 
-### CakePHP Provided Commands
+## CakePHP Provided Commands
 
-### Routing in the Console Environment
+## Routing in the Console Environment
 
 In command-line interface (CLI), specifically your console commands,
 ``env('HTTP_HOST')`` and other webbrowser specific environment variables are not

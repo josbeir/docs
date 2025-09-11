@@ -9,7 +9,7 @@ Getting feedback and help from the community in the form of tickets is an
 extremely important part of the CakePHP development process. All of CakePHP's
 tickets are hosted on [GitHub](https://github.com/cakephp/cakephp/issues).
 
-### Reporting Bugs
+## Reporting Bugs
 
 Well written bug reports are very helpful. There are a few steps to help create
 the best bug report possible:
@@ -28,7 +28,7 @@ the best bug report possible:
   developers available to help answer your questions. Also have a look at
   [Stack Overflow](https://stackoverflow.com/questions/tagged/cakephp) or the [official CakePHP forum](https://discourse.cakephp.org).
 
-### Reporting Security Issues
+## Reporting Security Issues
 
 If you've found a security issue in CakePHP, please use the following procedure
 instead of the normal bug reporting system. Instead of using the bug tracker,

@@ -16,13 +16,13 @@ CakePHP documentation is
 [continuously integrated](https://en.wikipedia.org/wiki/Continuous_integration),
 and deployed after each pull request is merged.
 
-### Translations
+## Translations
 
 Email the docs team (docs at cakephp dot org) or hop on IRC
 (#cakephp on freenode) to discuss any translation efforts you would
 like to participate in.
 
-#### New Translation Language
+### New Translation Language
 
 We want to provide translations that are as complete as possible. However, there
 may be times where a translation file is not up-to-date. You should always
@@ -40,7 +40,7 @@ files don't change often:
 - /intro folder
 - /tutorials-and-examples folder
 
-#### Reminder for Docs Administrators
+### Reminder for Docs Administrators
 
 The structure of all language folders should mirror the English folder
 structure. If the structure changes for the English version, we should apply
@@ -52,6 +52,7 @@ For example, if a new English file is created in **en/file.rst**, we should:
 - Delete the content, but keeping the ``title``, ``meta`` information and
   eventual ``toc-tree`` elements. The following note will be added while nobody
   has translated the file
+
 ```html
 # File Title
 
@@ -67,7 +68,7 @@ For example, if a new English file is created in **en/file.rst**, we should:
     > information about this page's topic.
     >
     // If toc-tree elements are in the English version
-#### Translator tips
+### Translator tips
 
 - Browse and edit in the language you want the content to be
   translated to - otherwise you won't see what has already been
@@ -91,7 +92,7 @@ For example, if a new English file is created in **en/file.rst**, we should:
 - If the original content is missing some info, submit an edit for
   that first.
 
-### Documentation Formatting Guide
+## Documentation Formatting Guide
 
 The new CakePHP documentation is written with
 [ReST formatted text](https://en.wikipedia.org/wiki/ReStructuredText). ReST
@@ -100,12 +101,12 @@ textile. To maintain consistency it is recommended that when adding to the
 CakePHP documentation you follow the guidelines here on how to format and
 structure your text.
 
-#### Line Length
+### Line Length
 
 Lines of text should be wrapped at 80 columns. The only exception should be
 long URLs, and code snippets.
 
-#### Headings and Sections
+### Headings and Sections
 
 Section headers are created by underlining the title with punctuation characters
 at least the length of the text.
@@ -119,12 +120,12 @@ at least the length of the text.
 Headings should not be nested more than 5 levels deep. Headings should be
 preceded and followed by a blank line.
 
-#### Paragraphs
+### Paragraphs
 
 Paragraphs are simply blocks of text, with all the lines at the same level of
 indentation. Paragraphs should be separated by one blank line.
 
-#### Inline Markup
+### Inline Markup
 
 - One asterisk: *text* for emphasis (italics)
   We'll use it for general highlighting/emphasis.
@@ -155,7 +156,7 @@ Inline markup has a few restrictions:
 - Content must be separated from surrounding text by non-word characters. Use a
   backslash escaped space to work around that: ``onelong\ *bolded*\ word``.
 
-#### Lists
+### Lists
 
 List markup is very similar to markdown. Unordered lists are indicated by
 starting a line with a single asterisk and a space. Numbered lists can be
@@ -192,12 +193,11 @@ Definition lists can be created by doing the following::
 Terms cannot be more than one line, but definitions can be multi-line and all
 lines should be indented consistently.
 
-#### Links
+### Links
 
 There are several kinds of links, each with their own uses.
 
-External Links
-~~~~~~~~~~~~~~
+#### External Links
 
 Links to external documents can be done with the following::
 
@@ -205,8 +205,7 @@ Links to external documents can be done with the following::
 
 The resulting link would look like this: [External Link to php.net](https://php.net)
 
-Links to Other Pages
-~~~~~~~~~~~~~~~~~~~~
+#### Links to Other Pages
 
 .. rst:role:: doc
 
@@ -218,8 +217,7 @@ Links to Other Pages
     ``[/core-helpers](/core-helpers.md)``, it would always reference ``/core-helpers``
     regardless of where it was used.
 
-Cross Referencing Links
-~~~~~~~~~~~~~~~~~~~~~~~
+#### Cross Referencing Links
 
 .. rst:role:: ref
 
@@ -230,7 +228,7 @@ Cross Referencing Links
 
     The most common use of labels is above a title. Example::
 <a id="label-name"></a>
-#### Section heading
+### Section heading
 
         More content here.
 
@@ -238,8 +236,7 @@ Cross Referencing Links
     The link's text would be the title that the link preceded. You can also
     provide custom link text using ``[Link text <label-name>](#Link text <label-name>)``.
 
-Prevent Sphinx to Output Warnings
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#### Prevent Sphinx to Output Warnings
 
 Sphinx will output warnings if a file is not referenced in a toc-tree. It's
 a great way to ensure that all files have a link directed to them, but
@@ -248,13 +245,13 @@ sometimes, you don't need to insert a link for a file, eg. for our
 ``:orphan:`` at the top of the file, to suppress warnings that the file is not
 in the toc-tree.
 
-#### Describing Classes and their Contents
+### Describing Classes and their Contents
 
 The CakePHP documentation uses the [phpdomain](https://pypi.org/project/sphinxcontrib-phpdomain/) to provide custom
 directives for describing PHP objects and constructs. Using these directives
 and roles is required to give proper indexing and cross referencing features.
 
-#### Describing Classes and Constructs
+### Describing Classes and Constructs
 
 Each directive populates the index, and or the namespace index.
 
@@ -262,8 +259,7 @@ Each directive populates the index, and or the namespace index.
 
    This directive declares a new PHP global variable.
 
-.. rst:directive:: #### Function `name(signature)`
-
+.. rst:directive:: .. php:function:: name(signature)
 
    Defines a new global function outside of a class.
 
@@ -277,45 +273,38 @@ Each directive populates the index, and or the namespace index.
    This directive declares a new Exception in the current namespace. The
    signature can include constructor arguments.
 
-.. rst:directive:: ### Class `name`
-
+.. rst:directive:: .. php:class:: name
 
    Describes a class. Methods, attributes, and constants belonging to the class
    should be inside this directive's body::
 
-        ### Class `MyClass`
-
+        .. php:class:: MyClass
 
             Class description
 
-           #### Method `method($argument)`
-
+           .. php:method:: method($argument)
 
            Method description
 
    Attributes, methods and constants don't need to be nested. They can also just
    follow the class declaration::
 
-        ### Class `MyClass`
-
+        .. php:class:: MyClass
 
             Text about the class
 
-        #### Method `methodName()`
-
+        .. php:method:: methodName()
 
             Text about the method
 
    > [!NOTE]
    > :rst:dir:`php:method`, :rst:dir:`php:attr`, :rst:dir:`php:const`
    >
-.. rst:directive:: #### Method `name(signature)`
-
+.. rst:directive:: .. php:method:: name(signature)
 
    Describe a class method, its arguments, return value, and exceptions::
 
-        #### Method `instanceMethod($one, $two)`
-
+        .. php:method:: instanceMethod($one, $two)
 
             :param string $one: The first parameter.
             :param string $two: The second parameter.
@@ -324,19 +313,16 @@ Each directive populates the index, and or the namespace index.
 
            This is an instance method.
 
-.. rst:directive:: #### Static Method `ClassName::methodName(signature)`
-
+.. rst:directive:: .. php:staticmethod:: ClassName::methodName(signature)
 
     Describe a static method, its arguments, return value and exceptions,
     see :rst:dir:`php:method` for options.
 
-.. rst:directive:: #### Property `name`
-
+.. rst:directive:: .. php:attr:: name
 
    Describe an property/attribute on a class.
 
-Prevent Sphinx to Output Warnings
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#### Prevent Sphinx to Output Warnings
 
 Sphinx will output warnings if a function is referenced in multiple files. It's
 a great way to ensure that you did not add a function two times, but
@@ -346,12 +332,10 @@ sometimes, you actually want to write a function in two or more files, eg.
 ``:noindex:`` under the function debug to suppress warnings. Keep only
 one reference **without** ``:no-index:`` to still have the function referenced::
 
-    #### Function `debug(mixed $var, boolean $showHtml = null, $showFrom = true)`
-
+    .. php:function:: debug(mixed $var, boolean $showHtml = null, $showFrom = true)
         :noindex:
 
-Cross Referencing
-~~~~~~~~~~~~~~~~~
+#### Cross Referencing
 
 The following roles refer to PHP objects and links are generated if a
 matching directive is found:
@@ -394,7 +378,7 @@ matching directive is found:
 
    Reference an exception.
 
-#### Source Code
+### Source Code
 
 Literal code blocks are created by ending a paragraph with ``::``. The literal
 block must be indented, and like all paragraphs be separated by single lines::
@@ -410,7 +394,7 @@ block must be indented, and like all paragraphs be separated by single lines::
 Literal text is not modified or formatted, save that one level of indentation
 is removed.
 
-#### Notes and Warnings
+### Notes and Warnings
 
 There are often times when you want to inform the reader of an important tip,
 special note or a potential hazard. Admonitions in sphinx are used for just
@@ -440,8 +424,7 @@ All admonitions are made the same::
     >
     This text is not part of the note.
 
-Samples
-~~~~~~~
+#### Samples
 
 > [!TIP]
 > This is a helpful tid-bit you probably forgot.
@@ -451,9 +434,12 @@ Samples
 >
 > [!WARNING]
 > It could be dangerous.
-> **versionadded:** 4.0.0
-
-    This awesome feature was added in version 4.0.0
+>
+> [!IMPORTANT]
+> Added in version 4.0.0
+>
+> This awesome feature was added in version 4.0.0
+>
 > **deprecated:** 4.0.1
 
     This old feature was deprecated on version 4.0.1

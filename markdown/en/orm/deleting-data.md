@@ -3,15 +3,16 @@
 **Namespace:** `Cake\ORM`
 
 
-### Class `Table`
+### Class `Cake\ORM\Table`
 
-    :noindex:
+  :noindex:
 
-#### Method `delete(EntityInterface $entity, array $options = [])`
+#### Method `Cake\ORM\Table::delete(EntityInterface $entity, array $options = [])`
 
 
 Once you've loaded an entity you can delete it by calling the originating
 table's delete method
+
 ```php
 // In a controller.
 $entity = $this->Articles->get(2);
@@ -41,7 +42,7 @@ The ``$options`` parameter supports the following options:
 - ``checkRules`` Defaults to true. Check deletion rules before deleting
   records.
 
-#### Cascading Deletes
+### Cascading Deletes
 
 When deleting entities, associated data can also be deleted. If your HasOne and
 HasMany associations are configured as ``dependent``, delete operations will
@@ -62,9 +63,9 @@ $this->hasMany('Comments', [
 > when compared to bulk deletes. The cascadeCallbacks option should only be
 > enabled when your application has important work handled by event listeners.
 >
-#### Bulk Deletes
+### Bulk Deletes
 
-#### Method `deleteMany(iterable $entities, array $options = [])`
+#### Method `Cake\ORM\Table::deleteMany(iterable $entities, array $options = [])`
 
 
 If you have an array of entities you want to delete you can use ``deleteMany()``
@@ -79,7 +80,7 @@ $this->Articles->deleteManyOrFail($entities);
 The ``$options`` for these methods are the same as ``delete()``. Deleting
 records with these method **will** trigger events.
 
-#### Method `deleteAll($conditions)`
+#### Method `Cake\ORM\Table::deleteAll($conditions)`
 
 
 There may be times when deleting rows one by one is not efficient or useful.
@@ -100,9 +101,9 @@ function returns the number of deleted records as an integer.
 > If you need callbacks triggered, first load the entities with ``find()``
 > and delete them in a loop.
 >
-#### Strict Deletes
+### Strict Deletes
 
-#### Method `deleteOrFail(EntityInterface $entity, array $options = [])`
+#### Method `Cake\ORM\Table::deleteOrFail(EntityInterface $entity, array $options = [])`
 
 
 Using this method will throw an

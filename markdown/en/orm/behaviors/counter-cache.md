@@ -3,7 +3,7 @@
 **Namespace:** `Cake\ORM\Behavior`
 
 
-### Class `CounterCacheBehavior`
+### Class `Cake\ORM\Behavior\CounterCacheBehavior`
 
 
 Often times web applications need to display counts of related objects. For
@@ -14,12 +14,13 @@ situations. CounterCache will update a field in the associated models assigned
 in the options when it is invoked. The fields should exist in the database and
 be of the type INT.
 
-### Basic Usage
+## Basic Usage
 
 You enable the CounterCache behavior like any other behavior, but it won't do
 anything until you configure some relations and the field counts that should be
 stored on each of them. Using our example below, we could cache the comment
 count for each article with the following
+
 ```php
 class CommentsTable extends Table
 {
@@ -50,7 +51,7 @@ The counter **will not** be updated when you
 - use ``deleteAll()`` or
 - execute SQL you have written
 
-### Advanced Usage
+## Advanced Usage
 
 If you need to keep a cached counter for less than all of the related records,
 you can supply additional conditions or finder methods to generate a
@@ -128,13 +129,13 @@ then updates the counter of the *previously* associated item.
 > Articles table.
 > **versionchanged:** 5.1.2
 
-    As of CakePHP 5.1.2, the counter cache values are updated using a single
-    query using sub-queries, instead of separate queries, to fetch the count and
-    update a record. If required you can disable the use of sub-queries by
-    setting `useSubQuery` key to `false` in the config
-    `['Articles' => ['comment_count' => ['useSubQuery' => false]]`
+  As of CakePHP 5.1.2, the counter cache values are updated using a single
+  query using sub-queries, instead of separate queries, to fetch the count and
+  update a record. If required you can disable the use of sub-queries by
+  setting `useSubQuery` key to `false` in the config
+  `['Articles' => ['comment_count' => ['useSubQuery' => false]]`
 
-### Belongs to many Usage
+## Belongs to many Usage
 
 It is possible to use the CounterCache behavior in a ``belongsToMany`` association.
 First, you need to add the ``through`` and ``cascadeCallbacks`` options to the
@@ -157,9 +158,9 @@ $this->addBehavior('CounterCache', [
 ```
 Finally clear all caches with ``bin/cake cache clear_all`` and try it out.
 
-### Manually updating counter caches
+## Manually updating counter caches
 
-#### Method `updateCounterCache(?string $assocName = null, int $limit = 100, ?int $page = null): void`
+#### Method `Cake\ORM\Behavior\CounterCacheBehavior::updateCounterCache(?string $assocName = null, int $limit = 100, ?int $page = null): void`
 
 
 The ``updateCounterCache()`` method allows you to update the counter cache values
@@ -176,8 +177,9 @@ $table->updateCounterCache('Articles', 200);
 $table->updateCounterCache('Articles', page: 1);
 ```
 
-> **versionadded:** 5.2.0
-
+> [!IMPORTANT]
+> Added in version 5.2.0
+>
 > [!NOTE]
 > This methods won't update the counter cache values for fields which are
 > configured to use a closure to get the count value.

@@ -9,6 +9,7 @@ conventions CakePHP uses to create skeleton :abbr:`CRUD (Create, Read, Update,
 Delete)` applications very efficiently. We're going to use ``bake`` to build our
 users code:
 
+
 ```bash
 cd /path/to/our/app
 
@@ -27,7 +28,7 @@ These 3 commands will generate:
 Bake will also use the CakePHP conventions to infer the associations, and
 validation your models have.
 
-### Adding Tagging to Articles
+## Adding Tagging to Articles
 
 With multiple users able to access our small :abbr:`CMS` it would be nice to
 have a way to categorize our content. We'll use tags and tagging to allow users
@@ -54,7 +55,7 @@ This association will work with this simple definition because we followed
 CakePHP conventions when creating our tables. For more information, read
 [/orm/associations](/orm/associations.md).
 
-### Updating Articles to Enable Tagging
+## Updating Articles to Enable Tagging
 
 Now that our application has tags, we need to enable users to tag their
 articles. First, update the ``add`` action to look like
@@ -138,7 +139,7 @@ public function edit($slug)
 Remember to add the new tags multiple select control we added to the **add.php**
 template to the **templates/Articles/edit.php** template as well.
 
-### Finding Articles By Tags
+## Finding Articles By Tags
 
 Once users have categorized their content, they will want to find that content
 by the tags they used. For this feature we'll implement a route, controller
@@ -215,7 +216,7 @@ public function tags(...$tags)
     ]);
 }
 ```
-#### Creating the Finder Method
+### Creating the Finder Method
 
 In CakePHP we like to keep our controller actions slim, and put most of our
 application's logic in the model layer. If you were to visit the
@@ -264,7 +265,7 @@ a modified query object. In our finder we've leveraged the ``distinct()`` and
 ``leftJoin()`` methods which allow us to find distinct articles that have
 a 'matching' tag.
 
-#### Creating the View
+### Creating the View
 
 Now if you visit the **/articles/tagged** URL again, CakePHP will show a new error
 letting you know that you have not made a view file. Next, let's build the
@@ -307,14 +308,14 @@ all passed variables available in the template scope as local variables.
 You should now be able to visit the **/articles/tagged/funny** URL and see all
 the articles tagged with 'funny'.
 
-### Improving the Tagging Experience
+## Improving the Tagging Experience
 
 Right now, adding new tags is a cumbersome process, as authors need to
 pre-create all the tags they want to use. We can improve the tag selection UI by
 using a comma separated text field. This will let us give a better experience to
 our users, and use some more great features in the ORM.
 
-#### Adding a Computed Field
+### Adding a Computed Field
 
 Because we'll want a simple way to access the formatted tags for an entity, we
 can add a virtual/computed field to the entity. In
@@ -349,7 +350,7 @@ protected function _getTagString()
 This will let us access the ``$article->tag_string`` computed property. We'll
 use this property in controls later on.
 
-#### Updating the Views
+### Updating the Views
 
 With the entity updated we can add a new control for our tags. In
 **templates/Articles/add.php** and **templates/Articles/edit.php**,
@@ -381,7 +382,7 @@ You should also update the view method to allow retrieving existing tags::
         $this->set(compact('article'));
     }
 
-#### Persisting the Tag String
+### Persisting the Tag String
 
 Now that we can view existing tags as a string, we'll want to save that data as
 well. Because we marked the ``tag_string`` as accessible, the ORM will copy that
@@ -440,7 +441,7 @@ to showcase how powerful the ORM in CakePHP is. You can manipulate query
 results using the [/core-libraries/collections` methods, and handle
 scenarios where you are creating entities on the fly with ease.
 
-### Auto-populating the Tag String
+## Auto-populating the Tag String
 
 Before we finish up, we'll need a mechanism that will load the associated tags
 (if any) whenever we load an article.

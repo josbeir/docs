@@ -20,9 +20,10 @@ Pagination in CakePHP controllers is done through the ``paginate()`` method. You
 then use `Cake\View\Helper\PaginatorHelper` in your view templates
 to generate pagination controls.
 
-### Basic Usage
+## Basic Usage
 
 You can call ``paginate()`` using an ORM table instance or ``Query`` object
+
 ```php
 public function index()
 {
@@ -34,7 +35,7 @@ public function index()
     $this->set('articles', $this->paginate($query));
 }
 ```
-### Advanced Usage
+## Advanced Usage
 
 More complex use cases are supported by configuring the ``$paginate``
 controller property or as the ``$settings`` argument to ``paginate()``. These
@@ -116,7 +117,7 @@ which implements the ``Cake\Datasource\Paging\PaginatedInterface``.
 
 This object contains the paginated records and the paging params.
 
-### Simple Pagination
+## Simple Pagination
 
 By default ``Controller::paginate()`` uses the ``Cake\Datasource\Paging\NumericPaginator``
 class which does a ``COUNT()`` query to calculate the size of the result set so
@@ -134,7 +135,7 @@ class ArticlesController extends AppController
 When using the ``SimplePaginator`` you will not be able to generate page
 numbers, counter data, links to the last page, or total record count controls.
 <a id="paginating-multiple-queries"></a>
-### Paginating Multiple Queries
+## Paginating Multiple Queries
 
 You can paginate multiple models in a single controller action, using the
 ``scope`` option both in the controller's ``$paginate`` property and in the
@@ -160,7 +161,7 @@ paginate both tags and articles at the same time
 See the [paginator-helper-multiple](#paginator-helper-multiple) section for how to generate scoped HTML
 elements and URLs for pagination.
 
-#### Paginating the Same Model multiple Times
+### Paginating the Same Model multiple Times
 
 To paginate the same model multiple times within a single controller action you
 need to define an alias for the model.
@@ -201,7 +202,7 @@ $unpublishedArticles = $this->paginate(
 );
 ```
 <a id="control-which-fields-used-for-ordering"></a>
-### Control which Fields Used for Ordering
+## Control which Fields Used for Ordering
 
 By default sorting can be done on any non-virtual column a table has. This is
 sometimes undesirable as it allows users to sort on un-indexed columns that can
@@ -219,7 +220,7 @@ protected array $paginate = [
 Any requests that attempt to sort on fields not in the allowed list will be
 ignored.
 
-### Limit the Maximum Number of Rows per Page
+## Limit the Maximum Number of Rows per Page
 
 The number of results that are fetched per page is exposed to the user as the
 ``limit`` parameter. It is generally undesirable to allow users to fetch all
@@ -237,7 +238,7 @@ protected array $paginate = [
 If the request's limit param is greater than this value, it will be reduced to
 the ``maxLimit`` value.
 
-### Out of Range Page Requests
+## Out of Range Page Requests
 
 ``Controller::paginate()`` will throw a ``NotFoundException`` when trying to
 access a non-existent page, i.e. page number requested is greater than total
@@ -258,7 +259,7 @@ public function index()
     }
 }
 ```
-### Using a paginator class directly
+## Using a paginator class directly
 
 You can also use a paginator directly.
 ```php
@@ -278,7 +279,7 @@ $results = $paginator->paginate(
 );
 ```
 
-### Pagination in the View
+## Pagination in the View
 
 Check the `Cake\View\Helper\PaginatorHelper` documentation for
 how to create links for pagination navigation.

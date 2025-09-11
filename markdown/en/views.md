@@ -8,7 +8,7 @@ keywords lang=en: view logic,csv file,response elements,code elements,default ex
 **Namespace:** `Cake\View`
 
 
-### Class `View`
+### Class `Cake\View\View`
 
 
 Views are the **V** in MVC. Views are responsible for generating the specific
@@ -24,11 +24,12 @@ rendering scenarios:
   [cake-response-file](#cake-response-file).
 - To create multiple themed views, you can use [views/themes](views/themes.md).
 <a id="app-view"></a>
-### The App View
+## The App View
 
 ``AppView`` is your application’s default View class. ``AppView`` itself extends
 the ``Cake\View\View`` class included in CakePHP and is defined in
 **src/View/AppView.php** as follows:
+
 
 ```php
 <?php
@@ -59,7 +60,7 @@ class AppView extends View
 }
 ```
 <a id="view-templates"></a>
-### View Templates
+## View Templates
 
 The view layer of CakePHP is how you speak to your users. Most of the time your
 views will be rendering HTML/XHTML documents to browsers, but you might also
@@ -70,7 +71,7 @@ for control structures and output. These files contain the logic necessary to
 prepare the data received from the controller into a presentation format that is
 ready for your audience.
 
-#### Alternative Echos
+### Alternative Echos
 
 Echo, or print a variable in your template
 ```php
@@ -80,7 +81,7 @@ Using Short Tag support::
 
   <?= $variable ?>
 
-#### Alternative Control Structures
+### Alternative Control Structures
 
 Control structures, like ``if``, ``for``, ``foreach``, ``switch``, and ``while``
 can be written in a simplified format. Notice that there are no braces. Instead,
@@ -133,7 +134,7 @@ part has different uses, and will be covered in this chapter:
   creating self contained UI components. See the [/views/cells`
   documentation for more information.
 
-#### View Variables
+### View Variables
 
 Any variables you set in your controller with ``set()`` will be available in
 both the view and the layout your action renders. In addition, any set variables
@@ -151,9 +152,9 @@ the )`h()`` function
 ```php
 <?= h($user->bio); ?>
 ```
-#### Setting View Variables
+### Setting View Variables
 
-#### Method `set(string $var, mixed $value)`
+#### Method `Cake\View\View::set(string $var, mixed $value)`
 
 
 Views have a ``set()`` method that is analogous to the ``set()`` found in
@@ -168,7 +169,7 @@ $this->set('activeMenuButton', 'posts');
 Then, in your layout, the ``$activeMenuButton`` variable will be available and
 contain the value 'posts'.
 <a id="extending-views"></a>
-#### Extending Views
+### Extending Views
 
 View extending allows you to wrap one view in another. Combining this with
 [view blocks <view-blocks>](#view blocks <view-blocks>) gives you a powerful way to keep your views
@@ -237,7 +238,7 @@ as the ``content`` block.
 > You should avoid using ``content`` as a block name in your application.
 > CakePHP uses this for uncaptured content in extended views.
 >
-### Extending Layouts
+## Extending Layouts
 
 Just like views, layouts can also be extended. Like views, you use ``extend()``
 to extend layouts. Layout extensions can update or replace blocks, and update or
@@ -255,7 +256,7 @@ $this->append('content', '</main>');
 echo $this->fetch('content');
 ```
 <a id="view-blocks"></a>
-### Using View Blocks
+## Using View Blocks
 
 View blocks provide a flexible API that allows you to define slots or blocks in
 your views/layouts that will be defined elsewhere. For example, blocks are ideal
@@ -309,7 +310,7 @@ The ``prepend()`` method allows you to prepend content to an existing block::
     // Prepend to sidebar
     $this->prepend('sidebar', 'this content goes on top of sidebar');
 
-#### Displaying Blocks
+### Displaying Blocks
 
 You can display blocks using the ``fetch()`` method. ``fetch()`` will output a
 block, returning '' if a block does not exist
@@ -337,7 +338,7 @@ You can provide a default value using the second argument:
     <?= $this->fetch('cart', 'Your cart is empty') ?>
 </div>
 ```
-#### Using Blocks for Script and CSS Files
+### Using Blocks for Script and CSS Files
 
 The ``HtmlHelper`` ties into view blocks, and its ``script()``, ``css()``, and
 ``meta()`` methods each update a block with the same name when used with the
@@ -369,7 +370,7 @@ $this->Html->script('carousel', ['block' => 'scriptBottom']);
 <?= $this->fetch('scriptBottom') ?>
 ```
 <a id="view-layouts"></a>
-### Layouts
+## Layouts
 
 A layout contains presentation code that wraps around a view. Anything you want
 to see in all of your views should be placed in a layout.
@@ -474,7 +475,7 @@ fully-rendered interface.)
 
 The skeleton app also has a default layout to help generate RSS.
 
-#### Using Layouts from Plugins
+### Using Layouts from Plugins
 
 If you want to use a layout that exists in a plugin, you can use :term:`plugin
 syntax`. For example, to use the contact layout from the Contacts plugin
@@ -490,9 +491,9 @@ class UsersController extends AppController
 }
 ```
 <a id="view-elements"></a>
-### Elements
+## Elements
 
-#### Method `element(string $elementPath, array $data, array $options = [])`
+#### Method `Cake\View\View::element(string $elementPath, array $data, array $options = [])`
 
 
 Many applications have small blocks of presentation code that need to be
@@ -510,7 +511,7 @@ filename extension. They are output using the element method of the view
 ```php
 echo $this->element('helpbox');
 ```
-#### Passing Variables into an Element
+### Passing Variables into an Element
 
 You can pass data to an element through the element's second argument
 ```php
@@ -560,7 +561,7 @@ If you need more logic in your element, such as dynamic data from a datasource,
 consider using a View Cell instead of an element. Find out more [about View
 Cells ](/views/cells.md).
 
-#### Caching Elements
+### Caching Elements
 
 You can take advantage of CakePHP view caching if you supply a cache parameter.
 If set to ``true``, it will cache the element in the 'default' Cache
@@ -592,7 +593,7 @@ want all element caching to use the same cache configuration, you can avoid some
 repetition by setting ``View::$elementCache`` to the cache configuration you
 want to use. CakePHP will use this configuration when none is given.
 
-#### Requesting Elements from a Plugin
+### Requesting Elements from a Plugin
 
 If you are using a plugin and wish to use elements from within the plugin, just
 use the familiar :term:`plugin syntax`. If the view is being rendered for a
@@ -618,7 +619,7 @@ following
 ```php
 echo $this->element('Contacts.sidebar/helpbox');
 ```
-#### Routing prefix and Elements
+### Routing prefix and Elements
 
 If you have a Routing prefix configured, the Element path resolution can switch
 to a prefix location, as Layouts and action View do.
@@ -629,9 +630,9 @@ echo $this->element('my_element');
 The element first be looked for in **templates/Admin/element/**. If such a
 file does not exist, it will be looked for in the default location.
 
-#### Caching Sections of Your View
+### Caching Sections of Your View
 
-#### Method `cache(callable $block, array $options = [])`
+#### Method `Cake\View\View::cache(callable $block, array $options = [])`
 
 
 Sometimes generating a section of your view output can be expensive because of
@@ -647,12 +648,12 @@ echo $this->cache(function () use ($user, $article) {
 By default cached view content will go into the ``View::$elementCache`` cache
 config, but you can use the ``config`` option to change this.
 <a id="view-events"></a>
-### View Events
+## View Events
 
 Like Controller, view trigger several events/callbacks that you can use to
 insert logic around the rendering life-cycle:
 
-#### Event List
+### Event List
 
 - ``View.beforeRender``
 - ``View.beforeRenderFile``
@@ -664,7 +665,7 @@ insert logic around the rendering life-cycle:
 You can attach application [event listeners ](/core-libraries/events.md) to
 these events or use [Helper Callbacks <helper-api>](#Helper Callbacks <helper-api>).
 
-### Creating Your Own View Classes
+## Creating Your Own View Classes
 
 You may need to create custom view classes to enable new types of data views, or
 add additional custom view-rendering logic to your application. Like most
@@ -695,4 +696,4 @@ class PdfView extends View
 Replacing the render method lets you take full control over how your content is
 rendered.
 
-### More About Views
+## More About Views

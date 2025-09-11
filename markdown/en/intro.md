@@ -15,7 +15,7 @@ you are itching to get started on a project, you can [start with the
 tutorial ](/tutorials-and-examples/cms/installation.md), or [dive into the docs
 ](/topics.md).
 
-### Conventions Over Configuration
+## Conventions Over Configuration
 
 CakePHP provides a basic organizational structure that covers class names,
 filenames, database table names, and other conventions. While the conventions
@@ -24,7 +24,7 @@ avoid needless configuration and make a uniform application structure that makes
 working with various projects simple. The [conventions chapter
 ](/intro/conventions.md) covers the various conventions that CakePHP uses.
 
-### The Model Layer
+## The Model Layer
 
 The Model layer represents the part of your application that implements the
 business logic. It is responsible for retrieving data and converting it into the
@@ -36,6 +36,7 @@ tasks such as saving the user data, saving friends' associations, storing
 and retrieving user photos, finding suggestions for new friends, etc.
 The model objects can be thought of as "Friend", "User", "Comment", or
 "Photo". If we wanted to load some data from our ``users`` table we could do
+
 ```php
 use Cake\ORM\Locator\LocatorAwareTrait;
 
@@ -58,7 +59,7 @@ $users = $this->fetchTable('Users');
 $user = $users->newEntity(['email' => 'mark@example.com']);
 $users->save($user);
 ```
-### The View Layer
+## The View Layer
 
 The View layer renders a presentation of modeled data. Being separate from the
 Model objects, it is responsible for using the information it has available
@@ -81,7 +82,7 @@ The View layer is not only limited to HTML or text representation of the data.
 It can be used to deliver common data formats like JSON, XML, and through
 a pluggable architecture any other format you may need, such as CSV.
 
-### The Controller Layer
+## The Controller Layer
 
 The Controller layer handles requests from users. It is responsible for
 rendering a response with the aid of both the Model and the View layers.
@@ -113,7 +114,7 @@ You may notice that we never explicitly rendered a view. CakePHP's conventions
 will take care of selecting the right view and rendering it with the view data
 we prepared with ``set()``.
 <a id="request-cycle"></a>
-### CakePHP Request Cycle
+## CakePHP Request Cycle
 
 Now that you are familiar with the different layers in CakePHP, lets review how
 a request cycle works in CakePHP:
@@ -141,7 +142,7 @@ following steps:
 #. The response is sent back out through the [/controllers/middleware`.
 #. The ``HttpServer`` emits the response to the webserver.
 
-### Just the Start
+## Just the Start
 
 Hopefully this quick overview has piqued your interest. Some other great
 features in CakePHP are:
@@ -157,4 +158,4 @@ The next obvious steps are to [download CakePHP ](/installation.md), read the
 [tutorial and build something awesome
 ](/tutorials-and-examples/cms/installation.md).
 
-### Additional Reading
+## Additional Reading

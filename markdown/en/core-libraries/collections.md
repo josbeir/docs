@@ -8,7 +8,7 @@ keywords lang=en: collections, cakephp, append, sort, compile, contains, countBy
 **Namespace:** `Cake\Collection`
 
 
-### Class `Collection`
+### Class `Cake\Collection\Collection`
 
 
 The collection classes provide a set of tools to manipulate arrays or
@@ -19,11 +19,12 @@ Collection instances are immutable; modifying a collection will instead generate
 a new collection. This makes working with collection objects more predictable as
 operations are side-effect free.
 
-### Quick Example
+## Quick Example
 
 Collections can be created using an array or ``Traversable`` object. You'll also
 interact with collections every time you interact with the ORM in CakePHP.
 A simple use of a Collection would be
+
 ```php
 use Cake\Collection\Collection;
 
@@ -52,7 +53,7 @@ The :php:trait:`~Cake\\Collection\\CollectionTrait` allows you to integrate
 collection-like features into any ``Traversable`` object you have in your
 application as well.
 
-### List of Methods
+## List of Methods
 
 .. csv-table
 ```sql
@@ -75,9 +76,9 @@ application as well.
 `unfold`, `zip`
 
 ```
-### Iterating
+## Iterating
 
-#### Method `each($callback)`
+#### Method `Cake\Collection\Collection::each($callback)`
 
 
 Collections can be iterated and/or transformed into new collections with the
@@ -92,7 +93,7 @@ $collection = $collection->each(function ($value, $key) {
 The return of ``each()`` will be the collection object. Each will iterate the
 collection immediately applying the callback to each value in the collection.
 
-#### Method `map($callback)`
+#### Method `Cake\Collection\Collection::map($callback)`
 
 
 The ``map()`` method will create a new collection based on the output of the
@@ -114,7 +115,7 @@ $result = $new->toArray();
 The ``map()`` method will create a new iterator which lazily creates
 the resulting items when iterated.
 
-#### Method `extract($path)`
+#### Method `Cake\Collection\Collection::extract($path)`
 
 
 One of the most common uses for a ``map()`` function is to extract a single
@@ -180,7 +181,7 @@ we'll be guaranteed to get all values even if there are duplicate keys.
 Unlike `Cake\Utility\Hash::extract()` this method only supports the
 ``{*}`` wildcard. All other wildcard and attributes matchers are not supported.
 
-#### Method `combine($keyPath, $valuePath, $groupPath = null)`
+#### Method `Cake\Collection\Collection::combine($keyPath, $valuePath, $groupPath = null)`
 
 
 Collections allow you to create a new collection made from keys and values in
@@ -230,7 +231,7 @@ $combined = (new Collection($entities))->combine(
     'date string like 2015-06-01' => ['entity1->id' => entity1, 'entity2->id' => entity2, ..., 'entityN->id' => entityN]
 ]
 ```
-#### Method `stopWhen(callable $c)`
+#### Method `Cake\Collection\Collection::stopWhen(callable $c)`
 
 
 You can stop the iteration at any point using the ``stopWhen()`` method. Calling
@@ -248,7 +249,7 @@ $new = $collection->stopWhen(function ($value, $key) {
 // $result contains [10, 20];
 $result = $new->toList();
 ```
-#### Method `unfold(callable $callback)`
+#### Method `Cake\Collection\Collection::unfold(callable $callback)`
 
 
 Sometimes the internal items of a collection will contain arrays or iterators
@@ -289,7 +290,7 @@ $new = $collection->unfold(function ($oddNumber) {
 // $result contains [1, 2, 3, 4, 5, 6, 7, 8];
 $result = $new->toList();
 ```
-#### Method `chunk($chunkSize)`
+#### Method `Cake\Collection\Collection::chunk($chunkSize)`
 
 
 When dealing with large amounts of items in a collection, it may make sense to
@@ -315,7 +316,7 @@ $collection->map(function ($article) {
         myBulkSave($batch); // This function will be called for each batch
     });
 ```
-#### Method `chunkWithKeys($chunkSize)`
+#### Method `Cake\Collection\Collection::chunkWithKeys($chunkSize)`
 
 
 Much like `chunk()`, ``chunkWithKeys()`` allows you to slice up
@@ -337,9 +338,9 @@ $result = $chunked->toList();
     ['c' => 3, 'd' => [4, 5]]
 ]
 ```
-### Filtering
+## Filtering
 
-#### Method `filter($callback)`
+#### Method `Cake\Collection\Collection::filter($callback)`
 
 
 Collections allow you to filter and create new collections based on
@@ -354,7 +355,7 @@ $guys = $collection->filter(function ($person, $key) {
     return $person->gender === 'male';
 });
 ```
-#### Method `reject(callable $c)`
+#### Method `Cake\Collection\Collection::reject(callable $c)`
 
 
 The inverse of ``filter()`` is ``reject()``. This method does a negative filter,
@@ -365,7 +366,7 @@ $ladies = $collection->reject(function ($person, $key) {
     return $person->gender === 'male';
 });
 ```
-#### Method `every($callback)`
+#### Method `Cake\Collection\Collection::every($callback)`
 
 
 You can do truth tests with filter functions. To see if every element in
@@ -376,7 +377,7 @@ $allYoungPeople = $collection->every(function ($person) {
     return $person->age < 21;
 });
 ```
-#### Method `some($callback)`
+#### Method `Cake\Collection\Collection::some($callback)`
 
 
 You can see if the collection contains at least one element matching a filter
@@ -387,7 +388,7 @@ $hasYoungPeople = $collection->some(function ($person) {
     return $person->age < 21;
 });
 ```
-#### Method `match($conditions)`
+#### Method `Cake\Collection\Collection::match($conditions)`
 
 
 If you need to extract a new collection containing only the elements that
@@ -396,7 +397,7 @@ contain a given set of properties, you should use the ``match()`` method
 $collection = new Collection($comments);
 $commentsFromMark = $collection->match(['user.name' => 'Mark']);
 ```
-#### Method `firstMatch($conditions)`
+#### Method `Cake\Collection\Collection::firstMatch($conditions)`
 
 
 The property name can be a dot-separated path. You can traverse into nested
@@ -414,9 +415,9 @@ to provide multiple conditions to match on. In addition, the conditions can be
 for different paths, allowing you to express complex conditions to match
 against.
 
-### Aggregation
+## Aggregation
 
-#### Method `reduce($callback, $initial)`
+#### Method `Cake\Collection\Collection::reduce($callback, $initial)`
 
 
 The counterpart of a ``map()`` operation is usually a ``reduce``. This
@@ -436,7 +437,7 @@ $allTags = $collection->reduce(function ($accumulated, $article) {
     return array_merge($accumulated, $article->tags);
 }, []);
 ```
-#### Method `min(string|callable $callback, $type = SORT_NUMERIC)`
+#### Method `Cake\Collection\Collection::min(string|callable $callback, $type = SORT_NUMERIC)`
 
 
 To extract the minimum value for a collection based on a property, just use the
@@ -458,7 +459,7 @@ $personYoungestChild = $collection->min(function ($person) {
 
 $personWithYoungestDad = $collection->min('dad.age');
 ```
-#### Method `max(string|callable $callback, $type = SORT_NUMERIC)`
+#### Method `Cake\Collection\Collection::max(string|callable $callback, $type = SORT_NUMERIC)`
 
 
 The same can be applied to the ``max()`` function, which will return a single
@@ -473,7 +474,7 @@ $personOldestChild = $collection->max(function ($person) {
 
 $personWithOldestDad = $collection->max('dad.age');
 ```
-#### Method `sumOf($path = null)`
+#### Method `Cake\Collection\Collection::sumOf($path = null)`
 
 
 Finally, the ``sumOf()`` method will return the sum of a property of all
@@ -488,7 +489,7 @@ $sumOfChildrenAges = $collection->sumOf(function ($person) {
 
 $sumOfDadAges = $collection->sumOf('dad.age');
 ```
-#### Method `avg($path = null)`
+#### Method `Cake\Collection\Collection::avg($path = null)`
 
 
 Calculate the average value of the elements in the collection. Optionally
@@ -503,7 +504,7 @@ $items = [
 // $average contains 150
 $average = (new Collection($items))->avg('invoice.total');
 ```
-#### Method `median($path = null)`
+#### Method `Cake\Collection\Collection::median($path = null)`
 
 
 Calculate the median value of a set of elements. Optionally provide a matcher
@@ -520,9 +521,9 @@ $items = [
 // $median contains 333
 $median = (new Collection($items))->median('invoice.total');
 ```
-#### Grouping and Counting
+### Grouping and Counting
 
-#### Method `groupBy($callback)`
+#### Method `Cake\Collection\Collection::groupBy($callback)`
 
 
 Collection values can be grouped by different keys in a new collection when they
@@ -559,7 +560,7 @@ $classResults = $students->groupBy(function ($student) {
     return $student->grade > 6 ? 'approved' : 'denied';
 });
 ```
-#### Method `countBy($callback)`
+#### Method `Cake\Collection\Collection::countBy($callback)`
 
 
 If you only wish to know the number of occurrences per group, you can do so by
@@ -573,7 +574,7 @@ $classResults = $students->countBy(function ($student) {
 // Result could look like this when converted to array:
 ['approved' => 70, 'denied' => 20]
 ```
-#### Method `indexBy($callback)`
+#### Method `Cake\Collection\Collection::indexBy($callback)`
 
 
 There will be certain cases where you know an element is unique for the property
@@ -598,7 +599,7 @@ $filesByHash = $files->indexBy(function ($file) {
     return md5($file);
 });
 ```
-#### Method `zip($items)`
+#### Method `Cake\Collection\Collection::zip($items)`
 
 
 The elements of different collections can be grouped together using the
@@ -648,9 +649,9 @@ $result = $firstYear->zip($data[0], $data[1])->toList();
     [200, 500, 600]
 ]
 ```
-### Sorting
+## Sorting
 
-#### Method `sortBy($callback, $order = SORT_DESC, $sort = SORT_NUMERIC)`
+#### Method `Cake\Collection\Collection::sortBy($callback, $order = SORT_DESC, $sort = SORT_NUMERIC)`
 
 
 Collection values can be sorted in ascending or descending order based on
@@ -705,9 +706,9 @@ $sorted = $collection->sortBy('title', SORT_ASC, SORT_NATURAL);
 > plan to do so, consider converting the collection to an array or simply use
 > the ``compile()`` method on it.
 >
-### Working with Tree Data
+## Working with Tree Data
 
-#### Method `nest($idPath, $parentPath, $nestingKey = 'children')`
+#### Method `Cake\Collection\Collection::nest($idPath, $parentPath, $nestingKey = 'children')`
 
 
 Not all data is meant to be represented in a linear way. Collections make it
@@ -756,7 +757,7 @@ Children elements are nested inside the ``children`` property inside each of the
 items in the collection. This type of data representation is helpful for
 rendering menus or traversing elements up to certain level in the tree.
 
-#### Method `listNested($order = 'desc', $nestingKey = 'children')`
+#### Method `Cake\Collection\Collection::listNested($order = 'desc', $nestingKey = 'children')`
 
 
 The inverse of ``nest()`` is ``listNested()``. This method allows you to flatten
@@ -820,9 +821,9 @@ $nested->listNested()->printer(
     }
 );
 ```
-### Other Methods
+## Other Methods
 
-#### Method `isEmpty()`
+#### Method `Cake\Collection\Collection::isEmpty()`
 
 
 Allows you to see if a collection contains any elements
@@ -835,7 +836,7 @@ $collection = new Collection([1]);
 // Returns false
 $collection->isEmpty();
 ```
-#### Method `contains($value)`
+#### Method `Cake\Collection\Collection::contains($value)`
 
 
 Collections allow you to quickly check if they contain one particular
@@ -848,7 +849,7 @@ $hasThree = $collection->contains(3);
 Comparisons are performed using the ``===`` operator. If you wish to do looser
 comparison types you can use the ``some()`` method.
 
-#### Method `shuffle()`
+#### Method `Cake\Collection\Collection::shuffle()`
 
 
 Sometimes you may wish to show a collection of values in a random order. In
@@ -860,7 +861,7 @@ $collection = new Collection(['a' => 1, 'b' => 2, 'c' => 3]);
 // This could return [2, 3, 1]
 $collection->shuffle()->toList();
 ```
-#### Method `transpose()`
+#### Method `Cake\Collection\Collection::transpose()`
 
 
 When you transpose a collection, you get a new collection containing a row made
@@ -883,9 +884,9 @@ $result = $transpose->toList();
     ['2014', '50', '100', '200'],
 ]
 ```
-#### Withdrawing Elements
+### Withdrawing Elements
 
-#### Method `sample($length = 10)`
+#### Method `Cake\Collection\Collection::sample($length = 10)`
 
 
 Shuffling a collection is often useful when doing quick statistical analysis.
@@ -903,7 +904,7 @@ $testSubjects = $collection->sample(20);
 argument. If there are not enough elements in the collection to satisfy the
 sample, the full collection in a random order is returned.
 
-#### Method `take($length, $offset)`
+#### Method `Cake\Collection\Collection::take($length, $offset)`
 
 
 Whenever you want to take a slice of a collection use the ``take()`` function,
@@ -917,7 +918,7 @@ $nextTopFive = $collection->sortBy('age')->take(5, 4);
 ```
 Positions are zero-based, therefore the first position number is ``0``.
 
-#### Method `skip($length)`
+#### Method `Cake\Collection\Collection::skip($length)`
 
 
 While the second argument of ``take()`` can help you skip some elements before
@@ -927,7 +928,7 @@ purpose as a way to take the rest of the elements after a certain position
 $collection = new Collection([1, 2, 3, 4]);
 $allExceptFirstTwo = $collection->skip(2)->toList(); // [3, 4]
 ```
-#### Method `first()`
+#### Method `Cake\Collection\Collection::first()`
 
 
 One of the most common uses of ``take()`` is getting the first element in the
@@ -937,7 +938,7 @@ collection. A shortcut method for achieving the same goal is using the
 $collection = new Collection([5, 4, 3, 2]);
 $collection->first(); // Returns 5
 ```
-#### Method `last()`
+#### Method `Cake\Collection\Collection::last()`
 
 
 Similarly, you can get the last element of a collection using the ``last()``
@@ -946,9 +947,9 @@ method
 $collection = new Collection([5, 4, 3, 2]);
 $collection->last(); // Returns 2
 ```
-#### Expanding Collections
+### Expanding Collections
 
-#### Method `append(array|Traversable $items)`
+#### Method `Cake\Collection\Collection::append(array|Traversable $items)`
 
 
 You can compose multiple collections into a single one. This enables you to
@@ -964,7 +965,7 @@ $myTimeline->filter(function ($tweet) {
     return strpos($tweet, 'cakefest');
 });
 ```
-#### Method `appendItem($value, $key)`
+#### Method `Cake\Collection\Collection::appendItem($value, $key)`
 
 
 Allows you to append an item with an optional key to the collection. If you
@@ -974,7 +975,7 @@ overwritten
 $cakephpTweets = new Collection($tweets);
 $myTimeline = $cakephpTweets->appendItem($newTweet, 99);
 ```
-#### Method `prepend($items)`
+#### Method `Cake\Collection\Collection::prepend($items)`
 
 
 The ``prepend()`` method will return a new collection containing the values from
@@ -983,7 +984,7 @@ both sources
 $cakephpTweets = new Collection($tweets);
 $myTimeline = $cakephpTweets->prepend($phpTweets);
 ```
-#### Method `prependItem($value, $key)`
+#### Method `Cake\Collection\Collection::prependItem($value, $key)`
 
 
 Allows you to prepend an item with an optional key to the collection. If you
@@ -1001,9 +1002,9 @@ $myTimeline = $cakephpTweets->prependItem($newTweet, 99);
 > others in the previous one based on their key, make sure that you call
 > ``toList()`` in order to drop the keys and preserve all values.
 >
-#### Modifiying Elements
+### Modifiying Elements
 
-#### Method `insert($path, $items)`
+#### Method `Cake\Collection\Collection::insert($path, $items)`
 
 
 At times, you may have two separate sets of data that you would like to insert
@@ -1066,7 +1067,7 @@ $result = $merged->toArray();
 The ``insert()`` method can operate array elements or objects implementing the
 ``ArrayAccess`` interface.
 
-#### Making Collection Methods Reusable
+### Making Collection Methods Reusable
 
 Using closures for collection methods is great when the work to be done is small
 and focused, but it can get messy very quickly. This becomes more obvious when
@@ -1116,7 +1117,7 @@ This can be refactored by creating another class::
         // Use the logic in your map() call
         $collection->map(new TotalOrderCalculator)
 
-#### Method `through($callback)`
+#### Method `Cake\Collection\Collection::through($callback)`
 
 
 Sometimes a chain of collection method calls can become reusable in other parts
@@ -1150,9 +1151,9 @@ class FinalCheckOutRowProcessor
 // Now you can use the through() method to call all methods at once
 $collection->through(new FinalCheckOutRowProcessor);
 ```
-#### Optimizing Collections
+### Optimizing Collections
 
-#### Method `buffered()`
+#### Method `Cake\Collection\Collection::buffered()`
 
 
 Collections often perform most operations that you create using its functions in
@@ -1209,7 +1210,7 @@ $olderThan30 = ...
 Now, when both collections are iterated, they will only call the
 extracting operation once.
 
-#### Making Collections Rewindable
+### Making Collections Rewindable
 
 The ``buffered()`` method is also useful for converting non-rewindable iterators
 into collections that can be iterated more than once
@@ -1224,9 +1225,9 @@ public function results()
 }
 $rewindable = (new Collection(results()))->buffered();
 ```
-#### Cloning Collections
+### Cloning Collections
 
-#### Method `compile($preserveKeys = true)`
+#### Method `Cake\Collection\Collection::compile($preserveKeys = true)`
 
 
 Sometimes you need to get a clone of the elements from another

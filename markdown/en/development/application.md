@@ -29,7 +29,7 @@ methods:
   application. By default this will automatically discover console commands in
   your application and all plugins.
 
-### Bootstrapping your Application
+## Bootstrapping your Application
 
 If you have any additional configuration needs, you should add them to your
 application's **config/bootstrap.php** file. This file is included before each
@@ -48,12 +48,13 @@ It might be tempting to place formatting functions there in order to use them in
 your controllers. As you'll see in the [/controllers](/controllers.md) and [/views](/views.md)
 sections there are better ways you add custom logic to your application.
 <a id="application-bootstrap"></a>
-#### Application::bootstrap()
+### Application::bootstrap()
 
 In addition to the **config/bootstrap.php** file which should be used to
 configure low-level concerns of your application, you can also use the
 ``Application::bootstrap()`` hook method to load/initialize plugins, and attach
 global event listeners
+
 ```php
 // in src/Application.php
 namespace App;

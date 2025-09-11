@@ -20,28 +20,28 @@ CakePHP projects broadly follow [semver](https://semver.org/). This means that:
 See the [/contributing/backwards-compatibility](/contributing/backwards-compatibility.md) for what we consider to be
 backwards compatible and a breaking changes.
 
-### Major Releases
+## Major Releases
 
 Major releases introduce new features and can remove functionality deprecated in
 an earlier release. These releases live in ``next`` branches that match their
 version number such as ``5.next``. Once released they are promoted into ``master``
 and then ``5.next`` branch is used for future feature releases.
 
-### Feature Releases
+## Feature Releases
 
 Feature releases are where new features or extensions to existing features are
 shipped. Each release series receiving updates will have a ``next`` branch. For
 example ``4.next``. If you would like to contribute a new feature please target
 these branches.
 
-### Patch Releases
+## Patch Releases
 
 Patch releases fix bugs in existing code/documentation and should always be
 compatible with earlier patch releases from the same feature release. These
 releases are created from the stable branches. Stable branches are often named
 after the release series such as ``3.x``.
 
-### Release Cadence
+## Release Cadence
 
 - *Major Releases* are delivered approximately every two to three years. This timeframe
   forces us to be deliberate and considerate with our breaking changes and gives
@@ -51,7 +51,7 @@ after the release series such as ``3.x``.
 - *Patch Releases* Are initially delivered every two weeks. As a feature release
   matures this cadence relaxes to a monthly schedule.
 
-### Deprecation Policy
+## Deprecation Policy
 
 Before a feature can be removed in a major release it needs to be deprecated.
 When a behavior is deprecated in release **A.x** it will continue to work for

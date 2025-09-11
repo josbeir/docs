@@ -4,7 +4,7 @@ The 5.1.0 release is a backwards compatible with 5.0. It adds new functionality
 and introduces new deprecations. Any functionality deprecated in 5.x will be
 removed in 6.0.0.
 
-### Behavior Changes
+## Behavior Changes
 
 - Connection now creates unique read and write drivers if the keys ``read`` or
   ``write`` are present in the config regardless of values.
@@ -36,27 +36,27 @@ removed in 6.0.0.
 - ``ErrorLogger`` uses ``Psr\Log\LogTrait`` now.
 - ``Database\QueryCompiler::$_orderedUnion`` was removed.
 
-### Deprecations
+## Deprecations
 
-#### I18n
+### I18n
 
 - The ``_cake_core_`` cache config key has been renamed to ``_cake_translations_``.
 
-#### Mailer
+### Mailer
 
 - ``Mailer::setMessage()`` is deprecated. It has unintuitive behavior and very
   low usage.
 
 
-### New Features
+## New Features
 
-#### Cache
+### Cache
 
 - ``RedisEngine`` now supports a ``tls`` option that enables connecting to redis
   over a TLS connection. You can use the ``ssl_ca``, ``ssl_cert`` and
   ``ssl_key`` options to define the TLS context for redis.
 
-#### Command
+### Command
 
 - ``bin/cake plugin list`` has been added to list all available plugins,
   their load configuration and version.
@@ -66,19 +66,19 @@ removed in 6.0.0.
 - Additional default styles for ``info.bg``, ``warning.bg``, ``error.bg`` and
   ``success.bg`` were added to ``ConsoleOutput``.
 
-#### Console
+### Console
 
 - ``Arguments::getBooleanOption()`` and ``Arguments::getMultipleOption()`` were added.
 - ``Arguments::getArgument()`` will now raise an exception if an unknown
   argument name is provided. This helps prevent mixing up option/argument names.
 
 
-#### Controller
+### Controller
 
 - Components can now use the DI container to have dependencies resolved and
   provided as constructor parameters just like Controllers and Commands do.
 
-#### Core
+### Core
 
 - ``PluginConfig`` was added. Use this class to get all available plugins, their load config and versions.
 - The ``toString``, ``toInt``, ``toBool`` functions were added. They give you
@@ -87,7 +87,7 @@ removed in 6.0.0.
 - A new ``events`` hook was added to the ``BaseApplication`` as well as the ``BasePlugin`` class. This hook
   is the recommended way to register global event listeners for you application. See [Registering Listeners <registering-event-listeners>](#Registering Listeners <registering-event-listeners>)
 
-#### Database
+### Database
 
 - Support for ``point``, ``linestring``, ``polygon`` and ``geometry`` types were
   added. These types are useful when working with geospatial or cartesian
@@ -104,14 +104,14 @@ removed in 6.0.0.
   Methods ``SelectQuery::enableBufferedResults()``, ``SelectQuery::disableBufferedResults()``
   and ``SelectQuery::isBufferedResultsEnabled()`` have been re-added.
 
-#### Datasource
+### Datasource
 
 - ``RulesChecker::remove()``, ``removeCreate()``, ``removeUpdate()``, and
   ``removeDelete()`` methods were added. These methods allow you to remove rules
   by name.
 
 
-#### Http
+### Http
 
 - ``SecurityHeadersMiddleware::setPermissionsPolicy()`` was added. This method
   adds the ability to define ``permissions-policy`` header values.
@@ -123,7 +123,7 @@ removed in 6.0.0.
   has been sent in fastcgi environments. In other environments the
   ``Server.terminate`` event runs *before* the response has been sent.
 
-#### I18n
+### I18n
 
 - ``Number::formatter()`` and ``currency()`` now accept a ``roundingMode``
   option to override how rounding is done.
@@ -131,7 +131,7 @@ removed in 6.0.0.
   a typesafe way to cast request data or other input and return ``null`` when
   conversion fails.
 
-#### ORM
+### ORM
 
 - Setting the ``preserveKeys`` option on association finder queries. This can be
   used with ``formatResults()`` to replace association finder results with an
@@ -140,7 +140,7 @@ removed in 6.0.0.
   This is currently an opt-in feature which is enabled by setting the ``ORM.mapJsonTypeForSqlite``
   configure value to ``true`` in your app.
 
-#### TestSuite
+### TestSuite
 
 - CakePHP as well as the app template have been updated to use PHPUnit ``^10.5.5 || ^11.1.3"``.
 - ``ConnectionHelper`` methods are now all static. This class has no state and
@@ -149,25 +149,25 @@ removed in 6.0.0.
   your tests and make assertions on the presence or absence of log messages.
 - ``IntegrationTestTrait::replaceRequest()`` was added.
 
-#### Utility
+### Utility
 
 - ``Hash::insert()`` and ``Hash::remove()`` now accept ``ArrayAccess`` objects along with ``array`` data.
 
-#### Validation
+### Validation
 
 - ``Validation::enum()`` and ``Validator::enum()`` were added. These validation
   methods simplify validating backed enum values.
 - ``Validation::enumOnly()`` and ``Validation::enumExcept()`` were added to check for specific cases
   and further simplify validating backed enum values.
 
-#### View
+### View
 
 - View cells now emit events around their actions ``Cell.beforeAction`` and
   ``Cell.afterAction``.
 - ``NumberHelper::format()`` now accepts a ``roundingMode`` option to override how
   rounding is done.
 
-#### Helpers
+### Helpers
 
 - ``TextHelper::autoLinkUrls()`` has options added for better link label printing:
   - ``stripProtocol``: Strips ``http://`` and ``https://`` from the beginning of the link. Default off.

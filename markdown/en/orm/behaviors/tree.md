@@ -3,7 +3,7 @@
 **Namespace:** `Cake\ORM\Behavior`
 
 
-### Class `TreeBehavior`
+### Class `Cake\ORM\Behavior\TreeBehavior`
 
 
 It's fairly common to want to store hierarchical data in a database
@@ -19,7 +19,7 @@ The TreeBehavior helps you maintain a hierarchical data structure in the
 database that can be queried without much overhead and helps reconstruct the
 tree data for finding and displaying processes.
 
-### Requirements
+## Requirements
 
 This behavior requires the following columns in your table:
 
@@ -35,10 +35,11 @@ in this article describing the [MPTT logic](https://www.sitepoint.com/hierarchic
 > The TreeBehavior does not support composite primary keys at this point in
 > time.
 >
-### A Quick Tour
+## A Quick Tour
 
 You enable the Tree behavior by adding it to the Table you want to store
 hierarchical data in
+
 ```php
 class CategoriesTable extends Table
 {
@@ -61,7 +62,7 @@ count of descendants it has
 $node = $categories->get(1);
 echo $categories->childCount($node);
 ```
-#### Getting direct descendents
+### Getting direct descendents
 
 Getting a flat list of the descendants for a node can be done with
 ```php
@@ -100,7 +101,7 @@ While, if you're using custom ``parent_id`` you need to pass it in the
 > [!NOTE]
 > For more information on 'threaded' finder options see [Finding Threaded Data logic <finding-threaded-data>](#Finding Threaded Data logic <finding-threaded-data>)
 >
-#### Getting formatted tree lists
+### Getting formatted tree lists
 
 Traversing threaded results usually requires recursive functions in, but if you
 only require a result set containing a single field from each level so you can
@@ -153,7 +154,7 @@ An example using closure::
         }
     );
 
-#### Finding a path or branch in the tree
+### Finding a path or branch in the tree
 
 One very common task is to find the tree path from a particular node to the root
 of the tree. This is useful, for example, for adding the breadcrumbs list for
@@ -182,7 +183,7 @@ $categories->moveUp($node, true);
 // Move the node to the bottom.
 $categories->moveDown($node, true);
 ```
-### Configuration
+## Configuration
 
 If the default column names that are used by this behavior don't match your own
 schema, you can provide aliases for them
@@ -196,7 +197,7 @@ public function initialize(array $config): void
     ]);
 }
 ```
-#### Node Level (Depth)
+### Node Level (Depth)
 
 Knowing the depth of tree nodes can be useful when you want to retrieve nodes
 only up to a certain level, for example, when generating menus. You can use the
@@ -209,7 +210,7 @@ $this->addBehavior('Tree', [
 If you don't want to cache the level using a db field you can use
 ``TreeBehavior::getLevel()`` method to get level of a node.
 
-#### Scoping and Multi Trees
+### Scoping and Multi Trees
 
 Sometimes you want to persist more than one tree structure inside the same
 table, you can achieve that by using the 'scope' configuration. For example, in
@@ -239,7 +240,7 @@ $this->behaviors()->Tree->setConfig('scope', function ($query) {
     return $query->where(['country_name' => $country]);
 });
 ```
-#### Deletion Behavior
+### Deletion Behavior
 
 By enabling the ``cascadeCallbacks`` option, ``TreeBehavior`` will load all of
 the entities that are going to be deleted. Once loaded, these entities will be
@@ -250,7 +251,7 @@ $this->addBehavior('Tree', [
     'cascadeCallbacks' => true,
 ]);
 ```
-### Recovering with custom sort field
+## Recovering with custom sort field
 
 By default, ``recover()`` sorts the items using the primary key. This works great
 if this is a numeric (auto increment) column, but can lead to weird results if you
@@ -263,7 +264,7 @@ $this->addBehavior('Tree', [
     'recoverOrder' => ['country_name' => 'DESC'],
 ]);
 ```
-### Saving Hierarchical Data
+## Saving Hierarchical Data
 
 When using the Tree behavior, you usually don't need to worry about the
 internal representation of the hierarchical structure. The positions where nodes
@@ -286,7 +287,7 @@ $categoriesTable->save($aCategory);
 ```
 Children for the new root node will be preserved.
 
-### Deleting Nodes
+## Deleting Nodes
 
 Deleting a node and all its sub-tree (any children it may have at any depth in
 the tree) is trivial

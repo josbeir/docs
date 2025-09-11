@@ -11,7 +11,7 @@ conventions, you get free functionality, and you liberate yourself from the
 maintenance nightmare of tracking config files. Conventions also make for a very
 uniform development experience, allowing other developers to jump in and help.
 
-### Controller Conventions
+## Controller Conventions
 
 Controller class names are plural, CamelCased, and end in ``Controller``.
 ``UsersController`` and ``MenuLinksController`` are both examples of
@@ -24,8 +24,7 @@ Protected or private methods cannot be accessed with routing.
 
 For inflection of acronyms it is useful to treat them as words, so ``CMS`` would be ``Cms``.
 
-URL Considerations for Controller Names
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#### URL Considerations for Controller Names
 
 As you've just seen, single word controllers map to a simple lower case URL
 path. For example, ``UsersController`` (which would be defined in the file name
@@ -38,6 +37,7 @@ the ``MenuLinksController::viewAll()`` action.
 
 When you create links using ``this->Html->link()``, you can use the following
 conventions for the url array
+
 ```php
 $this->Html->link('link-title', [
     'prefix' => 'MyPrefix' // CamelCased
@@ -49,7 +49,7 @@ $this->Html->link('link-title', [
 For more information on CakePHP URLs and parameter handling, see
 [routes-configuration](#routes-configuration).
 <a id="file-and-classname-conventions"></a>
-### File and Class Name Conventions
+## File and Class Name Conventions
 
 In general, filenames match the class names, and follow the PSR-4 standard for
 autoloading. The following are some examples of class names and their filenames:
@@ -72,7 +72,7 @@ autoloading. The following are some examples of class names and their filenames:
 Each file would be located in the appropriate folder/namespace in your app
 folder.
 <a id="model-and-database-conventions"></a>
-### Database Conventions
+## Database Conventions
 
 Table names corresponding to CakePHP models are plural and underscored. For
 example ``users``, ``menu_links``, and ``user_favorite_pages``
@@ -100,7 +100,7 @@ use UUID columns. CakePHP will create UUID values automatically using
 (`Cake\Utility\Text::uuid()`) whenever you save new records using
 the ``Table::save()`` method.
 
-### Model Conventions
+## Model Conventions
 
 Table class names are plural, CamelCased and end in ``Table``. ``UsersTable``,
 ``MenuLinksTable``, and ``UserFavoritePagesTable`` are all examples of
@@ -116,7 +116,7 @@ Enum class names should use a ``{Entity}{Column}`` convention, and enum cases
 should use CamelCased names.
 
 
-### View Conventions
+## View Conventions
 
 View template files are named after the controller functions they display, in an
 underscored form. The ``viewAll()`` function of the ``ArticlesController`` class
@@ -133,7 +133,7 @@ The basic pattern is
 > rules. See the documentation about [/core-libraries/inflector` for more
 > information.
 >
-### Plugins Conventions
+## Plugins Conventions
 
 It is useful to prefix a CakePHP plugin with "cakephp-" in the package name.
 This makes the name semantically related on the framework it depends on.
@@ -153,7 +153,7 @@ See `awesome list recommendations
 ](https://github.com/FriendsOfCake/awesome-cakephp/blob/master/CONTRIBUTING.md#tips-for-creating-cakephp-plugins.md)__
 for details.
 
-### Summarized
+## Summarized
 
 By naming the pieces of your application using CakePHP conventions, you gain
 functionality without the hassle and maintenance tethers of configuration.
@@ -213,7 +213,7 @@ creating classes and files that you'd need to create anyway.
 +------------+-----------------------------+-------------------------+------------------------------------------------------+
 
 
-### Database Convention Summary
+## Database Convention Summary
 +-----------------+--------------------------------------------------------------+
 | Foreign keys    | Relationships are recognized by default as the               |
 |                 | (singular) name of the related table followed by ``_id``.    |

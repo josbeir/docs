@@ -3,7 +3,7 @@
 **Namespace:** `Cake\ORM\Behavior`
 
 
-### Class `TimestampBehavior`
+### Class `Cake\ORM\Behavior\TimestampBehavior`
 
 
 The timestamp behavior allows your table objects to update one or more
@@ -12,9 +12,10 @@ timestamps on each model event. This is primarily used to populate data into
 configuration, you can update any timestamp/datetime column on any event a table
 publishes.
 
-### Basic Usage
+## Basic Usage
 
 You enable the timestamp behavior like any other behavior
+
 ```php
 class ArticlesTable extends Table
 {
@@ -30,7 +31,7 @@ The default configuration will do the following:
   to the current time.
 - When an entity is updated, the ``modified`` field is set to the current time.
 
-### Using and Configuring the Behavior
+## Using and Configuring the Behavior
 
 If you need to modify fields with different names, or want to update additional
 timestamp fields on custom events you can use some additional configuration
@@ -56,7 +57,7 @@ class OrdersTable extends Table
 As you can see above, in addition to the standard ``Model.beforeSave`` event, we
 are also updating the ``completed_at`` column when orders are completed.
 
-### Updating Timestamps on Entities
+## Updating Timestamps on Entities
 
 Sometimes you'll want to update just the timestamps on an entity without
 changing any other properties. This is sometimes referred to as 'touching'
@@ -74,7 +75,7 @@ Touching records can be useful when you want to signal that a parent resource
 has changed when a child resource is created/updated. For example: updating an
 article when a new comment is added.
 
-### Saving Updates Without Modifying Timestamps
+## Saving Updates Without Modifying Timestamps
 
 To disable the automatic modification of the ``updated`` timestamp column when
 saving an entity you can mark the attribute as 'dirty'

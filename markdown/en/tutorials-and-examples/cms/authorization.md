@@ -4,9 +4,10 @@ With users now able to login to our CMS, we want to apply authorization rules
 to ensure that each user only edits the posts they own. We'll use the
 [authorization plugin](https://book.cakephp.org/authorization/2) to do this.
 
-### Installing Authorization Plugin
+## Installing Authorization Plugin
 
 Use composer to install the Authorization Plugin:
+
 
 ```bash
 composer require "cakephp/authorization:^3.0"
@@ -15,7 +16,7 @@ Load the plugin by adding the following statement to the ``bootstrap()`` method 
 
     $this->addPlugin('Authorization');
 
-### Enabling the Authorization Plugin
+## Enabling the Authorization Plugin
 
 The Authorization plugin integrates into your application as a middleware layer
 and optionally a component to make checking authorization easier. First, lets
@@ -71,7 +72,7 @@ $this->Authorization->skipAuthorization();
 The ``skipAuthorization()`` method should be called in any controller action
 that should be accessible to all users even those who have not logged in yet.
 
-### Creating our First Policy
+## Creating our First Policy
 
 The Authorization plugin models authorization and permissions as Policy classes.
 These classes implement the logic to check whether or not a **identity** is
@@ -120,7 +121,7 @@ class ArticlePolicy
 While we've defined some very simple rules, you can use as complex logic as your
 application requires in your policies.
 
-### Checking Authorization in the ArticlesController
+## Checking Authorization in the ArticlesController
 
 With our policy created we can start checking authorization in each controller
 action. If we forget to check or skip authorization in an controller action the
@@ -168,7 +169,7 @@ Lastly add the following to the ``tags``, ``view``, and ``index`` methods on the
 // and don't require authorization checks.
 $this->Authorization->skipAuthorization();
 ```
-### Fixing the Add & Edit Actions
+## Fixing the Add & Edit Actions
 
 While we've blocked access to the edit action, we're still open to users
 changing the ``user_id`` attribute of articles during edit. We
@@ -235,7 +236,7 @@ for ``patchEntity()``. See the [changing-accessible-fields](#changing-accessible
 more information. Remember to remove the ``user_id`` control from
 **templates/Articles/edit.php** as we no longer need it.
 
-### Wrapping Up
+## Wrapping Up
 
 We've built a simple CMS application that allows users to login, post articles,
 tag them, explore posted articles by tag, and applied basic access control to

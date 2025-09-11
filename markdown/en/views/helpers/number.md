@@ -9,7 +9,7 @@ keywords lang=en: number helper,currency,number format,number precision,format f
 **Namespace:** `Cake\View\Helper`
 
 
-### Class `NumberHelper(View $view, array $config = [])`
+### Class `Cake\View\Helper\NumberHelper(View $view, array $config = [])`
 
 
 The NumberHelper contains convenient methods that enable display
@@ -19,8 +19,8 @@ specific precisions and also to give you more flexibility with
 formatting numbers.
 
 .. include:: /core-libraries/number.rst
-    :start-after: start-cakenumber
-    :end-before: end-cakenumber
+  :start-after: start-cakenumber
+  :end-before: end-cakenumber
 
 > [!WARNING]
 > All symbols are UTF-8.

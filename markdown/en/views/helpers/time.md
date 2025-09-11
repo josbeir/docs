@@ -9,7 +9,7 @@ keywords lang=en: time helper,format time,timezone,unix epoch,time strings,time 
 **Namespace:** `Cake\View\Helper`
 
 
-### Class `TimeHelper(View $view, array $config = [])`
+### Class `Cake\View\Helper\TimeHelper(View $view, array $config = [])`
 
 
 The TimeHelper allows for the quick processing of time related information.
@@ -18,7 +18,7 @@ The TimeHelper has two main tasks that it can perform:
 #. It can format time strings.
 #. It can test time.
 
-### Using the Helper
+## Using the Helper
 
 A common use of the TimeHelper is to offset the date and time to match a
 user's time zone. Lets use a forum as an example. Your forum has many users who
@@ -31,6 +31,7 @@ Next add a time zone field to your users table and make the necessary
 modifications to allow your users to set their time zone. Now that we know
 the time zone of the logged in user we can correct the date and time on our
 posts using the TimeHelper
+
 ```php
 echo $this->Time->format(
   $post->created,

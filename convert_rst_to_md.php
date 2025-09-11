@@ -34,21 +34,27 @@ class RSTToMarkdownConverter
             if ($i + 1 < count($lines)) {
                 $nextLine = $lines[$i + 1];
 
-                // RST heading patterns
-                $headingChars = ['#', '*', '=', '-', '^', '"'];
+                // RST heading patterns mapped to markdown levels
+                // H1: # and *, H2: =, H3: -, H4: ~, H5: ^, H6: "
+                $headingChars = ['#', '*', '=', '-', '~', '^', '"'];
+                $levelMapping = [
+                    '#' => 1, '*' => 1,  // H1
+                    '=' => 2,            // H2  
+                    '-' => 3,            // H3
+                    '~' => 4,            // H4
+                    '^' => 5,            // H5
+                    '"' => 6             // H6
+                ];
 
-                foreach ($headingChars as $index => $char) {
+                foreach ($headingChars as $char) {
                     if (
                         trim($nextLine) &&
                         str_repeat($char, strlen(trim($nextLine))) === trim($nextLine) &&
                         strlen(trim($nextLine)) >= strlen(trim($line)) &&
                         trim($line)
                     ) {
-                        // Determine heading level based on character
-                        $level = $index + 1;
-                        if ($level > 6) {
-                            $level = 6;
-                        }
+                        // Determine heading level based on character mapping
+                        $level = $levelMapping[$char];
 
                         // Convert to Markdown heading
                         $result[] = str_repeat('#', $level) . ' ' . trim($line);
@@ -67,49 +73,91 @@ class RSTToMarkdownConverter
 
     public function convertPhpDirectives(string $content): string
     {
-        // Convert .. php:namespace:: directives
-        $content = preg_replace(
-            '/\.\. php:namespace::\s*(.+)/',
-            "**Namespace:** `$1`\n",
-            $content
-        );
+        $lines = explode("\n", $content);
+        $result = [];
+        $currentNamespace = '';
+        $currentClass = '';
 
-        // Convert .. php:class:: directives
-        $content = preg_replace(
-            '/\.\. php:class::\s*(.+)/',
-            "### Class `$1`\n",
-            $content
-        );
+        foreach ($lines as $line) {
+            // Check for PHP namespace directive
+            if (preg_match('/^\.\. php:namespace::\s*(.+)$/', $line, $matches)) {
+                $currentNamespace = trim($matches[1]);
+                $result[] = "**Namespace:** `$currentNamespace`";
+                $result[] = '';
+                continue;
+            }
 
-        // Convert .. php:method:: directives
-        $content = preg_replace(
-            '/\.\. php:method::\s*(.+)/',
-            "#### Method `$1`\n",
-            $content
-        );
+            // Check for PHP class directive
+            if (preg_match('/^\.\. php:class::\s*(.+)$/', $line, $matches)) {
+                $currentClass = trim($matches[1]);
+                $fqdn = $currentNamespace ? "$currentNamespace\\$currentClass" : $currentClass;
+                $result[] = "### Class `$fqdn`";
+                $result[] = '';
+                continue;
+            }
 
-        // Convert .. php:function:: directives
-        $content = preg_replace(
-            '/\.\. php:function::\s*(.+)/',
-            "#### Function `$1`\n",
-            $content
-        );
+            // Check for PHP method directive
+            if (preg_match('/^\.\. php:method::\s*(.+)$/', $line, $matches)) {
+                $methodSignature = trim($matches[1]);
+                
+                if ($currentNamespace && $currentClass) {
+                    // Extract method name from signature (everything before the first parenthesis or space)
+                    $methodName = preg_split('/[\(\s]/', $methodSignature, 2)[0];
+                    $fqdn = "$currentNamespace\\$currentClass::$methodSignature";
+                    
+                    // Use the full signature in the FQDN
+                    $result[] = "#### Method `$fqdn`";
+                    $result[] = '';
+                } else {
+                    // Fallback if no context available
+                    $result[] = "#### Method `$methodSignature`";
+                    $result[] = '';
+                }
+                continue;
+            }
 
-        // Convert .. php:staticmethod:: directives
-        $content = preg_replace(
-            '/\.\. php:staticmethod::\s*(.+)/',
-            "#### Static Method `$1`\n",
-            $content
-        );
+            // Check for PHP staticmethod directive
+            if (preg_match('/^\.\. php:staticmethod::\s*(.+)$/', $line, $matches)) {
+                $methodSignature = trim($matches[1]);
+                
+                if ($currentNamespace && $currentClass) {
+                    $fqdn = "$currentNamespace\\$currentClass::$methodSignature";
+                    $result[] = "#### Static Method `$fqdn`";
+                    $result[] = '';
+                } else {
+                    $result[] = "#### Static Method `$methodSignature`";
+                    $result[] = '';
+                }
+                continue;
+            }
 
-        // Convert .. php:attr:: directives
-        $content = preg_replace(
-            '/\.\. php:attr::\s*(.+)/',
-            "#### Property `$1`\n",
-            $content
-        );
+            // Check for PHP function directive (global functions, no class context)
+            if (preg_match('/^\.\. php:function::\s*(.+)$/', $line, $matches)) {
+                $functionSignature = trim($matches[1]);
+                $result[] = "#### Function `$functionSignature`";
+                $result[] = '';
+                continue;
+            }
 
-        return $content;
+            // Check for PHP attribute directive
+            if (preg_match('/^\.\. php:attr::\s*(.+)$/', $line, $matches)) {
+                $attributeName = trim($matches[1]);
+                
+                if ($currentNamespace && $currentClass) {
+                    $fqdn = "$currentNamespace\\$currentClass::\$$attributeName";
+                    $result[] = "#### Property `$fqdn`";
+                } else {
+                    $result[] = "#### Property `$attributeName`";
+                }
+                $result[] = '';
+                continue;
+            }
+
+            // Regular line, add as-is
+            $result[] = $line;
+        }
+
+        return implode("\n", $result);
     }
 
     public function convertCrossReferences(string $content): string
@@ -182,6 +230,8 @@ class RSTToMarkdownConverter
                     default => $language
                 };
                 
+                // Add blank line before code block
+                $result[] = '';
                 $result[] = '```' . $language;
                 $inCodeBlock = true;
                 $currentLanguage = $language;
@@ -208,8 +258,10 @@ class RSTToMarkdownConverter
                 $textBefore = rtrim(substr(rtrim($line), 0, -2));
                 if ($textBefore) {
                     $result[] = $textBefore;
+                    // Add blank line after the text and before code block
+                    $result[] = '';
                 }
-
+                
                 // Detect language based on the next few lines of code
                 $language = $this->detectCodeLanguage($lines, $i + 1);
                 $result[] = '```' . $language;
@@ -280,8 +332,8 @@ class RSTToMarkdownConverter
 
     public function convertMiscDirectives(string $content): string
     {
-        // Convert .. versionadded:: and similar directives
-        $content = preg_replace('/^\s*\.\.\s+(versionadded|versionchanged|deprecated)::\s*(.*)$/m', '> **$1:** $2', $content);
+        // Convert .. versionchanged:: and similar directives (but not versionadded - handled separately)
+        $content = preg_replace('/^\s*\.\.\s+(versionchanged|deprecated)::\s*(.*)$/m', '> **$1:** $2', $content);
         
         // Convert .. toctree:: directive - just remove it and its content
         $lines = explode("\n", $content);
@@ -520,6 +572,53 @@ class RSTToMarkdownConverter
         return implode("\n", $result);
     }
 
+    public function convertVersionAdded(string $content): string
+    {
+        $lines = explode("\n", $content);
+        $result = [];
+        $i = 0;
+
+        while ($i < count($lines)) {
+            $line = $lines[$i];
+
+            // Check for versionadded directive
+            if (preg_match('/^(\s*)\.\.\s+versionadded::\s*(.*)$/', $line, $matches)) {
+                [$_, $indent, $version] = $matches;
+                
+                // Convert to GitHub-style IMPORTANT alert
+                $result[] = $indent . '> [!IMPORTANT]';
+                $result[] = $indent . '> Added in version ' . trim($version);
+
+                // Process any indented content that follows
+                $i++;
+                while ($i < count($lines)) {
+                    $nextLine = $lines[$i];
+                    if (!trim($nextLine)) {
+                        // Skip blank lines at the beginning, add them as blockquote lines later
+                        $result[] = $indent . '>';
+                    } elseif (str_starts_with($nextLine, $indent . '    ') || str_starts_with($nextLine, $indent . "\t")) {
+                        // Remove extra indentation and add blockquote marker
+                        $contentText = ltrim(substr($nextLine, strlen($indent)));
+                        if ($contentText) {
+                            $result[] = $indent . '> ' . $contentText;
+                        } else {
+                            $result[] = $indent . '>';
+                        }
+                    } else {
+                        break;
+                    }
+                    $i++;
+                }
+                continue;
+            }
+
+            $result[] = $line;
+            $i++;
+        }
+
+        return implode("\n", $result);
+    }
+
     public function convertContainers(string $content): string
     {
         $lines = explode("\n", $content);
@@ -645,6 +744,82 @@ class RSTToMarkdownConverter
         return $content;
     }
 
+    public function normalizeIndentation(string $content): string
+    {
+        $lines = explode("\n", $content);
+        $result = [];
+        $inCodeBlock = false;
+        $inBlockQuote = false;
+        $afterCodeBlockMarker = false;
+
+        foreach ($lines as $i => $line) {
+            // Check if we're in a code block
+            if (preg_match('/^```/', $line)) {
+                $inCodeBlock = !$inCodeBlock;
+                $result[] = $line;
+                continue;
+            }
+
+            // Check if the previous line ended with ::, indicating following code
+            if ($i > 0 && str_ends_with(rtrim($lines[$i - 1]), '::')) {
+                $afterCodeBlockMarker = true;
+            }
+
+            // Reset code block marker flag if we hit a non-indented line
+            if ($afterCodeBlockMarker && !preg_match('/^\s{4,}/', $line) && trim($line)) {
+                $afterCodeBlockMarker = false;
+            }
+
+            // Check if we're in a blockquote (GitHub alerts or regular blockquotes)
+            if (preg_match('/^\s*>/', $line)) {
+                $inBlockQuote = true;
+                $result[] = $line;
+                continue;
+            } elseif ($inBlockQuote && !trim($line)) {
+                // Empty line in blockquote
+                $result[] = $line;
+                continue;
+            } elseif ($inBlockQuote && !preg_match('/^\s*>/', $line) && trim($line)) {
+                // End of blockquote
+                $inBlockQuote = false;
+            }
+
+            // If we're in a code block, blockquote, or after a :: marker, preserve indentation
+            if ($inCodeBlock || $inBlockQuote || $afterCodeBlockMarker) {
+                $result[] = $line;
+                continue;
+            }
+
+            // For regular text, remove excessive indentation that would be interpreted as code
+            if (preg_match('/^(\s{4,})(.+)$/', $line, $matches)) {
+                $indent = $matches[1];
+                $textContent = $matches[2];
+                
+                // Check if this looks like code (more comprehensive patterns)
+                $looksLikeCode = preg_match('/^[\$<>#]/', $textContent) ||
+                                preg_match('/^\w+\s*[=:(\[]/', $textContent) ||
+                                preg_match('/^(public|private|protected|class|function|namespace|use|return|if|for|while|echo|var|let|const)\s/', $textContent) ||
+                                preg_match('/^\w+\(\)/', $textContent) ||
+                                preg_match('/^\/\*|^\/\/|^\*|^<!--/', $textContent) ||
+                                preg_match('/^\{|\}$/', $textContent) ||
+                                preg_match('/^[A-Z_]+\s*=/', $textContent);
+
+                if ($looksLikeCode) {
+                    // Keep indentation for actual code
+                    $result[] = $line;
+                } else {
+                    // Remove excessive indentation for regular text, keep only 2 spaces max
+                    $newIndent = strlen($indent) > 2 ? '  ' : $indent;
+                    $result[] = $newIndent . $textContent;
+                }
+            } else {
+                $result[] = $line;
+            }
+        }
+
+        return implode("\n", $result);
+    }
+
     public function handleMetaDirective(string $content): string
     {
         $lines = explode("\n", $content);
@@ -691,6 +866,7 @@ class RSTToMarkdownConverter
         // Apply conversions in order
         $content = $this->handleMetaDirective($content);
         $content = $this->convertReferenceLabels($content);
+        $content = $this->convertVersionAdded($content);
         $content = $this->convertMiscDirectives($content);
         $content = $this->convertHeadings($content);
         $content = $this->convertPhpDirectives($content);
@@ -701,6 +877,7 @@ class RSTToMarkdownConverter
         $content = $this->convertImages($content);
         $content = $this->convertLinks($content);
         $content = $this->convertLists($content);
+        $content = $this->normalizeIndentation($content);
 
         // Calculate output file path
         if ($inputBaseDir !== null) {

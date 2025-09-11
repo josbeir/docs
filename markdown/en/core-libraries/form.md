@@ -3,7 +3,7 @@
 **Namespace:** `Cake\Form`
 
 
-### Class `Form`
+### Class `Cake\Form\Form`
 
 
 Most of the time you will have forms backed by [ORM entities ](/orm/entities.md)
@@ -11,12 +11,13 @@ and [ORM tables ](/orm/table-objects.md) or other persistent stores,
 but there are times when you'll need to validate user input and then perform an
 action if the data is valid. The most common example of this is a contact form.
 
-### Creating a Form
+## Creating a Form
 
 Generally when using the Form class you'll want to use a subclass to define your
 form. This makes testing easier, and lets you re-use your form. Forms are put
 into **src/Form** and usually have ``Form`` as a class suffix. For example,
 a simple contact form would look like
+
 ```php
 // in src/Form/ContactForm.php
 namespace App\Form;
@@ -60,7 +61,7 @@ In the above example we see the 3 hook methods that forms provide:
 
 You can always define additional public methods as you need as well.
 
-### Processing Request Data
+## Processing Request Data
 
 Once you've defined your form, you can use it in your controller to process
 and validate request data
@@ -107,7 +108,7 @@ $isValid = $form->validate($this->request->getData());
 // would use the rules defined by `validationUpdate()`
 $isValid = $form->validate($this->request->getData(), 'update');
 ```
-### Setting Form Values
+## Setting Form Values
 
 You can set default values for modelless forms using the ``setData()`` method.
 Values set with this method will overwrite existing data in the form object
@@ -156,7 +157,7 @@ $contact->set([
     'email' => 'john.doe@example.com',
 ]);
 ```
-### Getting Form Errors
+## Getting Form Errors
 
 Once a form has been validated you can retrieve the errors from it
 ```php
@@ -175,7 +176,7 @@ $error = $form->getError('email');
 ]
 */
 ```
-### Invalidating Individual Form Fields from Controller
+## Invalidating Individual Form Fields from Controller
 
 It is possible to invalidate individual fields from the controller without the
 use of the Validator class.  The most common use case for this is when the
@@ -202,7 +203,7 @@ $contact->setErrors(['email' => ['_required' => 'Your email is required']]);
 ```
 Proceed to Creating HTML with FormHelper to see the results.
 
-### Creating HTML with FormHelper
+## Creating HTML with FormHelper
 
 Once you've created a Form class, you'll likely want to create an HTML form for
 it. FormHelper understands Form objects just like ORM entities

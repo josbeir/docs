@@ -8,18 +8,18 @@ keywords lang=en: security api,secret password,cipher text,php class,class secur
 **Namespace:** `Cake\Utility`
 
 
-### Class `Security`
+### Class `Cake\Utility\Security`
 
 
 The [security library](https://api.cakephp.org/5.x/class-Cake.Utility.Security.html)
 handles basic security measures such as providing methods for
 hashing and encrypting data.
 
-### Encrypting and Decrypting Data
+## Encrypting and Decrypting Data
 
-#### Static Method `encrypt($text, $key, $hmacSalt = null)`
+#### Static Method `Cake\Utility\Security::encrypt($text, $key, $hmacSalt = null)`
 
-#### Static Method `decrypt($cipher, $key, $hmacSalt = null)`
+#### Static Method `Cake\Utility\Security::decrypt($cipher, $key, $hmacSalt = null)`
 
 
 Encrypt ``$text`` using AES-256. The ``$key`` should be a value with a
@@ -29,6 +29,7 @@ will be the encrypted value with an HMAC checksum.
 The [openssl](https://php.net/openssl) extension is required for encrypting/decrypting.
 
 An example use would be
+
 ```php
 // Assuming key is stored somewhere it can be re-used for
 // decryption later.
@@ -55,9 +56,9 @@ $result = Security::decrypt($cipher, $key);
 If the value cannot be decrypted due to changes in the key or HMAC salt
 ``false`` will be returned.
 
-### Hashing Data
+## Hashing Data
 
-#### Static Method `hash( $string, $type = NULL, $salt = false )`
+#### Static Method `Cake\Utility\Security::hash( $string, $type = NULL, $salt = false )`
 
 
 Create a hash from string using given method. Fallback on next
@@ -87,9 +88,9 @@ And any other hash algorithm that PHP's ``hash()`` function supports.
 > Instead you should use the ``DefaultPasswordHasher`` class which uses bcrypt
 > by default.
 >
-### Getting Secure Random Data
+## Getting Secure Random Data
 
-#### Static Method `randomBytes($length)`
+#### Static Method `Cake\Utility\Security::randomBytes($length)`
 
 
 Get ``$length`` number of bytes from a secure random source. This function draws
@@ -101,7 +102,7 @@ data from one of the following sources:
 If neither source is available a warning will be emitted and an unsafe value
 will be used for backwards compatibility reasons.
 
-#### Static Method `randomString($length)`
+#### Static Method `Cake\Utility\Security::randomString($length)`
 
 
 Get a random string ``$length`` long from a secure random source. This method

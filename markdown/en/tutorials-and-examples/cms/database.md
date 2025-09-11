@@ -7,6 +7,7 @@ an empty database for use in this tutorial, with the name of your choice such as
 If you are using MySQL/MariaDB, you can execute the following SQL to create the
 necessary tables:
 
+
 ```SQL
 CREATE DATABASE cake_cms;
 
@@ -116,7 +117,7 @@ flexible enough to accommodate almost any database schema, adhering to the
 conventions will save you time as you can leverage the convention-based defaults
 CakePHP provides.
 
-### Database Configuration
+## Database Configuration
 
 Next, let's tell CakePHP where our database is and how to connect to it. Replace
 the values in the ``Datasources.default`` array in your **config/app_local.php** file
@@ -146,7 +147,7 @@ able to connect to the database' section has a green chef hat.
 > The file **config/app_local.php** is a local override of the file **config/app.php**
 > used to configure your development environment quickly.
 >
-### Migrations
+## Migrations
 
 The SQL statements to create the tables for this tutorial can also be generated
 using the Migrations Plugin. Migrations provide a platform-independent way to
@@ -177,7 +178,7 @@ $table->addColumn('tag_id', 'integer', [
 ]);
 ```
 Remove those lines to prevent foreign key problems. Once adjustments are
-    done
+  done
 ```
 bin/cake migrations migrate
 ```

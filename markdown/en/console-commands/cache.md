@@ -2,6 +2,7 @@
 
 To help you better manage cached data from a CLI environment, a console command
 is available for clearing cached data your application has
+
 ```html
 // Clear one cache config
 bin/cake cache clear <configname>

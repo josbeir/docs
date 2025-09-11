@@ -2,18 +2,19 @@
 
 **Namespace:** `Cake\Console`
 
-### Class `Command`
+### Class `Cake\Console\Command`
 
 
 CakePHP comes with a number of built-in commands for speeding up your
 development, and automating routine tasks. You can use these same libraries to
 create commands for your application and plugins.
 
-### Creating a Command
+## Creating a Command
 
 Let's create our first Command. For this example, we'll create a
 simple Hello world command. In your application's **src/Command** directory create
 **HelloCommand.php**. Put the following code inside it
+
 ```php
 <?php
 namespace App\Command;
@@ -80,7 +81,7 @@ bin/cake hello jillian
 # Outputs
 Hello jillian
 ```
-### Changing the Default Command Name
+## Changing the Default Command Name
 
 CakePHP will use conventions to generate the name your commands use on the
 command line. If you want to overwrite the generated name implement the
@@ -94,7 +95,7 @@ public static function defaultName(): string
 The above would make our ``HelloCommand`` accessible by ``cake oh_hi`` instead
 of ``cake hello``.
 
-### Defining Arguments and Options
+## Defining Arguments and Options
 
 As we saw in the last example, we can use the ``buildOptionParser()`` hook
 method to define arguments. We can also define options. For example, we could
@@ -128,7 +129,7 @@ public function execute(Arguments $args, ConsoleIo $io): int
 ```
 See the [/console-commands/option-parsers](/console-commands/option-parsers.md) section for more information.
 
-### Creating Output
+## Creating Output
 
 Commands are provided a ``ConsoleIo`` instance when executed. This object allows
 you to interact with `Cake\Console\ConsoleIo::out()` and
@@ -139,7 +140,7 @@ provide 'macros' for output generation.  See the
 [/console-commands/input-output](/console-commands/input-output.md) section for more information.
 
 
-### Using Models in Commands
+## Using Models in Commands
 
 You'll often need access to your application's business logic in console
 commands.  You can load models in commands, just as you would in a controller
@@ -184,7 +185,7 @@ class UserCommand extends Command
 The above command, will fetch a user by username and display the information
 stored in the database.
 
-### Exit Codes and Stopping Execution
+## Exit Codes and Stopping Execution
 
 When your commands hit an unrecoverable error you can use the ``abort()`` method
 to terminate execution
@@ -226,7 +227,7 @@ You can pass any desired exit code into ``abort()``.
 > on most Unix systems (``man sysexits``), or the ``System Error Codes`` help
 > page in Windows.
 >
-### Calling other Commands
+## Calling other Commands
 
 You may need to call other commands from your command. You can use
 ``executeCommand`` to do that
@@ -243,7 +244,7 @@ $this->executeCommand($command, ['--verbose', 'deploy']);
 > parent command's ``ConsoleIo`` instance as the optional 3rd argument to
 > avoid a potential "open files" limit that could occur in some environments.
 >
-### Setting Command Description
+## Setting Command Description
 
 You may want to set a command description via
 ```php
@@ -272,7 +273,7 @@ Usage:
 cake user [-h] [-q] [-v]
 ```
 <a id="console-integration-testing"></a>
-### Testing Commands
+## Testing Commands
 
 To make testing console applications easier, CakePHP comes with a
 ``ConsoleIntegrationTestTrait`` trait that can be used to test console applications
@@ -414,7 +415,7 @@ the ``modified`` column to the current time.
 Remember, ``exec()`` will take the same string you type into your CLI, so you
 can include options and arguments in your command string.
 
-#### Testing Interactive Commands
+### Testing Interactive Commands
 
 Consoles are often interactive. Testing interactive commands with the
 ``Cake\TestSuite\ConsoleIntegrationTestTrait`` trait only requires passing the
@@ -501,7 +502,7 @@ In the first test case, we confirm the question, and records are updated. In the
 second test we don't confirm and records are not updated, and we can check that
 our error message was written to ``stderr``.
 
-#### Assertion methods
+### Assertion methods
 
 The ``Cake\TestSuite\ConsoleIntegrationTestTrait`` trait provides a number of
 assertion methods that make help assert against console output
@@ -527,7 +528,7 @@ $this->assertOutputRegExp($expected);
 // assert that stderr matches a regular expression
 $this->assertErrorRegExp($expected);
 ```
-#### Debug Helpers
+### Debug Helpers
 
 You can use ``debugOutput()`` to output the exit code, stdout and stderr of the
 last run command
@@ -537,11 +538,12 @@ $this->assertExitCode(Command::CODE_SUCCESS);
 $this->debugOutput();
 ```
 
-> **versionadded:** 4.2.0
+> [!IMPORTANT]
+> Added in version 4.2.0
    The ``debugOutput()`` method was added.
 
 
-### Lifecycle Callbacks
+## Lifecycle Callbacks
 
 Like Controllers, Commands offer lifecycle events that allow you to observe
 the framework calling your application code. Commands have:

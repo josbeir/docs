@@ -10,6 +10,7 @@ objects provide access to the collection of entities stored in a specific table.
 They are stored in **src/Model/Table**. The file we'll be creating will be saved
 to **src/Model/Table/ArticlesTable.php**. The completed file should look like
 this
+
 ```php
 <?php
 // src/Model/Table/ArticlesTable.php

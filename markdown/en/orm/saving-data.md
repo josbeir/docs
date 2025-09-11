@@ -3,23 +3,24 @@
 **Namespace:** `Cake\ORM`
 
 
-### Class `Table`
+### Class `Cake\ORM\Table`
 
-    :noindex:
+  :noindex:
 
 After you have [loaded your data](/orm/retrieving-data-and-resultsets.md) you
 will probably want to update and save the changes.
 
-### A Glance Over Saving Data
+## A Glance Over Saving Data
 
 Applications will usually have a couple of ways in which data is saved. The
 first one is obviously through web forms and the other is by directly generating
 or changing data in the code to be sent to the database.
 
-#### Inserting Data
+### Inserting Data
 
 The easiest way to insert data in the database is by creating a new entity and
 passing it to the ``save()`` method in the ``Table`` class
+
 ```php
 use Cake\ORM\Locator\LocatorAwareTrait;
 
@@ -34,7 +35,7 @@ if ($articlesTable->save($article)) {
     $id = $article->id;
 }
 ```
-#### Updating Data
+### Updating Data
 
 Updating your data is achieved by using the ``save()`` method
 ```php
@@ -50,7 +51,7 @@ CakePHP will know whether to perform an insert or an update based on the return
 value of the ``isNew()`` method. Entities that were retrieved with ``get()`` or
 ``find()`` will always return ``false`` when ``isNew()`` is called on them.
 
-#### Saving With Associations
+### Saving With Associations
 
 By default the ``save()`` method will also save one level of associations
 ```php
@@ -84,7 +85,7 @@ The ``save()`` method is also able to create new records for associations::
 
     $articlesTable->save($article);
 
-#### Associate Many To Many Records
+### Associate Many To Many Records
 
 The previous example demonstrates how to associate a few tags to an article.
 Another way of accomplishing the same thing is by using the ``link()``
@@ -96,7 +97,7 @@ $tag2->name = 'awesome';
 
 $articlesTable->Tags->link($article, [$tag1, $tag2]);
 ```
-#### Unlink Many To Many Records
+### Unlink Many To Many Records
 
 Unlinking many to many records is done via the ``unlink()`` method
 ```php
@@ -113,7 +114,7 @@ validation happens, which is a problem when accepting form data. The following
 sections will demonstrate how to efficiently convert form data into entities so
 that they can be validated and saved.
 <a id="converting-request-data"></a>
-### Converting Request Data into Entities
+## Converting Request Data into Entities
 
 Before editing and saving data back to your database, you'll need to convert
 the request data from the array format held in the request, and the entities
@@ -217,7 +218,7 @@ You can always count on getting an entity back from ``newEntity()``. If
 validation fails your entity will contain errors, and any invalid fields will
 not be populated in the created entity.
 
-#### Converting BelongsToMany Data
+### Converting BelongsToMany Data
 
 If you are saving belongsToMany associations you can either use a list of entity
 data or a list of ids. When using a list of entity data your request data should
@@ -274,7 +275,7 @@ $result = $articles->patchEntity($entity, $data, [
 When used, this option restricts belongsToMany association marshalling to only
 use the ``_ids`` data.
 
-#### Converting HasMany Data
+### Converting HasMany Data
 
 If you want to update existing hasMany associations and update their
 properties, you should first ensure your entity is loaded with the hasMany
@@ -306,7 +307,7 @@ When converting hasMany data, you can disable the new entity creation, by using
 the ``onlyIds`` option. When enabled, this option restricts hasMany marshalling
 to only use the ``_ids`` key and ignore all other data.
 
-#### Converting Multiple Records
+### Converting Multiple Records
 
 When creating forms that create/update multiple records at once you can use
 ``newEntities()``
@@ -348,7 +349,7 @@ $articles->saveMany($entities);
 $articles->saveManyOrFail($entities);
 ```
 <a id="changing-accessible-fields"></a>
-#### Changing Accessible Fields
+### Changing Accessible Fields
 
 It's also possible to allow ``newEntity()`` to write into non accessible fields.
 For example, ``id`` is usually absent from the ``_accessible`` property.  In
@@ -379,7 +380,7 @@ concerned entity.
 > set are listed in the ``$_accessible`` property of your entity. See
 > [entities-mass-assignment](#entities-mass-assignment).
 >
-#### Merging Request Data Into Entities
+### Merging Request Data Into Entities
 
 In order to update entities you may choose to apply request data directly to an
 existing entity. This has the advantage that only the fields that actually
@@ -394,8 +395,7 @@ $article = $articles->get(1);
 $articles->patchEntity($article, $this->request->getData());
 $articles->save($article);
 ```
-Validation and patchEntity
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+#### Validation and patchEntity
 
 Similar to ``newEntity()``, the ``patchEntity`` method will validate the data
 before it is copied to the entity. The mechanism is explained in the
@@ -416,8 +416,7 @@ $articles->patchEntity($article, $this->request->getData(), [
     'associated' => ['Tags', 'Comments.Users' => ['validate' => 'signup']]
 ]);
 ```
-Patching HasMany and BelongsToMany
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#### Patching HasMany and BelongsToMany
 
 As explained in the previous section, the request data should follow the
 structure of your entity. The ``patchEntity()`` method is equally capable of
@@ -564,7 +563,7 @@ $patched = $articles->patchEntities(
 );
 ```
 <a id="before-marshal"></a>
-#### Modifying Request Data Before Building Entities
+### Modifying Request Data Before Building Entities
 
 If you need to modify request data before it is converted into entities, you can
 use the ``Model.beforeMarshal`` event. This event lets you manipulate the
@@ -618,7 +617,7 @@ Moreover, the data in ``beforeMarshal`` is a copy of the passed data. This is
 because it is important to preserve the original user input, as it may be used
 elsewhere.
 
-#### Modifying Entities After Updating From Request Data
+### Modifying Entities After Updating From Request Data
 
 The ``Model.afterMarshal`` event allows you to modify entities after they have
 been created or updated from request data. It can be useful to apply additional
@@ -643,12 +642,12 @@ public function afterMarshal(
     }
 }
 ```
-#### Validating Data Before Building Entities
+### Validating Data Before Building Entities
 
 The [/orm/validation](/orm/validation.md) chapter has more information on how to use the
 validation features of CakePHP to ensure your data stays correct and consistent.
 
-#### Avoiding Property Mass Assignment Attacks
+### Avoiding Property Mass Assignment Attacks
 
 When creating or merging entities from request data you need to be careful of
 what you allow your users to change or add in the entities. For example, by
@@ -690,9 +689,9 @@ Using this feature is handy when you have many different functions your users
 can access and you want to let your users edit different data based on their
 privileges.
 <a id="saving-entities"></a>
-### Saving Entities
+## Saving Entities
 
-#### Method `save(Entity $entity, array $options = [])`
+#### Method `Cake\ORM\Table::save(Entity $entity, array $options = [])`
 
 
 When saving request data to your database you need to first hydrate a new entity
@@ -773,7 +772,7 @@ on failure. You can disable rules and/or transactions using the
 // In a controller or table method.
 $articles->save($article, ['checkRules' => false, 'atomic' => false]);
 ```
-#### Saving Associations
+### Saving Associations
 
 When you are saving an entity, you can also choose to save some or all of the
 associated entities. By default all first level entities will be saved. For
@@ -814,7 +813,7 @@ you will have to mark the association property as modified with ``setDirty()``
 $company->author->name = 'Master Chef';
 $company->setDirty('author', true);
 ```
-#### Saving BelongsTo Associations
+### Saving BelongsTo Associations
 
 When saving belongsTo associations, the ORM expects a single nested entity named with
 the singular, [underscored <inflector-methods-summary>](#underscored <inflector-methods-summary>) version of the association name. For example
@@ -835,7 +834,7 @@ $article = $articles->newEntity($data, [
 
 $articles->save($article);
 ```
-#### Saving HasOne Associations
+### Saving HasOne Associations
 
 When saving hasOne associations, the ORM expects a single nested entity named with the
 singular, [underscored <inflector-methods-summary>](#underscored <inflector-methods-summary>) version of the association name. For example
@@ -855,7 +854,7 @@ $user = $users->newEntity($data, [
 ]);
 $users->save($user);
 ```
-#### Saving HasMany Associations
+### Saving HasMany Associations
 
 When saving hasMany associations, the ORM expects an array of entities named with the
 plural, [underscored <inflector-methods-summary>](#underscored <inflector-methods-summary>) version of the association name. For example
@@ -880,11 +879,11 @@ inserted. For the case that the record already has associated records in the
 database, you have the choice between two saving strategies:
 
 append
-    Associated records are updated in the database or, if not matching any
-    existing record, inserted.
+  Associated records are updated in the database or, if not matching any
+  existing record, inserted.
 replace
-    Any existing records that do not match the records provided will be deleted
-    from the database. Only provided records will remain (or be inserted).
+  Any existing records that do not match the records provided will be deleted
+  from the database. Only provided records will remain (or be inserted).
 
 By default the ``append`` saving strategy is used.
 See [has-many-associations](#has-many-associations) for details on defining the ``saveStrategy``.
@@ -906,7 +905,7 @@ $article->comments = [];
 ```
 Without initialization calling ``$article->comments[] = $comment;`` will have no effect.
 
-#### Saving BelongsToMany Associations
+### Saving BelongsToMany Associations
 
 When saving belongsToMany associations, the ORM expects an array of entities named with
 the plural, [underscored <inflector-methods-summary>](#underscored <inflector-methods-summary>) version of the association name. For example
@@ -936,14 +935,14 @@ When saving belongsToMany associations, you have the choice between two saving
 strategies:
 
 append
-    Only new links will be created between each side of this association. This
-    strategy will not destroy existing links even though they may not be present
-    in the array of entities to be saved.
+  Only new links will be created between each side of this association. This
+  strategy will not destroy existing links even though they may not be present
+  in the array of entities to be saved.
 replace
-    When saving, existing links will be removed and new links will be created in
-    the junction table. If there are existing link in the database to some of
-    the entities intended to be saved, those links will be updated, not deleted
-    and then re-saved.
+  When saving, existing links will be removed and new links will be created in
+  the junction table. If there are existing link in the database to some of
+  the entities intended to be saved, those links will be updated, not deleted
+  and then re-saved.
 
 See [belongs-to-many-associations](#belongs-to-many-associations) for details on defining the ``saveStrategy``.
 
@@ -981,7 +980,7 @@ $user = $this->Users->get($userId);
 $user->_joinData = new Entity(['vote_type' => $voteType], ['markNew' => true]);
 $this->Articles->Users->link($article, [$user]);
 ```
-#### Saving Additional Data to the Join Table
+### Saving Additional Data to the Join Table
 
 In some situations the table joining your BelongsToMany association, will have
 additional columns on it. CakePHP makes it simple to save properties into these
@@ -1044,10 +1043,12 @@ $this->belongsToMany('Courses')
 ```
 When a junction property is set, the new junction property name must be used to
 manipulate entities, marshall request data, and create form fields.
-> **versionadded:** 5.2.0
-    Custom junction property names were added.
+
+> [!IMPORTANT]
+> Added in version 5.2.0
+> Custom junction property names were added.
 <a id="saving-complex-types"></a>
-#### Saving Complex Types
+### Saving Complex Types
 
 Tables are capable of storing data represented in basic types, like strings,
 integers, floats, booleans, etc. But It can also be extended to accept more
@@ -1094,9 +1095,9 @@ receiving from the end user is the correct type. Failing to correctly handle
 complex data could result in malicious users being able to store data they
 would not normally be able to.
 
-### Strict Saving
+## Strict Saving
 
-#### Method `saveOrFail(EntityInterface $entity, array $options = [])`
+#### Method `Cake\ORM\Table::saveOrFail(EntityInterface $entity, array $options = [])`
 
 
 Using this method will throw an
@@ -1125,9 +1126,9 @@ try {
 As this internally performs a `Cake\ORM\Table::save()` call, all
 corresponding save events will be triggered.
 
-### Find or Create an Entity
+## Find or Create an Entity
 
-#### Method `findOrCreate($search, $callback = null, $options = [])`
+#### Method `Cake\ORM\Table::findOrCreate($search, $callback = null, $options = [])`
 
 
 Find an existing record based on ``$search`` or create a new record using the
@@ -1161,10 +1162,12 @@ options for this method are:
 - ``atomic`` Should the find and save operation be done inside a transaction.
 - ``defaults`` Set to ``false`` to not set ``$search`` properties into the
   created entity.
-> **versionadded:** 5.2.0
-    Support for ``$callback`` as an array of data was added.
 
-### Creating with an existing primary key
+> [!IMPORTANT]
+> Added in version 5.2.0
+> Support for ``$callback`` as an array of data was added.
+>
+## Creating with an existing primary key
 
 When handling UUID primary keys you often want to provide an externally generated value, and not have
 an an identifier generated for you.
@@ -1177,9 +1180,9 @@ $record->id = $existingUuid;
 $record = $table->patchEntity($record, $existingData);
 $table->saveOrFail($record);
 ```
-### Saving Multiple Entities
+## Saving Multiple Entities
 
-#### Method `saveMany(iterable $entities, array $options = [])`
+#### Method `Cake\ORM\Table::saveMany(iterable $entities, array $options = [])`
 
 
 Using this method you can save multiple entities atomically. ``$entities`` can
@@ -1203,9 +1206,9 @@ $result = $articles->saveMany($entities);
 ```
 The result will be updated entities on success or ``false`` on failure.
 
-### Bulk Updates
+## Bulk Updates
 
-#### Method `updateAll($fields, $conditions)`
+#### Method `Cake\ORM\Table::updateAll($fields, $conditions)`
 
 
 There may be times when updating rows individually is not efficient or

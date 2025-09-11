@@ -11,7 +11,7 @@ requests and store persistent data for specific users. Unlike Cookies, session
 data is not available on the client side. Usage of ``$_SESSION`` is generally
 avoided in CakePHP, and instead usage of the Session classes is preferred.
 <a id="session-configuration"></a>
-### Session Configuration
+## Session Configuration
 
 Session configuration is generally defined in **/config/app.php**. The available
 options are:
@@ -44,6 +44,7 @@ is on an SSL protocol. If your application serves from both SSL and non-SSL
 protocols, then you might have problems with sessions being lost. If you need
 access to the session on both SSL and non-SSL domains you will want to disable
 this
+
 ```css
 Configure::write('Session', [
     'defaults' => 'php',
@@ -98,7 +99,7 @@ inactivity for a user (i.e. the time without visiting any page where the session
 is used), and does not limit the total amount of minutes a user can stay active
 on the site.
 
-### Built-in Session Handlers & Configuration
+## Built-in Session Handlers & Configuration
 
 CakePHP comes with several built-in session configurations. You can either use
 these as the basis for your session configuration, or you can create a fully
@@ -130,7 +131,7 @@ configuration. The built-in configurations are:
   information.
 - ``cache`` - Use the built-in cache sessions. See below for more information.
 
-#### Session Handlers
+### Session Handlers
 
 Session handlers can also be defined in the session config array.  By defining
 the 'handler.engine' config key, you can name the class name, or provide
@@ -156,7 +157,7 @@ you had an ``AppSessionHandler`` class,  the file should be
 ``App\Http\Session\AppSessionHandler``. You can also use session handlers
 from inside plugins. By setting the engine to ``MyPlugin.PluginSessionHandler``.
 
-#### Database Sessions
+### Database Sessions
 
 If you need to use a database to store your session data, configure as follows
 ```
@@ -167,12 +168,12 @@ If you need to use a database to store your session data, configure as follows
 This configuration requires a database table, having this schema::
 
   CREATE TABLE `sessions` (
-    `id` char(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
-    `created` datetime DEFAULT CURRENT_TIMESTAMP, -- Optional
-    `modified` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- Optional
-    `data` blob DEFAULT NULL, -- for PostgreSQL use bytea instead of blob
-    `expires` int(10) unsigned DEFAULT NULL,
-    PRIMARY KEY (`id`)
+  `id` char(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `created` datetime DEFAULT CURRENT_TIMESTAMP, -- Optional
+  `modified` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- Optional
+  `data` blob DEFAULT NULL, -- for PostgreSQL use bytea instead of blob
+  `expires` int(10) unsigned DEFAULT NULL,
+  PRIMARY KEY (`id`)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 You can find a copy of the schema for the sessions table in the [application skeleton](https://github.com/cakephp/app) in **config/schema/sessions.sql**.
@@ -191,7 +192,7 @@ The above will tell Session to use the built-in 'database' defaults, and
 specify that a Table called ``CustomSessions`` will be the delegate for saving
 session information to the database.
 <a id="sessions-cache-sessions"></a>
-#### Cache Sessions
+### Cache Sessions
 
 The Cache class can be used to store sessions as well. This allows you to store
 sessions in a cache like APCu, or Memcached. There are some caveats to
@@ -211,7 +212,7 @@ This will configure Session to use the ``CacheSession`` class as the
 delegate for saving the sessions. You can use the 'config' key which cache
 configuration to use. The default cache configuration is ``'default'``.
 
-#### Session Locking
+### Session Locking
 
 The app skeleton comes preconfigured with a session config like this
 ```
@@ -235,7 +236,7 @@ combined with the [Redis Engine <caching-redisengine>](#Redis Engine <caching-re
 > [!TIP]
 > If you want to read more about Session Locking see [here](https://ma.ttias.be/php-session-locking-prevent-sessions-blocking-in-requests/)
 >
-### Setting ini directives
+## Setting ini directives
 
 The built-in defaults attempt to provide a common base for session
 configuration. You may need to tweak specific ini flags as well. CakePHP
@@ -254,7 +255,7 @@ Configure::write('Session', [
     ]
 ]);
 ```
-### Creating a Custom Session Handler
+## Creating a Custom Session Handler
 
 Creating a custom session handler is straightforward in CakePHP. In this
 example we'll create a session handler that stores sessions both in the Cache
@@ -340,7 +341,7 @@ writing session data.
 ### Class `Session`
 
 <a id="accessing-session-object"></a>
-### Accessing the Session Object
+## Accessing the Session Object
 
 You can access the session data any place you have access to a request object.
 This means the session is accessible from:
@@ -363,7 +364,7 @@ $name = $session->read('User.name');
 In helpers, use ``$this->getView()->getRequest()`` to get the request object;
 In components, use ``$this->getController()->getRequest()``.
 
-### Reading & Writing Session Data
+## Reading & Writing Session Data
 
 #### Method `read($key, $default = null)`
 
@@ -421,7 +422,7 @@ if ($session->check('Config.language')) {
     // Config.language exists and is not null.
 }
 ```
-### Destroying the Session
+## Destroying the Session
 
 #### Method `destroy()`
 
@@ -434,7 +435,7 @@ $session->destroy();
 Destroying a session will remove all serverside data in the session, but will
 **not** remove the session cookie.
 
-### Rotating Session Identifiers
+## Rotating Session Identifiers
 
 #### Method `renew()`
 
@@ -446,7 +447,7 @@ logout, you may need to rotate the session id's manually. To do this use the
 $session->renew();
 ```
 
-### Flash Messages
+## Flash Messages
 
 Flash messages are small messages displayed to end users once. They are often
 used to present error messages, or confirm that actions took place successfully.

@@ -8,16 +8,17 @@ keywords lang=en: array name,array data,query parameter,query string,php class,s
 **Namespace:** `Cake\Http`
 
 
-### Class `Client(mixed $config = [])`
+### Class `Cake\Http\Client(mixed $config = [])`
 
 
 CakePHP includes a PSR-18 compliant HTTP client which can be used for
 making requests. It is a great way to communicate with webservices, and
 remote APIs.
 
-### Doing Requests
+## Doing Requests
 
 Doing requests is simple and straight forward.  Doing a GET request looks like
+
 ```php
 use Cake\Http\Client;
 
@@ -67,7 +68,7 @@ $request = new ClientRequest(
 $http = new Client();
 $response = $http->sendRequest($request);
 ```
-### Creating Multipart Requests with Files
+## Creating Multipart Requests with Files
 
 You can include files in request bodies by including a filehandle in the array
 ```php
@@ -78,7 +79,7 @@ $response = $http->post('http://example.com/api', [
 ```
 The filehandle will be read until its end; it will not be rewound before being read.
 
-#### Building Multipart Request Bodies
+### Building Multipart Request Bodies
 
 There may be times when you need to build a request body in a very specific way.
 In these situations you can often use ``Cake\Http\Client\FormData`` to craft
@@ -107,7 +108,7 @@ $response = $http->post(
     ['headers' => ['Content-Type' => $data->contentType()]]
 );
 ```
-### Sending Request Bodies
+## Sending Request Bodies
 
 When dealing with REST APIs you often need to send request bodies that are not
 form encoded. Http\\Client exposes this through the type option
@@ -134,7 +135,7 @@ $response = $http->get(
 );
 ```
 <a id="http_client_request_options"></a>
-### Request Method Options
+## Request Method Options
 
 Each HTTP method takes an ``$options`` parameter which is used to provide
 addition request information.  The following keys can be used in ``$options``:
@@ -163,14 +164,14 @@ The options parameter is always the 3rd parameter in each of the HTTP methods.
 They can also be used when constructing ``Client`` to create
 [scoped clients <http_client_scoped_client>](#scoped clients <http_client_scoped_client>).
 
-### Authentication
+## Authentication
 
 ``Cake\Http\Client`` supports a few different authentication systems.  Different
 authentication strategies can be added by developers. Auth strategies are called
 before the request is sent, and allow headers to be added to the request
 context.
 
-#### Using Basic Authentication
+### Using Basic Authentication
 
 An example of basic authentication
 ```php
@@ -182,7 +183,7 @@ $response = $http->get('http://example.com/profile/1', [], [
 By default ``Cake\Http\Client`` will use basic authentication if there is no
 ``'type'`` key in the auth option.
 
-#### Using Digest Authentication
+### Using Digest Authentication
 
 An example of basic authentication
 ```php
@@ -212,7 +213,7 @@ algorithms:
 
 The algorithm will be automatically chosen based on the server challenge.
 
-#### OAuth 1 Authentication
+### OAuth 1 Authentication
 
 Many modern web-services require OAuth authentication to access their APIs.
 The included OAuth authentication assumes that you already have your consumer
@@ -230,7 +231,7 @@ $response = $http->get('http://example.com/profile/1', [], [
     ],
 ]);
 ```
-#### OAuth 2 Authentication
+### OAuth 2 Authentication
 
 Because OAuth2 is often a single header, there is not a specialized
 authentication adapter. Instead you can create a client with the access token
@@ -240,7 +241,7 @@ $http = new Client([
 ]);
 $response = $http->get('https://example.com/api/profile/1');
 ```
-#### Proxy Authentication
+### Proxy Authentication
 
 Some proxies require authentication to use them. Generally this authentication
 is Basic, but it can be implemented by any authentication adapter.  By default
@@ -260,7 +261,7 @@ protocol. The username and password information will be passed through the
 request headers, while the proxy string will be passed through
 [stream_context_create()](https://php.net/manual/en/function.stream-context-create.php).
 <a id="http_client_scoped_client"></a>
-### Creating Scoped Clients
+## Creating Scoped Clients
 
 Having to re-type the domain name, authentication and proxy settings can become
 tedious & error prone.  To reduce the chance for mistake and relieve some of the
@@ -309,7 +310,7 @@ continue using all the other options defined when the scoped client was created.
 See [http_client_request_options](#http_client_request_options) for more information on the options
 supported.
 
-### Setting and Managing Cookies
+## Setting and Managing Cookies
 
 Http\\Client can also accept cookies when making requests. In addition to
 accepting cookies, it will also automatically store valid cookies set in
@@ -347,7 +348,7 @@ $http = new Client([
 ]);
 $http->addCookie(new Cookie('session', 'abc123'));
 ```
-### Client Events
+## Client Events
 
 ``Client`` will emit events when requests are sent. The
 ``HttpClient.beforeSend`` event is fired before a request is sent, and
@@ -356,17 +357,17 @@ request, or set a response in a ``beforeSend`` listener. The ``afterSend`` event
 is triggered for all requests, even those that have their responses set by
 a ``beforeSend`` event.
 <a id="httpclient-response-objects"></a>
-### Response Objects
+## Response Objects
 
 **Namespace:** `Cake\Http\Client`
 
 
-### Class `Response`
+### Class `Cake\Http\Client\Response`
 
 
 Response objects have a number of methods for inspecting the response data.
 
-#### Reading Response Bodies
+### Reading Response Bodies
 
 You read the entire response body as a string
 ```php
@@ -383,7 +384,7 @@ You can also access the stream object for the response and use its methods::
         echo $stream->read(100);
     }
 <a id="http-client-xml-json"></a>
-#### Reading JSON and XML Response Bodies
+### Reading JSON and XML Response Bodies
 
 Since JSON and XML responses are commonly used, response objects provide a way
 to use accessors to read decoded data. JSON data is decoded into an array, while
@@ -402,7 +403,7 @@ $json = $response->getJson();
 The decoded response data is stored in the response object, so accessing it
 multiple times has no additional cost.
 
-#### Accessing Response Headers
+### Accessing Response Headers
 
 You can access headers through a few different methods. Header names are always
 treated as case-insensitive values when accessing them through methods
@@ -419,7 +420,7 @@ $response->getHeaderLine('content-type');
 // Get the response encoding
 $response->getEncoding();
 ```
-#### Accessing Cookie Data
+### Accessing Cookie Data
 
 You can read cookies with a few different methods depending on how much
 data you need about the cookies
@@ -434,7 +435,7 @@ $response->getCookie('session_id');
 // includes value, expires, path, httponly, secure keys.
 $response->getCookieData('session_id');
 ```
-#### Checking the Status Code
+### Checking the Status Code
 
 Response objects provide a few methods for checking status codes
 ```php
@@ -447,7 +448,7 @@ $response->isRedirect();
 // Get the status code
 $response->getStatusCode();
 ```
-### Changing Transport Adapters
+## Changing Transport Adapters
 
 By default ``Http\Client`` will prefer using a ``curl`` based transport adapter.
 If the curl extension is not available a stream based adapter will be used
@@ -457,13 +458,13 @@ use Cake\Http\Client\Adapter\Stream;
 
 $http = new Client(['adapter' => Stream::class]);
 ```
-### Events
+## Events
 
 The HTTP client triggers couple of events before and after sending a request
 which allows you to modify either the request or response or do other tasks like
 caching, logging etc.
 
-#### HttpClient.beforeSend
+### HttpClient.beforeSend
 ```php
 // Somewhere before calling one of the HTTP client's methods which makes a request
 $http->getEventManager()->on(
@@ -485,7 +486,7 @@ $http->getEventManager()->on(
     }
 );
 ```
-#### HttpClient.afterSend
+### HttpClient.afterSend
 ```php
 // Somewhere before calling one of the HTTP client's methods which makes a request
 $http->getEventManager()->on(
@@ -508,7 +509,7 @@ $http->getEventManager()->on(
 );
 ```
 <a id="httpclient-testing"></a>
-### Testing
+## Testing
 
 **Namespace:** `Cake\Http\TestSuite`
 
@@ -546,7 +547,7 @@ There are methods to mock the most commonly used HTTP methods::
     $this->mockClientPut(/* ... */);
     $this->mockClientDelete(/* ... */);
 
-#### Method `newClientResponse(int $code = 200, array $headers = [], string $body = '')`
+#### Method `Cake\Http\TestSuite\Response::newClientResponse(int $code = 200, array $headers = [], string $body = '')`
 
 
 As seen above you can use the ``newClientResponse()`` method to create responses

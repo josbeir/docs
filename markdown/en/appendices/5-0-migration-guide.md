@@ -7,17 +7,17 @@ all deprecation warnings.
 Refer to the [/appendices/5-0-upgrade-guide` for step by step instructions
 on how to upgrade to 5.0.
 
-### Deprecated Features Removed
+## Deprecated Features Removed
 
 All methods, properties and functionality that were emitting deprecation warnings
 as of 4.5 have been removed.
 
-### Breaking Changes
+## Breaking Changes
 
 In addition to the removal of deprecated features there have been breaking
 changes made:
 
-#### Global
+### Global
 
 - Type declarations were added to all function parameter and returns where possible. These are intended
   to match the docblock annotations, but include fixes for incorrect annotations.
@@ -40,22 +40,22 @@ changes made:
    - Microsoft SQL Server (2012 or higher)
    - SQLite 3 (3.16 or higher)
 
-#### Auth
+### Auth
 
 - `Auth` has been removed. Use the `cakephp/authentication ](https://book.cakephp.org/authentication/3/en/index.html.md)__ and
   [cakephp/authorization](https://book.cakephp.org/authorization/3/en/index.html) plugins instead.
 
-#### Cache
+### Cache
 
 - The ``Wincache`` engine was removed. The wincache extension is not supported
   on PHP 8.
 
-#### Collection
+### Collection
 
 - ``combine()`` now throws an exception if the key path or group path doesn't exist or contains a null value.
   This matches the behavior of ``indexBy()`` and ``groupBy()``.
 
-#### Console
+### Console
 
 - ``BaseCommand::__construct()`` was removed.
 - ``ConsoleIntegrationTestTrait::useCommandRunner()`` was removed since it's no longer needed.
@@ -67,7 +67,7 @@ changes made:
   ``Command.afterExecute`` events around the command's ``execute()`` method
   being invoked by the framework.
 
-#### Connection
+### Connection
 
 - ``Connection::prepare()`` has been removed. You can use ``Connection::execute()``
   instead to execute a SQL query by specifing the SQL string, params and types in a single call.
@@ -75,7 +75,7 @@ changes made:
   through the connection config then you can later set the logger instance for the
   driver to enable query logging ``$connection->getDriver()->setLogger()``.
 
-#### Controller
+### Controller
 
 - The method signature for ``Controller::__construct()`` has changed.
   So you need to adjust your code accordingly if you are overriding the constructor.
@@ -95,7 +95,7 @@ changes made:
   create required select query before hand and then pass it to ``paginate()``
   ``$query = $this->Articles->find()->where(['is_published' => true]); $this->paginate($query);``.
 
-#### Core
+### Core
 
 - The function ``getTypeName()`` has been dropped. Use PHP's ``get_debug_type()`` instead.
 - The dependency on ``league/container`` was updated to ``4.x``. This will
@@ -106,7 +106,7 @@ changes made:
   framework.
 - ``ClassLoader`` has been removed. Use composer to generate autoload files instead.
 
-#### Database
+### Database
 
 - The ``DateTimeType`` and ``DateType`` now always return immutable objects.
   Additionally the interface for ``Date`` objects reflects the ``ChronosDate``
@@ -131,36 +131,36 @@ changes made:
 - ``cake.database.queries`` has been added as an alternative to the ``queriesLog`` scope
 - The ability to enable/disable ResultSet buffering has been removed. Results are always buffered.
 
-#### Datasource
+### Datasource
 
 - The ``getAccessible()`` method was added to ``EntityInterface``. Non-ORM
   implementations need to implement this method now.
 - The ``aliasField()`` method was added to ``RepositoryInterface``. Non-ORM
   implementations need to implement this method now.
 
-#### Event
+### Event
 
 - Event payloads must be an array. Other object such as ``ArrayAccess`` are no longer cast to array and will raise a ``TypeError`` now.
 - It is recommended to adjust event handlers to be void methods and use ``$event->setResult()`` instead of returning the result
 
-#### Error
+### Error
 
 - ``ErrorHandler`` and ``ConsoleErrorHandler`` have been removed. See the [4.4 migration](https://book.cakephp.org/4/en/appendices/4-4-migration-guide.html#errorhandler-consoleerrorhandler) guide for how to upgrade
 - ``ExceptionRenderer`` has been removed and should be replaced with ``WebExceptionRenderer``
 - ``ErrorLoggerInterface::log()`` has been removed and should be replaced with ``ErrorLoggerInterface::logException()``
 - ``ErrorLoggerInterface::logMessage()`` has been removed and should be replaced with ``ErrorLoggerInterface::logError()``
 
-#### Filesystem
+### Filesystem
 
 - The Filesystem package was removed, and ``Filesystem`` class was moved to the Utility package.
 
-#### Http
+### Http
 
 - ``ServerRequest`` is no longer compatible with ``files`` as arrays. This
   behavior has been disabled by default since 4.1.0. The ``files`` data will now
   always contain ``UploadedFileInterfaces`` objects.
 
-#### I18n
+### I18n
 
 - ``FrozenDate`` was renamed to `Date` and ``FrozenTime`` was renamed to `DateTime`.
 - ``Time`` now extends ``Cake\Chronos\ChronosTime`` and is therefore immutable.
@@ -174,17 +174,17 @@ changes made:
   prefix in the file name, e.g. ``foo_bar_awesome.po`` to avoid collision with a ``awesome.po`` file
   from a corresponding plugin (``Awesome``).
 
-#### Log
+### Log
 
 - Log engine config now uses ``null`` instead of ``false`` to disable scopes.
   So instead of ``'scopes' => false`` you need to use ``'scopes' => null`` in your log config.
 
-#### Mailer
+### Mailer
 
 - ``Email`` has been removed. Use [Mailer](https://book.cakephp.org/5/en/core-libraries/email.html) instead.
 - ``cake.mailer`` has been added as an alternative to the ``email`` scope
 
-#### ORM
+### ORM
 
 - ``EntityTrait::has()`` now returns ``true`` when an attribute exists and is
   set to ``null``. In previous versions of CakePHP this would return ``false``.
@@ -206,13 +206,13 @@ changes made:
   ``$this->getSchema()`` inside the ``initialize()`` method.
 - ``SaveOptionsBuilder`` has been removed. Use a normal array for options instead.
 
-#### Routing
+### Routing
 
 - Static methods ``connect()``, ``prefix()``, ``scope()`` and ``plugin()`` of the ``Router`` have been removed and
   should be replaced by calling their non-static method variants via the ``RouteBuilder`` instance.
 - ``RedirectException`` has been removed. Use ``\Cake\Http\Exception\RedirectException`` instead.
 
-#### TestSuite
+### TestSuite
 
 - ``TestSuite`` was removed. Users should use environment variables to customize
   unit test settings instead.
@@ -221,7 +221,7 @@ changes made:
 - ``IntegrationTestTrait::configRequest()`` now merges config when called multiple times
   instead of replacing the currently present config.
 
-#### Validation
+### Validation
 
 - ``Validation::isEmpty()`` is no longer compatible with file upload shaped
   arrays. Support for PHP file upload arrays has been removed from
@@ -231,7 +231,7 @@ changes made:
   Now, the data validation error messages are worded more precisely.
   For example, ``The provided value must be greater than or equal to \`5\```.
 
-#### View
+### View
 
 - ``ViewBuilder`` options are now truly associative (string keys).
 - ``NumberHelper`` and ``TextHelper`` no longer accept an ``engine`` config.
@@ -243,12 +243,12 @@ changes made:
 - ``FormHelper`` no longer sets ``autocomplete=off`` on CSRF token fields. This
   was a workaround for a Safari bug that is no longer relevant.
 
-### Deprecations
+## Deprecations
 
 The following is a list of deprecated methods, properties and behaviors. These
 features will continue to function in 5.x and will be removed in 6.0.
 
-#### Database
+### Database
 
 - ``Query::order()`` was deprecated. Use ``Query::orderBy()`` instead now that
   ``Connection`` methods are no longer proxied. This aligns the function name
@@ -257,7 +257,7 @@ features will continue to function in 5.x and will be removed in 6.0.
   ``Connection`` methods are no longer proxied. This aligns the function name
   with the SQL statement.
 
-#### ORM
+### ORM
 
 - Calling ``Table::find()`` with options array is deprecated. Use `named arguments ](https://www.php.net/manual/en/functions.arguments.php#functions.named-arguments.md)__
   instead. For e.g. instead of ``find('all', ['conditions' => $array])`` use
@@ -265,9 +265,9 @@ features will continue to function in 5.x and will be removed in 6.0.
   of ``find('list', ['valueField' => 'name'])`` use ``find('list', valueField: 'name')``
   or multiple named arguments like ``find(type: 'list', valueField: 'name', conditions: $array)``.
 
-### New Features
+## New Features
 
-#### Improved type checking
+### Improved type checking
 
 CakePHP 5 leverages the expanded type system feature available in PHP 8.1+.
 CakePHP also uses ``assert()`` to provide improved error messages and additional
@@ -275,18 +275,18 @@ type soundness. In production mode, you can configure PHP to not generate
 code for ``assert()`` yielding improved application performance. See the
 [symlink-assets](#symlink-assets) for how to do this.
 
-#### Collection
+### Collection
 
 - Added ``unique()`` which filters out duplicate value specified by provided callback.
 - ``reject()`` now supports a default callback which filters out truthy values which is
   the inverse of the default behavior of ``filter()``
 
-#### Core
+### Core
 
 - The ``services()`` method was added to ``PluginInterface``.
 - ``PluginCollection::addFromConfig()`` has been added to [simplify plugin loading <loading-a-plugin>](#simplify plugin loading <loading-a-plugin>).
 
-#### Database
+### Database
 
 - ``ConnectionManager`` now supports read and write connection roles. Roles can be configured
   with ``read`` and ``write`` keys in the connection config that override the shared config.
@@ -298,7 +298,7 @@ code for ``assert()`` yielding improved application performance. See the
 - Supported drivers now automatically add auto-increment only to integer primary keys named "id" instead
   of all integer primary keys. Setting 'autoIncrement' to false always disables on all supported drivers.
 
-#### Http
+### Http
 
 - Added support for [PSR-17](https://www.php-fig.org/psr/psr-17/) factories
   interface. This allows ``cakephp/http`` to provide a client implementation to
@@ -306,14 +306,15 @@ code for ``assert()`` yielding improved application performance. See the
 - Added ``CookieCollection::__get()`` and ``CookieCollection::__isset()`` to add
   ergonomic ways to access cookies without exceptions.
 
-#### ORM
+### ORM
 
-#### Required Entity Fields
+### Required Entity Fields
 
 Entities have a new opt-in functionality that allows making entities handle
 properties more strictly. The new behavior is called 'required fields'. When
 enabled, accessing properties that are not defined in the entity will raise
 exceptions. This impacts the following usage
+
 ```php
 $entity->get();
 $entity->has();
@@ -327,7 +328,7 @@ null values. Because this can be a tedious to enable feature, it was deferred to
 this the default behavior in the future.
 
 
-#### Typed Finder Parameters
+### Typed Finder Parameters
 
 Table finders can now have typed arguments as required instead of an options array.
 For e.g. a finder for fetching posts by category or user
@@ -380,11 +381,11 @@ can now be written as::
         $author = $this->Authors->get($id, contain: ['Books'], finder: 'latest');
     }
 
-#### TestSuite
+### TestSuite
 
 - ``IntegrationTestTrait::requestAsJson()`` has been added to set JSON headers for the next request.
 
-#### Plugin Installer
+### Plugin Installer
 - The plugin installer has been updated to automatically handle class autoloading
   for your app plugins. So you can remove the namespace to path mappings for your
   plugins from your ``composer.json`` and just run ``composer dumpautoload``.

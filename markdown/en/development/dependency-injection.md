@@ -17,7 +17,7 @@ CakePHP will use the :term:`DI container` in the following situations:
 - Constructing Console Commands.
 - Constructing Middleware by classname.
 
-### Controller Example
+## Controller Example
 
 ```php
 // In src/Controller/UsersController.php
@@ -46,7 +46,7 @@ database. Because this service is injected into our controller, we can easily
 swap the implementation out with a mock object or a dummy sub-class when
 testing.
 
-### Command Example
+## Command Example
 ```php
 // In src/Command/CheckUsersCommand.php
 use Cake\Console\CommandFactoryInterface;
@@ -81,7 +81,7 @@ a whole to the Container and add the ``UsersService`` as an argument.
 With that you can then access that service inside the constructor
 of the command.
 
-### Component Example
+## Component Example
 ```php
 // In src/Controller/Component/SearchComponent.php
 class SearchComponent extends Component
@@ -109,7 +109,7 @@ public function services(ContainerInterface $container): void
     $container->add(UsersService::class);
 }
 ```
-### Adding Services
+## Adding Services
 
 In order to have services created by the container, you need to tell it which
 classes it can create and how to build those classes. The
@@ -167,7 +167,7 @@ $container->add(BillingService::class)
 Your services can depend on ``ServerRequest`` in controller actions as it will
 be added automatically.
 
-#### Adding Shared Services
+### Adding Shared Services
 
 By default services are not shared. Every object (and dependencies) is created
 each time it is fetched from the container. If you want to re-use a single
@@ -177,7 +177,7 @@ instance, often referred to as a singleton, you can mark a service as 'shared'
 
 $container->addShared(BillingService::class);
 ```
-#### Extending Definitions
+### Extending Definitions
 
 Once a service is defined you can modify or update the service definition by
 extending them. This allows you to add additional arguments to services defined
@@ -187,7 +187,7 @@ elsewhere
 $container->extend(BillingService::class)
     ->addArgument('logLevel');
 ```
-#### Tagging Services
+### Tagging Services
 
 By tagging services you can get all of those services resolved at the same
 time. This can be used to build services that combine collections of other
@@ -200,7 +200,7 @@ $container->add(ReportAggregate::class, function () use ($container) {
     return new ReportAggregate($container->get('reports'));
 });
 ```
-#### Using Configuration Data
+### Using Configuration Data
 
 Often you'll need configuration data in your services. While you could add
 all the configuration keys your service needs into the container, that can be
@@ -216,14 +216,14 @@ The ``ServiceConfig`` class provides a read-only view of all the data available
 in ``Configure`` so you don't have to worry about accidentally changing
 configuration.
 
-### Service Providers
+## Service Providers
 
 Service providers allow you to group related services together helping you
 organize your services. Service providers can help increase your application's
 performance as defined services are lazily registered after
 their first use.
 
-#### Creating Service Providers
+### Creating Service Providers
 
 An example ServiceProvider would look like
 ```php
@@ -252,7 +252,7 @@ will provide. Additionally those services  **must be** defined in the ``$provide
 property. Failing to include a service in the ``$provides`` property will result
 in it not be loadable from the container.
 
-#### Using Service Providers
+### Using Service Providers
 
 To load a service provider add it into the container using the
 ``addServiceProvider()`` method
@@ -260,7 +260,7 @@ To load a service provider add it into the container using the
 // in your Application::services() method.
 $container->addServiceProvider(new BillingServiceProvider());
 ```
-#### Bootable ServiceProviders
+### Bootable ServiceProviders
 
 If your service provider needs to run logic when it is added to the container,
 you can implement the ``bootstrap()`` method. This situation can come up when your
@@ -287,7 +287,7 @@ class BillingServiceProvider extends ServiceProvider
 }
 ```
 <a id="mocking-services-in-tests"></a>
-### Mocking Services in Tests
+## Mocking Services in Tests
 
 In tests that use ``ConsoleIntegrationTestTrait`` or ``IntegrationTestTrait``
 you can replace services that are injected via the container with mocks or
@@ -305,7 +305,7 @@ Any defined mocks will be replaced in your application's container during
 testing, and automatically injected into your controllers and commands. Mocks
 are cleaned up at the end of each test.
 
-### Auto Wiring
+## Auto Wiring
 
 Auto Wiring is turned off by default. To enable it
 ```php

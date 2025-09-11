@@ -44,9 +44,10 @@ community plugin.
 > All built-in drivers require PDO. You should make sure you have the correct
 > PDO extensions installed.
 >
-### Installing CakePHP
+## Installing CakePHP
 
 Before starting you should make sure that your PHP version is up to date:
+
 
 ```bash
 php -v
@@ -55,7 +56,7 @@ You should have PHP |minphpversion| (CLI) or higher.
 Your webserver's PHP version must also be of |minphpversion| or higher, and should be
 the same version your command line interface (CLI) uses.
 
-#### Installing Composer
+### Installing Composer
 
 CakePHP uses [Composer](https://getcomposer.org), a dependency management tool,
 as the officially supported method for installation.
@@ -63,10 +64,10 @@ as the officially supported method for installation.
 - Installing Composer on Linux and macOS
 
   #. Run the installer script as described in the
-     [official Composer documentation](https://getcomposer.org/download/)
-     and follow the instructions to install Composer.
+  [official Composer documentation](https://getcomposer.org/download/)
+  and follow the instructions to install Composer.
   #. Execute the following command to move the composer.phar to a directory
-     that is in your path
+  that is in your path
 ```bash
 mv composer.phar /usr/local/bin/composer
 ```
@@ -77,7 +78,7 @@ mv composer.phar /usr/local/bin/composer
   instructions for Composer's Windows installer can be found within the
   README [here](https://github.com/composer/windows-setup).
 
-#### Create a CakePHP Project
+### Create a CakePHP Project
 
 You can create a new CakePHP application using composer's ``create-project``
 command:
@@ -100,7 +101,7 @@ Those downloads contain the app skeleton with all vendor packages installed.
 Also it includes the ``composer.phar`` so you have everything you need for
 further use.
 
-#### Keeping Up To Date with the Latest CakePHP Changes
+### Keeping Up To Date with the Latest CakePHP Changes
 
 By default this is what your application **composer.json** looks like
 ```json
@@ -112,7 +113,7 @@ Each time you run ``php composer.phar update`` you will receive patch
 releases for this minor version. You can instead change this to ``^5.0`` to
 also receive the latest stable minor releases of the ``5.x`` branch.
 
-#### Installation using DDEV
+### Installation using DDEV
 
 Another quick way to install CakePHP is via [DDEV](https://ddev.com/).
 It is an open source tool for launching local web development environments.
@@ -140,7 +141,7 @@ Please check [DDEV Docs](https://ddev.readthedocs.io/) for details on how to ins
 > to set up a development environment quickly. It is not intended for
 > production environments.
 >
-### Permissions
+## Permissions
 
 CakePHP uses the **tmp** directory for a number of different operations.
 Model descriptions, cached views, and session information are a few
@@ -181,7 +182,7 @@ file, you can run the CakePHP console with:
 ```bash
 php bin/cake.php
 ```
-### Development Server
+## Development Server
 
 A development installation is the fastest way to setup CakePHP. In this
 example, we use CakePHP's console to run PHP's built-in web server which
@@ -216,7 +217,7 @@ install (including the hidden files) inside your web server's document root. You
 should then be able to point your web-browser at the directory you moved the
 files into and see your application in action.
 
-### Production
+## Production
 
 A production installation is a more flexible way to setup CakePHP. Using this
 method allows an entire domain to act as a single CakePHP application. This
@@ -255,7 +256,7 @@ DocumentRoot /cake_install/webroot
 If your web server is configured correctly, you should now find your CakePHP
 application accessible at http://www.example.com.
 
-### Fire It Up
+## Fire It Up
 
 Alright, let's see CakePHP in action. Depending on which setup you used, you
 should point your browser to http://example.com/ or http://localhost:8765/. At
@@ -265,9 +266,9 @@ tells you the status of your current database connection.
 Congratulations! You are ready to [create your first CakePHP application
 ](/quickstart.md).
 <a id="url-rewriting"></a>
-### URL Rewriting
+## URL Rewriting
 
-#### Apache
+### Apache
 
 While CakePHP is built to work with mod\_rewrite out of the box–and usually
 does–we've noticed that a few users struggle with getting everything to play
@@ -395,7 +396,7 @@ The above will prevent incorrect assets from being sent to index.php
 ```apacheconf
 ErrorDocument 404 /404-not-found
 ```
-#### nginx
+### nginx
 
 nginx does not make use of .htaccess files like Apache, so it is necessary to
 create those rewritten URLs in the site-available configuration. This is usually
@@ -449,7 +450,7 @@ server {
 > use the unix socket path (eg: fastcgi_pass
 > unix:/var/run/php/php7.1-fpm.sock;) instead of the TCP port.
 >
-#### NGINX Unit
+### NGINX Unit
 
 [NGINX Unit](https://unit.nginx.org) is dynamically configurable in runtime;
 the following configuration relies on ``webroot/index.php``, also serving other
@@ -508,7 +509,7 @@ To enable this config (assuming it's saved as ``cakephp.json``):
 # curl -X PUT --data-binary @cakephp.json --unix-socket \
        /path/to/control.unit.sock http://localhost/config
 ```
-#### IIS7 (Windows hosts)
+### IIS7 (Windows hosts)
 
 IIS7 does not natively support .htaccess files. While there are
 add-ons that can add this support, you can also import htaccess
@@ -553,7 +554,7 @@ these steps:
 Once the web.config file is created with the correct IIS-friendly rewrite rules,
 CakePHP's links, CSS, JavaScript, and rerouting should work correctly.
 
-#### Lighttpd
+### Lighttpd
 Lighttpd does not make use of **.htaccess** files like Apache, so it is
 necessary to add a ``url.rewrite-once`` configuration in **conf/lighttpd.conf**.
 Ensure the following is present in your lighthttpd configuration:
@@ -579,7 +580,7 @@ url.rewrite-once = (
 The above lines include PHP CGI configuration and example application
 configuration for an application on the ``/TestCake`` path.
 
-#### I Can't Use URL Rewriting
+### I Can't Use URL Rewriting
 
 If you don't want or can't get mod\_rewrite (or some other compatible module)
 running on your server, you will need to use CakePHP's built in pretty URLs.

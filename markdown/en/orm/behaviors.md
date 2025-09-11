@@ -11,15 +11,15 @@ models will want timestamp fields, and the logic to manage these fields is
 not specific to any one model. It is these kinds of scenarios that behaviors are
 a perfect fit for.
 
-### Using Behaviors
+## Using Behaviors
 
 .. include:: ./table-objects.rst
-    :start-after: start-behaviors
-    :end-before: end-behaviors
+  :start-after: start-behaviors
+  :end-before: end-behaviors
 
-### Core Behaviors
+## Core Behaviors
 
-### Creating a Behavior
+## Creating a Behavior
 
 In the following examples we will create a very simple ``SluggableBehavior``.
 This behavior will allow us to populate a slug field with the results of
@@ -37,6 +37,7 @@ behaviors:
 
 To create our sluggable behavior. Put the following into
 **src/Model/Behavior/SluggableBehavior.php**
+
 ```php
 namespace App\Model\Behavior;
 
@@ -74,7 +75,7 @@ Our new behavior doesn't do much of anything right now. Next, we'll add a mixin
 method and an event listener so that when we save entities we can automatically
 slug a field.
 
-#### Defining Mixin Methods
+### Defining Mixin Methods
 
 Any public method defined on a behavior will be added as a 'mixin' method on the
 table object it is attached to. If you attach two behaviors that provide the
@@ -93,8 +94,7 @@ It could be invoked using::
 
     $slug = $articles->slug('My article name');
 
-Limiting or Renaming Exposed Mixin Methods
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#### Limiting or Renaming Exposed Mixin Methods
 
 When creating behaviors, there may be situations where you don't want to expose
 public methods as mixin methods. In these cases you can use the
@@ -122,7 +122,7 @@ $this->addBehavior('Sluggable', [
     ]
 ]);
 ```
-#### Defining Event Listeners
+### Defining Event Listeners
 
 Now that our behavior has a mixin method to slug fields, we can implement
 a callback listener to automatically slug a field when entities are saved. We'll
@@ -183,7 +183,7 @@ public function beforeSave(EventInterface $event, EntityInterface $entity, Array
 ```
 Alternatively, you can return false from the callback. This has the same effect as stopping event propagation.
 
-#### Defining Finders
+### Defining Finders
 
 Now that we are able to save articles with slug values, we should implement
 a finder method so we can fetch articles by their slug. Behavior finder
@@ -199,8 +199,7 @@ Once our behavior has the above method we can call it::
 
     $article = $articles->find('slug', slug: $value)->first();
 
-Limiting or Renaming Exposed Finder Methods
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#### Limiting or Renaming Exposed Finder Methods
 
 When creating behaviors, there may be situations where you don't want to expose
 finder methods, or you need to rename finders to avoid duplicated methods. In
@@ -229,7 +228,7 @@ $this->addBehavior('Sluggable', [
     ]
 ]);
 ```
-### Transforming Request Data into Entity Properties
+## Transforming Request Data into Entity Properties
 
 Behaviors can define logic for how the custom fields they provide are
 marshalled by implementing the ``Cake\ORM\PropertyMarshalInterface``. This
@@ -248,14 +247,14 @@ public function buildMarshalMap($marshaller, $map, $options)
 The ``TranslateBehavior`` has a non-trivial implementation of this interface
 that you might want to refer to.
 
-### Removing Loaded Behaviors
+## Removing Loaded Behaviors
 
 To remove a behavior from your table you can call the ``removeBehavior()`` method
 ```php
 // Remove the loaded behavior
 $this->removeBehavior('Sluggable');
 ```
-### Accessing Loaded Behaviors
+## Accessing Loaded Behaviors
 
 Once you've attached behaviors to your Table instance you can introspect the
 loaded behaviors, or access specific behaviors using the ``BehaviorRegistry``
@@ -271,7 +270,7 @@ $table->behaviors()->has('CounterCache');
 // Remember to omit plugin prefixes
 $table->behaviors()->get('CounterCache');
 ```
-#### Re-configuring Loaded Behaviors
+### Re-configuring Loaded Behaviors
 
 To modify the configuration of an already loaded behavior you can combine the
 ``BehaviorRegistry::get`` command with ``config`` command provided by the

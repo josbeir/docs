@@ -21,6 +21,7 @@ Associations are defined during the ``initialize()`` method of your table
 object. Methods matching the association type allow you to define the
 associations in your application. For example if we wanted to define a belongsTo
 association in our ArticlesTable
+
 ```php
 namespace App\Model\Table;
 
@@ -124,7 +125,7 @@ Each association type accepts multiple associations where the keys are the
 aliases, and the values are association config data. If numeric keys are used
 the values will be treated as association aliases.
 <a id="has-one-associations"></a>
-### HasOne Associations
+## HasOne Associations
 
 Let's set up a Users table with a hasOne relationship to the Addresses table.
 
@@ -246,7 +247,7 @@ The above would emit SQL that is similar to:
 SELECT * FROM users INNER JOIN addresses ON addresses.user_id = users.id;
 ```
 <a id="belongs-to-associations"></a>
-### BelongsTo Associations
+## BelongsTo Associations
 
 Now that we have Address data access from the User table, let's define
 a belongsTo association in the Addresses table in order to get access to related
@@ -330,7 +331,7 @@ The above would output SQL similar to:
 SELECT * FROM addresses LEFT JOIN users ON addresses.user_id = users.id;
 ```
 <a id="has-many-associations"></a>
-### HasMany Associations
+## HasMany Associations
 
 An example of a hasMany association is "Articles hasMany Comments". Defining this
 association will allow us to fetch an article's comments when the article is
@@ -470,7 +471,7 @@ association property names. If for example you have counter fields that conflict
 with association properties, you must either rename the association property, or
 the column name.
 <a id="belongs-to-many-associations"></a>
-### BelongsToMany Associations
+## BelongsToMany Associations
 
 An example of a BelongsToMany association is "Article BelongsToMany Tags", where
 the tags from one article are shared with other articles.  BelongsToMany is
@@ -500,7 +501,7 @@ Relationship                   Join Table Fields
 Articles belongsToMany Tags    articles_tags.id, articles_tags.tag_id, articles_tags.article_id
 ------------------------------ ----------------------------------------------------------------
 Patients belongsToMany Doctors doctors_patients.id, doctors_patients.doctor_id,
-                               doctors_patients.patient_id.
+  doctors_patients.patient_id.
 ============================== ================================================================
 
 We can define the belongsToMany association in both our models as follows
@@ -615,7 +616,7 @@ INNER JOIN articles_tags ON (
 );
 ```
 <a id="using-the-through-option"></a>
-#### Using the 'through' Option
+### Using the 'through' Option
 
 If you plan on adding extra information to the join/pivot table, or if you need
 to use join columns outside of the conventions, you will need to define the
@@ -690,7 +691,7 @@ $query = $this->find(
     ->where(['CoursesMemberships.grade' => 'B']);
 ```
 <a id="association-finder"></a>
-#### Using Association Finders
+### Using Association Finders
 
 By default associations will load records based on the foreign key columns. If
 you want to define additional conditions for associations, you can use
@@ -711,7 +712,7 @@ and other sub-statements, will not be applied to the root query. Associations
 that are *not* loaded through joins (hasMany/belongsToMany), do not have the
 above restrictions and can also use result formatters or map/reduce functions.
 
-### Association Conventions
+## Association Conventions
 
 By default, associations should be configured and referenced using the CamelCase style.
 This enables property chains to related tables in the following way
@@ -729,7 +730,7 @@ Whereas for the other direction "Roles hasMany Users" it would be
 $users = $role->users;
 ```
 
-### Loading Associations
+## Loading Associations
 
 Once you've defined your associations you can [eager load associations
 <eager-loading-associations>](#eager load associations

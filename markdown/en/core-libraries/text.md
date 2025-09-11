@@ -8,7 +8,7 @@ keywords lang=en: slug,transliterate,ascii,array php,array name,string options,d
 **Namespace:** `Cake\Utility`
 
 
-### Class `Text`
+### Class `Cake\Utility\Text`
 
 
 The Text class includes convenience methods for creating and manipulating
@@ -17,6 +17,7 @@ strings and is normally accessed statically. Example:
 
 If you need `Cake\View\Helper\TextHelper` functionalities outside
 of a ``View``, use the ``Text`` class
+
 ```php
 namespace App\Controller;
 
@@ -43,9 +44,9 @@ class UsersController extends AppController
     }
 }
 ```
-### Convert Strings into ASCII
+## Convert Strings into ASCII
 
-#### Static Method `transliterate($string, $transliteratorId = null)`
+#### Static Method `Cake\Utility\Text::transliterate($string, $transliteratorId = null)`
 
 
 Transliterate by default converts all characters in provided string into
@@ -64,9 +65,9 @@ Text::transliterate('apple purée');
 // Ubermensch (only latin characters are transliterated)
 Text::transliterate('Übérmensch', 'Latin-ASCII;');
 ```
-### Creating URL Safe Strings
+## Creating URL Safe Strings
 
-#### Static Method `slug(string $string, array|string $options = [])`
+#### Static Method `Cake\Utility\Text::slug(string $string, array|string $options = [])`
 
 
 Slug transliterates all characters into ASCII versions and converting unmatched
@@ -92,9 +93,9 @@ Text::slug('apple purée', '_');
 // foo-bar.tar.gz
 Text::slug('foo bar.tar.gz', ['preserve' => '.']);
 ```
-### Generating UUIDs
+## Generating UUIDs
 
-#### Static Method `uuid()`
+#### Static Method `Cake\Utility\Text::uuid()`
 
 
 The UUID method is used to generate unique identifiers as per :rfc:`4122`. The
@@ -103,9 +104,9 @@ UUID is a 128-bit string in the format of
 ```css
 Text::uuid(); // 485fc381-e790-47a3-9794-1337c0a8fe68
 ```
-### Simple String Parsing
+## Simple String Parsing
 
-#### Static Method `tokenize(string $data, string $separator = ',', string $leftBound = '(', string $rightBound = ')')`
+#### Static Method `Cake\Utility\Text::tokenize(string $data, string $separator = ',', string $leftBound = '(', string $rightBound = ')')`
 
 
 Tokenizes a string using ``$separator``, ignoring any instance of ``$separator``
@@ -119,7 +120,7 @@ $result = Text::tokenize($data, ' ', "'", "'");
 // Result contains
 ['cakephp', "'great framework'", 'php'];
 ```
-#### Method `parseFileSize(string $size, mixed $default = false)`
+#### Method `Cake\Utility\Text::parseFileSize(string $size, mixed $default = false)`
 
 
 This method unformats a number from a human-readable byte size to an integer
@@ -127,9 +128,9 @@ number of bytes
 ```php
 $int = Text::parseFileSize('2GB');
 ```
-### Formatting Strings
+## Formatting Strings
 
-#### Static Method `insert(string $str, array $data, array $options = [])`
+#### Static Method `Cake\Utility\Text::insert(string $str, array $data, array $options = [])`
 
 
 The insert method is used to create string templates and to allow for key/value
@@ -141,7 +142,7 @@ Text::insert(
 );
 // Returns: "My name is Bob and I am 65 years old."
 ```
-#### Static Method `cleanInsert(string $str, array $options)`
+#### Static Method `Cake\Utility\Text::cleanInsert(string $str, array $options)`
 
 
 Cleans up a ``Text::insert`` formatted string with given ``$options`` depending
@@ -160,9 +161,9 @@ $options = [
     'after' => ''
 ];
 ```
-### Wrapping Text
+## Wrapping Text
 
-#### Static Method `wrap(string $text, array|int $options = [])`
+#### Static Method `Cake\Utility\Text::wrap(string $text, array|int $options = [])`
 
 
 Wraps a block of text to a set width and indents blocks as well.
@@ -183,7 +184,7 @@ supported options are:
 - ``indent`` The character to indent lines with. Defaults to ''.
 - ``indentAt`` The line number to start indenting text. Defaults to 0.
 
-#### Static Method `wrapBlock(string $text, array|int $options = [])`
+#### Static Method `Cake\Utility\Text::wrapBlock(string $text, array|int $options = [])`
 
 
 If you need to ensure that the total width of the generated block won't
@@ -206,9 +207,9 @@ This is the song that
 ```
 .. start-text
 
-### Highlighting Substrings
+## Highlighting Substrings
 
-#### Method `highlight(string $text, array|string $phrase, array $options = [])`
+#### Method `Cake\Utility\Text::highlight(string $text, array|string $phrase, array $options = [])`
 
 
 Highlights ``$phrase`` in ``$text`` using the ``$options['format']`` string
@@ -243,12 +244,12 @@ Output:
 
 .. code-block: html
 
-    Highlights $phrase in $text <span class="highlight">using</span> the
+  Highlights $phrase in $text <span class="highlight">using</span> the
     $options['format'] string specified  or a default string.
 
-### Truncating Text
+## Truncating Text
 
-#### Method `truncate(string $text, int $length = 100, array $options = [])`
+#### Method `Cake\Utility\Text::truncate(string $text, int $length = 100, array $options = [])`
 
 
 If ``$text`` is longer than ``$length``, this method truncates it at ``$length``
@@ -294,9 +295,9 @@ Output
 ```
 The killer crept...
 ```
-### Truncating the Tail of a String
+## Truncating the Tail of a String
 
-#### Method `tail(string $text, int $length = 100, array $options = [])`
+#### Method `Cake\Utility\Text::tail(string $text, int $length = 100, array $options = [])`
 
 
 If ``$text`` is longer than ``$length``, this method removes an initial
@@ -344,9 +345,9 @@ Output
 ```
 ...a TV, a C# program that can divide by zero, death metal t-shirts
 ```
-### Extracting an Excerpt
+## Extracting an Excerpt
 
-#### Method `excerpt(string $text, string $phrase, int $radius = 100, string $ellipsis = '…')`
+#### Method `Cake\Utility\Text::excerpt(string $text, string $phrase, int $radius = 100, string $ellipsis = '…')`
 
 
 Extracts an excerpt from ``$text`` surrounding the ``$phrase`` with a number
@@ -367,9 +368,9 @@ Output::
     ... by $radius, and prefix/suffix with $ellipsis. This method is especially
     handy for search results. The query...
 
-### Converting an Array to Sentence Form
+## Converting an Array to Sentence Form
 
-#### Method `toList(array $list, ?string $and = null, $separator = ', ')`
+#### Method `Cake\Utility\Text::toList(array $list, ?string $and = null, $separator = ', ')`
 
 
 Creates a comma-separated list where the last two items are joined with 'and'

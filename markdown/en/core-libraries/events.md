@@ -35,7 +35,7 @@ The event subsystem is at the heart of Model, Behavior, Controller, View and
 Helper callbacks. If you've ever used any of them, you are already somewhat
 familiar with events in CakePHP.
 
-### Example Event Usage
+## Example Event Usage
 
 Let's suppose you are building a Cart plugin, and you'd like to focus on just
 handling order logic. You don't really want to include shipping logic, emailing
@@ -51,6 +51,7 @@ your code and allow additional concerns to hook into your plugin using events.
 For example, in your Cart plugin you have an Orders model that deals with
 creating orders. You'd like to notify the rest of the application that an order
 has been created. To keep your Orders model clean you could use events
+
 ```php
 // Cart/Model/Table/OrdersTable.php
 namespace Cart\Model\Table;
@@ -81,7 +82,7 @@ that an order has been created. You can then do tasks like send email
 notifications, update stock, log relevant statistics and other tasks in separate
 objects that focus on those concerns.
 
-### Accessing Event Managers
+## Accessing Event Managers
 
 In CakePHP events are triggered against event managers. Event managers are
 available in every Table, View and Controller using ``getEventManager()``
@@ -92,7 +93,7 @@ Each model has a separate event manager, while the View and Controller
 share one. This allows model events to be self contained, and allow components
 or controllers to act upon events created in the view if necessary.
 
-#### Global Event Manager
+### Global Event Manager
 
 In addition to instance level event managers, CakePHP provides a global event
 manager that allows you to listen to any event fired in an application. This is
@@ -123,7 +124,7 @@ object along. The listeners will handle all the extra logic around the
 possibly in separate objects and even delegating it to offline tasks if you have
 the need.
 <a id="tracking-events"></a>
-#### Tracking Events
+### Tracking Events
 
 To keep a list of events that are fired on a particular ``EventManager``, you
 can enable event tracking. To do so, simply attach an
@@ -139,7 +140,7 @@ After firing an event on the manager, you can retrieve it from the event list::
 Tracking can be disabled by removing the event list or calling
 `Cake\Event\EventManager::trackEvents(false)`.
 
-### Core Events
+## Core Events
 
 There are a number of core events within the framework which your application
 can listen to. Each layer of CakePHP emits events that you can use in your
@@ -149,7 +150,7 @@ application.
 - [Controller events <controller-life-cycle>](#Controller events <controller-life-cycle>)
 - [View events <view-events>](#View events <view-events>)
 
-#### ``Server.terminate``
+### ``Server.terminate``
 
 The ``Server.terminate`` event is triggered after the response has been sent to the
 client. This event is useful for performing tasks that should be done after the
@@ -185,8 +186,10 @@ Or using the ``events`` hook in your Application/Plugin class::
 > The ``Server.terminate`` event only works for PHP-FPM implementations which
 > support the ``fastcgi_finish_request`` function.
 >
-#### ``Command.beforeExecute`` & ``Command.afterExecute``
-> **versionadded:** 5.0.0
+### ``Command.beforeExecute`` & ``Command.afterExecute``
+
+> [!IMPORTANT]
+> Added in version 5.0.0
    The ``Command.beforeExecute`` & ``Command.afterExecute`` events were added in 5.0
 
 The ``Command.beforeExecute`` & ``Command.afterExecute`` events are triggered before and after
@@ -226,7 +229,7 @@ Or using the ``events`` hook in your Application/Plugin class::
         return $eventManager;
     }
 <a id="registering-event-listeners"></a>
-### Registering Listeners
+## Registering Listeners
 
 Listeners are the preferred way to register callbacks for an event. This is done
 by implementing the `Cake\Event\EventListenerInterface` interface
@@ -268,9 +271,11 @@ $this->Orders->getEventManager()->on($statistics);
 As you can see in the above code, the ``on()`` function will accept instances
 of the ``EventListener`` interface. Internally, the event manager will use
 ``implementedEvents()`` to attach the correct callbacks.
-> **versionadded:** 5.1.0
-    The ``events`` hook was added to the ``BaseApplication`` as well as the ``BasePlugin`` class
 
+> [!IMPORTANT]
+> Added in version 5.1.0
+> The ``events`` hook was added to the ``BaseApplication`` as well as the ``BasePlugin`` class
+>
 As of CakePHP 5.1 it is recommended to register event listeners by adding them via the ``events`` hook in your application or plugin class
 ```php
 namespace App;
@@ -292,7 +297,7 @@ class Application extends BaseApplication
     }
 }
 ```
-#### Registering Anonymous Listeners
+### Registering Anonymous Listeners
 
 While event listener objects are generally a better way to implement listeners,
 you can also bind any ``callable`` as an event listener. For example if we
@@ -347,7 +352,7 @@ FactoryLocator::get('Table')->get('ThirdPartyPlugin.Feedbacks')
 ```
 You can use this same approach to bind listener objects.
 
-#### Interacting with Existing Listeners
+### Interacting with Existing Listeners
 
 Assuming several event listeners have been registered the presence or absence
 of a particular event pattern can be used as the basis of some action.
@@ -370,7 +375,7 @@ if (!empty($events)) {
 > [!NOTE]
 > The pattern passed to the ``matchingListeners`` method is case sensitive.
 <a id="event-priorities"></a>
-#### Establishing Priorities
+### Establishing Priorities
 
 In some cases you might want to control the order that listeners are invoked.
 For instance, if we go back to our user statistics example. It would be ideal if
@@ -418,7 +423,7 @@ to use an array for specifying the callable method and the priority preference.
 The ``callable`` key is a special array entry that the manager will read to know
 what function in the class it should be calling.
 
-#### Getting Event Data as Function Parameters
+### Getting Event Data as Function Parameters
 
 When events have data provided in their constructor, the provided data is
 converted into arguments for the listeners. An example from the View layer is
@@ -441,7 +446,7 @@ order.
 > Unlike in 2.x, converting event data to listener arguments is the default
 > behavior and cannot be disabled.
 >
-### Dispatching Events
+## Dispatching Events
 
 Once you have obtained an instance of an event manager you can dispatch events
 using `Cake\Event\EventManager::dispatch()`. This method takes an
@@ -477,7 +482,7 @@ be an argument of any type, we recommend passing an associative array.
 The `Cake\Event\EventManager::dispatch()` method accepts an event
 object as an argument and notifies all subscribed listeners.
 <a id="stopping-events"></a>
-#### Stopping Events
+### Stopping Events
 
 Much like DOM events, you may want to stop an event to prevent additional
 listeners from being notified. You can see this in action during model callbacks
@@ -524,7 +529,7 @@ public function place($order)
 In the previous example the order would not get saved if the event is stopped
 during the ``beforePlace`` process.
 
-#### Getting Event Results
+### Getting Event Results
 
 Every time a callback returns a non-null non-false value, it gets stored in the
 ``$result`` property of the event object. This is useful when you want to allow
@@ -569,7 +574,7 @@ to the next callback. In most of the cases, providing objects as event data or
 result and directly altering the object is the best solution as the reference is
 kept the same and modifications are shared across all callback calls.
 
-#### Removing Callbacks and Listeners
+### Removing Callbacks and Listeners
 
 If for any reason you want to remove any callback from the event manager just
 call the `Cake\Event\EventManager::off()` method using as
@@ -606,7 +611,7 @@ de-couple application code and make extensible plugins.
 Keep in mind that with great power comes great responsibility. Using too many
 events can make debugging harder and require additional integration testing.
 
-### Additional Reading
+## Additional Reading
 
 - [/orm/behaviors](/orm/behaviors.md)
 - [/console-commands/commands](/console-commands/commands.md)

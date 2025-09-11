@@ -9,11 +9,12 @@ keywords lang=en: time,format time,timezone,unix epoch,time strings,time zone of
 **Namespace:** `Cake\I18n`
 
 
-### Class `DateTime`
+### Class `Cake\I18n\DateTime`
 
 
 If you need `TimeHelper` functionalities outside of a ``View``,
 use the ``DateTime`` class
+
 ```php
 use Cake\I18n\DateTime;
 
@@ -44,7 +45,7 @@ For more details on Chronos please see [the API documentation](https://api.cakep
 
 .. start-time
 
-### Creating DateTime Instances
+## Creating DateTime Instances
 
 ``DateTime`` are immutable objects as immutability prevents accidental changes
 to data, and avoids order based dependency issues.
@@ -89,7 +90,7 @@ echo $now->i18nFormat('yyyy-MM-dd HH:mm:ss');
 $now = DateTime::parse('now');
 echo $now->i18nFormat('yyyy-MM-dd HH:mm:ss');
 ```
-### Manipulation
+## Manipulation
 
 Remember, ``DateTime`` instance always return a new instance from setters
 instead of modifying itself
@@ -139,9 +140,9 @@ You can get the internal components of a date by accessing its properties::
     echo $time->day; // 31
     echo $time->timezoneName; // America/New_York
 
-### Formatting
+## Formatting
 
-#### Static Method `setJsonEncodeFormat($format)`
+#### Static Method `Cake\I18n\DateTime::setJsonEncodeFormat($format)`
 
 
 This method sets the default format used when converting an object to json
@@ -164,10 +165,10 @@ Date::setJsonEncodeFormat(static function($time) {
 > ICU date formatting string as specified in the following resource:
 > https://unicode-org.github.io/icu/userguide/format_parse/datetime/#datetime-format-syntax.
 > **versionchanged:** 4.1.0
-    The ``callable`` parameter type was added.
+  The ``callable`` parameter type was added.
 
 
-#### Method `i18nFormat($format = null, $timezone = null, $locale = null)`
+#### Method `Cake\I18n\DateTime::i18nFormat($format = null, $timezone = null, $locale = null)`
 
 
 A very common thing to do with ``Time`` instances is to print out formatted
@@ -230,7 +231,7 @@ The following calendar types are supported:
 > that feeds its data from CLDR (https://cldr.unicode.org/) which version
 > may vary depending on PHP installation and give different results.
 >
-#### Method `nice()`
+#### Method `Cake\I18n\DateTime::nice()`
 
 
 Print out a predefined 'nice' format
@@ -266,7 +267,7 @@ echo $time->i18nFormat(\IntlDateFormatter::FULL, 'Europe/Paris', 'fr-FR');
 // Outputs '1 févr. 2021 à 04:11'
 echo $time->nice('Europe/Paris', 'fr-FR');
 ```
-#### Setting the Default Locale and Format String
+### Setting the Default Locale and Format String
 
 The default locale in which dates are displayed when using ``nice``
 ``i18nFormat`` is taken from the directive
@@ -309,9 +310,9 @@ format string.
 > ICU date formatting string as specified in the following resource:
 > https://unicode-org.github.io/icu/userguide/format_parse/datetime/#datetime-format-syntax.
 >
-#### Formatting Relative Times
+### Formatting Relative Times
 
-#### Method `timeAgoInWords(array $options = [])`
+#### Method `Cake\I18n\DateTime::timeAgoInWords(array $options = [])`
 
 
 Often it is useful to print times relative to the present
@@ -341,9 +342,9 @@ echo $time->timeAgoInWords([
     'accuracy' => 'day'
 ]);
 ```
-### Conversion
+## Conversion
 
-#### Method `toQuarter()`
+#### Method `Cake\I18n\DateTime::toQuarter()`
 
 
 Once created, you can convert ``DateTime`` instances into timestamps or quarter
@@ -353,15 +354,15 @@ $time = new DateTime('2021-01-31');
 echo $time->toQuarter();  // Outputs '1'
 echo $time->toUnixString();  // Outputs '1612069200'
 ```
-### Comparing With the Present
+## Comparing With the Present
 
-#### Method `isYesterday()`
+#### Method `Cake\I18n\DateTime::isYesterday()`
 
-#### Method `isThisWeek()`
+#### Method `Cake\I18n\DateTime::isThisWeek()`
 
-#### Method `isThisMonth()`
+#### Method `Cake\I18n\DateTime::isThisMonth()`
 
-#### Method `isThisYear()`
+#### Method `Cake\I18n\DateTime::isThisYear()`
 
 
 You can compare a ``DateTime`` instance with the present in a variety of ways
@@ -376,9 +377,9 @@ debug($time->isThisYear());
 Each of the above methods will return ``true``/``false`` based on whether or
 not the ``DateTime`` instance matches the present.
 
-### Comparing With Intervals
+## Comparing With Intervals
 
-#### Method `isWithinNext($interval)`
+#### Method `Cake\I18n\DateTime::isWithinNext($interval)`
 
 
 You can see if a ``DateTime`` instance falls within a given range using
@@ -392,7 +393,7 @@ debug($time->isWithinNext('2 days'));
 // Within 2 next weeks. Outputs 'true'
 debug($time->isWithinNext('2 weeks'));
 ```
-#### Method `wasWithinLast($interval)`
+#### Method `Cake\I18n\DateTime::wasWithinLast($interval)`
 
 
 You can also compare a ``DateTime`` instance within a range in the past
@@ -411,9 +412,9 @@ debug($time->wasWithinLast('2 weeks'));
 
 .. end-time
 
-### Date
+## Date
 
-### Class `Date`
+### Class `Cake\I18n\Date`
 
 
 The immutable ``Date`` class in CakePHP represents calendar dates unaffected by
@@ -424,20 +425,20 @@ time and timezones. The ``Date`` class wraps the ``Cake\\Chronos\\ChronosDate`` 
 > So you cannot cannot directly compare a ``Date`` instance with a ``DateTime`` instance.
 > But you can do comparisons like ``$dateTime->toNative() > $date->toNative()``.
 >
-### Time
+## Time
 
-### Class `Time`
+### Class `Cake\I18n\Time`
 
 
 The ``Time`` class represents clock times independent of date or time zones
 Similar to the ``DateTime`` and ```Date`` classes, the ``Time`` class is also immutable.
 It wraps the ``Cake\\Chronos\\ChronosTime`` class.
 
-### Accepting Localized Request Data
+## Accepting Localized Request Data
 
 When creating text inputs that manipulate dates, you'll probably want to accept
 and parse localized datetime strings. See the [parsing-localized-dates](#parsing-localized-dates).
 
-### Supported Timezones
+## Supported Timezones
 
 CakePHP supports all valid PHP timezones. For a list of supported timezones, [see this page](https://php.net/manual/en/timezones.php).

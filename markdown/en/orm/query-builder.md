@@ -4,7 +4,7 @@
 **Namespace:** `Cake\ORM\Query\SelectQuery`
 
 
-### Class `SelectQuery`
+### Class `Cake\ORM\Query\SelectQuery\SelectQuery`
 
 
 The ORM's query builder provides a simple to use fluent interface for creating
@@ -14,13 +14,14 @@ queries using unions and subqueries with ease.
 Underneath the covers, the query builder uses PDO prepared statements which
 protect against SQL injection attacks.
 
-### The SelectQuery Object
+## The SelectQuery Object
 
 The easiest way to create a ``SelectQuery`` object is to use ``find()`` from a
 ``Table`` object. This method will return an incomplete query ready to be
 modified. You can also use a table's connection object to access the lower level
 query builder that does not include ORM features, if necessary. See the
 [database-queries](#database-queries) section for more information
+
 ```php
 use Cake\ORM\Locator\LocatorAwareTrait;
 
@@ -36,7 +37,7 @@ created using the conventions system
 
 $query = $this->Articles->find();
 ```
-#### Selecting Rows From A Table
+### Selecting Rows From A Table
 ```php
 use Cake\ORM\Locator\LocatorAwareTrait;
 
@@ -112,7 +113,7 @@ SelectQuery object to get its results. Query objects can also be used directly a
 result object; trying to iterate the query, calling ``toList()`` or ``toArray()``, will
 result in the query being executed and results returned to you.
 
-#### Selecting A Single Row From A Table
+### Selecting A Single Row From A Table
 
 You can use the ``first()`` method to get the first result in the query
 ```php
@@ -123,7 +124,7 @@ $article = $articles
 
 debug($article->title);
 ```
-#### Getting A List Of Values From A Column
+### Getting A List Of Values From A Column
 ```php
 // Use the extract() method from the collections library
 // This executes the query as well
@@ -143,7 +144,7 @@ You can also get a key-value list out of a query result::
 For more information on how to customize the fields used for populating the list
 refer to [table-find-list](#table-find-list) section.
 
-#### ResultSet Is A Collection Object
+### ResultSet Is A Collection Object
 
 Once you get familiar with the Query object methods, it is strongly encouraged
 that you visit the [Collection ](/core-libraries/collections.md) section to
@@ -171,7 +172,7 @@ foreach ($results as $id => $trimmedTitle) {
     echo "$id : $trimmedTitle";
 }
 ```
-#### Queries Are Lazily Evaluated
+### Queries Are Lazily Evaluated
 
 Query objects are lazily evaluated. This means a query is not executed until one
 of the following things occur:
@@ -193,7 +194,7 @@ re-evaluating a query will result in additional SQL being run. Calling the same 
 If you want to take a look at what SQL CakePHP is generating, you can turn
 database [query logging <database-query-logging>](#query logging <database-query-logging>) on.
 
-### Selecting Data
+## Selecting Data
 
 CakePHP makes building ``SELECT`` queries simple. To limit the fields fetched,
 you can use the ``select()`` method
@@ -242,7 +243,7 @@ See the [advanced-query-conditions](#advanced-query-conditions) section to find 
 more complex ``WHERE`` conditions.
 
 
-#### Selecting Specific Fields
+### Selecting Specific Fields
 
 By default a query will select all fields from a table, the exception is when you
 call the ``select()`` function yourself and pass certain fields
@@ -278,7 +279,7 @@ $query->selectAllExcept($articlesTable, ['published']);
 You can also pass an ``Association`` object when working with contained
 associations.
 <a id="using-sql-functions"></a>
-#### Using SQL Functions
+### Using SQL Functions
 
 CakePHP's ORM offers abstraction for some commonly used SQL functions. Using the
 abstraction allows the ORM to select the platform specific implementation of the
@@ -300,45 +301,45 @@ For details, see the documentation for `Cake\Database\FunctionsBuilder`.
 You can access existing wrappers for several SQL functions through ``SelectQuery::func()``:
 
 ``rand()``
-    Generate a random value between 0 and 1 via SQL.
+  Generate a random value between 0 and 1 via SQL.
 ``sum()``
-    Calculate a sum. `Assumes arguments are literal values.`
+  Calculate a sum. `Assumes arguments are literal values.`
 ``avg()``
-    Calculate an average. `Assumes arguments are literal values.`
+  Calculate an average. `Assumes arguments are literal values.`
 ``min()``
-    Calculate the min of a column. `Assumes arguments are literal values.`
+  Calculate the min of a column. `Assumes arguments are literal values.`
 ``max()``
-    Calculate the max of a column. `Assumes arguments are literal values.`
+  Calculate the max of a column. `Assumes arguments are literal values.`
 ``count()``
-    Calculate the count. `Assumes arguments are literal values.`
+  Calculate the count. `Assumes arguments are literal values.`
 ``cast()``
-    Convert a field or expression from one data type to another.
+  Convert a field or expression from one data type to another.
 ``concat()``
-    Concatenate two values together. `Assumes arguments are bound parameters.`
+  Concatenate two values together. `Assumes arguments are bound parameters.`
 ``coalesce()``
-    Coalesce values. `Assumes arguments are bound parameters.`
+  Coalesce values. `Assumes arguments are bound parameters.`
 ``dateDiff()``
-    Get the difference between two dates/times. `Assumes arguments are bound parameters.`
+  Get the difference between two dates/times. `Assumes arguments are bound parameters.`
 ``now()``
-    Defaults to returning date and time, but accepts 'time' or 'date' to return only
-    those values.
+  Defaults to returning date and time, but accepts 'time' or 'date' to return only
+  those values.
 ``extract()``
-    Returns the specified data part from the SQL expression.
+  Returns the specified data part from the SQL expression.
 ``dateAdd()``
-    Add the time unit to the date expression.
+  Add the time unit to the date expression.
 ``dayOfWeek()``
-    Returns a FunctionExpression representing a call to SQL WEEKDAY function.
+  Returns a FunctionExpression representing a call to SQL WEEKDAY function.
 
 ##### Window-Only Functions
 
 These window-only functions contain a window expression by default:
 
 ``rowNumber()``
-    Returns an Aggregate expression for the ``ROW_NUMBER()`` SQL function.
+  Returns an Aggregate expression for the ``ROW_NUMBER()`` SQL function.
 ``lag()``
-    Returns an Aggregate expression for the ``LAG()`` SQL function.
+  Returns an Aggregate expression for the ``LAG()`` SQL function.
 ``lead()``
-    Returns an Aggregate expression for the ``LEAD()`` SQL function.
+  Returns an Aggregate expression for the ``LEAD()`` SQL function.
 
 When providing arguments for SQL functions, there are two kinds of parameters
 you can use, literal arguments and bound parameters. Identifier/Literal parameters allow
@@ -405,7 +406,7 @@ FROM articles;
 > [!NOTE]
 > Use ``func()`` to pass untrusted user data to any SQL function.
 >
-#### Ordering Results
+### Ordering Results
 
 To apply ordering, you can use the ``order`` method
 ```php
@@ -440,7 +441,7 @@ To build complex order clauses, use a Closure to build order expressions::
     });
 
 
-#### Limiting Results
+### Limiting Results
 
 To limit the number of rows or set the row offset you can use the ``limit()``
 and ``page()`` methods
@@ -454,7 +455,7 @@ As you can see from the examples above, all the methods that modify the query
 provide a fluent interface, allowing you to build a query through chained method
 calls.
 
-#### Aggregates - Group and Having
+### Aggregates - Group and Having
 
 When using aggregate functions like ``count`` and ``sum`` you may want to use
 ``group by`` and ``having`` clauses
@@ -467,7 +468,7 @@ $query->select([
 ->groupBy('published_date')
 ->having(['count >' => 3]);
 ```
-#### Case Statements
+### Case Statements
 
 The ORM also offers the SQL ``case`` expression. The ``case`` expression allows
 for implementing ``if ... then ... else`` logic inside your SQL. This can be useful
@@ -606,7 +607,7 @@ $query = $cities->find()
 # WHERE CASE
 #   WHEN population = 0 THEN 'DESERTED' ELSE 'INHABITED' END
 ```
-#### Fetching Arrays Instead of Entities
+### Fetching Arrays Instead of Entities
 
 While ORMs and object result sets are powerful, creating entities is sometimes
 unnecessary. For example, when accessing aggregated data, building an Entity may
@@ -625,7 +626,7 @@ After executing those lines, your result should look similar to this::
         ...
     ]
 <a id="format-results"></a>
-#### Adding Calculated Fields
+### Adding Calculated Fields
 
 After your queries, you may need to do some post-processing. If you need to add
 a few calculated fields or derived data, you can use the ``formatResults()``
@@ -692,10 +693,12 @@ public function findSlugged(SelectQuery $query): SelectQuery
 }
 ```
 The ``preserveKeys`` option can be set as a contain option as well.
-> **versionadded:** 5.1.0
-    The ``preserveKeys`` option was added.
+
+> [!IMPORTANT]
+> Added in version 5.1.0
+> The ``preserveKeys`` option was added.
 <a id="advanced-query-conditions"></a>
-### Advanced Conditions
+## Advanced Conditions
 
 The query builder makes it simple to build complex ``where`` clauses.
 Grouped conditions can be expressed by providing combining ``where()`` and
@@ -745,15 +748,15 @@ The ``QueryExpression`` passed to the callback allows you to use both
 **combinators** and **conditions** to build the full expression.
 
 Combinators
-    These create new ``QueryExpression`` objects and set how the conditions added
-    to that expression are joined together.
+  These create new ``QueryExpression`` objects and set how the conditions added
+  to that expression are joined together.
 
-    - ``and()`` creates new expression objects that joins all conditions with ``AND``.
-    - ``or()``  creates new expression objects that joins all conditions with ``OR``.
+  - ``and()`` creates new expression objects that joins all conditions with ``AND``.
+  - ``or()``  creates new expression objects that joins all conditions with ``OR``.
 
 Conditions
-    These are added to the expression and automatically joined together
-    depending on which combinator was used.
+  These are added to the expression and automatically joined together
+  depending on which combinator was used.
 
 The ``QueryExpression`` passed to the callback function defaults to ``and()``
 ```php
@@ -1022,7 +1025,7 @@ $query->where(['Categories.parent_id != Parents.id']);
 > [using-sql-functions](#using-sql-functions) section for how to safely include unsafe data
 > into function calls.
 >
-#### Using Identifiers in Expressions
+### Using Identifiers in Expressions
 
 When you need to reference a column or SQL identifier in your queries you can
 use the ``identifier()`` method
@@ -1047,7 +1050,7 @@ You can use ``identifier()`` in comparisons to aggregations too::
 > To prevent SQL injections, Identifier expressions should never have
 > untrusted data passed into them.
 >
-#### Collation
+### Collation
 
 In situations that you need to deal with accented characters, multilingual data
 or case-sensitive comparisons, you can use the ``$collation`` parameter of ``IdentifierExpression``
@@ -1062,7 +1065,7 @@ $query = $cities->find()
     });
 # WHERE name COLLATE LIKE Latin1_general_CI_AI "%São José%"
 ```
-#### Automatically Creating IN Clauses
+### Automatically Creating IN Clauses
 
 When building queries using the ORM, you will generally not have to indicate the
 data types of the columns you are interacting with, as CakePHP can infer the
@@ -1089,7 +1092,7 @@ using
 $query = $articles->find()
     ->where(['post_date' => $dates], ['post_date' => 'date[]']);
 ```
-#### Automatic IS NULL Creation
+### Automatic IS NULL Creation
 
 When a condition value is expected to be ``null`` or any other value, you can
 use the ``IS`` operator to automatically create the correct expression
@@ -1100,7 +1103,7 @@ $query = $categories->find()
 The above will generate``parent_id = :c1`` or ``parent_id IS NULL`` depending on
 the type of ``$parentId``
 
-#### Automatic IS NOT NULL Creation
+### Automatic IS NOT NULL Creation
 
 When a condition value is expected not to be ``null`` or any other value, you
 can use the ``IS NOT`` operator to automatically create the correct expression
@@ -1112,7 +1115,7 @@ The above will generate``parent_id != :c1`` or ``parent_id IS NOT NULL``
 depending on the type of ``$parentId``
 
 
-#### Raw Expressions
+### Raw Expressions
 
 When you cannot construct the SQL you need using the query builder, you can use
 expression objects to add snippets of SQL to your queries
@@ -1128,7 +1131,7 @@ $query->select(['two' => $expr]);
 > Using expression objects leaves you vulnerable to SQL injection. You should
 > never use untrusted data into expressions.
 >
-#### Using Connection Roles
+### Using Connection Roles
 
 If you have configured [read-and-write-connections](#read-and-write-connections) in your application,
 you can have a query run on the ``read`` connection using one of the role
@@ -1140,10 +1143,11 @@ $query->useReadRole();
 // Run a query on the write connection (default)
 $query->useWriteRole();
 ```
-> **versionadded:** 4.5.0
-    Query role methods were added in 4.5.0
-
-#### Expression Conjuction
+> [!IMPORTANT]
+> Added in version 4.5.0
+> Query role methods were added in 4.5.0
+>
+### Expression Conjuction
 
 It is possible to change the conjunction used to join conditions in a query
 expression using the method ``setConjunction``
@@ -1172,7 +1176,7 @@ And can be used combined with aggregations too::
         ->innerJoinWith('Stocks')
         ->groupBy(['Products.id', 'Products.name', 'Products.unit_price']);
 
-#### Tuple Comparison
+### Tuple Comparison
 
 Tuple comparison involves comparing two rows of data (tuples) element by element,
 typically using comparison operators like ``<, >, =``
@@ -1221,7 +1225,7 @@ $articles->find()
 > [!NOTE]
 > Tuple comparison transform only supports the ``IN`` and ``=`` operators
 >
-### Getting Results
+## Getting Results
 
 Once you've made your query, you'll want to retrieve rows from it. There are
 a few ways of doing this
@@ -1256,7 +1260,7 @@ $row = $query->first();
 $row = $query->firstOrFail();
 ```
 <a id="query-count"></a>
-#### Returning the Total Count of Records
+### Returning the Total Count of Records
 
 Using a single query object, it is possible to obtain the total number of rows
 found for a set of conditions
@@ -1303,7 +1307,7 @@ $query->count(); // Returns 100000
 In the example above, when the pagination component calls the count method, it
 will receive the estimated hard-coded number of rows.
 <a id="caching-query-results"></a>
-#### Caching Loaded Results
+### Caching Loaded Results
 
 When fetching entities that don't change often you may want to cache the
 results. The ``SelectQuery`` class makes this simple
@@ -1346,7 +1350,7 @@ When the results for a cached query are fetched the following happens:
 > [!NOTE]
 > You cannot cache a streaming query result.
 >
-### Loading Associations
+## Loading Associations
 
 The builder can help you retrieve data from multiple tables at the same time
 with the minimum amount of queries possible. To be able to fetch associated
@@ -1355,16 +1359,16 @@ the [/orm/associations](/orm/associations.md) section. This technique of combini
 to fetch associated data from other tables is called **eager loading**.
 
 .. include:: ./retrieving-data-and-resultsets.rst
-    :start-after: start-contain
-    :end-before: end-contain
+  :start-after: start-contain
+  :end-before: end-contain
 
-#### Filtering by Associated Data
+### Filtering by Associated Data
 
 .. include:: ./retrieving-data-and-resultsets.rst
-    :start-after: start-filtering
-    :end-before: end-filtering
+  :start-after: start-filtering
+  :end-before: end-filtering
 <a id="adding-joins"></a>
-#### Adding Joins
+### Adding Joins
 
 In addition to loading related data with ``contain()``, you can also add
 additional joins with the query builder
@@ -1454,7 +1458,7 @@ $query = $articles->find()
 This ensures that all of your identifiers will be quoted across the Query, avoiding errors with
 some database Drivers (PostgreSQL notably)
 
-### Inserting Data
+## Inserting Data
 
 Unlike earlier examples, you should can't use ``find()`` to create insert queries.
 Instead, create a new ``InsertQuery`` object using ``insertQuery()``
@@ -1501,7 +1505,7 @@ $query = $articles->insertQuery()
 > ``Model.afterSave``. Instead you should use the [ORM to save
 > data ](/orm/saving-data.md).
 <a id="query-builder-updating-data"></a>
-### Updating Data
+## Updating Data
 
 As with insert queries, you should not use ``find()`` to create update queries.
 Instead, create new a ``Query`` object using ``updateQuery()``
@@ -1519,7 +1523,7 @@ Generally, it is easier to update data using entities and
 > ``Model.afterSave``. Instead you should use the [ORM to save
 > data ](/orm/saving-data.md).
 >
-### Deleting Data
+## Deleting Data
 
 As with insert queries, you can't use ``find()`` to create delete queries.
 Instead, create new a query object using ``deleteQuery()``
@@ -1531,7 +1535,7 @@ $query->where(['id' => $id])
 Generally, it is easier to delete data using entities and
 `Cake\ORM\Table::delete()`.
 
-### SQL Injection Prevention
+## SQL Injection Prevention
 
 While the ORM and database abstraction layers prevent most SQL injections
 issues, it is still possible to leave yourself vulnerable through improper use.
@@ -1573,7 +1577,7 @@ Raw expressions are never safe::
     $expr = $query->newExpr()->add($userData);
     $query->select(['two' => $expr]);
 
-#### Binding values
+### Binding values
 
 It is possible to protect against many unsafe situations by using bindings.
 Values can be bound to queries using the `Cake\Database\Query::bind()`
@@ -1595,12 +1599,12 @@ $query
 > ``Query::bind()`` requires to pass the named placeholders including the
 > colon!
 >
-### More Complex Queries
+## More Complex Queries
 
 If your application requires using more complex queries, you can express many
 complex queries using the ORM query builder.
 
-#### Unions
+### Unions
 
 Unions are created by composing one or more select queries together
 ```php
@@ -1622,7 +1626,7 @@ You can create ``UNION ALL`` queries using the ``unionAll()`` method::
 
     $unpublished->unionAll($inReview);
 
-#### Intersections
+### Intersections
 
 Intersections allow you to combine the result sets of two queries together and
 finding results with overlapping results. Intersections are created by composing
@@ -1645,10 +1649,12 @@ You can create ``INTERSECT ALL`` queries using the ``intersectAll()`` method::
         ->where(['published' => false]);
 
     $unpublished->intersectAll($inReview);
-> **versionadded:** 5.1.0
-    ``intersect()`` and ``intersectAll()`` were added.
 
-#### Subqueries
+> [!IMPORTANT]
+> Added in version 5.1.0
+> ``intersect()`` and ``intersectAll()`` were added.
+>
+### Subqueries
 
 Subqueries enable you to compose queries together and build conditions and
 results based on the results of other queries
@@ -1689,7 +1695,7 @@ $matchingComment = $comments->subquery()
 $query = $articles->find()
     ->where(['id IN' => $matchingComment]);
 ```
-#### Adding Locking Statements
+### Adding Locking Statements
 
 Most relational database vendors support taking out locks when doing select
 operations. You can use the ``epilog()`` method for this
@@ -1700,7 +1706,7 @@ $query->epilog('FOR UPDATE');
 The ``epilog()`` method allows you to append raw SQL to the end of queries. You
 should never put raw user data into ``epilog()``.
 
-#### Window Functions
+### Window Functions
 
 Window functions allow you to perform calculations using rows related to the
 current row. They are commonly used to calculate totals or offsets on partial sets of rows
@@ -1773,7 +1779,7 @@ $query->select([
         ->over('related_article'),
 ]);
 ```
-#### Common Table Expressions
+### Common Table Expressions
 
 Common Table Expressions or CTE are useful when building reporting queries where
 you need to compose the results of several smaller query results together. They
@@ -1832,7 +1838,7 @@ To build that query with the ORM query builder we would use::
 
 If you need to build a recursive query (``WITH RECURSIVE …``), chain ``->recursive()`` onto ``return $cte``.
 
-#### Executing Complex Queries
+### Executing Complex Queries
 
 While the query builder makes most queries possible through builder methods,
 very complex queries can be tedious and complicated to build. You may want to

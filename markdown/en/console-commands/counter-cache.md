@@ -5,6 +5,7 @@ in your application and plugin models. It can be used in maintenance and
 recovery operations, or to populate new counter caches added to your
 application.
 
+
 ```bash
 bin/cake counter_cache --assoc Comments Articles
 ```
@@ -17,4 +18,7 @@ bin/cake counter_cache --assoc Comments --limit 100 --page 2 Articles
 
 When ``limit`` and ``page`` are used, records will be ordered by the table's
 primary key.
-> **versionadded:** 5.2.0
+
+> [!IMPORTANT]
+> Added in version 5.2.0
+>

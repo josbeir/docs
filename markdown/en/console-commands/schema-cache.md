@@ -5,6 +5,7 @@ metadata caches. In deployment situations it is helpful to rebuild the metadata
 cache in-place without clearing the existing cache data. You can do this by
 running:
 
+
 ```bash
 bin/cake schema_cache build --connection default
 ```

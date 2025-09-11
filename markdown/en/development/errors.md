@@ -9,7 +9,7 @@ CakePHP applications come with error and exception handling setup for you. PHP
 errors are trapped and displayed or logged. Uncaught exceptions are rendered
 into error pages automatically.
 <a id="error-configuration"></a>
-### Configuration
+## Configuration
 
 Error configuration is done in your application's **config/app.php** file. By
 default CakePHP uses ``Cake\Error\ErrorTrap`` and ``Cake\Error\ExceptionTrap``
@@ -54,12 +54,13 @@ message, file and line (``debug`` enabled).
 > If you use a custom error handler, the supported options will
 > depend on your handler.
 <a id="deprecation-warnings"></a>
-### Deprecation Warnings
+## Deprecation Warnings
 
 CakePHP uses deprecation warnings to indicate when features have been
 deprecated. We also recommend this system for use in your plugins and
 application code when useful. You can trigger deprecation warnings with
 ``deprecationWarning()``
+
 ```
 deprecationWarning('5.0', 'The example() method is deprecated. Use getExample() instead.');
 ```
@@ -81,7 +82,7 @@ You can temporarily disable deprecation warnings in one of a few ways:
 Would ignore all deprecations from your ``Models`` directory and the
    ``Contacts`` plugin in your application.
 
-### Changing Exception Handling
+## Changing Exception Handling
 
 Exception handling in CakePHP offers several ways to tailor how exceptions are
 handled.  Each approach gives you different amounts of control over the
@@ -100,7 +101,7 @@ exception handling process.
    ``Cake\Error\ExceptionTrap`` and ``Cake\Error\ErrorTrap`` as reference when
    implementing your traps.
 
-### Listen to Events
+## Listen to Events
 
 The ``ErrorTrap`` and ``ExceptionTrap`` handlers will trigger CakePHP events
 when they handle errors. You can listen to the ``Error.beforeRender`` event to be
@@ -128,7 +129,7 @@ Within an ``Exception.beforeRender`` handler you have a few options:
 - Return a response from the event listener to skip rendering and use
   the provided response instead.
 <a id="error-views"></a>
-### Custom Templates
+## Custom Templates
 
 The default exception trap renders all uncaught exceptions your application
 raises with the help of ``Cake\Error\Renderer\WebExceptionRenderer``, and your application's
@@ -151,7 +152,7 @@ data returned by ``getAttributes()`` will be exposed as view variables as well.
 > **error500** templates. In debug mode, you'll see CakePHP's development
 > error page.
 >
-#### Custom Error Page Layout
+### Custom Error Page Layout
 
 By default error templates use **templates/layout/error.php** for a layout.
 You can use the ``layout`` property to pick a different layout
@@ -166,7 +167,7 @@ Many exceptions raised by CakePHP will render specific view templates in debug
 mode. With debug turned off all exceptions raised by CakePHP will use either
 **error400.php** or **error500.php** based on their status code.
 
-### Custom Controller
+## Custom Controller
 
 The ``App\Controller\ErrorController`` class is used by CakePHP's exception
 rendering to render the error page view and receives all the standard request
@@ -198,7 +199,7 @@ class ErrorController extends AppController
 This controller would only be used when an error is encountered in a prefixed
 controller, and allows you to define prefix specific logic/templates as needed.
 
-#### Exception specific logic
+### Exception specific logic
 
 Within your controller you can define public methods to handle custom
 application errors. For example a ``MissingWidgetException`` would be handled by
@@ -218,10 +219,11 @@ class ErrorController extends AppController
     }
 }
 ```
-> **versionadded:** 5.2.0
-    Exception specific controller methods and templates were added.
+> [!IMPORTANT]
+> Added in version 5.2.0
+> Exception specific controller methods and templates were added.
 <a id="custom-exceptionrenderer"></a>
-### Custom ExceptionRenderer
+## Custom ExceptionRenderer
 
 If you want to control the entire exception rendering and logging process you
 can use the ``Error.exceptionRenderer`` option in **config/app.php** to choose
@@ -277,7 +279,7 @@ class AppExceptionRenderer extends WebExceptionRenderer
     }
 }
 ```
-#### Changing the ErrorController Class
+### Changing the ErrorController Class
 
 The exception renderer dictates which controller is used for exception
 rendering. If you want to change which controller is used to render exceptions,
@@ -307,7 +309,7 @@ $middlewareQueue->add(new ErrorHandlerMiddleware(
 ```
 .. index:: application exceptions
 
-### Creating your own Application Exceptions
+## Creating your own Application Exceptions
 
 You can create your own application exceptions using any of the built in [SPL
 exceptions](https://php.net/manual/en/spl.exceptions.php), ``Exception``
@@ -354,7 +356,7 @@ get ``Seems that Pointy is missing.``.
 > Prior to CakePHP 4.2.0 use class ``Cake\Core\Exception\Exception`` instead
 > of ``Cake\Core\Exception\CakeException``
 >
-#### Logging Exceptions
+### Logging Exceptions
 
 Using the built-in exception handling, you can log all the exceptions that are
 dealt with by ErrorTrap by setting the ``log`` option to ``true`` in your
@@ -369,9 +371,9 @@ dealt with by ErrorTrap by setting the ``log`` option to ``true`` in your
 **Namespace:** `Cake\Http\Exception`
 
 <a id="built-in-exceptions"></a>
-### Built in Exceptions for CakePHP
+## Built in Exceptions for CakePHP
 
-#### HTTP Exceptions
+### HTTP Exceptions
 
 There are several built-in exceptions inside CakePHP, outside of the
 internal framework exceptions, there are several
@@ -380,64 +382,64 @@ exceptions for HTTP methods
 .. php:exception:: BadRequestException
    :nocontentsentry:
 
-    Used for doing 400 Bad Request error.
+  Used for doing 400 Bad Request error.
 
 .. php:exception:: UnauthorizedException
    :nocontentsentry:
 
-    Used for doing a 401 Unauthorized error.
+  Used for doing a 401 Unauthorized error.
 
 .. php:exception:: ForbiddenException
    :nocontentsentry:
 
-    Used for doing a 403 Forbidden error.
+  Used for doing a 403 Forbidden error.
 
 .. php:exception:: InvalidCsrfTokenException
    :nocontentsentry:
 
-    Used for doing a 403 error caused by an invalid CSRF token.
+  Used for doing a 403 error caused by an invalid CSRF token.
 
 .. php:exception:: NotFoundException
    :nocontentsentry:
 
-    Used for doing a 404 Not found error.
+  Used for doing a 404 Not found error.
 
 .. php:exception:: MethodNotAllowedException
    :nocontentsentry:
 
-    Used for doing a 405 Method Not Allowed error.
+  Used for doing a 405 Method Not Allowed error.
 
 .. php:exception:: NotAcceptableException
    :nocontentsentry:
 
-    Used for doing a 406 Not Acceptable error.
+  Used for doing a 406 Not Acceptable error.
 
 .. php:exception:: ConflictException
    :nocontentsentry:
 
-    Used for doing a 409 Conflict error.
+  Used for doing a 409 Conflict error.
 
 .. php:exception:: GoneException
    :nocontentsentry:
 
-    Used for doing a 410 Gone error.
+  Used for doing a 410 Gone error.
 
 For more details on HTTP 4xx error status codes see :rfc:`2616#section-10.4`.
 
 .. php:exception:: InternalErrorException
    :nocontentsentry:
 
-    Used for doing a 500 Internal Server Error.
+  Used for doing a 500 Internal Server Error.
 
 .. php:exception:: NotImplementedException
    :nocontentsentry:
 
-    Used for doing a 501 Not Implemented Errors.
+  Used for doing a 501 Not Implemented Errors.
 
 .. php:exception:: ServiceUnavailableException
    :nocontentsentry:
 
-    Used for doing a 503 Service Unavailable error.
+  Used for doing a 503 Service Unavailable error.
 
 For more details on HTTP 5xx error status codes see :rfc:`2616#section-10.5`.
 
@@ -460,7 +462,7 @@ public function view($id = null)
 By using exceptions for HTTP errors, you can keep your code both clean, and give
 RESTful responses to client applications and users.
 
-#### Using HTTP Exceptions in your Controllers
+### Using HTTP Exceptions in your Controllers
 
 You can throw any of the HTTP related exceptions from your controller actions
 to indicate failure states. For example
@@ -481,7 +483,7 @@ The above would cause the configured exception handler to catch and
 process the `NotFoundException`. By default this will create an error
 page, and log the exception.
 
-#### Other Built In Exceptions
+### Other Built In Exceptions
 
 In addition, CakePHP uses the following exceptions:
 
@@ -491,37 +493,37 @@ In addition, CakePHP uses the following exceptions:
 .. php:exception:: MissingViewException
    :nocontentsentry:
 
-    The chosen view class could not be found.
+  The chosen view class could not be found.
 
 .. php:exception:: MissingTemplateException
    :nocontentsentry:
 
-    The chosen template file could not be found.
+  The chosen template file could not be found.
 
 .. php:exception:: MissingLayoutException
    :nocontentsentry:
 
-    The chosen layout could not be found.
+  The chosen layout could not be found.
 
 .. php:exception:: MissingHelperException
    :nocontentsentry:
 
-    The chosen helper could not be found.
+  The chosen helper could not be found.
 
 .. php:exception:: MissingElementException
    :nocontentsentry:
 
-    The chosen element file could not be found.
+  The chosen element file could not be found.
 
 .. php:exception:: MissingCellException
    :nocontentsentry:
 
-    The chosen cell class could not be found.
+  The chosen cell class could not be found.
 
 .. php:exception:: MissingCellViewException
    :nocontentsentry:
 
-    The chosen cell view file could not be found.
+  The chosen cell view file could not be found.
 
 **Namespace:** `Cake\Controller\Exception`
 
@@ -529,17 +531,17 @@ In addition, CakePHP uses the following exceptions:
 .. php:exception:: MissingComponentException
    :nocontentsentry:
 
-    A configured component could not be found.
+  A configured component could not be found.
 
 .. php:exception:: MissingActionException
    :nocontentsentry:
 
-    The requested controller action could not be found.
+  The requested controller action could not be found.
 
 .. php:exception:: PrivateActionException
    :nocontentsentry:
 
-    Accessing private/protected/_ prefixed actions.
+  Accessing private/protected/_ prefixed actions.
 
 **Namespace:** `Cake\Console\Exception`
 
@@ -547,7 +549,7 @@ In addition, CakePHP uses the following exceptions:
 .. php:exception:: ConsoleException
    :nocontentsentry:
 
-    A console library class encounter an error.
+  A console library class encounter an error.
 
 **Namespace:** `Cake\Database\Exception`
 
@@ -555,17 +557,17 @@ In addition, CakePHP uses the following exceptions:
 .. php:exception:: MissingConnectionException
    :nocontentsentry:
 
-    A model's connection is missing.
+  A model's connection is missing.
 
 .. php:exception:: MissingDriverException
    :nocontentsentry:
 
-    A database driver could not be found.
+  A database driver could not be found.
 
 .. php:exception:: MissingExtensionException
    :nocontentsentry:
 
-    A PHP extension is missing for the database driver.
+  A PHP extension is missing for the database driver.
 
 **Namespace:** `Cake\ORM\Exception`
 
@@ -573,23 +575,23 @@ In addition, CakePHP uses the following exceptions:
 .. php:exception:: MissingTableException
    :nocontentsentry:
 
-    A model's table could not be found.
+  A model's table could not be found.
 
 .. php:exception:: MissingEntityException
    :nocontentsentry:
 
-    A model's entity could not be found.
+  A model's entity could not be found.
 
 .. php:exception:: MissingBehaviorException
    :nocontentsentry:
 
-    A model's behavior could not be found.
+  A model's behavior could not be found.
 
 .. php:exception:: PersistenceFailedException
    :nocontentsentry:
 
-    An entity couldn't be saved/deleted while using `Cake\ORM\Table::saveOrFail()` or
-    `Cake\ORM\Table::deleteOrFail()`.
+  An entity couldn't be saved/deleted while using `Cake\ORM\Table::saveOrFail()` or
+  `Cake\ORM\Table::deleteOrFail()`.
 
 **Namespace:** `Cake\Datasource\Exception`
 
@@ -606,12 +608,12 @@ In addition, CakePHP uses the following exceptions:
 .. php:exception:: MissingControllerException
    :nocontentsentry:
 
-    The requested controller could not be found.
+  The requested controller could not be found.
 
 .. php:exception:: MissingRouteException
    :nocontentsentry:
 
-    The requested URL cannot be reverse routed or cannot be parsed.
+  The requested URL cannot be reverse routed or cannot be parsed.
 
 **Namespace:** `Cake\Core\Exception`
 
@@ -619,8 +621,8 @@ In addition, CakePHP uses the following exceptions:
 .. php:exception:: Exception
    :nocontentsentry:
 
-    Base exception class in CakePHP. All framework layer exceptions thrown by
-    CakePHP will extend this class.
+  Base exception class in CakePHP. All framework layer exceptions thrown by
+  CakePHP will extend this class.
 
 These exception classes all extend `Exception`.
 By extending Exception, you can create your own 'framework' errors.
@@ -629,7 +631,7 @@ By extending Exception, you can create your own 'framework' errors.
 
    :nocontentsentry:
 
-    See `Cake\Network\Request::header()`
+  See `Cake\Network\Request::header()`
 
 All Http and Cake exceptions extend the Exception class, which has a method
 to add headers to the response. For instance when throwing a 405
@@ -638,12 +640,12 @@ MethodNotAllowedException the rfc2616 says
 "The response MUST include an Allow header containing a list of valid
 methods for the requested resource."
 ```
-### Customizing PHP Error Handling
+## Customizing PHP Error Handling
 
 By default PHP errors are rendered to console or HTML output, and also logged.
 If necessary, you can swap out CakePHP's error handling logic with your own.
 
-#### Custom Error Logging
+### Custom Error Logging
 
 Error handlers use instances of ``Cake\Error\ErrorLoggingInterface`` to create
 log messages and log them to the appropriate place. You can replace the error
@@ -684,7 +686,7 @@ class ErrorLogger implements ErrorLoggerInterface
     }
 }
 ```
-#### Custom Error Rendering
+### Custom Error Rendering
 
 CakePHP includes error renderers for both web and console environments. If
 however, you would like to replace the logic that renders errors you can create

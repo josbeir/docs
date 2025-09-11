@@ -14,12 +14,12 @@ standards.
 You can use the [CakePHP Code Sniffer](https://github.com/cakephp/cakephp-codesniffer) to check that your code
 follows required standards.
 
-### Adding New Features
+## Adding New Features
 
 No new features should be added, without having their own tests – which
 should be passed before committing them to the repository.
 
-### IDE Setup
+## IDE Setup
 
 Please make sure your IDE is set up to "trim right" on whitespaces.
 There should be no trailing spaces per line.
@@ -31,11 +31,12 @@ We recommend to use the [IdeHelper](https://github.com/dereuromark/cakephp-ide-h
 want to maximize IDE compatibility. It will assist to keep the annotations up-to-date which will make
 the IDE fully understand how all classes work together and provides better type-hinting and auto-completion.
 
-### Indentation
+## Indentation
 
 Four spaces will be used for indentation.
 
 So, indentation should look like this
+
 ```
 // base level
     // level 1
@@ -77,7 +78,7 @@ Use this instead::
         )
     );
 
-### Line Length
+## Line Length
 
 It is recommended to keep lines at approximately 100 characters long for better
 code readability. A limit of 80 or 120 characters makes it necessary to
@@ -90,7 +91,7 @@ In short:
 - 100 characters is the soft limit.
 - 120 characters is the hard limit.
 
-### Control Structures
+## Control Structures
 
 Control structures are for example "``if``", "``for``", "``foreach``",
 "``while``", "``switch``" etc. Below, an example with "``if``"
@@ -139,7 +140,7 @@ if ($variable) {
     statement;
 }
 ```
-#### Ternary Operator
+### Ternary Operator
 
 Ternary operators are permissible when the entire ternary operation fits on one
 line. Longer ternaries should be split into ``if else`` statements. Ternary
@@ -152,7 +153,7 @@ $variable = isset($options['variable']) ? $options['variable'] : true;
 // Nested ternaries are bad
 $variable = isset($options['variable']) ? isset($options['othervar']) ? true : false : false;
 ```
-#### Template Files
+### Template Files
 
 In template files developers should use keyword control structures.
 Keyword control structures are easier to read in complex template files. Control
@@ -169,7 +170,7 @@ endif;
     <p>You are the admin user.</p>
 <?php endif; ?>
 ```
-### Comparison
+## Comparison
 
 Always try to be as strict as possible. If a non-strict test is deliberate it
 might be wise to comment it as such to avoid confusing it for a mistake.
@@ -192,7 +193,7 @@ The value to check against should be placed on the right side::
         // ...
     }
 
-### Function Calls
+## Function Calls
 
 Functions should be called without space between function's name and starting
 parenthesis. There should be one space between every parameter of a function
@@ -202,7 +203,7 @@ $var = foo($bar, $bar2, $bar3);
 ```
 As you can see above there should be one space on both sides of equals sign (=).
 
-### Method Definition
+## Method Definition
 
 Example of a method definition
 ```php
@@ -236,7 +237,7 @@ public function connection($dns, $persistent = false)
 ```
 There are spaces on both side of the equals sign.
 
-### Bail Early
+## Bail Early
 
 Try to avoid unnecessary nesting by bailing early
 ```php
@@ -262,7 +263,7 @@ public function check(array $data)
 ```
 This helps to keep the logic sequential which improves readability.
 
-#### Typehinting
+### Typehinting
 
 Arguments that expect objects, arrays or callbacks (callable) can be typehinted.
 We only typehint public methods, though, as typehinting is not cost-free
@@ -293,7 +294,7 @@ public function foo($array)
 {
 }
 ```
-#### Anonymous Functions (Closures)
+### Anonymous Functions (Closures)
 
 Defining anonymous functions follows the [PSR-12](https://www.php-fig.org/psr/psr-12/) coding style guide, where they are
 declared with a space after the `function` keyword, and a space before and after
@@ -303,7 +304,7 @@ $closure = function ($arg1, $arg2) use ($var1, $var2) {
     // code
 };
 ```
-### Method Chaining
+## Method Chaining
 
 Method chaining should have multiple methods spread across separate lines, and
 indented with four spaces
@@ -313,7 +314,7 @@ $email->from('foo@example.com')
     ->subject('A great message')
     ->send();
 ```
-### Commenting Code
+## Commenting Code
 
 All comments should be written in English, and should in a clear way describe
 the commented block of code.
@@ -363,34 +364,34 @@ they are the first thing in a DocBlock line, for example
 Comment blocks, with the exception of the first block in a file, should always
 be preceded by a newline.
 
-#### Variable Types
+### Variable Types
 
 Variable types for use in DocBlocks:
 
 Type
-    Description
+  Description
 mixed
-    A variable with undefined (or multiple) type.
+  A variable with undefined (or multiple) type.
 int
-    Integer type variable (whole number).
+  Integer type variable (whole number).
 float
-    Float type (point number).
+  Float type (point number).
 bool
-    Logical type (true or false).
+  Logical type (true or false).
 string
-    String type (any value in " " or ' ').
+  String type (any value in " " or ' ').
 null
-    Null type. Usually used in conjunction with another type.
+  Null type. Usually used in conjunction with another type.
 array
-    Array type.
+  Array type.
 object
-    Object type. A specific class name should be used if possible.
+  Object type. A specific class name should be used if possible.
 resource
-    Resource type (returned by for example mysql\_connect()).
-    Remember that when you specify the type as mixed, you should indicate
-    whether it is unknown, or what the possible types are.
+  Resource type (returned by for example mysql\_connect()).
+  Remember that when you specify the type as mixed, you should indicate
+  whether it is unknown, or what the possible types are.
 callable
-    Callable function.
+  Callable function.
 
 You can also combine types using the pipe char
 ```
@@ -410,7 +411,7 @@ public function foo()
     return $this;
 }
 ```
-### Including Files
+## Including Files
 
 ``include``, ``require``, ``include_once`` and ``require_once`` do not have
 parentheses
@@ -426,12 +427,12 @@ require_once $class;
 When including files with classes or libraries, use only and always the
 [require\_once](https://php.net/require_once) function.
 
-### PHP Tags
+## PHP Tags
 
 Always use long tags (``<?php ?>``) instead of short tags (``<? ?>``). The short
 echo should be used in template files where appropriate.
 
-#### Short Echo
+### Short Echo
 
 The short echo should be used in template files in place of ``<?php echo``. It
 should be immediately followed by a single space, the variable or function value
@@ -446,9 +447,9 @@ to ``echo``, a single space, and the php closing tag
 As of PHP 5.4 the short echo tag (``<?=``) is no longer to be consider a 'short
 tag' is always available regardless of the ``short_open_tag`` ini directive.
 
-### Naming Convention
+## Naming Convention
 
-#### Functions
+### Functions
 
 Write all functions in camelBack
 ```php
@@ -456,7 +457,7 @@ function longFunctionName()
 {
 }
 ```
-#### Classes
+### Classes
 
 Class names should be written in CamelCase, for example
 ```php
@@ -464,7 +465,7 @@ class ExampleClass
 {
 }
 ```
-#### Variables
+### Variables
 
 Variable names should be as descriptive as possible, but also as short as
 possible. All variables should start with a lowercase letter, and should be
@@ -477,11 +478,11 @@ $users = ['John', 'Hans', 'Arne'];
 
 $dispatcher = new Dispatcher();
 ```
-#### Member Visibility
+### Member Visibility
 
 Use PHP's ``public``, ``protected`` and ``private`` keywords for methods and variables.
 
-#### Example Addresses
+### Example Addresses
 
 For all example URL and mail addresses use "example.com", "example.org" and
 "example.net", for example:
@@ -493,36 +494,36 @@ For all example URL and mail addresses use "example.com", "example.org" and
 The "example.com" domain name has been reserved for this (see :rfc:`2606`) and
 is recommended for use in documentation or as examples.
 
-#### Files
+### Files
 
 File names which do not contain classes should be lowercased and underscored,
 for example
 ```
 long_file_name.php
 ```
-#### Casting
+### Casting
 
 For casting we use:
 
 Type
-    Description
+  Description
 (bool)
-    Cast to boolean.
+  Cast to boolean.
 (int)
-    Cast to integer.
+  Cast to integer.
 (float)
-    Cast to float.
+  Cast to float.
 (string)
-    Cast to string.
+  Cast to string.
 (array)
-    Cast to array.
+  Cast to array.
 (object)
-    Cast to object.
+  Cast to object.
 
 Please use ``(int)$var`` instead of ``intval($var)`` and ``(float)$var`` instead
 of ``floatval($var)`` when applicable.
 
-#### Constants
+### Constants
 
 Constants should be defined in capital letters
 ```
@@ -533,7 +534,7 @@ underscore character, for example
 ```
 define('LONG_NAMED_CONSTANT', 2);
 ```
-#### Enums
+### Enums
 
 Enum cases are defined in ``CamelCase`` style
 ```css
@@ -543,7 +544,7 @@ enum ArticleStatus: string
     case NotPublishedYet = 'N';
 }
 ```
-### Careful when using empty()/isset()
+## Careful when using empty()/isset()
 
 While ``empty()`` often seems correct to use, it can mask errors
 and cause unintended effects when ``'0'`` and ``0`` are given. When variables or

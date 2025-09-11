@@ -8,18 +8,19 @@ keywords lang=en: compatible implementation,model behaviors,path management,load
 **Namespace:** `Cake\Core`
 
 
-### Class `App`
+### Class `Cake\Core\App`
 
 
 The App class is responsible for resource location and path management.
 
-### Finding Classes
+## Finding Classes
 
-#### Static Method `className($name, $type = '', $suffix = '')`
+#### Static Method `Cake\Core\App::className($name, $type = '', $suffix = '')`
 
 
 This method is used to resolve class names throughout CakePHP. It resolves
 the short form names CakePHP uses and returns the fully resolved class name
+
 ```php
 // Resolve a short class name with the namespace + suffix.
 App::className('Flash', 'Controller/Component', 'Component');
@@ -37,9 +38,9 @@ When resolving classes, the ``App`` namespace will be tried, and if the
 class does not exist the ``Cake`` namespace will be attempted. If both
 class names do not exist, ``false`` will be returned.
 
-### Finding Paths to Resources
+## Finding Paths to Resources
 
-#### Static Method `path(string $package, ?string $plugin = null)`
+#### Static Method `Cake\Core\App::path(string $package, ?string $plugin = null)`
 
 
 The method returns paths set using ``App.paths`` app config
@@ -49,9 +50,9 @@ App::path('templates');
 ```
 The same way you can retrieve paths for ``locales``, ``plugins``.
 
-### Finding Paths to Namespaces
+## Finding Paths to Namespaces
 
-#### Static Method `classPath(string $package, ?string $plugin = null)`
+#### Static Method `Cake\Core\App::classPath(string $package, ?string $plugin = null)`
 
 
 Used to get locations for paths based on conventions
@@ -65,7 +66,7 @@ This can be done for all namespaces that are part of your application.
 provide any information about additional paths the autoloader is configured
 for.
 
-#### Static Method `core(string $package)`
+#### Static Method `Cake\Core\App::core(string $package)`
 
 
 Used for finding the path to a package inside CakePHP
@@ -73,12 +74,12 @@ Used for finding the path to a package inside CakePHP
 // Get the path to Cache engines.
 App::core('Cache/Engine');
 ```
-### Locating Themes
+## Locating Themes
 
 Since themes are plugins, you can use the methods above to get the path to
 a theme.
 
-### Loading Vendor Files
+## Loading Vendor Files
 
 Ideally vendor files should be autoloaded with ``Composer``, if you have vendor
 files that cannot be autoloaded or installed with Composer you will need to use

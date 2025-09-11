@@ -29,7 +29,7 @@ in your ``initialize()`` method.
 > or creating new fields via JavaScript, is likely to cause the form token
 > validation to fail.
 >
-### Form tampering prevention
+## Form tampering prevention
 
 By default the ``FormProtectionComponent`` prevents users from tampering with
 forms in specific ways. It will prevent the following things:
@@ -50,7 +50,7 @@ and compare the hash.
 > The FormProtectionComponent will **not** prevent select options from being
 > added/changed. Nor will it prevent radio options from being added/changed.
 >
-### Usage
+## Usage
 
 Configuring the form protection component is generally done in the controller's
 ``initialize()`` or ``beforeFilter()`` callbacks
@@ -58,24 +58,24 @@ Configuring the form protection component is generally done in the controller's
 Available options are:
 
 validate
-    Set to ``false`` to completely skip the validation of POST
-    requests, essentially turning off form validation.
+  Set to ``false`` to completely skip the validation of POST
+  requests, essentially turning off form validation.
 
 unlockedFields
-    Set to a list of form fields to exclude from POST validation. Fields can be
-    unlocked either in the Component, or with
-    `FormHelper::unlockField()`. Fields that have been unlocked are
-    not required to be part of the POST and hidden unlocked fields do not have
-    their values checked.
+  Set to a list of form fields to exclude from POST validation. Fields can be
+  unlocked either in the Component, or with
+  `FormHelper::unlockField()`. Fields that have been unlocked are
+  not required to be part of the POST and hidden unlocked fields do not have
+  their values checked.
 
 unlockedActions
-    Actions to exclude from POST validation checks.
+  Actions to exclude from POST validation checks.
 
 validationFailureCallback
-    Callback to call in case of validation failure. Must be a valid Closure.
-    Unset by default in which case exception is thrown on validation failure.
+  Callback to call in case of validation failure. Must be a valid Closure.
+  Unset by default in which case exception is thrown on validation failure.
 
-### Disabling form tampering checks
+## Disabling form tampering checks
 
 ```php
 namespace App\Controller;
@@ -105,7 +105,7 @@ class WidgetsController extends AppController
 The above example would disable form tampering prevention for admin prefixed
 routes.
 
-### Disabling form tampering for specific actions
+## Disabling form tampering for specific actions
 
 There may be cases where you want to disable form tampering prevention for an
 action (ex. AJAX requests).  You may "unlock" these actions by listing them in
@@ -134,7 +134,7 @@ class WidgetController extends AppController
 ```
 This example would disable all security checks for the edit action.
 
-### Handling validation failure through callbacks
+## Handling validation failure through callbacks
 
 If form protection validation fails it will result in a 400 error by default.
 You can configure this behavior by setting the ``validationFailureCallback``

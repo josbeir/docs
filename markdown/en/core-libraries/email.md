@@ -8,15 +8,16 @@ keywords lang=en: sending mail,email sender,envelope sender,php class,database c
 **Namespace:** `Cake\Mailer`
 
 
-### Class `Mailer(string|array|null $profile = null)`
+### Class `Cake\Mailer\Mailer(string|array|null $profile = null)`
 
 
 ``Mailer`` is a convenience class for sending email. With this class you can send
 email from any place inside of your application.
 
-### Basic Usage
+## Basic Usage
 
 First of all, you should ensure the class is loaded
+
 ```php
 use Cake\Mailer\Mailer;
 ```
@@ -43,7 +44,7 @@ $mailer->addTo('to2@example.com', 'To2 Example');
 $mailer->setTo('test@example.com', 'ToTest Example');
 // The email's To recipient is: test@example.com
 ```
-#### Choosing the Sender
+### Choosing the Sender
 
 When sending email on behalf of other people, it's often a good idea to define the
 original sender using the Sender header. You can do so using ``setSender()``
@@ -56,7 +57,7 @@ $mailer->setSender('app@example.com', 'MyApp emailer');
 > person's behalf. This prevents them from getting any messages about
 > deliverability.
 <a id="email-configuration"></a>
-### Configuration
+## Configuration
 
 Mailer profiles and email transport settings are defined in your application's
 configuration files. The ``Email`` and ``EmailTransport`` keys define mailer
@@ -86,7 +87,7 @@ $mailer->setProfile(['from' => 'me@example.org', 'transport' => 'my_custom']);
 $mailer = new Mailer(['from' => 'me@example.org', 'transport' => 'my_custom']);
 ```
 <a id="email-configurations"></a>
-#### Configuration Profiles
+### Configuration Profiles
 
 Defining delivery profiles allows you to consolidate common email settings into
 re-usable profiles. Your application can have as many profiles as necessary. The
@@ -133,14 +134,14 @@ following configuration keys are used:
 > ``$mailer->setFrom('my@example.com', 'My Site')``
 > would be defined as  ``'from' => ['my@example.com' => 'My Site']`` in your config
 >
-### Setting Headers
+## Setting Headers
 
 In ``Mailer`` you are free to set whatever headers you want. Do not forget to
 put the ``X-`` prefix for your custom headers.
 
 See ``Mailer::setHeaders()`` and ``Mailer::addHeaders()``
 
-### Sending Templated Emails
+## Sending Templated Emails
 
 Emails are often much more than just a simple text message. In order
 to facilitate that, CakePHP provides a way to send emails using CakePHP's
@@ -233,9 +234,9 @@ modifying the Blog plugin. The template file needs to be created in the
 following path:
 **templates/plugin/TestTheme/plugin/Blog/email/text/new_comment.php**.
 
-### Sending Attachments
+## Sending Attachments
 
-#### Method `setAttachments($attachments)`
+#### Method `Cake\Mailer\Mailer(string|array|null $profile = null)::setAttachments($attachments)`
 
 
 You can attach files to email messages as well. There are a few
@@ -273,9 +274,9 @@ The above will attach the file with different mimetype and with custom
    a string using the ``data`` option. This allows you to attach files without
    needing file paths to them.
 
-#### Relaxing Address Validation Rules
+### Relaxing Address Validation Rules
 
-#### Method `setEmailPattern($pattern)`
+#### Method `Cake\Mailer\Mailer(string|array|null $profile = null)::setEmailPattern($pattern)`
 
 
 If you are having validation issues when sending to non-compliant addresses, you
@@ -288,7 +289,7 @@ $mailer = new Mailer('default');
 // to non-conformant addresses.
 $mailer->setEmailPattern($newPattern);
 ```
-### Sending Emails from CLI
+## Sending Emails from CLI
 
 When sending emails within a CLI script (Shells, Tasks, ...) you should manually
 set the domain name for Mailer to use. It will serve as the host name for the
@@ -300,7 +301,7 @@ $mailer->setDomain('www.example.org');
 ```
 A valid message id can help to prevent emails ending up in spam folders.
 
-### Creating Reusable Emails
+## Creating Reusable Emails
 
 Until now we have seen how to directly use the the ``Mailer`` class to create and
 send one emails. But main feature of mailer is to allow creating reusable emails
@@ -397,7 +398,7 @@ $this->Users->getEventManager()->on($this->getMailer('User'));
 > For information on how to register event listener objects,
 > please refer to the [registering-event-listeners](#registering-event-listeners) documentation.
 <a id="email-transport"></a>
-### Configuring Transports
+## Configuring Transports
 
 Email messages are delivered by transports. Different transports allow you to
 send messages via PHP's ``mail()`` function, SMTP servers, or not at all which
@@ -486,13 +487,13 @@ TransportFactory::setConfig('default', [
 When using a DSN string you can define any additional parameters/options as
 query string arguments.
 
-#### Static Method `drop($key)`
+#### Static Method `Cake\Mailer\Mailer(string|array|null $profile = null)::drop($key)`
 
 
 Once configured, transports cannot be modified. In order to modify a transport
 you must first drop it and then reconfigure it.
 
-#### Creating Custom Transports
+### Creating Custom Transports
 
 You are able to create your custom transports for situations such as send email using services
 like SendGrid, MailGun or Postmark. To create your transport, first create the file
@@ -514,7 +515,7 @@ class ExampleTransport extends AbstractTransport
 ```
 You must implement the method ``send(Message $message)`` with your custom logic.
 
-### Sending emails without using Mailer
+## Sending emails without using Mailer
 
 The ``Mailer`` is a higher level abstraction class which acts as a bridge between
 the ``Cake\Mailer\Message``, ``Cake\Mailer\Renderer`` and ``Cake\Mailer\AbstractTransport``
@@ -541,7 +542,7 @@ $result = $transport->send($message);
 You can even skip using the ``Renderer`` and set the message body directly
 using ``Message::setBodyText()`` and ``Message::setBodyHtml()`` methods.
 <a id="email-testing"></a>
-### Testing Mailers
+## Testing Mailers
 
 To test mailers, add ``Cake\TestSuite\EmailTrait`` to your test case.
 The ``MailerTrait`` uses PHPUnit hooks to replace your application's email transports
@@ -588,7 +589,7 @@ public function testName()
     $this->assertMailContainsText('Welcome to CakePHP!');
 }
 ```
-#### Assertion methods
+### Assertion methods
 
 The ``Cake\TestSuite\EmailTrait`` trait provides the following assertions
 ```php
