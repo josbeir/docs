@@ -20,15 +20,12 @@ patterns. It aims to create a hybrid implementation that combines aspects of
 both patterns to create a fast, simple to use ORM.
 
 Before we get started exploring the ORM, make sure you [configure your
-database connections <database-configuration>](#configure your
-database connections <database-configuration>).
+database connections](orm/database-basics.md#database-configuration).
 
 ## Quick Example
 
 To get started you don't have to write any code. If you've followed the
-[CakePHP conventions for your database tables
-<model-and-database-conventions>](#CakePHP conventions for your database tables
-<model-and-database-conventions>) you can just start using the ORM. For example
+[CakePHP conventions for your database tables](intro/conventions.md#model-and-database-conventions) you can just start using the ORM. For example
 if we wanted to load some data from our ``articles`` table we would start off
 creating our ``Articles`` table class. Create
 **src/Model/Table/ArticlesTable.php** with the following code
@@ -102,7 +99,7 @@ CakePHP uses naming conventions to link the Table and Entity class together. If
 you need to customize which entity a table uses you can use the
 ``entityClass()`` method to set a specific classname.
 
-See the chapters on [/orm/table-objects](/orm/table-objects.md) and [/orm/entities](/orm/entities.md) for more
+See the chapters on [orm/table-objects](orm/table-objects.md) and [orm/entities](orm/entities.md) for more
 information on how to use table objects and entities in your application.
 
 ## More Information

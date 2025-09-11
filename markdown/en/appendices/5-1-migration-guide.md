@@ -85,7 +85,7 @@ removed in 6.0.0.
   a typesafe way to cast request data or other input and return ``null`` when conversion fails.
 - ``pathCombine()`` was added to help build paths without worrying about duplicate and trailing slashes.
 - A new ``events`` hook was added to the ``BaseApplication`` as well as the ``BasePlugin`` class. This hook
-  is the recommended way to register global event listeners for you application. See [Registering Listeners <registering-event-listeners>](#Registering Listeners <registering-event-listeners>)
+  is the recommended way to register global event listeners for you application. See [Registering Listeners](core-libraries/events.md#registering-event-listeners)
 
 ### Database
 

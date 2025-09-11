@@ -12,7 +12,7 @@ level folders you should see:
 - The *config* folder holds the [/development/configuration` files
   CakePHP uses. Database connection details, bootstrapping, core configuration files
   and more should be stored here.
-- The *plugins* folder is where the [/plugins](/plugins.md) your application uses are stored.
+- The *plugins* folder is where the [plugins](plugins.md) your application uses are stored.
 - The *logs* folder normally contains your log files, depending on your log
   configuration.
 - The *src* folder will be where your application’s source files will be placed.
@@ -26,7 +26,7 @@ level folders you should see:
   is usually used to store translation messages, model descriptions and sometimes
   session information.
 - The *vendor* folder is where CakePHP and other application dependencies will
-  be installed by `Composer ](https://getcomposer.org.md)_. Editing these files is not
+  be installed by `Composer](https://getcomposer.org.md)_. Editing these files is not
   advised, as Composer will overwrite your changes next time you update.
 - The *webroot* directory is the public document root of your application. It
   contains all the files you want to be publicly reachable.
@@ -44,13 +44,13 @@ development. Let's look a little closer at the folders inside
 
 Command
 Contains your application's console commands. See
-[/console-commands/commands](/console-commands/commands.md) to learn more.
+[console-commands/commands](console-commands/commands.md) to learn more.
 Console
 Contains the installation script executed by Composer.
 Controller
-Contains your application's [/controllers](/controllers.md) and their components.
+Contains your application's [controllers](controllers.md) and their components.
 Middleware
-Stores any [/controllers/middleware](/controllers/middleware.md) for your application.
+Stores any [controllers/middleware](controllers/middleware.md) for your application.
 Model
 Contains your application's tables, entities and behaviors.
 View

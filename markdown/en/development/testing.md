@@ -414,7 +414,7 @@ The migrations plugin will only run unapplied migrations, and will reset
 migrations if your current migration head differs from the applied migrations.
 
 You can also configure how migrations should be run in tests in your datasources
-configuration. See the [migrations docs ](/migrations.md) for more information.
+configuration. See the [migrations docs](migrations.md) for more information.
 
 ### Creating Schema with Abstract Schema
 
@@ -879,7 +879,7 @@ creating an instance of our ``ArticlesTable`` class, and then run our
 ``find('published')`` method. In ``$expected`` we set what we expect should be
 the proper result (that we know since we have defined which records are
 initially populated to the article table.) We test that the result equals our
-expectation by using the ``assertEquals()`` method. See the [running-tests](#running-tests)
+expectation by using the ``assertEquals()`` method. See the [running-tests](development/testing.md#running-tests)
 section for more information on how to run your test case.
 
 Using the fixture factories, the test would now look like this
@@ -1124,14 +1124,14 @@ public function setUp(): void
     $this->configApplication('App\App', [CONFIG]);
 }
 ```
-You should also take care to try and use [application-bootstrap](#application-bootstrap) to load
+You should also take care to try and use [application-bootstrap](development/application.md#application-bootstrap) to load
 any plugins containing events/routes. Doing so will ensure that your
 events/routes are connected for each test case. Alternatively if you wish to
 load plugins manually in a test you can use the ``loadPlugins()`` method.
 
 ### Testing with Encrypted Cookies
 
-If you use the [encrypted-cookie-middleware](#encrypted-cookie-middleware) in your
+If you use the [encrypted-cookie-middleware](controllers/middleware.md#encrypted-cookie-middleware) in your
 application, there are helper methods for setting encrypted cookies in your
 test cases
 ```php
@@ -1224,11 +1224,9 @@ that option when ``debug`[is enabled.
 ### Testing with file uploads
 
 Simulating file uploads is straightforward when you use the default
-"[uploaded files as objects ](request-file-uploads.md)" mode. You can simply
-create instances that implement
-](#uploaded files as objects ](request-file-uploads.md)" mode. You can simply
-create instances that implement
-)\\Psr\\Http\\Message\\UploadedFileInterface](https://www.php-fig.org/psr/psr-7/#16-uploaded-files)
+"[uploaded files as objects](request-file-uploads.md)" mode. You can simply
+create instances that implement](#uploaded files as objects](request-file-uploads.md)" mode. You can simply
+create instances that implement)\\Psr\\Http\\Message\\UploadedFileInterface](https://www.php-fig.org/psr/psr-7/#16-uploaded-files)
 (the default implementation currently used by CakePHP is
 ``\Laminas\Diactoros\UploadedFile``), and pass them in your test request data.
 In the CLI environment such objects will by default pass validation checks that
@@ -1555,16 +1553,16 @@ git status
 ```
 ## Console Integration Testing
 
-See [console-integration-testing](#console-integration-testing) for how to test console commands.
+See [console-integration-testing](console-commands/commands.md#console-integration-testing) for how to test console commands.
 
 ## Mocking Injected Dependencies
 
-See [mocking-services-in-tests](#mocking-services-in-tests) for how to replace services injected with
+See [mocking-services-in-tests](development/dependency-injection.md#mocking-services-in-tests) for how to replace services injected with
 the dependency injection container in your integration tests.
 
 ## Mocking HTTP Client Responses
 
-See [httpclient-testing](#httpclient-testing) to know how to create mock responses to external APIs.
+See [httpclient-testing](core-libraries/httpclient.md#httpclient-testing) to know how to create mock responses to external APIs.
 
 ## Testing Views
 
@@ -1747,7 +1745,7 @@ View clases ``loadHelpers`` method.
 <a id="testing-events"></a>
 ## Testing Events
 
-The [/core-libraries/events](/core-libraries/events.md) is a great way to decouple your application
+The [core-libraries/events](core-libraries/events.md) is a great way to decouple your application
 code, but sometimes when testing, you tend to test the results of events in the
 test cases that execute those events. This is an additional form of coupling
 that can be removed by using ``assertEventFired`` and ``assertEventFiredWith``
@@ -1795,7 +1793,7 @@ class CartsTable extends Table
 ```
 > [!NOTE]
 > To assert that events are fired, you must first enable
-> [tracking-events](#tracking-events) on the event manager you wish to assert against.
+> [tracking-events](core-libraries/events.md#tracking-events) on the event manager you wish to assert against.
 >
 To test the ``OrdersTable`` above, we enable tracking in ``setUp()`` then assert
 that the event was fired, and assert that the ``$order`` entity was passed in
@@ -1842,11 +1840,11 @@ $this->assertEventFiredWith('My.Global.Event', 'user', 1);
 ```
 ## Testing Email
 
-See [email-testing](#email-testing) for information on testing email.
+See [email-testing](core-libraries/email.md#email-testing) for information on testing email.
 
 ## Testing Logging
 
-See [log-testing](#log-testing) for information on testing log messages.
+See [log-testing](core-libraries/logging.md#log-testing) for information on testing log messages.
 
 ## Creating Test Suites
 
@@ -1903,8 +1901,7 @@ reference them using ``plugin.pluginName.fixtureName`` syntax in the
 directories you can use the following: ``plugin.vendorName/pluginName.folderName/fixtureName``.
 
 Before you can use fixtures you should ensure you have the [fixture
-listener <fixture-phpunit-configuration>](#fixture
-listener <fixture-phpunit-configuration>) configured in your ``phpunit.xml``
+listener](development/testing.md#fixture-phpunit-configuration) configured in your ``phpunit.xml``
 file. You should also ensure that your fixtures are loadable. Ensure the
 following is present in your **composer.json** file
 ```json
@@ -1920,7 +1917,7 @@ following is present in your **composer.json** file
 >
 ## Generating Tests with Bake
 
-If you use [bake ](/bake/usage.md) to
+If you use [bake](bake/usage.md) to
 generate scaffolding, it will also generate test stubs. If you need to
 re-generate test case skeletons, or if you want to generate test skeletons for
 code you wrote, you can use ``bake``:

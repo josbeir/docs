@@ -43,9 +43,9 @@ access the logic there by requesting **www.example.com/articles/index**.
 Similarly, if we were to define a function called ``foobar()``, users would be
 able to access that at **www.example.com/articles/foobar**. You may be tempted
 to name your controllers and actions in a way that allows you to obtain specific
-URLs. Resist that temptation. Instead, follow the [/intro/conventions](/intro/conventions.md)
+URLs. Resist that temptation. Instead, follow the [intro/conventions](intro/conventions.md)
 creating readable, meaningful action names. You can then use
-[/development/routing](/development/routing.md) to connect the URLs you want to the actions you've
+[development/routing](development/routing.md) to connect the URLs you want to the actions you've
 created.
 
 Our controller action is very simple. It fetches a paginated set of articles
@@ -101,7 +101,7 @@ In the last section we assigned the 'articles' variable to the view using
 local variables which we used in the above code.
 
 You might have noticed the use of an object called ``$this->Html``.  This is an
-instance of the CakePHP [HtmlHelper ](/views/helpers/html.md).  CakePHP comes
+instance of the CakePHP [HtmlHelper](views/helpers/html.md).  CakePHP comes
 with a set of view helpers that make tasks like creating links, forms, and
 pagination buttons. You can learn more about [/views/helpers` in their
 chapter, but what's important to note here is that the ``link()`` method will
@@ -109,7 +109,7 @@ generate an HTML link with the given link text (the first parameter) and URL
 (the second parameter).
 
 When specifying URLs in CakePHP, it is recommended that you use arrays or
-[named routes ](named-routes.md). These syntaxes allow you to
+[named routes](named-routes.md). These syntaxes allow you to
 leverage the reverse routing features CakePHP offers.
 
 At this point, you should be able to point your browser to
@@ -130,7 +130,7 @@ public function view($slug = null)
 }
 ```
 While this is a simple action, we've used some powerful CakePHP features. We
-start our action off by using ](#named routes ](named-routes.md). These syntaxes allow you to
+start our action off by using](#named routes](named-routes.md). These syntaxes allow you to
 leverage the reverse routing features CakePHP offers.
 
 At this point, you should be able to point your browser to
@@ -151,8 +151,8 @@ public function view($slug = null)
 }
 ```
 While this is a simple action, we've used some powerful CakePHP features. We
-start our action off by using )`findBySlug()`` which is
-a [Dynamic Finder <dynamic-finders>](#Dynamic Finder <dynamic-finders>). This method allows us to create a basic query that
+start our action off by using)`findBySlug()`` which is
+a [Dynamic Finder](orm/retrieving-data-and-resultsets.md#dynamic-finders). This method allows us to create a basic query that
 finds articles by a given slug. We then use ``firstOrFail()`` to either fetch
 the first record, or throw a ``\Cake\Datasource\Exception\RecordNotFoundException``.
 
@@ -250,8 +250,7 @@ created earlier.
 
 After saving our new article we use FlashComponent's ``success()`` method to set
 a message into the session. The ``success`` method is provided using PHP's
-`magic method features
-](https://php.net/manual/en/language.oop5.overloading.php#object.call.md)_.  Flash
+`magic method features](https://php.net/manual/en/language.oop5.overloading.php#object.call.md)_.  Flash
 messages will be displayed on the next page after redirecting. In our layout we have
 ``<?= $this->Flash->render() ?>`` which displays flash messages and clears the
 corresponding session variable. Finally, after saving is complete, we use
@@ -307,7 +306,7 @@ the following line
 If we were to save an Article right now, saving would fail as we are not
 creating a slug attribute, and the column is ``NOT NULL``. Slug values are
 typically a URL-safe version of an article's title. We can use the
-[beforeSave() callback <table-callbacks>](#beforeSave() callback <table-callbacks>) of the ORM to populate our slug
+[beforeSave() callback](orm/table-objects.md#table-callbacks) of the ORM to populate our slug
 ```php
 <?php
 // in src/Model/Table/ArticlesTable.php
@@ -425,7 +424,7 @@ articles:
 ## Update Validation Rules for Articles
 
 Up until this point our Articles had no input validation done. Lets fix that by
-using [a validator <validating-request-data>](#a validator <validating-request-data>)
+using [a validator](orm/validation.md#validating-request-data)
 ```php
 // src/Model/Table/ArticlesTable.php
 
@@ -489,19 +488,17 @@ message after redirecting them to ``/articles``. If the user attempts to
 delete an article using a GET request, ``allowMethod()`` will throw an exception.
 Uncaught exceptions are captured by CakePHP's exception handler, and a nice
 error page is displayed. There are many built-in
-[Exceptions ](/development/errors.md) that can be used to indicate the various
+[Exceptions](development/errors.md) that can be used to indicate the various
 HTTP errors your application might need to generate.
 
 > [!WARNING]
 > Allowing content to be deleted using GET requests is *very* dangerous, as web
-> crawlers could accidentally delete all your content. That is why we used
-> ](Exceptions ](/development/errors.md) that can be used to indicate the various
+> crawlers could accidentally delete all your content. That is why we used](Exceptions](development/errors.md) that can be used to indicate the various
 HTTP errors your application might need to generate.
 
 > [!WARNING]
 > Allowing content to be deleted using GET requests is *very* dangerous, as web
-> crawlers could accidentally delete all your content. That is why we used
-> .md)`allowMethod()`` in our controller.
+> crawlers could accidentally delete all your content. That is why we used.md)`allowMethod()`` in our controller.
 >
 Because we're only executing logic and redirecting to another action, this
 action has no template. You might want to update your index template with links
@@ -559,4 +556,4 @@ Prior to CakePHP 5.2 you need to use ``postLink()`` instead.
 However, this does not build the **templates/Articles/*.php** files.
 
 With a basic articles management setup, we'll create the [basic actions
-for our Tags and Users tables ](/tutorials-and-examples/cms/tags-and-users.md).
+for our Tags and Users tables](tutorials-and-examples/cms/tags-and-users.md).

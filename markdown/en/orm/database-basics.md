@@ -15,7 +15,7 @@ and with debugging and profiling queries sent to the database.
 The functions described in this chapter illustrate what is possible to do with
 the lower-level database access API. If instead you want to learn more about the
 complete ORM, you can read the [/orm/query-builder` and
-[/orm/table-objects](/orm/table-objects.md) sections.
+[orm/table-objects](orm/table-objects.md) sections.
 
 The easiest way to create a database connection is using a ``DSN`` string
 
@@ -30,7 +30,7 @@ Once created, you can access the connection object to start using it::
     $connection = ConnectionManager::get('default');
 
 > [!NOTE]
-> For supported databases, see [installation notes ](/installation.md).
+> For supported databases, see :doc:`installation notes](installation.md).
 <a id="running-select-statements"></a>
 ### Running Select Statements
 
@@ -95,72 +95,7 @@ $connection->update('articles', ['title' => 'New title'], ['id' => 10]);
 ```
 ### Running Delete Statements
 
-Similarly, the ](installation notes ](/installation.md).
-<a id="running-select-statements"></a>
-### Running Select Statements
-
-Running raw SQL queries is a breeze
-```php
-use Cake\Datasource\ConnectionManager;
-
-$connection = ConnectionManager::get('default');
-$results = $connection->execute('SELECT * FROM articles')->fetchAll('assoc');
-```
-You can use prepared statements to insert parameters::
-
-    $results = $connection
-        ->execute('SELECT * FROM articles WHERE id = :id', ['id' => 1])
-        ->fetchAll('assoc');
-
-It is also possible to use complex data types as arguments
-```php
-use Cake\Datasource\ConnectionManager;
-use DateTime;
-
-$connection = ConnectionManager::get('default');
-$results = $connection
-    ->execute(
-        'SELECT * FROM articles WHERE created >= :created',
-        ['created' => new DateTime('1 day ago')],
-        ['created' => 'datetime']
-    )
-    ->fetchAll('assoc');
-```
-Instead of writing the SQL manually, you can use the query builder::
-
-    // Prior to 4.5 use $connection->query() instead.
-    $results = $connection
-        ->selectQuery('*', 'articles')
-        ->where(['created >' => new DateTime('1 day ago')], ['created' => 'datetime'])
-        ->order(['title' => 'DESC'])
-        ->execute()
-        ->fetchAll('assoc');
-
-### Running Insert Statements
-
-Inserting rows in the database is usually a matter of a couple lines
-```php
-use Cake\Datasource\ConnectionManager;
-use DateTime;
-
-$connection = ConnectionManager::get('default');
-$connection->insert('articles', [
-    'title' => 'A New Article',
-    'created' => new DateTime('now')
-], ['created' => 'datetime']);
-```
-### Running Update Statements
-
-Updating rows in the database is equally intuitive, the following example will
-update the article with **id** 10
-```php
-use Cake\Datasource\ConnectionManager;
-$connection = ConnectionManager::get('default');
-$connection->update('articles', ['title' => 'New title'], ['id' => 10]);
-```
-### Running Delete Statements
-
-Similarly, the .md)`delete()`` method is used to delete rows from the database, the
+Similarly, the ``delete()`` method is used to delete rows from the database, the
 following example deletes the article with **id** 10
 ```php
 use Cake\Datasource\ConnectionManager;
@@ -224,7 +159,7 @@ When using a DSN string you can define any additional parameters/options as
 query string arguments.
 
 By default, all Table objects will use the ``default`` connection. To
-use a non-default connection, see [configuring-table-connections](#configuring-table-connections).
+use a non-default connection, see [configuring-table-connections](orm/table-objects.md#configuring-table-connections).
 
 There are a number of keys supported in database configuration. A full list is
 as follows:
@@ -282,7 +217,7 @@ at a ``debug`` level with the ``queriesLog`` scope.
 quoteIdentifiers
 Set to ``true`` if you are using reserved words or special characters in
 your table or column names. Enabling this setting will result in queries
-built using the [/orm/query-builder](/orm/query-builder.md) having identifiers quoted when
+built using the [orm/query-builder](orm/query-builder.md) having identifiers quoted when
 creating SQL. It should be noted that this decreases performance because
 each query needs to be traversed and manipulated before being executed.
 flags
@@ -293,7 +228,7 @@ cacheMetadata
 Either boolean ``true``, or a string containing the cache configuration to
 store meta data in. Having metadata caching disabled by setting it to ``false``
 is not advised and can result in very poor performance. See the
-[database-metadata-cache](#database-metadata-cache) section for more information.
+[database-metadata-cache](orm/database-basics.md#database-metadata-cache) section for more information.
 mask
 Set the permissions on the generated database file. (Only supported by SQLite)
 cache
@@ -303,7 +238,7 @@ The ``mode`` flag value to send to SQLite.
 
 
 At this point, you might want to take a look at the
-[/intro/conventions](/intro/conventions.md). The correct naming for your tables (and the addition
+[intro/conventions](intro/conventions.md). The correct naming for your tables (and the addition
 of some columns) can score you some free functionality and help you avoid
 configuration. For example, if you name your database table big\_boxes, your
 table BigBoxesTable, and your controller BigBoxesController, everything will
@@ -383,7 +318,7 @@ defined in your configuration files at runtime
 ConnectionManager::setConfig('my_connection', $config);
 $connection = ConnectionManager::get('my_connection');
 ```
-See the [database-configuration](#database-configuration) for more information on the configuration
+See the [database-configuration](orm/database-basics.md#database-configuration) for more information on the configuration
 data used when creating connections.
 <a id="database-data-types"></a>
 **Namespace:** `Cake\Database`
@@ -450,9 +385,9 @@ Maps to a native ``DATE`` column type. The return value of this column
 type is `Cake\I18n\Date` which emulates the date related
 methods of PHP's ``DateTime`` class.
 datetime
-    See [datetime-type](#datetime-type).
+    See [datetime-type](orm/database-basics.md#datetime-type).
 datetimefractional
-    See [datetime-type](#datetime-type).
+    See [datetime-type](orm/database-basics.md#datetime-type).
 timestamp
 Maps to the ``TIMESTAMP`` type.
 timestampfractional
@@ -462,7 +397,7 @@ Maps to a ``TIME`` type in all databases.
 json
 Maps to a ``JSON`` type if it's available, otherwise it maps to ``TEXT``.
 enum
-    See [enum-type](#enum-type).
+    See [enum-type](orm/database-basics.md#enum-type).
 geometry
 Maps to a generic geometry storage type.
 point
@@ -582,7 +517,7 @@ enum ArticleStatus: string implements EnumLabelInterface
 }
 ```
 This can be useful if you want to use your enums in ``FormHelper`` select
-inputs. You can use [bake](/bake) to generate an enum class
+inputs. You can use [bake](bake) to generate an enum class
 ```php
 # generate an enum class with two cases and stored as an integer
 bin/cake bake enum UserStatus inactive:0,active:1 -i
@@ -704,7 +639,7 @@ and define the SQL column type and reflection logic.
 
 Overwriting the reflected schema with our custom type will enable CakePHP's
 database layer to automatically convert PointMutation data when creating queries. In your
-Table's [getSchema() method <saving-complex-types>](#getSchema() method <saving-complex-types>) add the
+Table's [getSchema() method](orm/saving-data.md#saving-complex-types) add the
 
 following
 ```php
@@ -893,8 +828,7 @@ The above class does a few interesting things:
   something like ``POINT(10.24, 12.34)``.
 
 Once we've built our custom type, we'll need to [connect our type
-to our table class <saving-complex-types>](#connect our type
-to our table class <saving-complex-types>).
+to our table class](orm/saving-data.md#saving-complex-types).
 
 ## Connection Classes
 
@@ -942,7 +876,7 @@ $statement = $connection->execute(
 
 These methods allow you to use rich data types in your applications and properly convert
 them into SQL statements. The last and most flexible way of creating queries is
-to use the [/orm/query-builder](/orm/query-builder.md). This approach allows you to build complex and
+to use the [orm/query-builder](orm/query-builder.md). This approach allows you to build complex and
 expressive queries without having to use platform specific SQL. When using the
 query builder, no SQL will be sent to the database server until the ``execute()``
 method is called, or the query is iterated. Iterating a query will first execute
@@ -1016,7 +950,7 @@ $connection->transactional(function ($connection) {
 });
 ```
 In addition to basic queries, you can execute more complex queries using either
-the [/orm/query-builder](/orm/query-builder.md) or [/orm/table-objects](/orm/table-objects.md). The transactional method will
+the [orm/query-builder](orm/query-builder.md) or [orm/table-objects](orm/table-objects.md). The transactional method will
 do the following:
 
 - Call ``begin``.
@@ -1106,7 +1040,7 @@ reason for this is identifier quoting has a few drawbacks:
 
 If you are using a legacy schema that requires identifier quoting you can enable
 it using the ``quoteIdentifiers`` setting in your
-[database-configuration](#database-configuration). You can also enable this feature at runtime
+[database-configuration](orm/database-basics.md#database-configuration). You can also enable this feature at runtime
 ```php
 $connection->getDriver()->enableAutoQuoting();
 ```
@@ -1147,7 +1081,7 @@ $connection->cacheMetadata(true);
 $connection->cacheMetadata('orm_metadata');
 ```
 CakePHP also includes a CLI tool for managing metadata caches. See the
-[/console-commands/schema-cache](/console-commands/schema-cache.md) chapter for more information.
+[console-commands/schema-cache](console-commands/schema-cache.md) chapter for more information.
 
 ## Creating Databases
 

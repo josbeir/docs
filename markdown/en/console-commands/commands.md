@@ -127,7 +127,7 @@ public function execute(Arguments $args, ConsoleIo $io): int
     return static::CODE_SUCCESS;
 }
 ```
-See the [/console-commands/option-parsers](/console-commands/option-parsers.md) section for more information.
+See the [console-commands/option-parsers](console-commands/option-parsers.md) section for more information.
 
 ## Creating Output
 
@@ -135,9 +135,9 @@ Commands are provided a ``ConsoleIo`` instance when executed. This object allows
 you to interact with `Cake\Console\ConsoleIo::out()` and
 `Cake\Console\ConsoleIo::err()` to emit on ``stdout``, and
 ``stderr``. Files can be created with overwrite confirmation with
-`Cake\Console\ConsoleIo::createFile()``.  [command-helpers](#command-helpers)
+`Cake\Console\ConsoleIo::createFile()``.  [command-helpers](console-commands/input-output.md#command-helpers)
 provide 'macros' for output generation.  See the
-[/console-commands/input-output](/console-commands/input-output.md) section for more information.
+[console-commands/input-output](console-commands/input-output.md) section for more information.
 
 
 ## Using Models in Commands

@@ -47,7 +47,7 @@ $this->Html->link('link-title', [
 ]
 ```
 For more information on CakePHP URLs and parameter handling, see
-[routes-configuration](#routes-configuration).
+[routes-configuration](development/routing.md#routes-configuration).
 <a id="file-and-classname-conventions"></a>
 ## File and Class Name Conventions
 
@@ -149,8 +149,7 @@ cakephp/foo-bar
 your-name/cakephp-foo-bar
 ```
 
-See `awesome list recommendations
-](https://github.com/FriendsOfCake/awesome-cakephp/blob/master/CONTRIBUTING.md#tips-for-creating-cakephp-plugins.md)__
+See `awesome list recommendations](https://github.com/FriendsOfCake/awesome-cakephp/blob/master/CONTRIBUTING.md#tips-for-creating-cakephp-plugins.md)__
 for details.
 
 ## Summarized
@@ -241,6 +240,6 @@ creating classes and files that you'd need to create anyway.
 +-----------------+--------------------------------------------------------------+
 
 Now that you've been introduced to CakePHP's fundamentals, you might try a run
-through the [/tutorials-and-examples/cms/installation](/tutorials-and-examples/cms/installation.md) to see how things fit
+through the [tutorials-and-examples/cms/installation](tutorials-and-examples/cms/installation.md) to see how things fit
 together.
 

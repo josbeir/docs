@@ -42,7 +42,7 @@ changes made:
 
 ### Auth
 
-- `Auth` has been removed. Use the `cakephp/authentication ](https://book.cakephp.org/authentication/3/en/index.html.md)__ and
+- `Auth` has been removed. Use the `cakephp/authentication](https://book.cakephp.org/authentication/3/en/index.html.md)__ and
   [cakephp/authorization](https://book.cakephp.org/authorization/3/en/index.html) plugins instead.
 
 ### Cache
@@ -259,7 +259,7 @@ features will continue to function in 5.x and will be removed in 6.0.
 
 ### ORM
 
-- Calling ``Table::find()`` with options array is deprecated. Use `named arguments ](https://www.php.net/manual/en/functions.arguments.php#functions.named-arguments.md)__
+- Calling ``Table::find()`` with options array is deprecated. Use `named arguments](https://www.php.net/manual/en/functions.arguments.php#functions.named-arguments.md)__
   instead. For e.g. instead of ``find('all', ['conditions' => $array])`` use
   ``find('all', conditions: $array)``. Similarly for custom finder options, instead
   of ``find('list', ['valueField' => 'name'])`` use ``find('list', valueField: 'name')``
@@ -273,7 +273,7 @@ CakePHP 5 leverages the expanded type system feature available in PHP 8.1+.
 CakePHP also uses ``assert()`` to provide improved error messages and additional
 type soundness. In production mode, you can configure PHP to not generate
 code for ``assert()`` yielding improved application performance. See the
-[symlink-assets](#symlink-assets) for how to do this.
+[symlink-assets](deployment.md#symlink-assets) for how to do this.
 
 ### Collection
 
@@ -284,7 +284,7 @@ code for ``assert()`` yielding improved application performance. See the
 ### Core
 
 - The ``services()`` method was added to ``PluginInterface``.
-- ``PluginCollection::addFromConfig()`` has been added to [simplify plugin loading <loading-a-plugin>](#simplify plugin loading <loading-a-plugin>).
+- ``PluginCollection::addFromConfig()`` has been added to [simplify plugin loading](plugins.md#loading-a-plugin).
 
 ### Database
 

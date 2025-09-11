@@ -214,7 +214,7 @@ The resulting link would look like this: [External Link to php.net](https://php.
     path reference. You should omit the ``.rst`` extension. For example, if
     the reference ``[form](form.md)`` appears in the document ``core-helpers/html``,
     then the link references ``core-helpers/form``. If the reference was
-    ``[/core-helpers](/core-helpers.md)``, it would always reference ``/core-helpers``
+    ``[core-helpers](core-helpers.md)``, it would always reference ``/core-helpers``
     regardless of where it was used.
 
 #### Cross Referencing Links
@@ -232,9 +232,9 @@ The resulting link would look like this: [External Link to php.net](https://php.
 
         More content here.
 
-    Elsewhere you could reference the above section using ``[label-name](#label-name)``.
+    Elsewhere you could reference the above section using ``[label-name](contributing/documentation.md#label-name)``.
     The link's text would be the title that the link preceded. You can also
-    provide custom link text using ``[Link text <label-name>](#Link text <label-name>)``.
+    provide custom link text using ``[Link text](contributing/documentation.md#label-name)``.
 
 #### Prevent Sphinx to Output Warnings
 

@@ -230,8 +230,7 @@ class FavoritesCell extends Cell
 }
 ```
 The above cell would paginate the ``Messages`` model using [scoped
-pagination parameters <paginating-multiple-queries>](#scoped
-pagination parameters <paginating-multiple-queries>).
+pagination parameters](controllers/pagination.md#paginating-multiple-queries).
 
 ## Cell Options
 

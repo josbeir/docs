@@ -24,8 +24,7 @@ arguments:
 - **url** A string or an array of parameters that will be given to the
   [/views/helpers/url`
 - **options** An array of attributes for the ``item`` and ``itemWithoutLink``
-  templates. See the section about [defining attributes for the item
-  ](defining_attributes_item.md) for more information.
+  templates. See the section about [defining attributes for the item](defining_attributes_item.md) for more information.
 
 In addition to adding to the end of the trail, you can do a variety of operations
 
@@ -87,9 +86,7 @@ precisely where you want to add a breadcrumb.
 
 ## Rendering the Breadcrumbs Trail
 
-After adding crumbs to the trail, you can easily render it using the
-](#defining attributes for the item
-  ](defining_attributes_item.md) for more information.
+After adding crumbs to the trail, you can easily render it using the](#defining attributes for the item](defining_attributes_item.md) for more information.
 
 In addition to adding to the end of the trail, you can do a variety of operations
 ```php
@@ -150,8 +147,7 @@ precisely where you want to add a breadcrumb.
 
 ## Rendering the Breadcrumbs Trail
 
-After adding crumbs to the trail, you can easily render it using the
-)`render()`` method. This method accepts two array arguments:
+After adding crumbs to the trail, you can easily render it using the)`render()`` method. This method accepts two array arguments:
 
 - ``$attributes`` : An array of attributes that will applied to the ``wrapper``
   template. This gives you the ability to add attributes to the HTML tag. It

@@ -259,7 +259,7 @@ a plugin controller you could run:
 bin/cake bake controller --plugin ContactManager Contacts
 ```
 Please refer to the chapter
-[/bake/usage](/bake/usage.md) if you
+[bake/usage](bake/usage.md) if you
 have any problems with using the command line. Be sure to re-generate your
 autoloader once you've created your plugin:
 ```bash
@@ -434,7 +434,7 @@ also connect routes that use the following pattern
 /{prefix}/{plugin}/{controller}
 /{prefix}/{plugin}/{controller}/{action}
 ```
-See the section on [plugin-configuration](#plugin-configuration) for information on how to load
+See the section on [plugin-configuration](plugins.md#plugin-configuration) for information on how to load
 plugin specific route files.
 <a id="plugin-models"></a>
 ## Plugin Models
@@ -550,7 +550,7 @@ following
 echo $this->element('Contacts.sidebar/helpbox');
 ```
 > [!NOTE]
-> See [view-elements](#view-elements) for more information on rendering elements.
+> See [view-elements](views.md#view-elements) for more information on rendering elements.
 >
 >
 ### Overriding Plugin Templates from Inside Your Application
@@ -604,7 +604,7 @@ You may put any type of file in any directory, just like a regular webroot.
 
 > [!WARNING]
 > Handling static assets (such as images, JavaScript and CSS files)
-> through the Dispatcher is very inefficient. See [symlink-assets](#symlink-assets)
+> through the Dispatcher is very inefficient. See [symlink-assets](deployment.md#symlink-assets)
 > for more information.
 >
 ### Linking to Assets in Plugins
@@ -623,7 +623,7 @@ echo $this->Html->image('ContactManager.logo');
 ```
 Plugin assets are served using the ``AssetMiddleware`` middleware by default.
 This is only recommended for development. In production you should
-[symlink plugin assets <symlink-assets>](#symlink plugin assets <symlink-assets>) to improve performance.
+[symlink plugin assets](deployment.md#symlink-assets) to improve performance.
 
 If you are not using the helpers, you can prepend /plugin-name/ to the beginning
 of the URL for an asset within that plugin to serve it. Linking to
@@ -688,7 +688,7 @@ public function console($commands)
 If you are testing controllers or generating URLs, make sure your
 plugin connects routes ``tests/bootstrap.php``.
 
-For more information see [testing plugins ](/development/testing.md) page.
+For more information see [testing plugins](development/testing.md) page.
 
 ## Publishing your Plugin
 

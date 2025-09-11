@@ -83,7 +83,7 @@ class Application extends BaseApplication
 }
 ```
 In the above example, the only commands available would be ``help``, ``version``
-and ``user``. See the [plugin-commands](#plugin-commands) section for how to add commands in
+and ``user``. See the [plugin-commands](plugins.md#plugin-commands) section for how to add commands in
 your plugins.
 
 > [!NOTE]
@@ -122,7 +122,7 @@ available commands.
 
 ## Commands
 
-See the [/console-commands/commands](/console-commands/commands.md) chapter on how to create your first
+See the [console-commands/commands](console-commands/commands.md) chapter on how to create your first
 command. Then learn more about commands:
 
 ## CakePHP Provided Commands

@@ -21,6 +21,8 @@ class RSTToMarkdownConverter
         'caution' => '> [!CAUTION]',
     ];
 
+    private array $labelToDocumentMap = [];
+
     public function convertHeadings(string $content): string
     {
         $lines = explode("\n", $content);
@@ -190,14 +192,49 @@ class RSTToMarkdownConverter
         // Convert :php:exc:`Exception` to `Exception`
         $content = preg_replace_callback('/:php:exc:`([^`]+)`/', $cleanPhpReference, $content);
 
-        // Convert :doc:`title <path>` to [title](path.md)
-        $content = preg_replace('/:doc:`([^<]+)<([^>]+)>`/', '[$1]($2.md)', $content);
+        // Convert :doc:`title <path>` first (more specific pattern)
+        $content = preg_replace_callback('/:doc:`([^<]+)<([^>]+)>`/', function($matches) {
+            $title = trim($matches[1]);
+            $path = trim($matches[2]);
+            // Remove leading slash to make path relative
+            $path = ltrim($path, '/');
+            return "[{$title}]({$path}.md)";
+        }, $content);
 
-        // Convert :doc:`path` to [path](path.md)
-        $content = preg_replace('/:doc:`([^`]+)`/', '[$1]($1.md)', $content);
+        // Convert :doc:`path` (simple pattern without < character)
+        $content = preg_replace_callback('/:doc:`([^`<]+)`/', function($matches) {
+            $path = trim($matches[1]);
+            // Remove leading slash to make path relative
+            $path = ltrim($path, '/');
+            return "[{$path}]({$path}.md)";
+        }, $content);
 
-        // Convert :ref:`reference` to [reference](#reference)
-        $content = preg_replace('/:ref:`([^`]+)`/', '[$1](#$1)', $content);
+        // Convert :ref:`Link text <label-name>` to [Link text](#label-name) or [Link text](document.md#label-name)
+        $content = preg_replace_callback('/:ref:`([^<`]+)<([^>`]+)>`/', function($matches) {
+            $linkText = trim($matches[1]);
+            $labelName = trim($matches[2]);
+            
+            // Try to determine if this is a cross-document reference
+            $targetDocument = $this->findDocumentForLabel($labelName);
+            if ($targetDocument) {
+                return "[{$linkText}]({$targetDocument}#{$labelName})";
+            } else {
+                return "[{$linkText}](#{$labelName})";
+            }
+        }, $content);
+
+        // Convert :ref:`reference` to [reference](#reference) or cross-document link
+        $content = preg_replace_callback('/:ref:`([^`]+)`/', function($matches) {
+            $reference = trim($matches[1]);
+            
+            // Try to determine if this is a cross-document reference
+            $targetDocument = $this->findDocumentForLabel($reference);
+            if ($targetDocument) {
+                return "[{$reference}]({$targetDocument}#{$reference})";
+            } else {
+                return "[{$reference}](#{$reference})";
+            }
+        }, $content);
 
         return $content;
     }
@@ -878,6 +915,50 @@ class RSTToMarkdownConverter
         return implode("\n", $result);
     }
 
+    public function fixAbsolutePaths(string $content): string
+    {
+        // Convert absolute paths to relative paths in markdown links
+        // Pattern: [text](/path) -> [text](path)
+        $content = preg_replace('/\[([^\]]+)\]\(\/([^)]+)\)/', '[$1]($2)', $content);
+        
+        return $content;
+    }
+
+    private function findDocumentForLabel(string $labelName): ?string
+    {
+        // Initialize label map if not already done
+        if (empty($this->labelToDocumentMap)) {
+            $this->buildLabelToDocumentMap();
+        }
+
+        return $this->labelToDocumentMap[$labelName] ?? null;
+    }
+
+    private function buildLabelToDocumentMap(): void
+    {
+        $baseDir = getcwd();
+        $enDir = $baseDir . '/en';
+        
+        if (!is_dir($enDir)) {
+            return;
+        }
+
+        $rstFiles = $this->findRstFiles($enDir);
+        
+        foreach ($rstFiles as $rstFile) {
+            $content = file_get_contents($rstFile);
+            $relativePath = str_replace($enDir . '/', '', $rstFile);
+            $mdPath = preg_replace('/\.rst$/', '.md', $relativePath);
+            
+            // Find all labels in this file using .. _label-name: pattern
+            if (preg_match_all('/^\s*\.\.\s+_([^:]+):\s*$/m', $content, $matches)) {
+                foreach ($matches[1] as $label) {
+                    $this->labelToDocumentMap[trim($label)] = $mdPath;
+                }
+            }
+        }
+    }
+
     public function convertFile(string $rstFile, string $outputDir, string $inputBaseDir = null): void
     {
         $content = file_get_contents($rstFile);
@@ -896,6 +977,7 @@ class RSTToMarkdownConverter
         $content = $this->convertImages($content);
         $content = $this->convertLinks($content);
         $content = $this->convertLists($content);
+        $content = $this->fixAbsolutePaths($content);
         $content = $this->normalizeIndentation($content);
 
         // Calculate output file path

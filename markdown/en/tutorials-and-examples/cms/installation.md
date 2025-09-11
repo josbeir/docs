@@ -74,10 +74,9 @@ cms/
   README.md
 ```
 Now might be a good time to learn a bit about how CakePHP's directory structure
-works: check out the [/intro/cakephp-folder-structure](/intro/cakephp-folder-structure.md) section.
+works: check out the [intro/cakephp-folder-structure](intro/cakephp-folder-structure.md) section.
 
-If you get lost during this tutorial, you can see the finished result `on GitHub
-](https://github.com/cakephp/cms-tutorial.md)_.
+If you get lost during this tutorial, you can see the finished result `on GitHub](https://github.com/cakephp/cms-tutorial.md)_.
 
 > [!TIP]
 > The ``bin/cake`` console utility can build most of the classes and data
@@ -104,4 +103,4 @@ bullet points should be green chef hats other than CakePHP being able to connect
 your database. If not, you may need to install additional PHP extensions, or set
 directory permissions.
 
-Next, we will build our [Database](/tutorials-and-examples/cms/database.md).
+Next, we will build our [Database](tutorials-and-examples/cms/database.md).

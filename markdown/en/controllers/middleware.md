@@ -47,25 +47,25 @@ CakePHP provides several middleware to handle common tasks in web applications:
   obfuscated data.
 - ``Cake\Http\Middleware\BodyParserMiddleware`` allows you to decode JSON, XML
   and other encoded request bodies based on ``Content-Type`` header.
-- [Cake\Http\Middleware\HttpsEnforcerMiddleware ](/security/https-enforcer.md)
+- [Cake\Http\Middleware\HttpsEnforcerMiddleware](security/https-enforcer.md)
   requires HTTPS to be used.
-- [Cake\Http\Middleware\CsrfProtectionMiddleware ](/security/csrf.md) adds
+- [Cake\Http\Middleware\CsrfProtectionMiddleware](security/csrf.md) adds
   double-submit cookie based CSRF protection to your application.
-- [Cake\Http\Middleware\SessionCsrfProtectionMiddleware ](/security/csrf.md)
+- [Cake\Http\Middleware\SessionCsrfProtectionMiddleware](security/csrf.md)
   adds session based CSRF protection to your application.
-- [Cake\Http\Middleware\CspMiddleware ](/security/content-security-policy.md)
+- [Cake\Http\Middleware\CspMiddleware](security/content-security-policy.md)
   makes it simpler to add Content-Security-Policy headers to your application.
-- [Cake\Http\Middleware\SecurityHeadersMiddleware ](/security/security-headers.md)
-  makes it possible to add security related headers like ](Cake\Http\Middleware\HttpsEnforcerMiddleware ](/security/https-enforcer.md)
+- [Cake\Http\Middleware\SecurityHeadersMiddleware](security/security-headers.md)
+  makes it possible to add security related headers like](Cake\Http\Middleware\HttpsEnforcerMiddleware](security/https-enforcer.md)
   requires HTTPS to be used.
-- [Cake\Http\Middleware\CsrfProtectionMiddleware ](/security/csrf.md) adds
+- [Cake\Http\Middleware\CsrfProtectionMiddleware](security/csrf.md) adds
   double-submit cookie based CSRF protection to your application.
-- [Cake\Http\Middleware\SessionCsrfProtectionMiddleware ](/security/csrf.md)
+- [Cake\Http\Middleware\SessionCsrfProtectionMiddleware](security/csrf.md)
   adds session based CSRF protection to your application.
-- [Cake\Http\Middleware\CspMiddleware ](/security/content-security-policy.md)
+- [Cake\Http\Middleware\CspMiddleware](security/content-security-policy.md)
   makes it simpler to add Content-Security-Policy headers to your application.
-- [Cake\Http\Middleware\SecurityHeadersMiddleware ](/security/security-headers.md)
-  makes it possible to add security related headers like .md)`X-Frame-Options`` to
+- [Cake\Http\Middleware\SecurityHeadersMiddleware](security/security-headers.md)
+  makes it possible to add security related headers like.md)`X-Frame-Options`` to
   responses.
 <a id="using-middleware"></a>
 ## Using Middleware
@@ -135,8 +135,8 @@ $middlewareQueue->insertAfter(
 );
 ```
 If your middleware is only applicable to a subset of routes or individual
-controllers you can use [Route scoped middleware <route-scoped-middleware>](#Route scoped middleware <route-scoped-middleware>),
-or [Controller middleware <controller-middleware>](#Controller middleware <controller-middleware>).
+controllers you can use [Route scoped middleware](development/routing.md#route-scoped-middleware),
+or [Controller middleware](controllers.md#controller-middleware).
 
 ### Adding Middleware from Plugins
 

@@ -525,7 +525,7 @@ echo "alert('I am in the JavaScript');";
 $this->Html->scriptEnd();
 ```
 Once you have buffered javascript, you can output it as you would any other
-[View Block <view-blocks>](#View Block <view-blocks>)
+[View Block](views.md#view-blocks)
 ```php
 // In your layout
 echo $this->fetch('script');

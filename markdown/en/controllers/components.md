@@ -20,7 +20,7 @@ chapter for each component:
 ## Configuring Components
 
 Many of the core components require configuration. One example would be
-the [/controllers/components/form-protection](/controllers/components/form-protection.md). Configuration for these components,
+the [controllers/components/form-protection](controllers/components/form-protection.md). Configuration for these components,
 and for components in general, is usually done via ``loadComponent()`` in your
 Controller's ``initialize()`` method or via the ``$components`` array
 
@@ -137,7 +137,7 @@ class PostsController extends AppController
 > properties they share the same 'namespace'. Be sure to not give a
 > component and a model the same name.
 > **versionchanged:** 5.1.0
-Components are able to use [/development/dependency-injection](/development/dependency-injection.md) to receive services.
+Components are able to use [development/dependency-injection](development/dependency-injection.md) to receive services.
 <a id="creating-a-component"></a>
 ## Creating a Component
 
@@ -165,7 +165,7 @@ class MathComponent extends Component
 > All components must extend `Cake\Controller\Component`. Failing
 > to do this will trigger an exception.
 >
-Components can use [/development/dependency-injection](/development/dependency-injection.md) to receive services
+Components can use [development/dependency-injection](development/dependency-injection.md) to receive services
 as constructor parameters
 ```php
 namespace App\Controller\Component;

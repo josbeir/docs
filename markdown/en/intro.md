@@ -12,8 +12,7 @@ work well together or separately.
 The goal of this overview is to introduce the general concepts in CakePHP, and
 give you a quick overview of how those concepts are implemented in CakePHP. If
 you are itching to get started on a project, you can [start with the
-tutorial ](/tutorials-and-examples/cms/installation.md), or [dive into the docs
-](/topics.md).
+tutorial](tutorials-and-examples/cms/installation.md), or [dive into the docs](topics.md).
 
 ## Conventions Over Configuration
 
@@ -21,8 +20,7 @@ CakePHP provides a basic organizational structure that covers class names,
 filenames, database table names, and other conventions. While the conventions
 take some time to learn, by following the conventions CakePHP provides you can
 avoid needless configuration and make a uniform application structure that makes
-working with various projects simple. The [conventions chapter
-](/intro/conventions.md) covers the various conventions that CakePHP uses.
+working with various projects simple. The [conventions chapter](intro/conventions.md) covers the various conventions that CakePHP uses.
 
 ## The Model Layer
 
@@ -75,8 +73,8 @@ or a XML formatted result for others to consume
     </li>
 <?php endforeach; ?>
 ```
-The View layer provides a number of extension points like [view-templates](#view-templates), [view-elements](#view-elements)
-and [/views/cells](/views/cells.md) to let you re-use your presentation logic.
+The View layer provides a number of extension points like [view-templates](views.md#view-templates), [view-elements](views.md#view-elements)
+and [views/cells](views/cells.md) to let you re-use your presentation logic.
 
 The View layer is not only limited to HTML or text representation of the data.
 It can be used to deliver common data formats like JSON, XML, and through
@@ -147,15 +145,13 @@ resulting from the model data.
 Hopefully this quick overview has piqued your interest. Some other great
 features in CakePHP are:
 
-- A :doc:`caching ](/core-libraries/caching.md) framework that integrates with
+- A :doc:`caching](core-libraries/caching.md) framework that integrates with
   Memcached, Redis and other backends.
-- Powerful [code generation tools
-  ](/bake/usage.md) so you can start immediately.
-- [Integrated testing framework ](/development/testing.md) so you can ensure
+- Powerful [code generation tools](bake/usage.md) so you can start immediately.
+- [Integrated testing framework](development/testing.md) so you can ensure
   your code works perfectly.
 
-The next obvious steps are to [download CakePHP ](/installation.md), read the
-[tutorial and build something awesome
-](/tutorials-and-examples/cms/installation.md).
+The next obvious steps are to [download CakePHP](installation.md), read the
+[tutorial and build something awesome](tutorials-and-examples/cms/installation.md).
 
 ## Additional Reading

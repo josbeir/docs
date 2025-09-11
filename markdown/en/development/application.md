@@ -14,18 +14,16 @@ it will be pretty slim and only define a few default
 [/controllers/middleware`. Applications can define the following hook
 methods:
 
-- ``bootstrap`` Used to load [configuration files
-  ](/development/configuration.md), define constants and other global functions.
+- ``bootstrap`` Used to load [configuration files](development/configuration.md), define constants and other global functions.
   By default this will include **config/bootstrap.php**. This is the ideal place
-  to load [/plugins](configuration files
-  ](/development/configuration.md), define constants and other global functions.
+  to load [/plugins](configuration files](development/configuration.md), define constants and other global functions.
   By default this will include **config/bootstrap.php**. This is the ideal place
-  to load [/plugins.md) and global [event listeners ](/core-libraries/events.md).
-- ](event listeners ](/core-libraries/events.md).
-- .md)`routes`` Used to load [routes ](/development/routing.md). By default this
+  to load [/plugins.md) and global [event listeners](core-libraries/events.md).
+*](event listeners](core-libraries/events.md).
+*.md)`routes`` Used to load [routes](development/routing.md). By default this
   will include **config/routes.php**.
-- ``middleware`` Used to add [middleware ](/controllers/middleware.md) to your application.
-- ``console`` Used to add [console commands ](/console-commands.md) to your
+- ``middleware`` Used to add [middleware](controllers/middleware.md) to your application.
+- ``console`` Used to add [console commands](console-commands.md) to your
   application. By default this will automatically discover console commands in
   your application and all plugins.
 
@@ -45,7 +43,7 @@ This file is ideal for a number of common bootstrapping tasks:
 - Loading configuration files.
 
 It might be tempting to place formatting functions there in order to use them in
-your controllers. As you'll see in the [/controllers](/controllers.md) and [/views](/views.md)
+your controllers. As you'll see in the [controllers](controllers.md) and [views](views.md)
 sections there are better ways you add custom logic to your application.
 <a id="application-bootstrap"></a>
 ### Application::bootstrap()
@@ -88,5 +86,5 @@ class Application extends BaseApplication
 ```
 
 Loading plugins and events in ``Application::bootstrap()`` makes
-[integration-testing](#integration-testing) easier as events and routes will be re-processed on
+[integration-testing](development/testing.md#integration-testing) easier as events and routes will be re-processed on
 each test method.
