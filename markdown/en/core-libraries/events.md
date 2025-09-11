@@ -1,6 +1,6 @@
 ---
-title lang=en: Events system
-keywords lang=en: events, dispatch, decoupling, cakephp, callbacks, triggers, hooks, php
+title: Events system
+keywords: "events, dispatch, decoupling, cakephp, callbacks, triggers, hooks, php"
 ---
 
 # Events System

@@ -1,7 +1,7 @@
 ---
-title lang=en: HtmlHelper
-description lang=en: The role of the HtmlHelper in CakePHP is to make HTML-related options easier, faster, and more resilient to change.
-keywords lang=en: html helper,cakephp css,cakephp script,content type,html image,html link,html tag,script block,script start,html url,cakephp style,cakephp crumbs
+title: HtmlHelper
+description: "The role of the HtmlHelper in CakePHP is to make HTML-related options easier, faster, and more resilient to change."
+keywords: "html helper,cakephp css,cakephp script,content type,html image,html link,html tag,script block,script start,html url,cakephp style,cakephp crumbs"
 ---
 
 # Html

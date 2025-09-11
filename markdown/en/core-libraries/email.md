@@ -1,6 +1,6 @@
 ---
-title lang=en: Email
-keywords lang=en: sending mail,email sender,envelope sender,php class,database configuration,sending emails,commands,smtp,transports,attributes,array,config,flexibility,php email,new email,sending email,models
+title: Email
+keywords: "sending mail,email sender,envelope sender,php class,database configuration,sending emails,commands,smtp,transports,attributes,array,config,flexibility,php email,new email,sending email,models"
 ---
 
 # Mailer

@@ -1,6 +1,6 @@
 ---
-title lang=en: Coding Standards
-keywords lang=en: curly brackets,indentation level,logical errors,control structures,control structure,expr,coding standards,parenthesis,foreach,readability,moose,new features,repository,developers
+title: Coding Standards
+keywords: "curly brackets,indentation level,logical errors,control structures,control structure,expr,coding standards,parenthesis,foreach,readability,moose,new features,repository,developers"
 ---
 
 # Coding Standards

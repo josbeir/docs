@@ -1,6 +1,6 @@
 ---
-title lang=en: Xml
-keywords lang=en: array php,xml class,xml objects,post xml,xml object,string url,string data,xml parser,php 5,bakery,constructor,php xml,cakephp,php file,unicorns,meth
+title: Xml
+keywords: "array php,xml class,xml objects,post xml,xml object,string url,string data,xml parser,php 5,bakery,constructor,php xml,cakephp,php file,unicorns,meth"
 ---
 
 # Xml

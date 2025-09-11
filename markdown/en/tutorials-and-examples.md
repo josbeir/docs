@@ -1,6 +1,6 @@
 ---
-title lang=en: Tutorials & Examples
-keywords lang=en: application tutorials,glob,bakery,repository,applications,blog,cms,acl
+title: Tutorials & Examples
+keywords: "application tutorials,glob,bakery,repository,applications,blog,cms,acl"
 ---
 
 # Tutorials & Examples

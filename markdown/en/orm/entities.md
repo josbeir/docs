@@ -1,6 +1,6 @@
 ---
-title lang=en: Entities
-keywords lang=en: entity, entities, single row, individual record
+title: Entities
+keywords: "entity, entities, single row, individual record"
 ---
 
 # Entities

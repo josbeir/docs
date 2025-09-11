@@ -1,6 +1,6 @@
 ---
-title lang=en: CakePHP Application
-keywords lang=en: http, middleware, psr-7, events, plugins, application, baseapplication,auto tables,auto-tables,generic table,class
+title: CakePHP Application
+keywords: "http, middleware, psr-7, events, plugins, application, baseapplication,auto tables,auto-tables,generic table,class"
 ---
 
 # Application

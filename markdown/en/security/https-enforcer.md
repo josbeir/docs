@@ -1,6 +1,6 @@
 ---
-title lang=en: HTTPS Enforcer Middleware
-keywords lang=en: security, https, require https
+title: HTTPS Enforcer Middleware
+keywords: "security, https, require https"
 ---
 <a id="https-enforcer-middleware"></a>
 # HTTPS Enforcer Middleware

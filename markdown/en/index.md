@@ -1,6 +1,6 @@
 ---
-title lang=en: .. CakePHP book documentation master file, created by
-keywords lang=en: doc models,documentation master,presentation layer,documentation project,quickstart,original source,sphinx,liking,book,validity,conventions,validation,cakephp,accuracy,storage and retrieval,heart,blog,project hope
+title: ".. CakePHP book documentation master file, created by"
+keywords: "doc models,documentation master,presentation layer,documentation project,quickstart,original source,sphinx,liking,book,validity,conventions,validation,cakephp,accuracy,storage and retrieval,heart,blog,project hope"
 ---
 
 # Welcome

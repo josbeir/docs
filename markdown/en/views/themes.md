@@ -1,6 +1,6 @@
 ---
-title lang=en: Themes
-keywords lang=en: production environments,theme folder,layout files,development requests,callback functions,folder structure,default view,dispatcher,symlink,case basis,layouts,assets,cakephp,themes,advantage
+title: Themes
+keywords: "production environments,theme folder,layout files,development requests,callback functions,folder structure,default view,dispatcher,symlink,case basis,layouts,assets,cakephp,themes,advantage"
 ---
 
 # Themes

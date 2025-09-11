@@ -1,6 +1,6 @@
 ---
-title lang=en: The Pages Controller
-keywords lang=en: pages controller,default controller,cakephp,ships,php,file folder,home page
+title: The Pages Controller
+keywords: "pages controller,default controller,cakephp,ships,php,file folder,home page"
 ---
 
 # The Pages Controller

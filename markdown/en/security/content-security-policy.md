@@ -1,6 +1,6 @@
 ---
-title lang=en: Content Security Policy Middleware
-keywords lang=en: security, content security policy, csp, middleware, cross-site scripting
+title: Content Security Policy Middleware
+keywords: "security, content security policy, csp, middleware, cross-site scripting"
 ---
 
 # Content Security Policy Middleware

@@ -1,7 +1,7 @@
 ---
-title lang=en: Logging
-description lang=en: Log CakePHP data to the disk to help debug your application over longer periods of time.
-keywords lang=en: cakephp logging,log errors,debug,logging data,cakelog class,ajax logging,soap logging,debugging,logs
+title: Logging
+description: Log CakePHP data to the disk to help debug your application over longer periods of time.
+keywords: "cakephp logging,log errors,debug,logging data,cakelog class,ajax logging,soap logging,debugging,logs"
 ---
 
 # Logging

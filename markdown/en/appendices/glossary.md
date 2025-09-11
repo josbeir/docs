@@ -1,6 +1,6 @@
 ---
-title lang=en: Glossary
-keywords lang=en: html attributes,array class,array controller,glossary glossary,target blank,fields,properties,columns,dot notation,routing configuration,forgery,replay,router,syntax,config,submissions
+title: Glossary
+keywords: "html attributes,array class,array controller,glossary glossary,target blank,fields,properties,columns,dot notation,routing configuration,forgery,replay,router,syntax,config,submissions"
 ---
 
 # Glossary

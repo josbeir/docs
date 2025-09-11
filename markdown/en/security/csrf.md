@@ -1,6 +1,6 @@
 ---
-title lang=en: CSRF Protection
-keywords lang=en: security, csrf, cross site request forgery, middleware, session
+title: CSRF Protection
+keywords: "security, csrf, cross site request forgery, middleware, session"
 ---
 
 # CSRF Protection

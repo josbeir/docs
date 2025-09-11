@@ -1,6 +1,6 @@
 ---
-title lang=en: Http Middleware
-keywords lang=en: http, middleware, psr-7, request, response, wsgi, application, baseapplication, https
+title: Http Middleware
+keywords: "http, middleware, psr-7, request, response, wsgi, application, baseapplication, https"
 ---
 
 # Middleware

@@ -1,6 +1,6 @@
 ---
-title lang=en: Getting Started
-keywords lang=en: folder structure,table names,initial request,database table,organizational structure,rst,filenames,conventions,mvc,web page,sit
+title: Getting Started
+keywords: "folder structure,table names,initial request,database table,organizational structure,rst,filenames,conventions,mvc,web page,sit"
 ---
 
 # Quick Start Guide

@@ -1,7 +1,7 @@
 ---
-title lang=en: UrlHelper
-description lang=en: The role of the UrlHelper in CakePHP is to help build urls.
-keywords lang=en: url helper,url
+title: UrlHelper
+description: The role of the UrlHelper in CakePHP is to help build urls.
+keywords: "url helper,url"
 ---
 
 # Url

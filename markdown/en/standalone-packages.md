@@ -1,6 +1,6 @@
 ---
-title lang=en: Split Packages
-keywords lang=en: packages, cakephp, orm, database, http client, http server, utility, events, log, cache
+title: Split Packages
+keywords: "packages, cakephp, orm, database, http client, http server, utility, events, log, cache"
 ---
 
 # Standalone Packages

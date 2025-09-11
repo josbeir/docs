@@ -1,6 +1,6 @@
 ---
-title lang=en: Pagination
-keywords lang=en: paginate,pagination,paging
+title: Pagination
+keywords: "paginate,pagination,paging"
 ---
 
 # Pagination

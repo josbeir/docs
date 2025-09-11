@@ -1,6 +1,6 @@
 ---
-title lang=en: FormProtection
-keywords lang=en: configurable parameters,form protection component,configuration parameters,protection features,tighter security,php class,meth,array,submission,security class,disable security,unlockActions
+title: FormProtection
+keywords: "configurable parameters,form protection component,configuration parameters,protection features,tighter security,php class,meth,array,submission,security class,disable security,unlockActions"
 ---
 
 # Form Protection Component

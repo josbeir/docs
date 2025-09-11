@@ -1,6 +1,6 @@
 ---
-title lang=en: Security
-keywords lang=en: security, csrf, cross site request forgery component
+title: Security
+keywords: "security, csrf, cross site request forgery component"
 ---
 
 # Security

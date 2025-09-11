@@ -1,6 +1,6 @@
 ---
-title lang=en: Plugins
-keywords lang=en: plugin folder,plugins,controllers,models,views,package,application,database connection,little space
+title: Plugins
+keywords: "plugin folder,plugins,controllers,models,views,package,application,database connection,little space"
 ---
 
 # Plugins

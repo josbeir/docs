@@ -1,6 +1,6 @@
 ---
-title lang=en: Helpers
-keywords lang=en: php class,time function,presentation layer,processing power,ajax,markup,array,functionality,logic,syntax,elements,cakephp,plugins
+title: Helpers
+keywords: "php class,time function,presentation layer,processing power,ajax,markup,array,functionality,logic,syntax,elements,cakephp,plugins"
 ---
 
 # Helpers

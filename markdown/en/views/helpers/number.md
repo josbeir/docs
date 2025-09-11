@@ -1,7 +1,7 @@
 ---
-title lang=en: NumberHelper
-description lang=en: The NumberHelper contains convenience methods that enable display numbers in common formats in your views.
-keywords lang=en: number helper,currency,number format,number precision,format file size,format numbers
+title: NumberHelper
+description: The NumberHelper contains convenience methods that enable display numbers in common formats in your views.
+keywords: "number helper,currency,number format,number precision,format file size,format numbers"
 ---
 
 # Number

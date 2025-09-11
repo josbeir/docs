@@ -1,6 +1,6 @@
 ---
-title lang=en: Deployment
-keywords lang=en: stack traces,application extensions,set document,installation documentation,development features,generic error,document root,func,debug,caches,error messages,configuration files,webroot,deployment,cakephp,applications
+title: Deployment
+keywords: "stack traces,application extensions,set document,installation documentation,development features,generic error,document root,func,debug,caches,error messages,configuration files,webroot,deployment,cakephp,applications"
 ---
 
 # Deployment

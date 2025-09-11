@@ -1,6 +1,6 @@
 ---
-title lang=en: Contributing
-keywords lang=en: coding conventions,documentation,maxdepth
+title: Contributing
+keywords: "coding conventions,documentation,maxdepth"
 ---
 
 # Contributing

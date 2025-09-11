@@ -1,6 +1,6 @@
 ---
-title lang=en: Plugin tool
-keywords lang=en: plugin,assets,tool,load,unload
+title: Plugin tool
+keywords: "plugin,assets,tool,load,unload"
 ---
 <a id="plugin-shell"></a>
 # Plugin Tool

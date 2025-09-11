@@ -1,6 +1,6 @@
 ---
-title lang=en: JSON and XML views
-keywords lang=en: json,xml,presentation layer,view,ajax,logic,syntax,templates,cakephp
+title: JSON and XML views
+keywords: "json,xml,presentation layer,view,ajax,logic,syntax,templates,cakephp"
 ---
 
 # JSON and XML views

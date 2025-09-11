@@ -1,7 +1,7 @@
 ---
-title lang=en: TextHelper
-description lang=en: The TextHelper contains methods to make text more usable and friendly in your views.
-keywords lang=en: text helper,autoLinkEmails,autoLinkUrls,autoLink,excerpt,highlight,stripLinks,truncate,string text
+title: TextHelper
+description: The TextHelper contains methods to make text more usable and friendly in your views.
+keywords: "text helper,autoLinkEmails,autoLinkUrls,autoLink,excerpt,highlight,stripLinks,truncate,string text"
 ---
 
 # Text

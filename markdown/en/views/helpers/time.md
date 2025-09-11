@@ -1,7 +1,7 @@
 ---
-title lang=en: TimeHelper
-description lang=en: The TimeHelper will help you format time and test time.
-keywords lang=en: time helper,format time,timezone,unix epoch,time strings,time zone offset,utc,gmt
+title: TimeHelper
+description: The TimeHelper will help you format time and test time.
+keywords: "time helper,format time,timezone,unix epoch,time strings,time zone offset,utc,gmt"
 ---
 
 # Time

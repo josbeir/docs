@@ -1,6 +1,6 @@
 ---
-title lang=en: Internationalization & Localization
-keywords lang=en: internationalization localization,internationalization and localization,language application,gettext,l10n,pot,i18n,translation,languages
+title: Internationalization & Localization
+keywords: "internationalization localization,internationalization and localization,language application,gettext,l10n,pot,i18n,translation,languages"
 ---
 
 # Internationalization & Localization

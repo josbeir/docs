@@ -1,6 +1,6 @@
 ---
-title lang=en: Running Shells as cronjobs
-keywords lang=en: cronjob,bash script,crontab
+title: Running Shells as cronjobs
+keywords: "cronjob,bash script,crontab"
 ---
 
 # Running Shells as Cron Jobs

@@ -1,7 +1,7 @@
 ---
-title lang=en: BreadcrumbsHelper
-description lang=en: The role of the BreadcrumbsHelper in CakePHP is provide a way to easily manage breadcrumbs.
-keywords lang=en: breadcrumbs helper,cakephp crumbs
+title: BreadcrumbsHelper
+description: The role of the BreadcrumbsHelper in CakePHP is provide a way to easily manage breadcrumbs.
+keywords: "breadcrumbs helper,cakephp crumbs"
 ---
 
 # Breadcrumbs

@@ -1,6 +1,6 @@
 ---
-title lang=en: Appendices
-keywords lang=en: migration guide,migration path,new features,glossary
+title: Appendices
+keywords: "migration guide,migration path,new features,glossary"
 ---
 
 # Appendices

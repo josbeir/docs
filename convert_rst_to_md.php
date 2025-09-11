@@ -842,7 +842,21 @@ class RSTToMarkdownConverter
                     $metaLine = trim($line);
                     if (str_starts_with($metaLine, ':') && str_contains(substr($metaLine, 1), ':')) {
                         [$prop, $value] = explode(':', substr($metaLine, 1), 2);
-                        $metaContent[] = trim($prop) . ': ' . trim($value);
+                        $cleanProp = trim($prop);
+                        $cleanValue = trim($value);
+                        
+                        // Clean up property name - remove lang attributes and spaces
+                        $cleanProp = preg_replace('/\s+lang=\w+/', '', $cleanProp);
+                        $cleanProp = str_replace(' ', '_', trim($cleanProp));
+                        
+                        // Ensure property name is valid YAML key
+                        if (preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/', $cleanProp)) {
+                            // Quote the value if it contains special characters
+                            if (preg_match('/[,:]/', $cleanValue)) {
+                                $cleanValue = '"' . str_replace('"', '\\"', $cleanValue) . '"';
+                            }
+                            $metaContent[] = $cleanProp . ': ' . $cleanValue;
+                        }
                     }
                 } elseif (!trim($line)) {
                     continue;
