@@ -81,10 +81,10 @@ class AppController extends Controller
 
 When a request is made to a CakePHP application, CakePHP's
 `Cake\Routing\Router` and `Cake\Routing\Dispatcher`
-classes use [routes-configuration](development/routing.md#routes-configuration) to find and create the correct
+classes use [routes-configuration](/en/development/routing.md#routes-configuration) to find and create the correct
 controller instance. The request data is encapsulated in a request object.
 CakePHP puts all of the important request information into the `$this->request`
-property. See the section on [cake-request](controllers/request-response.md#cake-request) for more information on the
+property. See the section on [cake-request](/en/controllers/request-response.md#cake-request) for more information on the
 CakePHP request object.
 
 ## Controller Actions
@@ -281,7 +281,7 @@ This would render **plugins/Users/templates/UserDetails/custom_file.php**
 
 Controllers can define a list of view classes they support. After the
 controller's action is complete CakePHP will use the view list to perform
-content-type negotiation with either [file-extensions](development/routing.md#file-extensions) or `Accept`
+content-type negotiation with either [file-extensions](/en/development/routing.md#file-extensions) or `Accept`
 headers. This enables your application to re-use the same controller action to
 render an HTML view or render a JSON or XML response. To define the list of
 supported view classes for a controller is done with the `addViewClasses()`
@@ -317,7 +317,7 @@ public function export(): void
 ```
 If within your controller actions you need to process the request or load data
 differently based on the content type you can use
-[check-the-request](controllers/request-response.md#check-the-request)
+[check-the-request](/en/controllers/request-response.md#check-the-request)
 ```php
 // In a controller action
 
@@ -425,7 +425,7 @@ By using the second parameter you can define a status code for your redirect::
     // Do a 303 (see other)
     return $this->redirect('/order/confirm', 303);
 
-See the [redirect-component-events](controllers/components.md#redirect-component-events) section for how to redirect out of
+See the [redirect-component-events](/en/controllers/components.md#redirect-component-events) section for how to redirect out of
 a life-cycle handler.
 
 ## Loading Additional Tables/Models
@@ -471,7 +471,7 @@ $authors = $this->fetchModel('Authors');
 
 This method is used for paginating results fetched by your models.
 You can specify page sizes, model find conditions and more. See the
-[pagination](controllers/pagination.md) section for more details on
+[pagination](/en/controllers/pagination.md) section for more details on
 how to use `paginate()`.
 
 The `$paginate` attribute gives you a way to customize how `paginate()`
@@ -532,7 +532,7 @@ or inspect user permissions.
 >
 Returning a response from a `beforeFilter` method will not prevent other
 listeners of the same event from being called. You must explicitly
-[stop the event](core-libraries/events.md#stopping-events).
+[stop the event](/en/core-libraries/events.md#stopping-events).
 
 #### Method `Cake\Controller\Controller::beforeRender(EventInterface $event)`
 
@@ -550,7 +550,7 @@ Called during the `Controller.shutdown` event which is triggered after
 every controller action, and after rendering is complete. This is the last
 controller method to run.
 
-In addition to controller life-cycle callbacks, [controllers/components](controllers/components.md)
+In addition to controller life-cycle callbacks, [controllers/components](/en/controllers/components.md)
 also provide a similar set of callbacks.
 
 Remember to call `AppController`'s callbacks within child controller callbacks
@@ -589,7 +589,7 @@ As of 4.1.0 you can also raise a `RedirectException` to signal a redirect.
 #### Method `Cake\Controller\Controller::middleware($middleware, array $options = [])`
 
 
-[Middleware](controllers/middleware.md) can be defined globally, in
+[Middleware](/en/controllers/middleware.md) can be defined globally, in
 a routing scope or within a controller. To define middleware for a specific
 controller use the `middleware()` method from your controller's
 `initialize()` method

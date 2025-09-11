@@ -77,7 +77,7 @@ Further options:
 #### Method `Cake\View\Helper\TextHelper(View $view, array $config = [])::autoParagraph(string $text)`
 
 
-Adds proper <p> around text where double-line returns are found, and <br> where
+Adds proper `<p>` around text where double-line returns are found, and `<br>` where
 single-line returns are found.
 ```php
 $myText = 'For more information

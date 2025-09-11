@@ -3,7 +3,7 @@
 With the basic article creation functionality built, we need to enable multiple
 authors to work in our CMS. Previously, we built all the models, views and
 controllers by hand. This time around we're going to use
-[bake](bake.md) to create our skeleton code. Bake is a powerful
+[bake](/en/bake.md) to create our skeleton code. Bake is a powerful
 code generation :abbr:`CLI (Command Line Interface)` tool that leverages the
 conventions CakePHP uses to create skeleton :abbr:`CRUD (Create, Read, Update,
 Delete)` applications very efficiently. We're going to use `bake` to build our
@@ -53,7 +53,7 @@ public function initialize(array $config): void
 ```
 This association will work with this simple definition because we followed
 CakePHP conventions when creating our tables. For more information, read
-[orm/associations](orm/associations.md).
+[orm/associations](/en/orm/associations.md).
 
 ## Updating Articles to Enable Tagging
 
@@ -197,7 +197,7 @@ public function tags()
     ]);
 }
 ```
-To access other parts of the request data, consult the [cake-request](controllers/request-response.md#cake-request)
+To access other parts of the request data, consult the [cake-request](/en/controllers/request-response.md#cake-request)
 section.
 
 Since passed arguments are passed as method parameters, you could also write the
@@ -256,9 +256,9 @@ public function findTagged(SelectQuery $query, array $tags = []): SelectQuery
     return $query->groupBy(['Articles.id']);
 }
 ```
-We just implemented a [custom finder method](orm/retrieving-data-and-resultsets.md#custom-find-methods). This is
+We just implemented a [custom finder method](/en/orm/retrieving-data-and-resultsets.md#custom-find-methods). This is
 a very powerful concept in CakePHP that allows you to package up re-usable
-queries. Finder methods always get a [orm/query-builder](orm/query-builder.md) object and an
+queries. Finder methods always get a [orm/query-builder](/en/orm/query-builder.md) object and an
 array of options as parameters. Finders can manipulate the query and add any
 required conditions or criteria. When complete, finder methods must return
 a modified query object. In our finder we've leveraged the `distinct()` and
@@ -290,8 +290,8 @@ view file for our `tags()` action
 <?php endforeach; ?>
 </section>
 ```
-In the above code we use the [views/helpers/html](views/helpers/html.md) and
-[views/helpers/text](views/helpers/text.md) helpers to assist in generating our view output. We
+In the above code we use the [views/helpers/html](/en/views/helpers/html.md) and
+[views/helpers/text](/en/views/helpers/text.md) helpers to assist in generating our view output. We
 also use the `h` shortcut function to HTML encode output. You should
 remember to always use `h()` when outputting data to prevent HTML injection
 issues.
@@ -490,4 +490,4 @@ The `contain()` method tells the `ArticlesTable` object to also populate the
 Tags association when the article is loaded. Now when tag_string is called for
 an Article entity, there will be data present to create the string!
 
-Next we'll be adding :doc:`authentication](tutorials-and-examples/cms/authentication.md).
+Next we'll be adding :doc:`authentication](/en/tutorials-and-examples/cms/authentication.md).

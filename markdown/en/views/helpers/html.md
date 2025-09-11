@@ -407,12 +407,11 @@ Returns a formatted audio/video tag:
 ]) ?>
 
 // Output
-<video src="http://www.somehost.com/files/video.mp4">Fallback text</video>
-```
+<video src="http://www.somehost.com/files/video.mp4">Fallback text\</video>\n
 <?= $this->Html->media(
-['video.mp4', ['src' => 'video.ogg', 'type' => "video/ogg; codecs='theora, vorbis'"]],
-['autoplay']
-) ?>
+        ['video.mp4', ['src' => 'video.ogg', 'type' => "video/ogg; codecs='theora, vorbis'"]],
+        ['autoplay']
+    ) ?>
 
     // Output
     <video autoplay="autoplay">
@@ -525,7 +524,7 @@ echo "alert('I am in the JavaScript');";
 $this->Html->scriptEnd();
 ```
 Once you have buffered javascript, you can output it as you would any other
-[View Block](views.md#view-blocks)
+[View Block](/en/views.md#view-blocks)
 ```php
 // In your layout
 echo $this->fetch('script');
@@ -539,16 +538,16 @@ Creates an `importmap` script tag for your JavaScript files
 ```php
 // In the head tag of your layout
 echo $this->Html->importmap([
-    'jquery' => 'jquery.js',
-    'wysiwyg' => '/editor/wysiwyg.js'
+'jquery' => 'jquery.js',
+'wysiwyg' => '/editor/wysiwyg.js'
 ]);
 ```
 Will output:
 ```html
 <script type="importmap">{
-    "imports": {
-        "jquery": "/js/jquery.js",
-        "wysiwyg": "/editor/wysiwyg.js"
+"imports": {
+"jquery": "/js/jquery.js",
+"wysiwyg": "/editor/wysiwyg.js"
     }
 }</script>
 ```
@@ -572,17 +571,17 @@ Generating maps with imports, scopes and integrity::
 Will output:
 ```html
 <script type="importmap">{
-    "imports": {
-        "jquery": "/js/jquery-3.7.1.min.js",
-        "wysiwyg": "/editor/wysiwyg.js"
-    },
-    "scopes": {
-        "scoped/": {
-            "foo": "/js/inner/foo.js"
+"imports": {
+"jquery": "/js/jquery-3.7.1.min.js",
+"wysiwyg": "/editor/wysiwyg.js"
+},
+"scopes": {
+"scoped/": {
+"foo": "/js/inner/foo.js"
         }
-    },
-    "integrity": {
-        "/js/jquery-3.7.1.min.js": "sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+},
+"integrity": {
+"/js/jquery-3.7.1.min.js": "sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
     }
 }</script>
 ```
@@ -594,15 +593,15 @@ Will output:
 Build a nested list (UL/OL) out of an associative array
 ```php
 $list = [
-    'Languages' => [
-        'English' => [
-            'American',
-            'Canadian',
-            'British',
-        ],
-        'Spanish',
-        'German',
-    ]
+'Languages' => [
+'English' => [
+'American',
+'Canadian',
+'British',
+],
+'Spanish',
+'German',
+]
 ];
 echo $this->Html->nestedList($list);
 ```
@@ -630,7 +629,7 @@ Output:
 #### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::tableHeaders(array $names, array $trOptions = null, array $thOptions = null)`
 
 
-Creates a row of table header cells to be placed inside of <table>
+Creates a row of table header cells to be placed inside of `<table>`
 tags.
 ```php
 echo $this->Html->tableHeaders(['Date', 'Title', 'Active']);
@@ -663,9 +662,9 @@ You can set attributes per column, these are used instead of the
 defaults provided in the `$thOptions`
 ```php
 echo $this->Html->tableHeaders([
-    'id',
-    ['Name' => ['class' => 'highlight']],
-    ['Date' => ['class' => 'sortable']]
+'id',
+['Name' => ['class' => 'highlight']],
+['Date' => ['class' => 'sortable']]
 ]);
 ```
 Output:
@@ -681,14 +680,14 @@ Output:
 #### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::tableCells(array $data, array $oddTrOptions = null, array $evenTrOptions = null, $useCount = false, $continueOddEven = true)`
 
 
-Creates table cells, in rows, assigning <tr> attributes differently
+Creates table cells, in rows, assigning `<tr>` attributes differently
 for odd- and even-numbered rows. Wrap a single table cell within an
-[] for specific <td>-attributes.
+[] for specific `<td>`-attributes.
 ```php
 echo $this->Html->tableCells([
-    ['Jul 7th, 2007', 'Best Brownies', 'Yes'],
-    ['Jun 21st, 2007', 'Smart Cookies', 'Yes'],
-    ['Aug 1st, 2006', 'Anti-Java Cake', 'No'],
+['Jul 7th, 2007', 'Best Brownies', 'Yes'],
+['Jun 21st, 2007', 'Smart Cookies', 'Yes'],
+['Aug 1st, 2006', 'Anti-Java Cake', 'No'],
 ]);
 ```
 Output:
@@ -709,35 +708,35 @@ Output:
 ```html
 <tr>
     <td>
-        Jul 7th, 2007
+Jul 7th, 2007
     </td>
     <td class="highlight">
-        Best Brownies
+Best Brownies
     </td>
     <td>
-        Yes
-    </td>
-</tr>
-<tr>
-    <td>
-        Jun 21st, 2007
-    </td>
-    <td>
-        Smart Cookies
-    </td>
-    <td>
-        Yes
+Yes
     </td>
 </tr>
 <tr>
     <td>
-        Aug 1st, 2006
+Jun 21st, 2007
     </td>
     <td>
-        Anti-Java Cake
+Smart Cookies
+    </td>
+    <td>
+Yes
+    </td>
+</tr>
+<tr>
+    <td>
+Aug 1st, 2006
+    </td>
+    <td>
+Anti-Java Cake
     </td>
     <td id="special">
-        No
+No
     </td>
 </tr>
 ```
@@ -767,7 +766,7 @@ Load an array of templates to add/replace templates
 ```php
 // Load specific templates.
 $this->Html->setTemplates([
-    'javascriptlink' => '<script src="{{url}}" type="text/javascript"{{attrs}}></script>'
+'javascriptlink' => '<script src="{{url}}" type="text/javascript"{{attrs}}></script>'
 ]);
 ```
 You can load a configuration file containing templates using the templater

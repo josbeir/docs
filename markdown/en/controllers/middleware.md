@@ -10,14 +10,14 @@ composable layers of Request handling, or response building logic. Visually,
 your application ends up at the center, and middleware is wrapped around the app
 like an onion. Here we can see an application wrapped with Routes, Assets,
 Exception Handling and CORS header middleware.
-![](_static/img/middleware-setup.png)
+![](/middleware-setup.png)
 
 When a request is handled by your application it enters from the outermost
 middleware. Each middleware can either delegate the request/response to the next
 layer, or return a response. Returning a response prevents lower layers from
 ever seeing the request. An example of that is the AssetMiddleware handling
 a request for a plugin image during development.
-![](_static/img/middleware-request.png)
+![](/middleware-request.png)
 
 If no middleware take action to handle the request, a controller will be located
 and have its action invoked, or an exception will be raised generating an error
@@ -47,24 +47,24 @@ CakePHP provides several middleware to handle common tasks in web applications:
   obfuscated data.
 - `Cake\Http\Middleware\BodyParserMiddleware` allows you to decode JSON, XML
   and other encoded request bodies based on `Content-Type` header.
-- [Cake\Http\Middleware\HttpsEnforcerMiddleware](security/https-enforcer.md)
+- [Cake\Http\Middleware\HttpsEnforcerMiddleware](/en/security/https-enforcer.md)
   requires HTTPS to be used.
-- [Cake\Http\Middleware\CsrfProtectionMiddleware](security/csrf.md) adds
+- [Cake\Http\Middleware\CsrfProtectionMiddleware](/en/security/csrf.md) adds
   double-submit cookie based CSRF protection to your application.
-- [Cake\Http\Middleware\SessionCsrfProtectionMiddleware](security/csrf.md)
+- [Cake\Http\Middleware\SessionCsrfProtectionMiddleware](/en/security/csrf.md)
   adds session based CSRF protection to your application.
-- [Cake\Http\Middleware\CspMiddleware](security/content-security-policy.md)
+- [Cake\Http\Middleware\CspMiddleware](/en/security/content-security-policy.md)
   makes it simpler to add Content-Security-Policy headers to your application.
-- [Cake\Http\Middleware\SecurityHeadersMiddleware](security/security-headers.md)
-  makes it possible to add security related headers like](Cake\Http\Middleware\HttpsEnforcerMiddleware](security/https-enforcer.md)
+- [Cake\Http\Middleware\SecurityHeadersMiddleware](/en/security/security-headers.md)
+  makes it possible to add security related headers like](/en/Cake\Http\Middleware\HttpsEnforcerMiddleware](/en/security/https-enforcer.md)
   requires HTTPS to be used.
-- [Cake\Http\Middleware\CsrfProtectionMiddleware](security/csrf.md) adds
+- [Cake\Http\Middleware\CsrfProtectionMiddleware](/en/security/csrf.md) adds
   double-submit cookie based CSRF protection to your application.
-- [Cake\Http\Middleware\SessionCsrfProtectionMiddleware](security/csrf.md)
+- [Cake\Http\Middleware\SessionCsrfProtectionMiddleware](/en/security/csrf.md)
   adds session based CSRF protection to your application.
-- [Cake\Http\Middleware\CspMiddleware](security/content-security-policy.md)
+- [Cake\Http\Middleware\CspMiddleware](/en/security/content-security-policy.md)
   makes it simpler to add Content-Security-Policy headers to your application.
-- [Cake\Http\Middleware\SecurityHeadersMiddleware](security/security-headers.md)
+- [Cake\Http\Middleware\SecurityHeadersMiddleware](/en/security/security-headers.md)
   makes it possible to add security related headers like.md)`X-Frame-Options` to
   responses.
 <a id="using-middleware"></a>
@@ -135,8 +135,8 @@ $middlewareQueue->insertAfter(
 );
 ```
 If your middleware is only applicable to a subset of routes or individual
-controllers you can use [Route scoped middleware](development/routing.md#route-scoped-middleware),
-or [Controller middleware](controllers.md#controller-middleware).
+controllers you can use [Route scoped middleware](/en/development/routing.md#route-scoped-middleware),
+or [Controller middleware](/en/controllers.md#controller-middleware).
 
 ### Adding Middleware from Plugins
 

@@ -69,11 +69,11 @@ variables.
 If you're throwing your application out into the wild, it's a good idea to make
 sure it doesn't have any obvious leaks:
 
-- Ensure you are using the [csrf-middleware](security/csrf.md#csrf-middleware) component or middleware.
-- You may want to enable the [controllers/components/form-protection](controllers/components/form-protection.md) component.
+- Ensure you are using the [csrf-middleware](/en/security/csrf.md#csrf-middleware) component or middleware.
+- You may want to enable the [controllers/components/form-protection](/en/controllers/components/form-protection.md) component.
   It can help prevent several types of form tampering and reduce the possibility
   of mass-assignment issues.
-- Ensure your models have the correct [core-libraries/validation](core-libraries/validation.md) rules
+- Ensure your models have the correct [core-libraries/validation](/en/core-libraries/validation.md) rules
   enabled.
 - Check that only your `webroot` directory is publicly visible, and that your
   secrets (such as your app salt, and any security keys) are private and unique
@@ -86,7 +86,7 @@ keeping your code secure and your application safer. CakePHP applications
 should have the document root set to the application's `webroot`. This
 makes the application and configuration files inaccessible through a URL.
 Setting the document root is different for different webservers. See the
-[url-rewriting](installation.md#url-rewriting) documentation for webserver specific
+[url-rewriting](/en/installation.md#url-rewriting) documentation for webserver specific
 information.
 
 In all cases you will want to set the virtual host/domain's document to be
@@ -136,7 +136,7 @@ are:
 
 1. Install dependencies with `composer install`. Avoid using `composer
 update` when doing deploys as you could get unexpected versions of packages.
-2. Run database [migrations](migrations/) with either the Migrations plugin
+2. Run database [migrations](/en/migrations.md) with either the Migrations plugin
 or another tool.
-3. Clear model schema cache with `bin/cake schema_cache clear`. The [console-commands/schema-cache](console-commands/schema-cache.md)
+3. Clear model schema cache with `bin/cake schema_cache clear`. The [console-commands/schema-cache](/en/console-commands/schema-cache.md)
 has more information on this command.

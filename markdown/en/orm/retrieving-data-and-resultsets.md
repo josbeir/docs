@@ -63,7 +63,7 @@ $article = $articles->get($id, cache: 'custom', key: 'mykey');
 // Explicitly disable caching
 $article = $articles->get($id, cache: false);
 ```
-Optionally you can `get()` an entity using [custom-find-methods](orm/retrieving-data-and-resultsets.md#custom-find-methods). For
+Optionally you can `get()` an entity using [custom-find-methods](/en/orm/retrieving-data-and-resultsets.md#custom-find-methods). For
 example you may want to get all translations for an entity. You can achieve that
 by using the `finder` option
 ```php
@@ -124,7 +124,7 @@ $data = $results->toList();
 $data = $query->toArray();
 ```
 > [!NOTE]
-> Once you've started a query you can use the [orm/query-builder](orm/query-builder.md)
+> Once you've started a query you can use the [orm/query-builder](/en/orm/query-builder.md)
 > interface to build more complex queries, adding additional conditions,
 > limits, or include associations using the fluent interface.
 ```php
@@ -176,10 +176,10 @@ Any options that are not in this list will be passed to `beforeFind` listeners
 where they can be used to modify the query object. You can use the
 `getOptions()` method on a query object to retrieve the options used. While
 you can pass query objects to your controllers, we recommend that you package
-your queries up as [custom-find-methods](orm/retrieving-data-and-resultsets.md#custom-find-methods) instead. Using custom finder
+your queries up as [custom-find-methods](/en/orm/retrieving-data-and-resultsets.md#custom-find-methods) instead. Using custom finder
 methods will let you re-use your queries and make testing easier.
 
-By default queries and result sets will return [orm/entities](orm/entities.md) objects. You
+By default queries and result sets will return [orm/entities](/en/orm/entities.md) objects. You
 can retrieve basic arrays by disabling hydration
 ```php
 $query->disableHydration();
@@ -213,7 +213,7 @@ a result count of that query
 $query = $articles->find('all', conditions: ['Articles.title LIKE' => '%Ovens%']);
 $number = $query->count();
 ```
-See [query-count](orm/query-builder.md#query-count) for additional usage of the `count()` method.
+See [query-count](/en/orm/query-builder.md#query-count) for additional usage of the `count()` method.
 <a id="table-find-list"></a>
 ## Finding Key/Value Pairs
 
@@ -342,7 +342,7 @@ threading will occur on.
 
 > [!TIP]
 > If you need to manage more advanced trees of data, consider using
-> [orm/behaviors/tree](orm/behaviors/tree.md) instead.
+> [orm/behaviors/tree](/en/orm/behaviors/tree.md) instead.
 <a id="custom-find-methods"></a>
 ## Custom Finder Methods
 
@@ -377,10 +377,10 @@ you have both the 'published' and 'recent' finders, you could do the following
 $query = $articles->find('published')->find('recent');
 ```
 While all the examples so far have shown finder methods on table classes, finder
-methods can also be defined on [orm/behaviors](orm/behaviors.md).
+methods can also be defined on [orm/behaviors](/en/orm/behaviors.md).
 
 If you need to modify the results after they have been fetched you should use
-a [map-reduce](orm/retrieving-data-and-resultsets.md#map-reduce) function to modify the results. The map reduce features
+a [map-reduce](/en/orm/retrieving-data-and-resultsets.md#map-reduce) function to modify the results. The map reduce features
 replace the 'afterFind' callback found in previous versions of CakePHP.
 <a id="dynamic-finders"></a>
 ## Dynamic Finders
@@ -404,7 +404,7 @@ $query = $users->findAllByUsernameOrEmail('joebob', 'joe@example.com');
 ```
 While you can use either `OR` or `AND` conditions, you cannot combine the
 two in a single dynamic finder. Other query options like `contain` are also
-not supported with dynamic finders. You should use [custom-find-methods](orm/retrieving-data-and-resultsets.md#custom-find-methods) to
+not supported with dynamic finders. You should use [custom-find-methods](/en/orm/retrieving-data-and-resultsets.md#custom-find-methods) to
 encapsulate more complex queries.  Lastly, you can also combine dynamic finders
 with custom finders
 ```php
@@ -434,15 +434,15 @@ You should use `contain()` when you want to load the primary model, and its
 associated data. While `contain()` will let you apply additional conditions to
 the loaded associations, you cannot constrain the primary model based on the
 associations. For more details on the `contain()`, look at
-[eager-loading-associations](orm/retrieving-data-and-resultsets.md#eager-loading-associations).
+[eager-loading-associations](/en/orm/retrieving-data-and-resultsets.md#eager-loading-associations).
 
 You should use `matching()` when you want to restrict the primary model based
 on associations. For example, you want to load all the articles that have
 a specific tag on them. For more details on the `matching()`, look at
-[filtering-by-associated-data](orm/retrieving-data-and-resultsets.md#filtering-by-associated-data).
+[filtering-by-associated-data](/en/orm/retrieving-data-and-resultsets.md#filtering-by-associated-data).
 
 If you prefer to use join functions, you can look at
-[adding-joins](orm/query-builder.md#adding-joins) for more information.
+[adding-joins](/en/orm/query-builder.md#adding-joins) for more information.
 <a id="eager-loading-associations"></a>
 ## Eager Loading Associations Via Contain
 
@@ -574,7 +574,7 @@ $query = $articles->find()->contain([
 ```
 In the above example, you'll still get authors even if they don't have
 a published profile. To only get authors with a published profile use
-[matching()](orm/retrieving-data-and-resultsets.md#filtering-by-associated-data). If you have defined custom
+[matching()](/en/orm/retrieving-data-and-resultsets.md#filtering-by-associated-data). If you have defined custom
 finders in your associations, you can use them inside `contain()`
 ```php
 // Bring all articles, but only bring the comments that are approved and
@@ -590,7 +590,7 @@ $query = $articles->find()->contain('Comments', function (SelectQuery $q) {
 >
 You can control more than just the query clauses used by `contain()`.  If you pass an array
 with the association, you can override the `foreignKey`, `joinType` and `strategy`.
-See [orm/associations](orm/associations.md) for details on the default value and options for each association
+See [orm/associations](/en/orm/associations.md) for details on the default value and options for each association
 type.
 
 You can pass `false` as the new `foreignKey` to disable foreign key constraints entirely.
@@ -837,7 +837,7 @@ result set.
 As mentioned in earlier, you can customize the `strategy`
 used by an association in a `contain()`.
 
-If you look at `BelongsTo` and `HasOne` [association](orm/associations.md)
+If you look at `BelongsTo` and `HasOne` [association](/en/orm/associations.md)
 options, the default 'join' strategy and 'INNER' `joinType` can be changed to
 'select'
 ```php
@@ -882,14 +882,14 @@ databases that limit the amount of bound parameters per query, such as
 
 While CakePHP uses eager loading to fetch your associations, there may be cases
 where you need to lazy-load associations. You should refer to the
-[lazy-load-associations](orm/entities.md#lazy-load-associations) and [loading-additional-associations](orm/retrieving-data-and-resultsets.md#loading-additional-associations)
+[lazy-load-associations](/en/orm/entities.md#lazy-load-associations) and [loading-additional-associations](/en/orm/retrieving-data-and-resultsets.md#loading-additional-associations)
 sections for more information.
 
 ## Working with Result Sets
 
 Once a query is executed with `all()`, you will get an instance of
 `Cake\ORM\ResultSet`. This object offers powerful ways to manipulate
-the resulting data from your queries. ResultSets are a [Collection](core-libraries/collections.md)
+the resulting data from your queries. ResultSets are a [Collection](/en/core-libraries/collections.md)
 and you can use any collection method on ResultSet objects.
 
 Result set objects will lazily load rows from the underlying prepared statement.
@@ -914,7 +914,7 @@ JSON respects hidden & virtual field settings on all entity objects
 within a result set.
 
 Result sets are a 'Collection' object and support the same methods that
-[collection objects](core-libraries/collections.md) do. For example, you can
+[collection objects](/en/core-libraries/collections.md) do. For example, you can
 extract a list of unique tags on a collection of articles by running
 ```php
 // In a controller or table method.
@@ -944,8 +944,8 @@ Some other examples of the collection methods being used with result sets are::
 
     $authorList = $results->combine('id', 'author.name');
 
-The [core-libraries/collections](core-libraries/collections.md) chapter has more detail on what can be
-done with result sets using the collections features. The [format-results](orm/query-builder.md#format-results)
+The [core-libraries/collections](/en/core-libraries/collections.md) chapter has more detail on what can be
+done with result sets using the collections features. The [format-results](/en/orm/query-builder.md#format-results)
 section show how you can add calculated fields, or replace the result set.
 
 ### Getting the First & Last Record From a ResultSet
@@ -1184,7 +1184,7 @@ $query = $articles->find()
 $query->where(['created >=' => new DateTime('1 day ago')]);
 ```
 This is particularly useful for building custom finder methods as described in the
-[custom-find-methods](orm/retrieving-data-and-resultsets.md#custom-find-methods) section
+[custom-find-methods](/en/orm/retrieving-data-and-resultsets.md#custom-find-methods) section
 ```php
 public function findPublished(SelectQuery $query)
 {

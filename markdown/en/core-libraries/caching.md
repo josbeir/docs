@@ -55,7 +55,7 @@ process. Cache engine configurations are defined in **config/app.php**.
 For optimal performance CakePHP requires two cache engines to be defined.
 
 - `_cake_core_` is used for storing file maps, and parsed results of
-  [core-libraries/internationalization-and-localization](core-libraries/internationalization-and-localization.md) files.
+  [core-libraries/internationalization-and-localization](/en/core-libraries/internationalization-and-localization.md) files.
 - `_cake_model_`, is used to store schema descriptions for your applications
   models.
 
@@ -267,7 +267,7 @@ of trips made to the database to fetch posts.
 > [!NOTE]
 > If you plan to cache the result of queries made with the CakePHP ORM,
 > it is better to use the built-in cache capabilities of the Query object
-> as described in the [caching-query-results](orm/query-builder.md#caching-query-results) section
+> as described in the [caching-query-results](/en/orm/query-builder.md#caching-query-results) section
 >
 ### Writing Multiple Keys at Once
 
@@ -481,7 +481,7 @@ You can greatly improve the performance of your application by putting results
 that infrequently change, or that are subject to heavy reads into the cache.
 A perfect example of this are the results from
 `Cake\ORM\Table::find()`. The Query object allows you to cache
-results using the `cache()` method. See the [caching-query-results](orm/query-builder.md#caching-query-results) section
+results using the `cache()` method. See the [caching-query-results](/en/orm/query-builder.md#caching-query-results) section
 for more information.
 <a id="cache-groups"></a>
 ## Using Groups

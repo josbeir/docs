@@ -146,9 +146,9 @@ There are a number of core events within the framework which your application
 can listen to. Each layer of CakePHP emits events that you can use in your
 application.
 
-- [ORM/Model events](orm/table-objects.md#table-callbacks)
-- [Controller events](controllers.md#controller-life-cycle)
-- [View events](views.md#view-events)
+- [ORM/Model events](/en/orm/table-objects.md#table-callbacks)
+- [Controller events](/en/controllers.md#controller-life-cycle)
+- [View events](/en/views.md#view-events)
 
 ### `Server.terminate`
 
@@ -613,8 +613,8 @@ events can make debugging harder and require additional integration testing.
 
 ## Additional Reading
 
-- [orm/behaviors](orm/behaviors.md)
-- [console-commands/commands](console-commands/commands.md)
-- [controllers/components](controllers/components.md)
-- [views/helpers](views/helpers.md)
-- [testing-events](development/testing.md#testing-events)
+- [orm/behaviors](/en/orm/behaviors.md)
+- [console-commands/commands](/en/console-commands/commands.md)
+- [controllers/components](/en/controllers/components.md)
+- [views/helpers](/en/views/helpers.md)
+- [testing-events](/en/development/testing.md#testing-events)

@@ -14,7 +14,7 @@ for Helpers, Behaviors, and Tasks in addition to Components.
 
 ## Loading Objects
 
-Objects can be loaded on-the-fly using add<registry-object>()
+Objects can be loaded on-the-fly using `add<registry-object>()`
 Example
 
 ```php
@@ -38,7 +38,7 @@ $this->Flash->error(); // Actually using MyCustomFlash::error();
 ## Triggering Callbacks
 
 Callbacks are not provided by registry objects. You should use the
-[events system](core-libraries/events.md) to dispatch any events/callbacks
+[events system](/en/core-libraries/events.md) to dispatch any events/callbacks
 for your application.
 
 ## Disabling Callbacks

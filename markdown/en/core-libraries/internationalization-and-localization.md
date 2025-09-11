@@ -28,7 +28,7 @@ single-language application
 ```
 To internationalize your code, all you need to do is to wrap strings in
 `__()` like so
-```html
+```php
 <h2><?= __('Popular Articles') ?></h2>
 ```
 Doing nothing else, these two code examples are functionally identical - they
@@ -64,7 +64,7 @@ separately in a file named **cake.po** in **resources/locales/**.
 The [CakePHP localized library](https://github.com/cakephp/localized) houses
 translations for the client-facing translated strings in the core (the cake
 domain). To use these files, link or copy them into their expected location:
-**resources/locales/<locale>/cake.po**. If your locale is incomplete or incorrect,
+**resources/locales/\<locale\>/cake.po**. If your locale is incomplete or incorrect,
 please submit a PR in this repository to fix it.
 
 Plugins can also contain translation files, the convention is to use the
@@ -100,7 +100,7 @@ msgstr "J'ai {0,number} ans"
 > [!NOTE]
 > Translations are cached - Make sure that you always clear the cache after
 > making changes to translations! You can either use the
-> [cache tool](console-commands/cache.md) and run for example
+> [cache tool](/en/console-commands/cache.md) and run for example
 > `bin/cake cache clear _cake_core_`, or manually clear the `tmp/cache/persistent`
 > folder (if using file based caching).
 >
@@ -108,7 +108,7 @@ msgstr "J'ai {0,number} ans"
 
 To create the pot files from `__()` and other internationalized types of
 messages that can be found in the application code, you can use the i18n command.
-Please read the [following chapter](console-commands/i18n.md) to
+Please read the [following chapter](/en/console-commands/i18n.md) to
 learn more.
 
 ### Setting the Default Locale
@@ -155,7 +155,7 @@ echo __d('my_plugin', 'Trending right now');
 > [!NOTE]
 > If you want to translate plugins that are vendor namespaced, you must use
 > the domain string `vendor/plugin_name`. But the related language file
-> will become `plugins/<Vendor>/<PluginName>/resources/locales/<locale>/plugin_name.po`
+> will become `plugins/<Vendor>/<PluginName>/resources/locales/\<locale\>/plugin_name.po`
 > inside your plugin folder.
 >
 Sometimes translations strings can be ambiguous for people translating them.
@@ -561,7 +561,7 @@ echo $date; // Displays 05/04/2015 23:00
 
 echo Number::format(524.23); // Displays 524,23
 ```
-Make sure you read the [core-libraries/time](core-libraries/time.md) and [core-libraries/number](core-libraries/number.md)
+Make sure you read the [core-libraries/time](/en/core-libraries/time.md) and [core-libraries/number](/en/core-libraries/number.md)
 sections to learn more about formatting options.
 
 By default dates returned for the ORM results use the `Cake\I18n\DateTime` class,
@@ -572,7 +572,7 @@ current locale.
 
 When accepting localized data from the request, it is nice to accept datetime
 information in a user's localized format. In a controller, or
-[controllers/middleware](controllers/middleware.md) you can configure the Date, Time, and
+[controllers/middleware](/en/controllers/middleware.md) you can configure the Date, Time, and
 DateTime types to parse localized formats
 ```php
 use Cake\Database\TypeFactory;
@@ -658,4 +658,4 @@ option to restrict which locales will automatically be used.
 
 ## Translate Content/Entities
 
-If you want to translate content/entities then you should look at the :doc:`Translate Behavior](orm/behaviors/translate.md).
+If you want to translate content/entities then you should look at the :doc:`Translate Behavior](/en/orm/behaviors/translate.md).

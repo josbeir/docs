@@ -19,10 +19,10 @@ responsibilities of the View Layer.
 CakePHP comes with a few built-in View classes for handling the most common
 rendering scenarios:
 
-- To create XML or JSON webservices you can use the [views/json-and-xml-views](views/json-and-xml-views.md).
+- To create XML or JSON webservices you can use the [views/json-and-xml-views](/en/views/json-and-xml-views.md).
 - To serve protected files, or dynamically generated files, you can use
-  [cake-response-file](controllers/request-response.md#cake-response-file).
-- To create multiple themed views, you can use [views/themes](views/themes.md).
+  [cake-response-file](/en/controllers/request-response.md#cake-response-file).
+- To create multiple themed views, you can use [views/themes](/en/views/themes.md).
 <a id="app-view"></a>
 ## The App View
 
@@ -79,7 +79,9 @@ Echo, or print a variable in your template
 ```
 Using Short Tag support::
 
-  <?= $variable ?>
+```php
+<?= $variable ?>
+```
 
 ### Alternative Control Structures
 
@@ -140,11 +142,11 @@ Any variables you set in your controller with `set()` will be available in
 both the view and the layout your action renders. In addition, any set variables
 will also be available in any element. If you need to pass additional variables
 from the view to the layout you can either call `set()` in the view template,
-or use [View Blocks](view-blocks.md).
+or use [View Blocks](/en/view-blocks.md).
 
 You should remember to **always** escape any user data before outputting it as
 CakePHP does not automatically escape output. You can escape user content with
-the](#View Blocks](view-blocks.md).
+the](#View Blocks](/en/view-blocks.md).
 
 You should remember to **always** escape any user data before outputting it as
 CakePHP does not automatically escape output. You can escape user content with
@@ -160,7 +162,7 @@ the)`h()`` function
 Views have a `set()` method that is analogous to the `set()` found in
 Controller objects. Using set() from your view file will add the variables to
 the layout and elements that will be rendered later. See
-[setting-view_variables](controllers.md#setting-view_variables) for more information on using `set()`.
+[setting-view_variables](/en/controllers.md#setting-view_variables) for more information on using `set()`.
 
 In your view file you can do
 ```php
@@ -172,7 +174,7 @@ contain the value 'posts'.
 ### Extending Views
 
 View extending allows you to wrap one view in another. Combining this with
-[view blocks](views.md#view-blocks) gives you a powerful way to keep your views
+[view blocks](/en/views.md#view-blocks) gives you a powerful way to keep your views
 :term:`DRY`. For example, your application has a sidebar that needs to change
 depending on the specific view being rendered. By extending a common view file,
 you can avoid repeating the common markup for your sidebar, and only define the
@@ -563,14 +565,14 @@ $this->element('helpbox', [], [
 ```
 If you need more logic in your element, such as dynamic data from a datasource,
 consider using a View Cell instead of an element. Find out more [about View
-Cells](views/cells.md).
+Cells](/en/views/cells.md).
 
 ### Caching Elements
 
 You can take advantage of CakePHP view caching if you supply a cache parameter.
 If set to `true`, it will cache the element in the 'default' Cache
 configuration. Otherwise, you can set which cache configuration should be used.
-See [core-libraries/caching](core-libraries/caching.md) for more information on configuring
+See [core-libraries/caching](/en/core-libraries/caching.md) for more information on configuring
 `Cache`. A simple example of caching an element would be
 ```php
 echo $this->element('helpbox', [], ['cache' => true]);
@@ -640,7 +642,7 @@ file does not exist, it will be looked for in the default location.
 
 
 Sometimes generating a section of your view output can be expensive because of
-rendered [views/cells](views/cells.md) or expensive helper operations. To help make your
+rendered [views/cells](/en/views/cells.md) or expensive helper operations. To help make your
 application run faster CakePHP provides a way to cache view sections
 ```php
 // Assuming some local variables
@@ -666,8 +668,8 @@ insert logic around the rendering life-cycle:
 - `View.beforeLayout`
 - `View.afterLayout`
 
-You can attach application [event listeners](core-libraries/events.md) to
-these events or use [Helper Callbacks](views/helpers.md#helper-api).
+You can attach application [event listeners](/en/core-libraries/events.md) to
+these events or use [Helper Callbacks](/en/views/helpers.md#helper-api).
 
 ## Creating Your Own View Classes
 

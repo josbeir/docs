@@ -47,7 +47,7 @@ $this->Html->link('link-title', [
 ]
 ```
 For more information on CakePHP URLs and parameter handling, see
-[routes-configuration](development/routing.md#routes-configuration).
+[routes-configuration](/en/development/routing.md#routes-configuration).
 <a id="file-and-classname-conventions"></a>
 ## File and Class Name Conventions
 
@@ -226,6 +226,6 @@ creating classes and files that you'd need to create anyway.
 
 
 Now that you've been introduced to CakePHP's fundamentals, you might try a run
-through the [tutorials-and-examples/cms/installation](tutorials-and-examples/cms/installation.md) to see how things fit
+through the [tutorials-and-examples/cms/installation](/en/tutorials-and-examples/cms/installation.md) to see how things fit
 together.
 

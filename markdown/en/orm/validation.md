@@ -1,6 +1,6 @@
 # Validating Data
 
-Before you [save your data](orm/saving-data.md) you
+Before you [save your data](/en/orm/saving-data.md) you
 will probably want to ensure the data is correct and consistent. In CakePHP we
 have two stages of validation:
 
@@ -79,7 +79,7 @@ class ArticlesTable extends Table
 }
 ```
 The available validation methods and rules come from the `Validator` class and
-are documented in the [creating-validators](core-libraries/validation.md#creating-validators) section.
+are documented in the [creating-validators](/en/core-libraries/validation.md#creating-validators) section.
 
 > [!NOTE]
 > Validation objects are intended primarily for validating user input, i.e.
@@ -112,7 +112,7 @@ class ArticlesTable extends Table
 }
 ```
 You can have as many validation sets as necessary. See the [validation
-chapter](core-libraries/validation.md) for more information on building
+chapter](/en/core-libraries/validation.md) for more information on building
 validation rule-sets.
 <a id="using-different-validators-per-association"></a>
 ### Using A Different Validation Set For Associations
@@ -249,7 +249,7 @@ public function initialize(array $config): void
 ## Applying Application Rules
 
 While basic data validation is done when [request data is converted into
-entities](orm/validation.md#validating-request-data), many applications also have more complex
+entities](/en/orm/validation.md#validating-request-data), many applications also have more complex
 validation that should only be applied after basic validation has completed.
 
 Where validation ensures the form or syntax of your data is correct, rules
@@ -471,8 +471,8 @@ $rules->add(function ($entity, $options) use($rules) {
 ```
 ### Conditional/Dynamic Error Messages
 
-Rules, being it [custom callables](orm/validation.md#creating-a-rules-checker), or
-[rule objects](orm/validation.md#creating-custom-rule-objects), can either return a boolean, indicating
+Rules, being it [custom callables](/en/orm/validation.md#creating-a-rules-checker), or
+[rule objects](/en/orm/validation.md#creating-custom-rule-objects), can either return a boolean, indicating
 whether they passed, or they can return a string, which means that the rule did not pass,
 and that the returned string should be used as the error message.
 

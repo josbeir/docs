@@ -20,7 +20,7 @@ The easiest way to create a `SelectQuery` object is to use `find()` from a
 `Table` object. This method will return an incomplete query ready to be
 modified. You can also use a table's connection object to access the lower level
 query builder that does not include ORM features, if necessary. See the
-[database-queries](orm/database-basics.md#database-queries) section for more information
+[database-queries](/en/orm/database-basics.md#database-queries) section for more information
 
 ```php
 use Cake\ORM\Locator\LocatorAwareTrait;
@@ -142,12 +142,12 @@ You can also get a key-value list out of a query result::
     }
 
 For more information on how to customize the fields used for populating the list
-refer to [table-find-list](orm/retrieving-data-and-resultsets.md#table-find-list) section.
+refer to [table-find-list](/en/orm/retrieving-data-and-resultsets.md#table-find-list) section.
 
 ### ResultSet Is A Collection Object
 
 Once you get familiar with the Query object methods, it is strongly encouraged
-that you visit the [Collection](core-libraries/collections.md) section to
+that you visit the [Collection](/en/core-libraries/collections.md) section to
 improve your skills in efficiently traversing the results. The ResultSet (returned
 by calling the `SelectQuery`'s `all()` method) implements the collection interface
 ```php
@@ -192,7 +192,7 @@ evaluated, no SQL is ever sent to the database. Once executed, modifying and
 re-evaluating a query will result in additional SQL being run. Calling the same query without modification multiple times will return same reference.
 
 If you want to take a look at what SQL CakePHP is generating, you can turn
-database [query logging](orm/database-basics.md#database-query-logging) on.
+database [query logging](/en/orm/database-basics.md#database-query-logging) on.
 
 ## Selecting Data
 
@@ -239,7 +239,7 @@ $query->where(function (QueryExpression $exp, SelectQuery $q) {
     return $exp->eq('published', true);
 });
 ```
-See the [advanced-query-conditions](orm/query-builder.md#advanced-query-conditions) section to find out how to construct
+See the [advanced-query-conditions](/en/orm/query-builder.md#advanced-query-conditions) section to find out how to construct
 more complex `WHERE` conditions.
 
 
@@ -636,7 +636,7 @@ After your queries, you may need to do some post-processing. If you need to add
 a few calculated fields or derived data, you can use the `formatResults()`
 method. This is a lightweight way to map over the result sets. If you need more
 control over the process, or want to reduce results you should use
-the [Map/Reduce](orm/retrieving-data-and-resultsets.md#map-reduce) feature instead. If you were querying a list
+the [Map/Reduce](/en/orm/retrieving-data-and-resultsets.md#map-reduce) feature instead. If you were querying a list
 of people, you could calculate their age with a result formatter
 ```php
 // Assuming we have built the fields, conditions and containments.
@@ -1038,7 +1038,7 @@ $query->where(['Categories.parent_id != Parents.id']);
 > [!WARNING]
 > The field names used in expressions, and SQL snippets should **never**
 > contain untrusted content as you will create SQL Injection vectors. See the
-> [using-sql-functions](orm/query-builder.md#using-sql-functions) section for how to safely include unsafe data
+> [using-sql-functions](/en/orm/query-builder.md#using-sql-functions) section for how to safely include unsafe data
 > into function calls.
 >
 ### Using Identifiers in Expressions
@@ -1101,7 +1101,7 @@ can be useful when you do not know whether you will get a scalar or array of
 parameters. The `[]` suffix on any data type name indicates to the query
 builder that you want the data handled as an array. If the data is not an array,
 it will first be cast to an array. After that, each value in the array will
-be cast using the [type system](orm/database-basics.md#database-data-types). This works with
+be cast using the [type system](/en/orm/database-basics.md#database-data-types). This works with
 complex types as well. For example, you could take a list of DateTime objects
 using
 ```php
@@ -1149,7 +1149,7 @@ $query->select(['two' => $expr]);
 >
 ### Using Connection Roles
 
-If you have configured [read-and-write-connections](orm/database-basics.md#read-and-write-connections) in your application,
+If you have configured [read-and-write-connections](/en/orm/database-basics.md#read-and-write-connections) in your application,
 you can have a query run on the `read` connection using one of the role
 methods
 ```php
@@ -1258,7 +1258,7 @@ foreach ($query as $row) {
 // Get the results
 $results = $query->all();
 ```
-You can use [any of the collection](core-libraries/collections.md) methods
+You can use [any of the collection](/en/core-libraries/collections.md) methods
 on your query objects to pre-process or transform the results
 ```php
 // Use one of the collection methods.
@@ -1375,7 +1375,7 @@ will be triggered, and a new `ResultSet` will be created. This
 The builder can help you retrieve data from multiple tables at the same time
 with the minimum amount of queries possible. To be able to fetch associated
 data, you first need to setup associations between the tables as described in
-the [orm/associations](orm/associations.md) section. This technique of combining queries
+the [orm/associations](/en/orm/associations.md) section. This technique of combining queries
 to fetch associated data from other tables is called **eager loading**.
 <!--@include: ././retrieving-data-and-resultsets.md-->
 :start-after: start-contain
@@ -1521,7 +1521,7 @@ $query = $articles->insertQuery()
 > [!NOTE]
 > Inserting records with the query builder will not trigger events such as
 > `Model.afterSave`. Instead you should use the [ORM to save
-> data](orm/saving-data.md).
+> data](/en/orm/saving-data.md).
 <a id="query-builder-updating-data"></a>
 ## Updating Data
 
@@ -1539,7 +1539,7 @@ Generally, it is easier to update data using entities and
 > [!NOTE]
 > Updating records with the query builder will not trigger events such as
 > `Model.afterSave`. Instead you should use the [ORM to save
-> data](orm/saving-data.md).
+> data](/en/orm/saving-data.md).
 >
 ## Deleting Data
 
@@ -1860,7 +1860,7 @@ If you need to build a recursive query (`WITH RECURSIVE …`), chain `->recursiv
 
 While the query builder makes most queries possible through builder methods,
 very complex queries can be tedious and complicated to build. You may want to
-[execute the desired SQL directly](orm/database-basics.md#running-select-statements).
+[execute the desired SQL directly](/en/orm/database-basics.md#running-select-statements).
 
 Executing SQL directly allows you to fine tune the query that will be run.
 However, doing so doesn't let you use `contain` or other higher level ORM

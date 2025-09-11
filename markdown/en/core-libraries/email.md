@@ -121,10 +121,10 @@ following configuration keys are used:
   variables to be used in the view. See `Mailer::setViewVars()`.
 - `'attachments'`: List of files to attach. See `Mailer::setAttachments()`.
 - `'emailFormat'`: Format of email (html, text or both). See `Mailer::setEmailFormat()`.
-- `'transport'`: Transport configuration name. See [email-transport](core-libraries/email.md#email-transport).
+- `'transport'`: Transport configuration name. See [email-transport](/en/core-libraries/email.md#email-transport).
 - `'log'`: Log level to log the email headers and message. `true` will use
-  LOG_DEBUG. See [logging-levels](core-libraries/logging.md#logging-levels). Note that logs will be emitted under the scope named `email`.
-  See also [logging-scopes](core-libraries/logging.md#logging-scopes).
+  LOG_DEBUG. See [logging-levels](/en/core-libraries/logging.md#logging-levels). Note that logs will be emitted under the scope named `email`.
+  See also [logging-scopes](/en/core-libraries/logging.md#logging-scopes).
 - `'helpers'`: Array of helpers used in the email template.
   `ViewBuilder::setHelpers()`/`ViewBuilder::addHelpers()`.
 
@@ -145,7 +145,7 @@ See `Mailer::setHeaders()` and `Mailer::addHeaders()`
 
 Emails are often much more than just a simple text message. In order
 to facilitate that, CakePHP provides a way to send emails using CakePHP's
-[view layer](views.md).
+[view layer](/en/views.md).
 
 The templates for emails reside in a special folder `templates/email`` of your
 application. Mailer views can also use layouts and elements just like normal views
@@ -396,7 +396,7 @@ $this->Users->getEventManager()->on($this->getMailer('User'));
 ```
 > [!NOTE]
 > For information on how to register event listener objects,
-> please refer to the [registering-event-listeners](core-libraries/events.md#registering-event-listeners) documentation.
+> please refer to the [registering-event-listeners](/en/core-libraries/events.md#registering-event-listeners) documentation.
 <a id="email-transport"></a>
 ## Configuring Transports
 

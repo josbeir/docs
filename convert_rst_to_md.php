@@ -22,6 +22,43 @@ class RSTToMarkdownConverter
     ];
 
     private array $labelToDocumentMap = [];
+    private string $basePath = '';
+
+    private array $quirksRegistry = [
+        // Format: [pattern => replacement]
+        // String keys are treated as literal strings (str_replace)
+        // Keys starting with '/' are treated as regex patterns (preg_replace)
+
+        // Simple string replacements
+        'add<registry-object>()' => '`add<registry-object>()`',
+        'proper <p> around' => 'proper `<p>` around',
+        'and <br> where' => 'and `<br>` where',
+        '<td>-attributes.' => '`<td>`-attributes.',
+        '<tr> attributes' => '`<tr>` attributes',
+        'inside of <table>' => 'inside of `<table>`',
+        '/Fallback text<\/video>\n```/' => 'Fallback text\\</video>\\n', // html.md
+        'codecs=\'theora, vorbis\'"/>\\n    </video>' => 'codecs=\'theora, vorbis\'"/>\\n    </video>\n```', // html.md
+        // Regex patterns (must start with /)
+        '/(?<!\\\\)<locale>/' => '\\<locale\\>',  // Replace <locale> with \<locale\> unless already escaped
+        '  <?= $variable ?>' => '```php'. "\n" .'<?= $variable ?>'. "\n" .'```', // Embed PHP short tags in code blocks
+        '_static/img/' => '/',
+    ];
+
+    public function applyQuirks(string $content): string
+    {
+        // Apply quirks - support both string and regex patterns
+        foreach ($this->quirksRegistry as $pattern => $replacement) {
+            if (str_starts_with($pattern, '/')) {
+                // Treat as regex pattern
+                $content = preg_replace($pattern, $replacement, $content);
+            } else {
+                // Treat as literal string
+                $content = str_replace($pattern, $replacement, $content);
+            }
+        }
+
+        return $content;
+    }
 
     public function convertHeadings(string $content): string
     {
@@ -41,7 +78,7 @@ class RSTToMarkdownConverter
                 $headingChars = ['#', '*', '=', '-', '~', '^', '"'];
                 $levelMapping = [
                     '#' => 1, '*' => 1,  // H1
-                    '=' => 2,            // H2  
+                    '=' => 2,            // H2
                     '-' => 3,            // H3
                     '~' => 4,            // H4
                     '^' => 5,            // H5
@@ -101,12 +138,12 @@ class RSTToMarkdownConverter
             // Check for PHP method directive
             if (preg_match('/^\.\. php:method::\s*(.+)$/', $line, $matches)) {
                 $methodSignature = trim($matches[1]);
-                
+
                 if ($currentNamespace && $currentClass) {
                     // Extract method name from signature (everything before the first parenthesis or space)
                     $methodName = preg_split('/[\(\s]/', $methodSignature, 2)[0];
                     $fqdn = "$currentNamespace\\$currentClass::$methodSignature";
-                    
+
                     // Use the full signature in the FQDN
                     $result[] = "#### Method `$fqdn`";
                     $result[] = '';
@@ -121,7 +158,7 @@ class RSTToMarkdownConverter
             // Check for PHP staticmethod directive
             if (preg_match('/^\.\. php:staticmethod::\s*(.+)$/', $line, $matches)) {
                 $methodSignature = trim($matches[1]);
-                
+
                 if ($currentNamespace && $currentClass) {
                     $fqdn = "$currentNamespace\\$currentClass::$methodSignature";
                     $result[] = "#### Static Method `$fqdn`";
@@ -144,7 +181,7 @@ class RSTToMarkdownConverter
             // Check for PHP attribute directive
             if (preg_match('/^\.\. php:attr::\s*(.+)$/', $line, $matches)) {
                 $attributeName = trim($matches[1]);
-                
+
                 if ($currentNamespace && $currentClass) {
                     $fqdn = "$currentNamespace\\$currentClass::\$$attributeName";
                     $result[] = "#### Property `$fqdn`";
@@ -196,28 +233,40 @@ class RSTToMarkdownConverter
         $content = preg_replace_callback('/:doc:`([^<]+)<([^>]+)>`/', function($matches) {
             $title = trim($matches[1]);
             $path = trim($matches[2]);
-            // Remove leading slash to make path relative
+
+            // Don't process absolute URLs
+            if (preg_match('/^https?:\/\//', $path)) {
+                return "[{$title}]({$path})";
+            }
+
+            // Make absolute path with base path
             $path = ltrim($path, '/');
-            return "[{$title}]({$path}.md)";
+            return "[{$title}]({$this->basePath}/{$path}.md)";
         }, $content);
 
         // Convert :doc:`path` (simple pattern without < character)
         $content = preg_replace_callback('/:doc:`([^`<]+)`/', function($matches) {
             $path = trim($matches[1]);
-            // Remove leading slash to make path relative
+
+            // Don't process absolute URLs
+            if (preg_match('/^https?:\/\//', $path)) {
+                return "[{$path}]({$path})";
+            }
+
+            // Make absolute path with base path
             $path = ltrim($path, '/');
-            return "[{$path}]({$path}.md)";
+            return "[{$path}]({$this->basePath}/{$path}.md)";
         }, $content);
 
         // Convert :ref:`Link text <label-name>` to [Link text](#label-name) or [Link text](document.md#label-name)
         $content = preg_replace_callback('/:ref:`([^<`]+)<([^>`]+)>`/', function($matches) {
             $linkText = trim($matches[1]);
             $labelName = trim($matches[2]);
-            
+
             // Try to determine if this is a cross-document reference
             $targetDocument = $this->findDocumentForLabel($labelName);
             if ($targetDocument) {
-                return "[{$linkText}]({$targetDocument}#{$labelName})";
+                return "[{$linkText}]({$this->basePath}/{$targetDocument}#{$labelName})";
             } else {
                 return "[{$linkText}](#{$labelName})";
             }
@@ -226,11 +275,11 @@ class RSTToMarkdownConverter
         // Convert :ref:`reference` to [reference](#reference) or cross-document link
         $content = preg_replace_callback('/:ref:`([^`]+)`/', function($matches) {
             $reference = trim($matches[1]);
-            
+
             // Try to determine if this is a cross-document reference
             $targetDocument = $this->findDocumentForLabel($reference);
             if ($targetDocument) {
-                return "[{$reference}]({$targetDocument}#{$reference})";
+                return "[{$reference}]({$this->basePath}/{$targetDocument}#{$reference})";
             } else {
                 return "[{$reference}](#{$reference})";
             }
@@ -267,7 +316,7 @@ class RSTToMarkdownConverter
                     'apacheconf' => 'apache',
                     default => $language
                 };
-                
+
                 // Add blank line before code block
                 $result[] = '';
                 $result[] = '```' . $language;
@@ -290,7 +339,7 @@ class RSTToMarkdownConverter
             }
 
             // Check for code block start (line ending with ::), but exclude admonition directives
-            if (str_ends_with(rtrim($line), '::') && !$inCodeBlock && 
+            if (str_ends_with(rtrim($line), '::') && !$inCodeBlock &&
                 !preg_match('/^\s*\.\.\s+(note|warning|tip|important|caution|seealso)::\s*/', $line)) {
                 // Remove :: and add code block start
                 $textBefore = rtrim(substr(rtrim($line), 0, -2));
@@ -299,7 +348,7 @@ class RSTToMarkdownConverter
                     // Add blank line after the text and before code block
                     $result[] = '';
                 }
-                
+
                 // Detect language based on the next few lines of code
                 $language = $this->detectCodeLanguage($lines, $i + 1);
                 $result[] = '```' . $language;
@@ -328,12 +377,12 @@ class RSTToMarkdownConverter
                 } elseif ((strlen($line) - strlen(ltrim($line))) >= $codeIndent) {
                     // Still indented, part of code block
                     $codeContent = substr($line, $codeIndent);
-                    
+
                     // Check for nested ``` markers and escape them
                     if (preg_match('/^```/', $codeContent)) {
                         $codeContent = '\\' . $codeContent;
                     }
-                    
+
                     $result[] = $codeContent;
                 } else {
                     // End of code block
@@ -364,7 +413,7 @@ class RSTToMarkdownConverter
     {
         // Convert RST reference labels like .. _label-name: to HTML anchors
         $content = preg_replace('/^\s*\.\.\s+_([^:]+):\s*$/m', '<a id="$1"></a>', $content);
-        
+
         return $content;
     }
 
@@ -379,7 +428,7 @@ class RSTToMarkdownConverter
             $includePath = preg_replace('/\.rst$/', '.md', $includePath);
             return "<!--@include: ./{$includePath}-->";
         }, $content);
-        
+
         return $content;
     }
 
@@ -387,20 +436,20 @@ class RSTToMarkdownConverter
     {
         // Convert .. versionchanged:: and similar directives (but not versionadded - handled separately)
         $content = preg_replace('/^\s*\.\.\s+(versionchanged|deprecated)::\s*(.*)$/m', '> **$1:** $2', $content);
-        
+
         // Convert .. toctree:: directive - just remove it and its content
         $lines = explode("\n", $content);
         $result = [];
         $inToctree = false;
         $toctreeIndent = 0;
-        
+
         foreach ($lines as $line) {
             if (preg_match('/^\s*\.\.\s+toctree::\s*$/', $line)) {
                 $inToctree = true;
                 $toctreeIndent = strlen($line) - strlen(ltrim($line));
                 continue;
             }
-            
+
             if ($inToctree) {
                 // Check if we're still in the toctree directive
                 if (trim($line) === '') {
@@ -420,7 +469,7 @@ class RSTToMarkdownConverter
                 $result[] = $line;
             }
         }
-        
+
         return implode("\n", $result);
     }
 
@@ -429,12 +478,12 @@ class RSTToMarkdownConverter
         // Look at the next few lines to detect language
         $codeLines = [];
         $j = $startIndex;
-        
+
         // Skip empty lines
         while ($j < count($lines) && !trim($lines[$j])) {
             $j++;
         }
-        
+
         // Collect first few non-empty code lines
         $indent = null;
         while ($j < count($lines) && count($codeLines) < 10) {
@@ -443,7 +492,7 @@ class RSTToMarkdownConverter
                 $j++;
                 continue;
             }
-            
+
             $currentIndent = strlen($line) - strlen(ltrim($line));
             if ($indent === null) {
                 $indent = $currentIndent;
@@ -451,15 +500,16 @@ class RSTToMarkdownConverter
                 // Dedented line, probably end of code block
                 break;
             }
-            
+
             $codeLines[] = trim($line);
             $j++;
         }
-        
+
         $codeText = implode(' ', $codeLines);
-        
+
         // PHP detection patterns
-        if (preg_match('/^\s*<\?php/', $codeText) || 
+        if (preg_match('/^\s*<\?php/', $codeText) ||
+            preg_match('/<\?=/', $codeText) || // PHP short echo tags
             preg_match('/namespace\s+\w+/', $codeText) ||
             preg_match('/class\s+\w+/', $codeText) ||
             preg_match('/function\s+\w+\s*\(/', $codeText) ||
@@ -516,19 +566,19 @@ class RSTToMarkdownConverter
             preg_match('/\brequire_once\s+/', $codeText)) { // require_once statement
             return 'php';
         }
-        
+
         // HTML detection
         if (preg_match('/<[a-zA-Z][^>]*>/', $codeText) ||
             preg_match('/<\/[a-zA-Z]+>/', $codeText)) {
             return 'html';
         }
-        
+
         // CSS detection
         if (preg_match('/[a-zA-Z-]+\s*:\s*[^;]+;/', $codeText) ||
             preg_match('/[.#]?[\w-]+\s*\{/', $codeText)) {
             return 'css';
         }
-        
+
         // JavaScript detection
         if (preg_match('/function\s*\(/', $codeText) ||
             preg_match('/var\s+\w+/', $codeText) ||
@@ -537,13 +587,13 @@ class RSTToMarkdownConverter
             preg_match('/console\.log/', $codeText)) {
             return 'javascript';
         }
-        
+
         // JSON detection
         if (preg_match('/^\s*[\{\[]/', $codeText) ||
             preg_match('/"[\w-]+"\s*:/', $codeText)) {
             return 'json';
         }
-        
+
         // Shell/Bash detection (check before SQL to avoid conflicts)
         if (preg_match('/^\s*[\$#]/', $codeText) ||
             preg_match('/\b(cd|ls|mkdir|cp|mv|rm|grep|find)\b/', $codeText) ||
@@ -553,24 +603,24 @@ class RSTToMarkdownConverter
             preg_match('/\.\/bin\/cake/', $codeText)) {
             return 'bash';
         }
-        
+
         // SQL detection
         if (preg_match('/\b(SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER)\b/i', $codeText)) {
             return 'sql';
         }
-        
+
         // XML detection
         if (preg_match('/<\?xml/', $codeText) ||
             preg_match('/<[\w:-]+[^>]*\/>/', $codeText)) {
             return 'xml';
         }
-        
+
         // INI/Config detection
         if (preg_match('/^\s*[\w.]+\s*=/', $codeText) ||
             preg_match('/^\s*\[[\w\s]+\]/', $codeText)) {
             return 'ini';
         }
-        
+
         // Default to no language specification for unknown types
         return '';
     }
@@ -579,42 +629,42 @@ class RSTToMarkdownConverter
     {
         // Use regex to find and clean up code blocks
         $pattern = '/```(\w*)\n\n+(.*?)\n+```/s';
-        
+
         $content = preg_replace_callback($pattern, function ($matches) {
             $language = $matches[1];
             $code = $matches[2];
-            
+
             // Trim leading and trailing whitespace/newlines from code content
             $code = trim($code);
-            
+
             return '```' . $language . "\n" . $code . "\n```";
         }, $content);
-        
+
         // Also handle cases where there's only one extra newline
         $pattern2 = '/```(\w*)\n\n(.*?)\n```/s';
         $content = preg_replace_callback($pattern2, function ($matches) {
             $language = $matches[1];
             $code = $matches[2];
-            
+
             // Trim leading and trailing whitespace/newlines from code content
             $code = trim($code);
-            
+
             return '```' . $language . "\n" . $code . "\n```";
         }, $content);
-        
+
         // Handle cases with no extra newlines but improper formatting
         $pattern3 = '/```(\w*)\n([^`]+?)```/s';
         $content = preg_replace_callback($pattern3, function ($matches) {
             $language = $matches[1];
             $code = $matches[2];
-            
+
             // Trim leading and trailing whitespace/newlines from code content
             $code = trim($code);
-            
+
             // Ensure proper formatting
             return '```' . $language . "\n" . $code . "\n```";
         }, $content);
-        
+
         return $content;
     }
 
@@ -642,7 +692,7 @@ class RSTToMarkdownConverter
                     // Process indented content that follows
                     $i++;
                     $isFirstContentLine = !trim($contentLine); // True if we haven't added content yet
-                    
+
                     while ($i < count($lines)) {
                         $nextLine = $lines[$i];
                         if (!trim($nextLine)) {
@@ -687,7 +737,7 @@ class RSTToMarkdownConverter
             // Check for versionadded directive
             if (preg_match('/^(\s*)\.\.\s+versionadded::\s*(.*)$/', $line, $matches)) {
                 [$_, $indent, $version] = $matches;
-                
+
                 // Convert to GitHub-style IMPORTANT alert - remove indentation
                 $result[] = '> [!IMPORTANT]';
                 $result[] = '> Added in version ' . trim($version);
@@ -734,7 +784,7 @@ class RSTToMarkdownConverter
             // Check for container directive
             if (preg_match('/^(\s*)\.\.\s+container::\s*(.*)$/', $line, $matches)) {
                 [$_, $indent, $containerClass] = $matches;
-                
+
                 // Add a horizontal rule to separate the container content
                 $result[] = $indent . '---';
                 $result[] = '';
@@ -764,7 +814,7 @@ class RSTToMarkdownConverter
                     }
                     $i++;
                 }
-                
+
                 // Add closing horizontal rule and line break
                 $result[] = '';
                 $result[] = $indent . '---';
@@ -788,20 +838,45 @@ class RSTToMarkdownConverter
             $imagePath = ltrim($imagePath, '/');
             return "![]({$imagePath})";
         }, $content);
-        
+
         return $content;
     }
 
     public function convertLinks(string $content): string
     {
+        // Helper function to process URLs - add .md extension and prefix for internal docs
+        $processUrl = function($url) {
+            // Don't process absolute URLs (http/https)
+            if (preg_match('/^https?:\/\//', $url)) {
+                return $url;
+            }
+
+            // Don't process anchor-only links
+            if (str_starts_with($url, '#')) {
+                return $url;
+            }
+
+            // For internal documentation links (starting with / or relative paths without extension)
+            if (str_starts_with($url, '/') || (!str_contains($url, '://') && !str_ends_with($url, '.md') && !str_ends_with($url, '.html'))) {
+                // Remove trailing slash if present
+                $url = rtrim($url, '/');
+                // Make absolute path with base path
+                $path = ltrim($url, '/');
+                return $this->basePath . '/' . $path . '.md';
+            }
+
+            return $url;
+        };
+
         // Convert RST-style inline links with double underscore: `link text <URL>`__ to [link text](URL)
         // Use negative lookbehind to avoid matching :ref:, :doc:, :php: patterns
         $content = preg_replace_callback(
             '/(?<![:\w])`([^`<]+)\s*<([^>]+)>`__/',
-            function ($matches) {
+            function ($matches) use ($processUrl) {
                 $linkText = trim($matches[1]);
                 $url = trim($matches[2]);
-                return "[{$linkText}]({$url})";
+                $processedUrl = $processUrl($url);
+                return "[{$linkText}]({$processedUrl})";
             },
             $content
         );
@@ -809,10 +884,11 @@ class RSTToMarkdownConverter
         // Convert RST-style inline links with single underscore: `link text <URL>`_ to [link text](URL)
         $content = preg_replace_callback(
             '/(?<![:\w])`([^`<]+)\s*<([^>]+)>`_(?![_`])/',
-            function ($matches) {
+            function ($matches) use ($processUrl) {
                 $linkText = trim($matches[1]);
                 $url = trim($matches[2]);
-                return "[{$linkText}]({$url})";
+                $processedUrl = $processUrl($url);
+                return "[{$linkText}]({$processedUrl})";
             },
             $content
         );
@@ -820,10 +896,11 @@ class RSTToMarkdownConverter
         // Also handle the case where the link text might contain backticks (with double underscore)
         $content = preg_replace_callback(
             '/(?<![:\w])`([^<]+)<([^>]+)>`__/',
-            function ($matches) {
+            function ($matches) use ($processUrl) {
                 $linkText = trim($matches[1]);
                 $url = trim($matches[2]);
-                return "[{$linkText}]({$url})";
+                $processedUrl = $processUrl($url);
+                return "[{$linkText}]({$processedUrl})";
             },
             $content
         );
@@ -831,10 +908,11 @@ class RSTToMarkdownConverter
         // Also handle the case where the link text might contain backticks (with single underscore)
         $content = preg_replace_callback(
             '/(?<![:\w])`([^<]+)<([^>]+)>`_(?![_`])/',
-            function ($matches) {
+            function ($matches) use ($processUrl) {
                 $linkText = trim($matches[1]);
                 $url = trim($matches[2]);
-                return "[{$linkText}]({$url})";
+                $processedUrl = $processUrl($url);
+                return "[{$linkText}]({$processedUrl})";
             },
             $content
         );
@@ -847,33 +925,33 @@ class RSTToMarkdownConverter
         $lines = explode("\n", $content);
         $result = [];
         $i = 0;
-        
+
         while ($i < count($lines)) {
             $line = $lines[$i];
-            
+
             // Check for standalone indented blocks that contain PHP code
             if (!trim($line)) {
                 $result[] = $line;
                 $i++;
                 continue;
             }
-            
+
             // Look for indented content that follows a line ending with double backticks and ::
             if (preg_match('/``[^`]+``::$/', $line)) {
                 $result[] = $line; // We'll fix this line in the next method
                 $i++;
-                
+
                 // Skip empty lines
                 while ($i < count($lines) && !trim($lines[$i])) {
                     $result[] = $lines[$i];
                     $i++;
                 }
-                
+
                 // Check if the next block is indented and contains PHP
                 if ($i < count($lines) && strlen($lines[$i]) > strlen(ltrim($lines[$i]))) {
                     $blockLines = [];
                     $indent = strlen($lines[$i]) - strlen(ltrim($lines[$i]));
-                    
+
                     // Collect all indented lines
                     $j = $i;
                     while ($j < count($lines)) {
@@ -883,7 +961,7 @@ class RSTToMarkdownConverter
                             $j++;
                             continue;
                         }
-                        
+
                         $currentIndent = strlen($currentLine) - strlen(ltrim($currentLine));
                         if ($currentIndent >= $indent) {
                             $blockLines[] = substr($currentLine, $indent);
@@ -892,7 +970,7 @@ class RSTToMarkdownConverter
                             break;
                         }
                     }
-                    
+
                     // Check if this block contains PHP code
                     $blockContent = implode(' ', array_filter($blockLines, 'trim'));
                     if ($this->detectCodeLanguage(['', $blockContent], 0) === 'php') {
@@ -909,11 +987,11 @@ class RSTToMarkdownConverter
                     }
                 }
             }
-            
+
             $result[] = $line;
             $i++;
         }
-        
+
         return implode("\n", $result);
     }
 
@@ -921,11 +999,11 @@ class RSTToMarkdownConverter
     {
         // Fix double backticks with trailing colons: ``text``:: -> `text`
         $content = preg_replace('/``([^`]+)``::/', '`$1`', $content);
-        
-        // Fix standalone double backticks: ``text`` -> `text` 
+
+        // Fix standalone double backticks: ``text`` -> `text`
         // But exclude code block markers like ```php, ```html, etc.
         $content = preg_replace('/(?<!`)``([^`]+)``(?!:)(?!`)/', '`$1`', $content);
-        
+
         return $content;
     }
 
@@ -969,7 +1047,7 @@ class RSTToMarkdownConverter
     private function isTableBorderLine(string $line): bool
     {
         // Check for RST table border lines like +---+---+ or ===== ===== or ----- -----
-        return preg_match('/^\s*\+[-=]+(\+[-=]+)*\+\s*$/', $line) || 
+        return preg_match('/^\s*\+[-=]+(\+[-=]+)*\+\s*$/', $line) ||
                preg_match('/^\s*=+\s+=+(\s+=+)*\s*$/', $line) ||
                preg_match('/^\s*-+\s+-+(\s+-+)*\s*$/', $line);
     }
@@ -984,7 +1062,7 @@ class RSTToMarkdownConverter
         if (preg_match('/^\s*\+[-=]+(\+[-=]+)*\+\s*$/', $line)) {
             return $this->processGridTable($lines, $i);
         }
-        
+
         // Handle simple tables (=== ===)
         if (preg_match('/^\s*=+\s+=+(\s+=+)*\s*$/', $line)) {
             return $this->processSimpleTable($lines, $i);
@@ -1004,7 +1082,7 @@ class RSTToMarkdownConverter
         // Find column positions from the first border line
         $borderLine = $lines[$i];
         $columnPositions = $this->extractColumnPositions($borderLine);
-        
+
         if (empty($columnPositions)) {
             return null;
         }
@@ -1014,7 +1092,7 @@ class RSTToMarkdownConverter
         // Process table content
         while ($i < count($lines)) {
             $line = $lines[$i];
-            
+
             // Check if this is another border line
             if ($this->isTableBorderLine($line)) {
                 if ($headerRow === null && !empty($dataRows)) {
@@ -1024,7 +1102,7 @@ class RSTToMarkdownConverter
                 $i++;
                 continue;
             }
-            
+
             // Check if we've reached the end of the table
             if (trim($line) === '' && $i > $startIndex + 2) {
                 // Look ahead to see if we have more table content
@@ -1060,7 +1138,7 @@ class RSTToMarkdownConverter
             $result[] = '';
             $result[] = '| ' . implode(' | ', $headerRow) . ' |';
             $result[] = '|' . str_repeat(' --- |', count($headerRow));
-            
+
             foreach ($dataRows as $row) {
                 // Pad row to match header length
                 while (count($row) < count($headerRow)) {
@@ -1098,20 +1176,20 @@ class RSTToMarkdownConverter
         // Collect data rows
         while ($i < count($lines)) {
             $line = $lines[$i];
-            
+
             // Skip dash separator lines (row separators within the table)
             if (preg_match('/^\s*-+\s+-+(\s+-+)*\s*$/', $line)) {
                 $i++;
                 continue;
             }
-            
+
             // Check for table end (equals border line or grid border)
-            if (preg_match('/^\s*=+\s+=+(\s+=+)*\s*$/', $line) || 
+            if (preg_match('/^\s*=+\s+=+(\s+=+)*\s*$/', $line) ||
                 preg_match('/^\s*\+[-=]+(\+[-=]+)*\+\s*$/', $line)) {
                 $i++;
                 break;
             }
-            
+
             if (trim($line) === '') {
                 break;
             }
@@ -1120,7 +1198,7 @@ class RSTToMarkdownConverter
             if (!empty($row)) {
                 $dataRows[] = $row;
             }
-            
+
             $i++;
         }
 
@@ -1129,7 +1207,7 @@ class RSTToMarkdownConverter
             $result[] = '';
             $result[] = '| ' . implode(' | ', $headerRow) . ' |';
             $result[] = '|' . str_repeat(' --- |', count($headerRow));
-            
+
             foreach ($dataRows as $row) {
                 // Pad row to match header length
                 while (count($row) < count($headerRow)) {
@@ -1147,11 +1225,11 @@ class RSTToMarkdownConverter
     {
         $positions = [];
         preg_match_all('/\+/', $borderLine, $matches, PREG_OFFSET_CAPTURE);
-        
+
         foreach ($matches[0] as $match) {
             $positions[] = $match[1];
         }
-        
+
         return $positions;
     }
 
@@ -1159,11 +1237,11 @@ class RSTToMarkdownConverter
     {
         $cells = [];
         $line = rtrim($line);
-        
+
         for ($i = 0; $i < count($columnPositions) - 1; $i++) {
             $start = $columnPositions[$i] + 1;
             $end = $columnPositions[$i + 1];
-            
+
             if ($start < strlen($line) && $end <= strlen($line)) {
                 $cellContent = substr($line, $start, $end - $start - 1);
                 $cells[] = trim($cellContent);
@@ -1174,7 +1252,7 @@ class RSTToMarkdownConverter
                 $cells[] = '';
             }
         }
-        
+
         return $cells;
     }
 
@@ -1191,12 +1269,12 @@ class RSTToMarkdownConverter
         // `text](url.md)_ -> [text](url)
         // `text](url.md)__ -> [text](url)
         $content = preg_replace('/`([^`]+)\]\(([^)]+)\.md\)_+/', '[$1]($2)', $content);
-        
+
         // Also fix cases without .md extension:
         // `text](url)_ -> [text](url)
         // `text](url)__ -> [text](url)
         $content = preg_replace('/`([^`]+)\]\(([^)]+)\)_+/', '[$1]($2)', $content);
-        
+
         return $content;
     }
 
@@ -1250,7 +1328,7 @@ class RSTToMarkdownConverter
             if (preg_match('/^(\s{3,})(.+)$/', $line, $matches)) {
                 $indent = $matches[1];
                 $textContent = $matches[2];
-                
+
                 // Check if this looks like code (more comprehensive patterns)
                 $looksLikeCode = preg_match('/^[\$<>#]/', $textContent) ||
                                 preg_match('/^\w+\s*[=:(\[]/', $textContent) ||
@@ -1296,11 +1374,11 @@ class RSTToMarkdownConverter
                         [$prop, $value] = explode(':', substr($metaLine, 1), 2);
                         $cleanProp = trim($prop);
                         $cleanValue = trim($value);
-                        
+
                         // Clean up property name - remove lang attributes and spaces
                         $cleanProp = preg_replace('/\s+lang=\w+/', '', $cleanProp);
                         $cleanProp = str_replace(' ', '_', trim($cleanProp));
-                        
+
                         // Ensure property name is valid YAML key
                         if (preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/', $cleanProp)) {
                             // Quote the value if it contains special characters
@@ -1332,15 +1410,14 @@ class RSTToMarkdownConverter
 
     public function fixAbsolutePaths(string $content): string
     {
-        // Convert absolute paths to relative paths in markdown links
-        // Pattern: [text](/path) -> [text](path)
-        $content = preg_replace('/\[([^\]]+)\]\(\/([^)]+)\)/', '[$1]($2)', $content);
-        
-        // Convert absolute paths to relative paths in markdown images
-        // Pattern: ![alt](/path) -> ![alt](path)
-        $content = preg_replace('/!\[([^\]]*)\]\(\/([^)]+)\)/', '![$1]($2)', $content);
-        
+        // Note: This method previously converted absolute paths to relative paths
+        // but we now want to keep absolute paths for proper cross-document linking
         return $content;
+    }
+
+    public function setBasePath(string $basePath): void
+    {
+        $this->basePath = '/' . trim($basePath, '/');
     }
 
     private function findDocumentForLabel(string $labelName): ?string
@@ -1357,18 +1434,18 @@ class RSTToMarkdownConverter
     {
         $baseDir = getcwd();
         $enDir = $baseDir . '/en';
-        
+
         if (!is_dir($enDir)) {
             return;
         }
 
         $rstFiles = $this->findRstFiles($enDir);
-        
+
         foreach ($rstFiles as $rstFile) {
             $content = file_get_contents($rstFile);
             $relativePath = str_replace($enDir . '/', '', $rstFile);
             $mdPath = preg_replace('/\.rst$/', '.md', $relativePath);
-            
+
             // Find all labels in this file using .. _label-name: pattern
             if (preg_match_all('/^\s*\.\.\s+_([^:]+):\s*$/m', $content, $matches)) {
                 foreach ($matches[1] as $label) {
@@ -1377,6 +1454,7 @@ class RSTToMarkdownConverter
             }
         }
     }
+
 
     public function convertFile(string $rstFile, string $outputDir, string $inputBaseDir = null): void
     {
@@ -1402,6 +1480,7 @@ class RSTToMarkdownConverter
         $content = $this->convertLists($content);
         $content = $this->fixAbsolutePaths($content);
         $content = $this->fixBrokenMarkdownLinks($content);
+        $content = $this->applyQuirks($content);
         $content = $this->normalizeIndentation($content);
 
         // Calculate output file path
@@ -1430,6 +1509,11 @@ class RSTToMarkdownConverter
     public function convertDirectory(string $inputDir, string $outputDir): void
     {
         echo "Converting RST files from $inputDir to $outputDir\n";
+        
+        // Set base path from input directory (e.g., "./en" becomes "/en")
+        $basePath = basename(realpath($inputDir));
+        $this->setBasePath($basePath);
+        echo "Using base path: /{$basePath}\n";
 
         // Create output directory
         if (!is_dir($outputDir)) {
@@ -1536,14 +1620,14 @@ EXAMPLES:
 DESCRIPTION:
     This script converts CakePHP's RST documentation to Markdown format while
     preserving custom Sphinx directives. It handles:
-    
+
     - PHP-specific directives (.. php:class::, .. php:method::, etc.)
     - Cross-references (:php:class:, :doc:, :ref:, etc.)
     - Standard directives (.. note::, .. warning::, etc.)
     - Code blocks and syntax highlighting
     - Heading conversions
     - List formatting
-    
+
     The converter focuses on the /en folder by default but can process any
     RST directory structure.
 
@@ -1561,8 +1645,22 @@ function main(): int
     }
 
     // Parse arguments
-    $inputDir = $argv[1] ?? './en';
-    $outputDir = $argv[2] ?? './docs';
+    $inputDir = './en';
+    $outputDir = './docs';
+
+    // Process command line arguments
+    for ($i = 1; $i < count($argv); $i++) {
+        $arg = $argv[$i];
+
+        if (!str_starts_with($arg, '--')) {
+            // Positional arguments
+            if ($i === 1) {
+                $inputDir = $arg;
+            } elseif ($i === 2) {
+                $outputDir = $arg;
+            }
+        }
+    }
 
     if (!is_dir($inputDir)) {
         echo "Error: Input directory '$inputDir' does not exist\n";

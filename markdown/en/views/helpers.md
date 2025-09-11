@@ -198,14 +198,14 @@ do this
 $mediaHelper = $this->loadHelper('Media', $mediaConfig);
 $mediaHelper = $this->helpers()->load('Media', $mediaConfig);
 ```
-The HelperRegistry is a [registry](core-libraries/registry-objects.md) and
+The HelperRegistry is a [registry](/en/core-libraries/registry-objects.md) and
 supports the registry API used elsewhere in CakePHP.
 
 ## Callback Methods
 
 Helpers feature several callbacks that allow you to augment the view rendering
-process. See the [helper-api](views/helpers.md#helper-api) and the
-[core-libraries/events](core-libraries/events.md) documentation for more information.
+process. See the [helper-api](/en/views/helpers.md#helper-api) and the
+[core-libraries/events](/en/core-libraries/events.md) documentation for more information.
 
 ## Creating Helpers
 
