@@ -68,9 +68,9 @@ When upgrading CakePHP or plugins you may encounter new deprecation warnings.
 You can temporarily disable deprecation warnings in one of a few ways:
 
 #. Using the ``Error.errorLevel`` setting to ``E_ALL ^ E_USER_DEPRECATED`` to
-   ignore *all* deprecation warnings.
+ignore *all* deprecation warnings.
 #. Using the ``Error.ignoredDeprecationPaths`` configuration option to ignore
-   deprecations with glob compatible expressions. For example
+deprecations with glob compatible expressions. For example
 ```
 'Error' => [
     'ignoredDeprecationPaths' => [
@@ -80,7 +80,7 @@ You can temporarily disable deprecation warnings in one of a few ways:
 ],
 ```
 Would ignore all deprecations from your ``Models`` directory and the
-   ``Contacts`` plugin in your application.
+``Contacts`` plugin in your application.
 
 ## Changing Exception Handling
 
@@ -89,17 +89,17 @@ handled.  Each approach gives you different amounts of control over the
 exception handling process.
 
 #. *Listen to events* This allows you to be notified through CakePHP events when
-   errors and exceptions have been handled.
+errors and exceptions have been handled.
 #. *Custom templates* This allows you to change the rendered view
-   templates as you would any other template in your application.
+templates as you would any other template in your application.
 #. *Custom Controller* This allows you to control how exception
-   pages are rendered.
+pages are rendered.
 #. *Custom ExceptionRenderer* This allows you to control how exception
-   pages and logging are performed.
+pages and logging are performed.
 #. *Create & register your own traps* This gives you complete
-   control over how errors & exceptions are handled, logged and rendered. Use
-   ``Cake\Error\ExceptionTrap`` and ``Cake\Error\ErrorTrap`` as reference when
-   implementing your traps.
+control over how errors & exceptions are handled, logged and rendered. Use
+``Cake\Error\ExceptionTrap`` and ``Cake\Error\ErrorTrap`` as reference when
+implementing your traps.
 
 ## Listen to Events
 
@@ -380,66 +380,66 @@ internal framework exceptions, there are several
 exceptions for HTTP methods
 
 .. php:exception:: BadRequestException
-   :nocontentsentry:
+:nocontentsentry:
 
-  Used for doing 400 Bad Request error.
+Used for doing 400 Bad Request error.
 
 .. php:exception:: UnauthorizedException
-   :nocontentsentry:
+:nocontentsentry:
 
-  Used for doing a 401 Unauthorized error.
+Used for doing a 401 Unauthorized error.
 
 .. php:exception:: ForbiddenException
-   :nocontentsentry:
+:nocontentsentry:
 
-  Used for doing a 403 Forbidden error.
+Used for doing a 403 Forbidden error.
 
 .. php:exception:: InvalidCsrfTokenException
-   :nocontentsentry:
+:nocontentsentry:
 
-  Used for doing a 403 error caused by an invalid CSRF token.
+Used for doing a 403 error caused by an invalid CSRF token.
 
 .. php:exception:: NotFoundException
-   :nocontentsentry:
+:nocontentsentry:
 
-  Used for doing a 404 Not found error.
+Used for doing a 404 Not found error.
 
 .. php:exception:: MethodNotAllowedException
-   :nocontentsentry:
+:nocontentsentry:
 
-  Used for doing a 405 Method Not Allowed error.
+Used for doing a 405 Method Not Allowed error.
 
 .. php:exception:: NotAcceptableException
-   :nocontentsentry:
+:nocontentsentry:
 
-  Used for doing a 406 Not Acceptable error.
+Used for doing a 406 Not Acceptable error.
 
 .. php:exception:: ConflictException
-   :nocontentsentry:
+:nocontentsentry:
 
-  Used for doing a 409 Conflict error.
+Used for doing a 409 Conflict error.
 
 .. php:exception:: GoneException
-   :nocontentsentry:
+:nocontentsentry:
 
-  Used for doing a 410 Gone error.
+Used for doing a 410 Gone error.
 
 For more details on HTTP 4xx error status codes see :rfc:`2616#section-10.4`.
 
 .. php:exception:: InternalErrorException
-   :nocontentsentry:
+:nocontentsentry:
 
-  Used for doing a 500 Internal Server Error.
+Used for doing a 500 Internal Server Error.
 
 .. php:exception:: NotImplementedException
-   :nocontentsentry:
+:nocontentsentry:
 
-  Used for doing a 501 Not Implemented Errors.
+Used for doing a 501 Not Implemented Errors.
 
 .. php:exception:: ServiceUnavailableException
-   :nocontentsentry:
+:nocontentsentry:
 
-  Used for doing a 503 Service Unavailable error.
+Used for doing a 503 Service Unavailable error.
 
 For more details on HTTP 5xx error status codes see :rfc:`2616#section-10.5`.
 
@@ -491,147 +491,147 @@ In addition, CakePHP uses the following exceptions:
 
 
 .. php:exception:: MissingViewException
-   :nocontentsentry:
+:nocontentsentry:
 
-  The chosen view class could not be found.
+The chosen view class could not be found.
 
 .. php:exception:: MissingTemplateException
-   :nocontentsentry:
+:nocontentsentry:
 
-  The chosen template file could not be found.
+The chosen template file could not be found.
 
 .. php:exception:: MissingLayoutException
-   :nocontentsentry:
+:nocontentsentry:
 
-  The chosen layout could not be found.
+The chosen layout could not be found.
 
 .. php:exception:: MissingHelperException
-   :nocontentsentry:
+:nocontentsentry:
 
-  The chosen helper could not be found.
+The chosen helper could not be found.
 
 .. php:exception:: MissingElementException
-   :nocontentsentry:
+:nocontentsentry:
 
-  The chosen element file could not be found.
+The chosen element file could not be found.
 
 .. php:exception:: MissingCellException
-   :nocontentsentry:
+:nocontentsentry:
 
-  The chosen cell class could not be found.
+The chosen cell class could not be found.
 
 .. php:exception:: MissingCellViewException
-   :nocontentsentry:
+:nocontentsentry:
 
-  The chosen cell view file could not be found.
+The chosen cell view file could not be found.
 
 **Namespace:** `Cake\Controller\Exception`
 
 
 .. php:exception:: MissingComponentException
-   :nocontentsentry:
+:nocontentsentry:
 
-  A configured component could not be found.
+A configured component could not be found.
 
 .. php:exception:: MissingActionException
-   :nocontentsentry:
+:nocontentsentry:
 
-  The requested controller action could not be found.
+The requested controller action could not be found.
 
 .. php:exception:: PrivateActionException
-   :nocontentsentry:
+:nocontentsentry:
 
-  Accessing private/protected/_ prefixed actions.
+Accessing private/protected/_ prefixed actions.
 
 **Namespace:** `Cake\Console\Exception`
 
 
 .. php:exception:: ConsoleException
-   :nocontentsentry:
+:nocontentsentry:
 
-  A console library class encounter an error.
+A console library class encounter an error.
 
 **Namespace:** `Cake\Database\Exception`
 
 
 .. php:exception:: MissingConnectionException
-   :nocontentsentry:
+:nocontentsentry:
 
-  A model's connection is missing.
+A model's connection is missing.
 
 .. php:exception:: MissingDriverException
-   :nocontentsentry:
+:nocontentsentry:
 
-  A database driver could not be found.
+A database driver could not be found.
 
 .. php:exception:: MissingExtensionException
-   :nocontentsentry:
+:nocontentsentry:
 
-  A PHP extension is missing for the database driver.
+A PHP extension is missing for the database driver.
 
 **Namespace:** `Cake\ORM\Exception`
 
 
 .. php:exception:: MissingTableException
-   :nocontentsentry:
+:nocontentsentry:
 
-  A model's table could not be found.
+A model's table could not be found.
 
 .. php:exception:: MissingEntityException
-   :nocontentsentry:
+:nocontentsentry:
 
-  A model's entity could not be found.
+A model's entity could not be found.
 
 .. php:exception:: MissingBehaviorException
-   :nocontentsentry:
+:nocontentsentry:
 
-  A model's behavior could not be found.
+A model's behavior could not be found.
 
 .. php:exception:: PersistenceFailedException
-   :nocontentsentry:
+:nocontentsentry:
 
-  An entity couldn't be saved/deleted while using `Cake\ORM\Table::saveOrFail()` or
-  `Cake\ORM\Table::deleteOrFail()`.
+An entity couldn't be saved/deleted while using `Cake\ORM\Table::saveOrFail()` or
+`Cake\ORM\Table::deleteOrFail()`.
 
 **Namespace:** `Cake\Datasource\Exception`
 
 
 .. php:exception:: RecordNotFoundException
-   :nocontentsentry:
+:nocontentsentry:
 
-   The requested record could not be found. This will also set HTTP response
-   headers to 404.
+The requested record could not be found. This will also set HTTP response
+headers to 404.
 
 **Namespace:** `Cake\Routing\Exception`
 
 
 .. php:exception:: MissingControllerException
-   :nocontentsentry:
+:nocontentsentry:
 
-  The requested controller could not be found.
+The requested controller could not be found.
 
 .. php:exception:: MissingRouteException
-   :nocontentsentry:
+:nocontentsentry:
 
-  The requested URL cannot be reverse routed or cannot be parsed.
+The requested URL cannot be reverse routed or cannot be parsed.
 
 **Namespace:** `Cake\Core\Exception`
 
 
 .. php:exception:: Exception
-   :nocontentsentry:
+:nocontentsentry:
 
-  Base exception class in CakePHP. All framework layer exceptions thrown by
-  CakePHP will extend this class.
+Base exception class in CakePHP. All framework layer exceptions thrown by
+CakePHP will extend this class.
 
 These exception classes all extend `Exception`.
 By extending Exception, you can create your own 'framework' errors.
 
 #### Method `responseHeader($header = null, $value = null)`
 
-   :nocontentsentry:
+:nocontentsentry:
 
-  See `Cake\Network\Request::header()`
+See `Cake\Network\Request::header()`
 
 All Http and Cake exceptions extend the Exception class, which has a method
 to add headers to the response. For instance when throwing a 405

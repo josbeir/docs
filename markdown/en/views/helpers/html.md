@@ -212,7 +212,7 @@ In addition to making predefined meta tags, you can create link elements::
 Any attributes provided to meta() when called this way will be added to the
 generated link tag.
 > **versionchanged:** 5.1.0
-   The ``csrfToken`` type was added.
+The ``csrfToken`` type was added.
 
 ### Linking to Images
 
@@ -410,9 +410,9 @@ Returns a formatted audio/video tag:
 <video src="http://www.somehost.com/files/video.mp4">Fallback text</video>
 ```
 <?= $this->Html->media(
-  ['video.mp4', ['src' => 'video.ogg', 'type' => "video/ogg; codecs='theora, vorbis'"]],
-  ['autoplay']
-  ) ?>
+['video.mp4', ['src' => 'video.ogg', 'type' => "video/ogg; codecs='theora, vorbis'"]],
+['autoplay']
+) ?>
 
     // Output
     <video autoplay="autoplay">

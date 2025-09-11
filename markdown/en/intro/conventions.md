@@ -55,7 +55,7 @@ In general, filenames match the class names, and follow the PSR-4 standard for
 autoloading. The following are some examples of class names and their filenames:
 
 -  The Controller class ``LatestArticlesController`` would be found in a file
-   named **LatestArticlesController.php**
+named **LatestArticlesController.php**
 -  The Component class ``MyHandyComponent`` would be found in a file named
    **MyHandyComponent.php**
 -  The Table class ``OptionValuesTable`` would be found in a file named
@@ -63,7 +63,7 @@ autoloading. The following are some examples of class names and their filenames:
 -  The Entity class ``OptionValue`` would be found in a file named
    **OptionValue.php**.
 -  The Behavior class ``EspeciallyFunkableBehavior`` would be found in a file
-   named **EspeciallyFunkableBehavior.php**
+named **EspeciallyFunkableBehavior.php**
 -  The View class ``SuperSimpleView`` would be found in a file named
    **SuperSimpleView.php**
 -  The Helper class ``BestEverHelper`` would be found in a file named

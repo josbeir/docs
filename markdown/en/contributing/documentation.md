@@ -56,17 +56,17 @@ For example, if a new English file is created in **en/file.rst**, we should:
 ```html
 # File Title
 
-    > [!NOTE]
-    > The documentation is not currently supported in XX language for this
-    > page.
-    >
-    > Please feel free to send us a pull request on
-    > [Github](https://github.com/cakephp/docs) or use the **Improve This Doc**
-    > button to directly propose your changes.
-    >
-    > You can refer to the English version in the select top menu to have
-    > information about this page's topic.
-    >
+> [!NOTE]
+> The documentation is not currently supported in XX language for this
+> page.
+>
+> Please feel free to send us a pull request on
+> [Github](https://github.com/cakephp/docs) or use the **Improve This Doc**
+> button to directly propose your changes.
+>
+> You can refer to the English version in the select top menu to have
+> information about this page's topic.
+>
     // If toc-tree elements are in the English version
 ### Translator tips
 
@@ -297,9 +297,9 @@ Each directive populates the index, and or the namespace index.
 
             Text about the method
 
-   > [!NOTE]
-   > :rst:dir:`php:method`, :rst:dir:`php:attr`, :rst:dir:`php:const`
-   >
+> [!NOTE]
+> :rst:dir:`php:method`, :rst:dir:`php:attr`, :rst:dir:`php:const`
+>
 .. rst:directive:: .. php:method:: name(signature)
 
    Describe a class method, its arguments, return value, and exceptions::
@@ -418,10 +418,10 @@ that. There are fives kinds of admonitions.
 
 All admonitions are made the same::
 
-    > [!NOTE]
-    > Indented and preceded and followed by a blank line. Just like a
-    > paragraph.
-    >
+> [!NOTE]
+> Indented and preceded and followed by a blank line. Just like a
+> paragraph.
+>
     This text is not part of the note.
 
 #### Samples

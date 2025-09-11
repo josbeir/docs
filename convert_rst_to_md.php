@@ -528,12 +528,12 @@ class RSTToMarkdownConverter
             if (preg_match('/^(\s*)\.\.\s+(note|warning|tip|important|caution|seealso)::\s*(.*)$/', $line, $matches)) {
                 [$_, $indent, $directive, $contentLine] = $matches;
 
-                // Get the markdown equivalent
+                // Get the markdown equivalent - remove indentation for alerts
                 if (isset($this->directiveMapping[$directive])) {
-                    $result[] = $indent . $this->directiveMapping[$directive];
+                    $result[] = $this->directiveMapping[$directive];
 
                     if (trim($contentLine)) {
-                        $result[] = $indent . '> ' . trim($contentLine);
+                        $result[] = '> ' . trim($contentLine);
                     }
 
                     // Process indented content that follows
@@ -545,16 +545,16 @@ class RSTToMarkdownConverter
                         if (!trim($nextLine)) {
                             // Skip blank lines at the beginning, add them as blockquote lines later
                             if (!$isFirstContentLine) {
-                                $result[] = $indent . '>';
+                                $result[] = '>';
                             }
                         } elseif (str_starts_with($nextLine, $indent . '    ') || str_starts_with($nextLine, $indent . "\t")) {
                             // Remove extra indentation and add blockquote marker
                             $contentText = ltrim(substr($nextLine, strlen($indent)));
                             if ($contentText) {
-                                $result[] = $indent . '> ' . $contentText;
+                                $result[] = '> ' . $contentText;
                                 $isFirstContentLine = false;
                             } elseif (!$isFirstContentLine) {
-                                $result[] = $indent . '>';
+                                $result[] = '>';
                             }
                         } else {
                             break;
@@ -585,9 +585,9 @@ class RSTToMarkdownConverter
             if (preg_match('/^(\s*)\.\.\s+versionadded::\s*(.*)$/', $line, $matches)) {
                 [$_, $indent, $version] = $matches;
                 
-                // Convert to GitHub-style IMPORTANT alert
-                $result[] = $indent . '> [!IMPORTANT]';
-                $result[] = $indent . '> Added in version ' . trim($version);
+                // Convert to GitHub-style IMPORTANT alert - remove indentation
+                $result[] = '> [!IMPORTANT]';
+                $result[] = '> Added in version ' . trim($version);
 
                 // Process any indented content that follows
                 $i++;
@@ -595,14 +595,14 @@ class RSTToMarkdownConverter
                     $nextLine = $lines[$i];
                     if (!trim($nextLine)) {
                         // Skip blank lines at the beginning, add them as blockquote lines later
-                        $result[] = $indent . '>';
+                        $result[] = '>';
                     } elseif (str_starts_with($nextLine, $indent . '    ') || str_starts_with($nextLine, $indent . "\t")) {
                         // Remove extra indentation and add blockquote marker
                         $contentText = ltrim(substr($nextLine, strlen($indent)));
                         if ($contentText) {
-                            $result[] = $indent . '> ' . $contentText;
+                            $result[] = '> ' . $contentText;
                         } else {
-                            $result[] = $indent . '>';
+                            $result[] = '>';
                         }
                     } else {
                         break;
@@ -791,7 +791,7 @@ class RSTToMarkdownConverter
             }
 
             // For regular text, remove excessive indentation that would be interpreted as code
-            if (preg_match('/^(\s{4,})(.+)$/', $line, $matches)) {
+            if (preg_match('/^(\s{3,})(.+)$/', $line, $matches)) {
                 $indent = $matches[1];
                 $textContent = $matches[2];
                 
@@ -802,15 +802,16 @@ class RSTToMarkdownConverter
                                 preg_match('/^\w+\(\)/', $textContent) ||
                                 preg_match('/^\/\*|^\/\/|^\*|^<!--/', $textContent) ||
                                 preg_match('/^\{|\}$/', $textContent) ||
-                                preg_match('/^[A-Z_]+\s*=/', $textContent);
+                                preg_match('/^[A-Z_]+\s*=/', $textContent) ||
+                                preg_match('/^\/\/|^#|^\*\s/', $textContent) ||
+                                preg_match('/^(array|->|::|\$[a-zA-Z])/', $textContent);
 
                 if ($looksLikeCode) {
                     // Keep indentation for actual code
                     $result[] = $line;
                 } else {
-                    // Remove excessive indentation for regular text, keep only 2 spaces max
-                    $newIndent = strlen($indent) > 2 ? '  ' : $indent;
-                    $result[] = $newIndent . $textContent;
+                    // Remove excessive indentation for regular text - no indentation for prose
+                    $result[] = $textContent;
                 }
             } else {
                 $result[] = $line;

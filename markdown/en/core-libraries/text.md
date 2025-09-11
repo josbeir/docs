@@ -218,9 +218,9 @@ specified or a default string.
 Options:
 
 -  ``format`` string - The piece of HTML with the phrase that will be
-   highlighted
+highlighted
 -  ``html`` bool - If ``true``, will ignore any HTML tags, ensuring that only
-   the correct text is highlighted
+the correct text is highlighted
 
 Example
 ```php
@@ -244,7 +244,7 @@ Output:
 
 .. code-block: html
 
-  Highlights $phrase in $text <span class="highlight">using</span> the
+Highlights $phrase in $text <span class="highlight">using</span> the
     $options['format'] string specified  or a default string.
 
 ## Truncating Text

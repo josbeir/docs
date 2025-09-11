@@ -28,8 +28,8 @@ is assigned to ``$this->request``, and is available in Controllers, Cells, Views
 and Helpers. You can also access it in Components using the controller
 reference.
 > **versionchanged:** 4.4.0
-  The ``ServerRequest`` is available via DI.
-  So you can get it from container or use it as a dependency for your service.
+The ``ServerRequest`` is available via DI.
+So you can get it from container or use it as a dependency for your service.
 
 Some of the duties ``ServerRequest`` performs include:
 
@@ -713,11 +713,11 @@ $response = $this->response->withFile(
 The supported options are:
 
 name
-  The name allows you to specify an alternate file name to be sent to
-  the user.
+The name allows you to specify an alternate file name to be sent to
+the user.
 download
-  A boolean value indicating whether headers should be set to force
-  download.
+A boolean value indicating whether headers should be set to force
+download.
 
 ### Sending a String as File
 
@@ -1092,8 +1092,8 @@ The ``CorsBuilder`` provides the following methods for configuring CORS:
 #### Method `Cake\Http\CorsBuilder::allowOrigin(array|string $domains)`
 
 
-  Set the list of allowed domains. You can use wildcards ``*.example.com`` to
-  accept subdomains, or ``*`` to allow all domains
+Set the list of allowed domains. You can use wildcards ``*.example.com`` to
+accept subdomains, or ``*`` to allow all domains
 ```
 // Allow a specific domain
 ->allowOrigin('https://example.com')
@@ -1110,44 +1110,44 @@ The ``CorsBuilder`` provides the following methods for configuring CORS:
 #### Method `Cake\Http\CorsBuilder::allowMethods(array $methods)`
 
 
-  Set the list of allowed HTTP methods
+Set the list of allowed HTTP methods
 ```sql
 ->allowMethods(['GET', 'POST', 'PUT', 'DELETE'])
 ```
 #### Method `Cake\Http\CorsBuilder::allowHeaders(array $headers)`
 
 
-  Define which headers can be sent in CORS requests
+Define which headers can be sent in CORS requests
 ```
 ->allowHeaders(['X-CSRF-Token', 'Content-Type', 'Authorization'])
 ```
 #### Method `Cake\Http\CorsBuilder::allowCredentials()`
 
 
-  Enable cookies to be sent in CORS requests. This sets the
-  ``Access-Control-Allow-Credentials`` header to ``true``
+Enable cookies to be sent in CORS requests. This sets the
+``Access-Control-Allow-Credentials`` header to ``true``
 ```
 ->allowCredentials()
 ```
 #### Method `Cake\Http\CorsBuilder::exposeHeaders(array $headers)`
 
 
-  Define which headers the client library/browser can expose to scripting
+Define which headers the client library/browser can expose to scripting
 ```
 ->exposeHeaders(['X-Total-Count', 'Link'])
 ```
 #### Method `Cake\Http\CorsBuilder::maxAge(string|int $age)`
 
 
-  Define how long preflight OPTIONS requests are valid for (in seconds)
+Define how long preflight OPTIONS requests are valid for (in seconds)
 ```
 ->maxAge(3600) // Cache preflight for 1 hour
 ```
 #### Method `Cake\Http\CorsBuilder::build()`
 
 
-  Apply the configured headers to the response and return it. This must be
-  called to actually apply the CORS headers
+Apply the configured headers to the response and return it. This must be
+called to actually apply the CORS headers
 ```php
 $response = $corsBuilder->build();
 ```
@@ -1264,8 +1264,8 @@ to run logic **after** the response has been sent to the client. The
 ``Router::getRequest()`` if the DI container does not have a request registered.
 
 > [!WARNING]
-   In non fastcgi environments the ``Server.terminate`` event is fired before
-   the response is sent.
+In non fastcgi environments the ``Server.terminate`` event is fired before
+the response is sent.
 
 > [!IMPORTANT]
 > Added in version 5.1.0

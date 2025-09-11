@@ -413,39 +413,39 @@ configured.
 ### Class `Cake\Log\Log`
 
 
-  A simple class for writing to logs.
+A simple class for writing to logs.
 
 #### Static Method `Cake\Log\Log::setConfig($key, $config)`
 
 
-  :param string $name: Name for the logger being connected, used
-  to drop a logger later on.
-  :param array $config: Array of configuration information and
-  constructor arguments for the logger.
+:param string $name: Name for the logger being connected, used
+to drop a logger later on.
+:param array $config: Array of configuration information and
+constructor arguments for the logger.
 
-  Get or set the configuration for a Logger. See [log-configuration](#log-configuration) for
-  more information.
+Get or set the configuration for a Logger. See [log-configuration](#log-configuration) for
+more information.
 
 #### Static Method `Cake\Log\Log::configured()`
 
 
-  :returns: An array of configured loggers.
+:returns: An array of configured loggers.
 
-  Get the names of the configured loggers.
+Get the names of the configured loggers.
 
 #### Static Method `Cake\Log\Log::drop($name)`
 
 
-  :param string $name: Name of the logger you wish to no longer receive
-  messages.
+:param string $name: Name of the logger you wish to no longer receive
+messages.
 
 #### Static Method `Cake\Log\Log::write($level, $message, $scope = [])`
 
 
-  Write a message into all the configured loggers.
-  ``$level`` indicates the level of log message being created.
-  ``$message`` is the message of the log entry being written to.
-  ``$scope`` is the scope(s) a log message is being created in.
+Write a message into all the configured loggers.
+``$level`` indicates the level of log message being created.
+``$message`` is the message of the log entry being written to.
+``$scope`` is the scope(s) a log message is being created in.
 
 #### Static Method `Cake\Log\Log::levels()`
 
@@ -479,13 +479,13 @@ appropriate log level.
 
 .. php:trait:: LogTrait
 
-  A trait that provides shortcut methods for logging
+A trait that provides shortcut methods for logging
 
 #### Method `Cake\Log\Log::log($msg, $level = LOG_ERR)`
 
 
-  Log a message to the logs.  By default messages are logged as
-  ERROR messages.
+Log a message to the logs.  By default messages are logged as
+ERROR messages.
 
 ## Using Monolog
 

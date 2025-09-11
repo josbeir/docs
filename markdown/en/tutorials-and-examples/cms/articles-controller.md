@@ -556,7 +556,7 @@ Prior to CakePHP 5.2 you need to use ``postLink()`` instead.
 /bin/cake bake controller articles
 ```
 
-  However, this does not build the **templates/Articles/*.php** files.
+However, this does not build the **templates/Articles/*.php** files.
 
 With a basic articles management setup, we'll create the [basic actions
 for our Tags and Users tables ](/tutorials-and-examples/cms/tags-and-users.md).

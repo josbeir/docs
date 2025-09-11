@@ -64,10 +64,10 @@ as the officially supported method for installation.
 - Installing Composer on Linux and macOS
 
   #. Run the installer script as described in the
-  [official Composer documentation](https://getcomposer.org/download/)
-  and follow the instructions to install Composer.
+[official Composer documentation](https://getcomposer.org/download/)
+and follow the instructions to install Composer.
   #. Execute the following command to move the composer.phar to a directory
-  that is in your path
+that is in your path
 ```bash
 mv composer.phar /usr/local/bin/composer
 ```
@@ -283,7 +283,7 @@ may also take a look at https://cwiki.apache.org/confluence/display/httpd/Distro
 further information.
 
 #. Make sure that an .htaccess override is allowed and that AllowOverride is set
-   to All for the correct DocumentRoot. You should see something similar to:
+to All for the correct DocumentRoot. You should see something similar to:
 ```apacheconf
 # Each directory to which Apache has access can be configured with respect
 # to which services and features are allowed and/or disabled in that
@@ -304,20 +304,20 @@ further information.
 LoadModule rewrite_module libexec/apache2/mod_rewrite.so
 ```
 In many systems these will be commented out by default, so you may just need
-   to remove the leading # symbols.
+to remove the leading # symbols.
 
-   After you make changes, restart Apache to make sure the settings are active.
+After you make changes, restart Apache to make sure the settings are active.
 
-   Verify that your .htaccess files are actually in the right directories. Some
-   operating systems treat files that start with '.' as hidden and therefore
-   won't copy them.
+Verify that your .htaccess files are actually in the right directories. Some
+operating systems treat files that start with '.' as hidden and therefore
+won't copy them.
 
 #. Make sure your copy of CakePHP comes from the downloads section of the site
-   or our Git repository, and has been unpacked correctly, by checking for
-   .htaccess files.
+or our Git repository, and has been unpacked correctly, by checking for
+.htaccess files.
 
-   CakePHP app directory (will be copied to the top directory of your
-   application by bake):
+CakePHP app directory (will be copied to the top directory of your
+application by bake):
 ```apacheconf
 <IfModule mod_rewrite.c>
    RewriteEngine on
@@ -326,7 +326,7 @@ In many systems these will be commented out by default, so you may just need
 </IfModule>
 ```
 CakePHP webroot directory (will be copied to your application's web root by
-   bake):
+bake):
 ```apacheconf
 <IfModule mod_rewrite.c>
     RewriteEngine On
@@ -335,10 +335,10 @@ CakePHP webroot directory (will be copied to your application's web root by
 </IfModule>
 ```
 If your CakePHP site still has problems with mod\_rewrite, you might want to
-   try modifying settings for Virtual Hosts. On Ubuntu, edit the file
+try modifying settings for Virtual Hosts. On Ubuntu, edit the file
    **/etc/apache2/sites-available/default** (location is
-   distribution-dependent). In this file, ensure that ``AllowOverride None`` is
-   changed to ``AllowOverride All``, so you have:
+distribution-dependent). In this file, ensure that ``AllowOverride None`` is
+changed to ``AllowOverride All``, so you have:
 ```apacheconf
 <Directory />
     Options FollowSymLinks
@@ -352,17 +352,17 @@ If your CakePHP site still has problems with mod\_rewrite, you might want to
 </Directory>
 ```
 On macOS, another solution is to use the tool
-   [virtualhostx](https://clickontyler.com/virtualhostx/) to make a Virtual
-   Host to point to your folder.
+[virtualhostx](https://clickontyler.com/virtualhostx/) to make a Virtual
+Host to point to your folder.
 
-   For many hosting services (GoDaddy, 1and1), your web server is being
-   served from a user directory that already uses mod\_rewrite. If you are
-   installing CakePHP into a user directory
-   (http://example.com/~username/cakephp/), or any other URL structure that
-   already utilizes mod\_rewrite, you'll need to add RewriteBase statements to
-   the .htaccess files CakePHP uses (.htaccess, webroot/.htaccess).
+For many hosting services (GoDaddy, 1and1), your web server is being
+served from a user directory that already uses mod\_rewrite. If you are
+installing CakePHP into a user directory
+(http://example.com/~username/cakephp/), or any other URL structure that
+already utilizes mod\_rewrite, you'll need to add RewriteBase statements to
+the .htaccess files CakePHP uses (.htaccess, webroot/.htaccess).
 
-   This can be added to the same section with the RewriteEngine directive, so
+This can be added to the same section with the RewriteEngine directive, so
    for example, your webroot .htaccess file would look like:
 ```apacheconf
 <IfModule mod_rewrite.c>
@@ -373,11 +373,11 @@ On macOS, another solution is to use the tool
 </IfModule>
 ```
 The details of those changes will depend on your setup, and can include
-   additional things that are not related to CakePHP. Please refer to Apache's
-   online documentation for more information.
+additional things that are not related to CakePHP. Please refer to Apache's
+online documentation for more information.
 
 #. (Optional) To improve production setup, you should prevent invalid assets
-   from being parsed by CakePHP. Modify your webroot .htaccess to something
+from being parsed by CakePHP. Modify your webroot .htaccess to something
    like:
 ```apacheconf
 <IfModule mod_rewrite.c>
@@ -389,10 +389,10 @@ The details of those changes will depend on your setup, and can include
 </IfModule>
 ```
 The above will prevent incorrect assets from being sent to index.php
-   and instead display your web server's 404 page.
+and instead display your web server's 404 page.
 
-   Additionally you can create a matching HTML 404 page, or use the default
-   built-in CakePHP 404 by adding an ``ErrorDocument`` directive:
+Additionally you can create a matching HTML 404 page, or use the default
+built-in CakePHP 404 by adding an ``ErrorDocument`` directive:
 ```apacheconf
 ErrorDocument 404 /404-not-found
 ```
@@ -517,12 +517,12 @@ rules into IIS to use CakePHP's native rewrites. To do this, follow
 these steps:
 
 #. Use [Microsoft's Web Platform Installer](https://www.microsoft.com/web/downloads/platform.aspx)
-   to install the URL [Rewrite Module 2.0](https://www.iis.net/downloads/microsoft/url-rewrite)
-   or download it directly ([32-bit](https://download.microsoft.com/download/D/8/1/D81E5DD6-1ABB-46B0-9B4B-21894E18B77F/rewrite_x86_en-US.msi) /
-   [64-bit](https://download.microsoft.com/download/1/2/8/128E2E22-C1B9-44A4-BE2A-5859ED1D4592/rewrite_amd64_en-US.msi)).
+to install the URL [Rewrite Module 2.0](https://www.iis.net/downloads/microsoft/url-rewrite)
+or download it directly ([32-bit](https://download.microsoft.com/download/D/8/1/D81E5DD6-1ABB-46B0-9B4B-21894E18B77F/rewrite_x86_en-US.msi) /
+[64-bit](https://download.microsoft.com/download/1/2/8/128E2E22-C1B9-44A4-BE2A-5859ED1D4592/rewrite_amd64_en-US.msi)).
 #. Create a new file called web.config in your CakePHP root folder.
 #. Using Notepad or any XML-safe editor, copy the following
-   code into your new web.config file:
+code into your new web.config file:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>

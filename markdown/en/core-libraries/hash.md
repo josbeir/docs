@@ -77,18 +77,18 @@ elements, you can use attribute matching with certain methods. They are ``extrac
 #### Static Method `Cake\Utility\Hash::get(array|\ArrayAccess $data, $path, $default = null)`
 
 
-  ``get()`` is a simplified version of ``extract()``, it only supports direct
-  path expressions. Paths with ``{n}``, ``{s}``, ``{*}`` or matchers are not
-  supported. Use ``get()`` when you want exactly one value out of an array. If
-  a matching path is not found the default value will be returned.
+``get()`` is a simplified version of ``extract()``, it only supports direct
+path expressions. Paths with ``{n}``, ``{s}``, ``{*}`` or matchers are not
+supported. Use ``get()`` when you want exactly one value out of an array. If
+a matching path is not found the default value will be returned.
 
 #### Static Method `Cake\Utility\Hash::extract(array|\ArrayAccess $data, $path)`
 
 
-  ``Hash::extract()`` supports all expression, and matcher components of
-  [hash-path-syntax](#hash-path-syntax). You can use extract to retrieve data from arrays
-  or object implementing ``ArrayAccess`` interface, along arbitrary paths
-  quickly without having to loop through the data structures. Instead you
+``Hash::extract()`` supports all expression, and matcher components of
+[hash-path-syntax](#hash-path-syntax). You can use extract to retrieve data from arrays
+or object implementing ``ArrayAccess`` interface, along arbitrary paths
+quickly without having to loop through the data structures. Instead you
     use path expressions to qualify which elements you want returned
 
 ```php
@@ -106,7 +106,7 @@ $results = Hash::extract($users, '{n}.id');
 #### Static Method `Cake\Utility\Hash::Hash::insert(array $data, $path, $values = null)`
 
 
-  Inserts ``$values`` into an array as defined by ``$path``
+Inserts ``$values`` into an array as defined by ``$path``
 ```php
 $a = [
     'pages' => ['name' => 'page']
@@ -123,7 +123,7 @@ $result = Hash::insert($a, 'files', ['name' => 'files']);
 ]
 ```
    You can use paths using ``{n}``, ``{s}`` and ``{*}`` to insert data into multiple
-  points
+points
 ```php
 $users = Hash::insert($users, '{n}.new', 'value');
 ```
@@ -150,7 +150,7 @@ Attribute matchers work with ``insert()`` as well::
 #### Static Method `Cake\Utility\Hash::remove(array $data, $path)`
 
 
-  Removes all elements from an array that match ``$path``.
+Removes all elements from an array that match ``$path``.
 ```php
 $a = [
     'pages' => ['name' => 'page'],
@@ -167,7 +167,7 @@ $result = Hash::remove($a, 'files');
 */
 ```
 Using ``{n}``, ``{s}`` and ``{*}`` will allow you to remove multiple values at once.
-  You can also use attribute matchers with ``remove()``
+You can also use attribute matchers with ``remove()``
 ```php
 $data = [
     0 => ['clear' => true, 'Item' => ['id' => 1, 'title' => 'first']],
@@ -190,11 +190,11 @@ $result = Hash::remove($data, '{n}[clear].Item[id=4]');
 #### Static Method `Cake\Utility\Hash::combine(array $data, $keyPath, $valuePath = null, $groupPath = null)`
 
 
-  Creates an associative array using a ``$keyPath`` as the path to build its keys,
-  and optionally ``$valuePath`` as path to get the values. If ``$valuePath`` is not
-  specified, or doesn't match anything, values will be initialized to null.
-  You can optionally group the values by what is obtained when following the
-  path specified in ``$groupPath``.
+Creates an associative array using a ``$keyPath`` as the path to build its keys,
+and optionally ``$valuePath`` as path to get the values. If ``$valuePath`` is not
+specified, or doesn't match anything, values will be initialized to null.
+You can optionally group the values by what is obtained when following the
+path specified in ``$groupPath``.
 ```php
 $a = [
     [
@@ -297,8 +297,8 @@ $result = Hash::combine($a, null, '{n}.User.Data.name');
 */
 ```
 You can provide arrays for both ``$keyPath`` and ``$valuePath``. If you do this,
-  the first value will be used as a format string, for values extracted by the
-  other paths
+the first value will be used as a format string, for values extracted by the
+other paths
 ```php
 $result = Hash::combine(
     $a,
@@ -332,8 +332,8 @@ $result = Hash::combine(
 #### Static Method `Cake\Utility\Hash::format(array $data, array $paths, $format)`
 
 
-  Returns a series of values extracted from an array, formatted with a
-  format string
+Returns a series of values extracted from an array, formatted with a
+format string
 ```php
 $data = [
     [
@@ -386,8 +386,8 @@ $res = Hash::format($data, ['{n}.Person.first_name', '{n}.Person.something'], '%
 #### Static Method `Cake\Utility\Hash::contains(array $data, array $needle)`
 
 
-  Determines if one Hash or array contains the exact keys and values
-  of another
+Determines if one Hash or array contains the exact keys and values
+of another
 ```php
 $a = [
     0 => ['name' => 'main'],
@@ -410,7 +410,7 @@ $result = Hash::contains($b, $a);
 #### Static Method `Cake\Utility\Hash::check(array $data, string $path = null)`
 
 
-  Checks if a particular path is set in an array
+Checks if a particular path is set in an array
 ```php
 $set = [
     'My Index 1' => ['First' => 'The first item']
@@ -447,8 +447,8 @@ $result = Hash::check($set, 'My Index 1.First.Seconds.Third.Fourth');
 #### Static Method `Cake\Utility\Hash::filter(array $data, $callback = ['Hash', 'filter'])`
 
 
-  Filters empty elements out of array, excluding '0'. You can also supply a
-  custom ``$callback`` to filter the array elements. The callback should
+Filters empty elements out of array, excluding '0'. You can also supply a
+custom ``$callback`` to filter the array elements. The callback should
     return ``false`` to remove elements from the resulting array
 ```php
 $data = [
@@ -476,7 +476,7 @@ $res = Hash::filter($data);
 #### Static Method `Cake\Utility\Hash::flatten(array $data, string $separator = '.')`
 
 
-  Collapses a multi-dimensional array into a single dimension
+Collapses a multi-dimensional array into a single dimension
 ```php
 $arr = [
     [
@@ -505,8 +505,8 @@ $res = Hash::flatten($arr);
 #### Static Method `Cake\Utility\Hash::expand(array $data, string $separator = '.')`
 
 
-  Expands an array that was previously flattened with
-  `Hash::flatten()`
+Expands an array that was previously flattened with
+`Hash::flatten()`
 ```php
 $data = [
     '0.Post.id' => 1,
@@ -535,15 +535,15 @@ $res = Hash::expand($data);
 #### Static Method `Cake\Utility\Hash::merge(array $data, array $merge[, array $n])`
 
 
-  This function can be thought of as a hybrid between PHP's
-  ``array_merge`` and ``array_merge_recursive``. The difference to the two
-  is that if an array key contains another array then the function
-  behaves recursive (unlike ``array_merge``) but does not do if for keys
-  containing strings (unlike ``array_merge_recursive``).
+This function can be thought of as a hybrid between PHP's
+``array_merge`` and ``array_merge_recursive``. The difference to the two
+is that if an array key contains another array then the function
+behaves recursive (unlike ``array_merge``) but does not do if for keys
+containing strings (unlike ``array_merge_recursive``).
 
-    > [!NOTE]
-    > This function will work with an unlimited amount of arguments and
-    > typecasts non-array parameters into arrays.
+> [!NOTE]
+> This function will work with an unlimited amount of arguments and
+> typecasts non-array parameters into arrays.
 ```php
 $array = [
     [
@@ -585,7 +585,7 @@ $res = Hash::merge($array, $arrayB, $arrayC, $arrayD);
 #### Static Method `Cake\Utility\Hash::numeric(array $data)`
 
 
-  Checks to see if all the values in the array are numeric
+Checks to see if all the values in the array are numeric
 ```php
 $data = ['one'];
 $res = Hash::numeric(array_keys($data));
@@ -598,8 +598,8 @@ $res = Hash::numeric($data);
 #### Static Method `Cake\Utility\Hash::dimensions (array $data)`
 
 
-  Counts the dimensions of an array. This method will only
-  consider the dimension of the first element in the array
+Counts the dimensions of an array. This method will only
+consider the dimension of the first element in the array
 ```php
 $data = ['one', '2', 'three'];
 $result = Hash::dimensions($data);
@@ -624,8 +624,8 @@ $result = Hash::dimensions($data);
 #### Static Method `Cake\Utility\Hash::maxDimensions(array $data)`
 
 
-  Similar to `Hash::dimensions()`, however this method returns,
-  the deepest number of dimensions of any element in the array
+Similar to `Hash::dimensions()`, however this method returns,
+the deepest number of dimensions of any element in the array
 ```php
 $data = ['1' => '1.1', '2', '3' => ['3.1' => '3.1.1']];
 $result = Hash::maxDimensions($data);
@@ -638,9 +638,9 @@ $result = Hash::maxDimensions($data);
 #### Static Method `Cake\Utility\Hash::map(array $data, $path, $function)`
 
 
-  Creates a new array, by extracting ``$path``, and mapping ``$function``
-  across the results. You can use both expression and matching elements with
-  this method
+Creates a new array, by extracting ``$path``, and mapping ``$function``
+across the results. You can use both expression and matching elements with
+this method
 ```php
 // Call the noop function $this->noop() on every element of $data
 $result = Hash::map($data, "{n}", [$this, 'noop']);
@@ -654,15 +654,15 @@ public function noop(array $array)
 #### Static Method `Cake\Utility\Hash::reduce(array $data, $path, $function)`
 
 
-  Creates a single value, by extracting ``$path``, and reducing the extracted
-  results with ``$function``. You can use both expression and matching elements
-  with this method.
+Creates a single value, by extracting ``$path``, and reducing the extracted
+results with ``$function``. You can use both expression and matching elements
+with this method.
 
 #### Static Method `Cake\Utility\Hash::apply(array $data, $path, $function)`
 
 
-  Apply a callback to a set of extracted values using ``$function``. The function
-  will get the extracted values as the first argument
+Apply a callback to a set of extracted values using ``$function``. The function
+will get the extracted values as the first argument
 ```php
 $data = [
     ['date' => '01-01-2016', 'booked' => true],
@@ -680,8 +680,8 @@ $result = Hash::apply($data, '{n}[booked=true].date', 'array_count_values');
 #### Static Method `Cake\Utility\Hash::sort(array $data, $path, $dir, $type = 'regular')`
 
 
-  Sorts an array by any value, determined by a [hash-path-syntax](#hash-path-syntax)
-  Only expression elements are supported by this method
+Sorts an array by any value, determined by a [hash-path-syntax](#hash-path-syntax)
+Only expression elements are supported by this method
 ```php
 $a = [
     0 => ['Person' => ['name' => 'Jeff']],
@@ -704,18 +704,18 @@ $result = Hash::sort($a, '{n}.Person.name', 'asc');
 */
 ```
 ``$dir`` can be either ``asc`` or ``desc``. ``$type``
-  can be one of the following values:
+can be one of the following values:
 
-  - ``regular`` for regular sorting.
-  - ``numeric`` for sorting values as their numeric equivalents.
-  - ``string`` for sorting values as their string value.
-  - ``natural`` for sorting values in a human friendly way. Will
-  sort ``foo10`` below ``foo2`` as an example.
+- ``regular`` for regular sorting.
+- ``numeric`` for sorting values as their numeric equivalents.
+- ``string`` for sorting values as their string value.
+- ``natural`` for sorting values in a human friendly way. Will
+sort ``foo10`` below ``foo2`` as an example.
 
 #### Static Method `Cake\Utility\Hash::diff(array $data, array $compare)`
 
 
-  Computes the difference between two arrays
+Computes the difference between two arrays
 ```php
 $a = [
     0 => ['name' => 'main'],
@@ -739,8 +739,8 @@ $result = Hash::diff($a, $b);
 #### Static Method `Cake\Utility\Hash::mergeDiff(array $data, array $compare)`
 
 
-  This function merges two arrays and pushes the differences in
-  data to the bottom of the resultant array.
+This function merges two arrays and pushes the differences in
+data to the bottom of the resultant array.
 
     **Example 1**
 ```php
@@ -780,10 +780,10 @@ $res = Hash::mergeDiff($array1, $array2);
 #### Static Method `Cake\Utility\Hash::normalize(array $data, $assoc = true, $default = null)`
 
 
-  Normalizes an array. If ``$assoc`` is ``true``, the resulting array will be
-  normalized to be an associative array. Numeric keys with values, will be
-  converted to string keys with ``$default`` values. Normalizing an array,
-  makes using the results with `Hash::merge()` easier
+Normalizes an array. If ``$assoc`` is ``true``, the resulting array will be
+normalized to be an associative array. Numeric keys with values, will be
+converted to string keys with ``$default`` values. Normalizing an array,
+makes using the results with `Hash::merge()` easier
 ```php
 $a = ['Tree', 'CounterCache',
     'Upload' => [
@@ -828,24 +828,24 @@ $result = Hash::normalize($b);
 */
 ```
 > **versionchanged:** 4.5.0
-  The ``$default`` parameter was added.
+The ``$default`` parameter was added.
 
 #### Static Method `Cake\Utility\Hash::nest(array $data, array $options = [])`
 
 
-  Takes a flat array set, and creates a nested, or threaded data structure.
+Takes a flat array set, and creates a nested, or threaded data structure.
 
     **Options:**
 
-  - ``children`` The key name to use in the result set for children. Defaults
-  to 'children'.
-  - ``idPath`` The path to a key that identifies each entry. Should be
-  compatible with `Hash::extract()`. Defaults to ``{n}.$alias.id``
-  - ``parentPath`` The path to a key that identifies the parent of each entry.
-  Should be compatible with `Hash::extract()`. Defaults to ``{n}.$alias.parent_id``
-  - ``root`` The id of the desired top-most result.
+- ``children`` The key name to use in the result set for children. Defaults
+to 'children'.
+- ``idPath`` The path to a key that identifies each entry. Should be
+compatible with `Hash::extract()`. Defaults to ``{n}.$alias.id``
+- ``parentPath`` The path to a key that identifies the parent of each entry.
+Should be compatible with `Hash::extract()`. Defaults to ``{n}.$alias.parent_id``
+- ``root`` The id of the desired top-most result.
 
-  For example, if you had the following array of data
+For example, if you had the following array of data
 ```php
 $data = [
     ['ThreadPost' => ['id' => 1, 'parent_id' => null]],

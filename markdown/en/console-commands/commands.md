@@ -540,7 +540,7 @@ $this->debugOutput();
 
 > [!IMPORTANT]
 > Added in version 4.2.0
-   The ``debugOutput()`` method was added.
+The ``debugOutput()`` method was added.
 
 
 ## Lifecycle Callbacks

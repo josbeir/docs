@@ -137,7 +137,7 @@ class PostsController extends AppController
 > properties they share the same 'namespace'. Be sure to not give a
 > component and a model the same name.
 > **versionchanged:** 5.1.0
-  Components are able to use [/development/dependency-injection](/development/dependency-injection.md) to receive services.
+Components are able to use [/development/dependency-injection](/development/dependency-injection.md) to receive services.
 <a id="creating-a-component"></a>
 ## Creating a Component
 
@@ -186,7 +186,7 @@ class SsoComponent extends Component
 }
 ```
 .. versionadded: 5.1.0
-   DI container support for Components was added.
+DI container support for Components was added.
 
 ### Including your Component in your Controllers
 
@@ -283,35 +283,35 @@ augment the request cycle.
 #### Method `beforeFilter(EventInterface $event)`
 
 
-  Is called before the controller's
+Is called before the controller's
     beforeFilter() method, but *after* the controller's initialize() method.
 
 #### Method `startup(EventInterface $event)`
 
 
-  Is called after the controller's beforeFilter()
-  method but before the controller executes the current action
-  handler.
+Is called after the controller's beforeFilter()
+method but before the controller executes the current action
+handler.
 
 #### Method `beforeRender(EventInterface $event)`
 
 
-  Is called after the controller executes the requested action's logic,
-  but before the controller renders views and layout.
+Is called after the controller executes the requested action's logic,
+but before the controller renders views and layout.
 
 #### Method `afterFilter(EventInterface $event)`
 
 
-  Is called during the ``Controller.shutdown`` event, before output is sent to the browser.
+Is called during the ``Controller.shutdown`` event, before output is sent to the browser.
 
 #### Method `beforeRedirect(EventInterface $event, $url, Response $response)`
 
 
-  Is invoked when the controller's redirect
-  method is called but before any further action. If this method
-  returns ``false`` the controller will not continue on to redirect the
-  request. The $url, and $response parameters allow you to inspect and modify
-  the location or any other headers in the response.
+Is invoked when the controller's redirect
+method is called but before any further action. If this method
+returns ``false`` the controller will not continue on to redirect the
+request. The $url, and $response parameters allow you to inspect and modify
+the location or any other headers in the response.
 <a id="redirect-component-events"></a>
 ## Using Redirects in Component Events
 

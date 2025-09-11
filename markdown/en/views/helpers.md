@@ -336,37 +336,37 @@ does not implement any of the callback methods.
 #### Method `beforeRenderFile(EventInterface $event, $viewFile)`
 
 
-  Is called before each view file is rendered. This includes elements,
-  views, parent views and layouts.
+Is called before each view file is rendered. This includes elements,
+views, parent views and layouts.
 
 #### Method `afterRenderFile(EventInterface $event, $viewFile, $content)`
 
 
-  Is called after each view file is rendered. This includes elements, views,
-  parent views and layouts. A callback can modify and return ``$content`` to
-  change how the rendered content will be displayed in the browser.
+Is called after each view file is rendered. This includes elements, views,
+parent views and layouts. A callback can modify and return ``$content`` to
+change how the rendered content will be displayed in the browser.
 
 #### Method `beforeRender(EventInterface $event, $viewFile)`
 
 
-  The beforeRender method is called after the controller's beforeRender method
-  but before the controller renders view and layout. Receives the file being
-  rendered as an argument.
+The beforeRender method is called after the controller's beforeRender method
+but before the controller renders view and layout. Receives the file being
+rendered as an argument.
 
 #### Method `afterRender(EventInterface $event, $viewFile)`
 
 
-  Is called after the view has been rendered but before layout rendering has
-  started.
+Is called after the view has been rendered but before layout rendering has
+started.
 
 #### Method `beforeLayout(EventInterface $event, $layoutFile)`
 
 
-  Is called before layout rendering starts. Receives the layout filename as an
-  argument.
+Is called before layout rendering starts. Receives the layout filename as an
+argument.
 
 #### Method `afterLayout(EventInterface $event, $layoutFile)`
 
 
-  Is called after layout rendering is complete. Receives the layout filename
-  as an argument.
+Is called after layout rendering is complete. Receives the layout filename
+as an argument.

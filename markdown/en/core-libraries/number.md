@@ -224,7 +224,7 @@ The ``$options`` parameter is where the real magic for this method
 resides.
 
 -  If you pass an integer then this becomes the amount of precision
-   or places for the function.
+or places for the function.
 -  If you pass an associated array, you can use the following keys:
 
 +---------------------+----------------------------------------------------+

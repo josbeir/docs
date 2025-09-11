@@ -19,8 +19,8 @@ specific precisions and also to give you more flexibility with
 formatting numbers.
 
 .. include:: /core-libraries/number.rst
-  :start-after: start-cakenumber
-  :end-before: end-cakenumber
+:start-after: start-cakenumber
+:end-before: end-cakenumber
 
 > [!WARNING]
 > All symbols are UTF-8.

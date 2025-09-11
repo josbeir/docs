@@ -124,10 +124,10 @@ Valid values:
 
   - ``'get'`` - Will set the form method to HTTP GET.
   - ``'file'`` - Will set the form method to POST and the ``'enctype'`` to
-  "multipart/form-data".
+"multipart/form-data".
   - ``'post'`` - Will set the method to POST.
   - ``'put', 'delete', 'patch'`` - Will override the HTTP method with PUT,
-  DELETE or PATCH respectively, when the form is submitted.
+DELETE or PATCH respectively, when the form is submitted.
 
 - ``'method'`` - Valid values are the same as above. Allows you to explicitly
   override the form's method.
@@ -367,39 +367,39 @@ generated element type) is inferred via model introspection and
 depends on the column datatype:
 
 Column Type
-  Resulting Form Field
+Resulting Form Field
 string, uuid (char, varchar, etc.)
-  text
-boolean, tinyint(1)
-  checkbox
-decimal
-  number
-float
-  number
-integer
-  number
 text
-  textarea
+boolean, tinyint(1)
+checkbox
+decimal
+number
+float
+number
+integer
+number
+text
+textarea
 text, with name of password, passwd
-  password
+password
 text, with name of email
-  email
+email
 text, with name of tel, telephone, or phone
-  tel
+tel
 date
-  date
+date
 datetime, timestamp
-  datetime-local
+datetime-local
 datetimefractional, timestampfractional
-  datetime-local
+datetime-local
 time
-  time
+time
 month
-  month
+month
 year
-  select with years
+select with years
 binary
-  file
+file
 
 The ``$options`` parameter allows you to choose a specific control type if
 you need to
@@ -707,11 +707,11 @@ echo $this->Form->select('size', $sizes, ['default' => 'm']);
   will override any value that may else be injected from the context, such as
   Form, Entity or ``request->getData()`` etc.
 
-  > [!NOTE]
-  > If you want to set a field to not render its value fetched from
-  > context or valuesSource you will need to set ``'value'`` to ``''``
-  > (instead of setting it to ``null``).
-  >
+> [!NOTE]
+> If you want to set a field to not render its value fetched from
+> context or valuesSource you will need to set ``'value'`` to ``''``
+> (instead of setting it to ``null``).
+>
 In addition to the above options, you can mixin any HTML attribute you wish to
 use. Any non-special option name will be treated as an HTML attribute, and
 applied to the generated HTML control element.
@@ -854,13 +854,13 @@ methods are described in each method's own section.)
 - ``'value'`` - Sets or selects the value of the affected element(s):
 
   - For checkboxes, it sets the HTML ``'value'`` attribute assigned
-  to the ``input`` element to whatever you provide as value.
+to the ``input`` element to whatever you provide as value.
 
   - For radio buttons or select pickers it defines which element will be
-  selected when the form is rendered (in this case ``'value'`` must be
-  assigned a valid, existent element value). May also be used in
-  combination with any select-type control,
-  such as ``date()``, ``time()``, ``dateTime()``
+selected when the form is rendered (in this case ``'value'`` must be
+assigned a valid, existent element value). May also be used in
+combination with any select-type control,
+such as ``date()``, ``time()``, ``dateTime()``
 ```php
 echo $this->Form->time('close_time', [
     'value' => '13:30:00',
@@ -887,14 +887,14 @@ echo $this->Form->select(
 - ``'empty'`` - Applies to ``radio()`` and ``select()``. Defaults to ``false``.
 
   - When passed to ``radio()`` and set to ``true`` it will create an extra
-  input element as the first radio button, with a value of ``''`` and a
-  label caption equal to the string ``'empty'``. If you want to control
-  the label caption set this option to a string instead.
+input element as the first radio button, with a value of ``''`` and a
+label caption equal to the string ``'empty'``. If you want to control
+the label caption set this option to a string instead.
 
   - When passed to a ``select`` method, this creates a blank HTML ``option``
-  element with an empty value in your drop down list. If you want to have an
-  empty value with text displayed instead of just a blank ``option``, pass a
-  string to ``'empty'``
+element with an empty value in your drop down list. If you want to have an
+empty value with text displayed instead of just a blank ``option``, pass a
+string to ``'empty'``
 ```php
 echo $this->Form->select(
     'field',
@@ -1589,7 +1589,7 @@ Will output:
   - ``min``: The lowest value to use in the year select picker.
   - ``max``: The maximum value to use in the year select picker.
   - ``order``: The order of year values in the year select picker.
-  Possible values are ``'asc'`` and ``'desc'``. Defaults to ``'desc'``.
+Possible values are ``'asc'`` and ``'desc'``. Defaults to ``'desc'``.
 
 Creates a ``select`` element populated with the years from ``min`` to ``max``
 (when these options are provided) or else with values starting from -5 years
@@ -1836,8 +1836,8 @@ of ``'button'``.
   possible values:
 
   #. ``'submit'`` - Similarly to the ``$this->Form->submit()`` method it will
-  create a submit button. However this won't generate a wrapping ``div``
-  as ``submit()`` does. This is the default type.
+create a submit button. However this won't generate a wrapping ``div``
+as ``submit()`` does. This is the default type.
   #. ``'reset'`` - Creates a form reset button.
   #. ``'button'`` - Creates a standard push button.
 
@@ -2180,10 +2180,10 @@ This will make radio buttons and checkboxes render outside of their labels.
 - ``$options`` - Optional. An array of options. Valid keys are:
 
   #. ``'fieldset'`` - Set this to ``false`` to disable the fieldset.
-  If empty, the fieldset will be enabled. Can also be an array of parameters
-  to be applied as HTML attributes to the ``fieldset`` tag.
+If empty, the fieldset will be enabled. Can also be an array of parameters
+to be applied as HTML attributes to the ``fieldset`` tag.
   #. ``legend`` - String used to customize the ``legend`` text. Set this to
-  ``false`` to disable the legend for the generated input set.
+``false`` to disable the legend for the generated input set.
 
 Generates a set of controls for the given context wrapped in a
 ``fieldset``. You can specify the generated fields by including them
@@ -2230,10 +2230,10 @@ If you disable the ``fieldset``, the ``legend`` will not print.
 - ``$options`` - Optional. An array of options. Valid keys are:
 
   #. ``'fieldset'`` - Set this to ``false`` to disable the fieldset.
-  If empty, the fieldset will be enabled. Can also be an array of
-  parameters to be applied as HTMl attributes to the ``fieldset`` tag.
+If empty, the fieldset will be enabled. Can also be an array of
+parameters to be applied as HTMl attributes to the ``fieldset`` tag.
   #. ``legend`` - String used to customize the ``legend`` text. Set this to
-  ``false`` to disable the legend for the generated control set.
+``false`` to disable the legend for the generated control set.
 
 This method is closely related to ``controls()``, however the ``$fields`` argument
 is defaulted to *all* fields in the current top-level entity. To exclude

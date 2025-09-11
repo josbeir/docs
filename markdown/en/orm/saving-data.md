@@ -5,7 +5,7 @@
 
 ### Class `Cake\ORM\Table`
 
-  :noindex:
+:noindex:
 
 After you have [loaded your data](/orm/retrieving-data-and-resultsets.md) you
 will probably want to update and save the changes.
@@ -211,8 +211,8 @@ The following diagram gives an overview of what happens inside the
 ``newEntity()`` or ``patchEntity()`` method:
 
 .. figure:: /_static/img/validation-cycle.png
-   :align: left
-   :alt: Flow diagram showing the marshalling/validation process.
+:align: left
+:alt: Flow diagram showing the marshalling/validation process.
 
 You can always count on getting an entity back from ``newEntity()``. If
 validation fails your entity will contain errors, and any invalid fields will
@@ -737,26 +737,26 @@ When an entity is saved a few things happen:
 
 1. Rule checking will be started if not disabled.
 2. Rule checking will trigger the ``Model.beforeRules`` event. If this event is
-   stopped, the save operation will fail and return ``false``.
+stopped, the save operation will fail and return ``false``.
 3. Rules will be checked. If the entity is being created, the ``create`` rules
-   will be used. If the entity is being updated, the ``update`` rules will be
-   used.
+will be used. If the entity is being updated, the ``update`` rules will be
+used.
 4. The ``Model.afterRules`` event will be triggered.
 5. The ``Model.beforeSave`` event is dispatched. If it is stopped, the save will
-   be aborted, and save() will return ``false``.
+be aborted, and save() will return ``false``.
 6. Parent associations are saved. For example, any listed belongsTo
-   associations will be saved.
+associations will be saved.
 7. The modified fields on the entity will be saved.
 8. Child associations are saved. For example, any listed hasMany, hasOne, or
-   belongsToMany associations will be saved.
+belongsToMany associations will be saved.
 9. The ``Model.afterSave`` event will be dispatched.
 10. The ``Model.afterSaveCommit`` event will be dispatched.
 
 The following diagram illustrates the above process:
 
 .. figure:: /_static/img/save-cycle.png
-   :align: left
-   :alt: Flow diagram showing the save process.
+:align: left
+:alt: Flow diagram showing the save process.
 
 See the [application-rules](#application-rules) section for more information on creating and
 using rules.
@@ -879,11 +879,11 @@ inserted. For the case that the record already has associated records in the
 database, you have the choice between two saving strategies:
 
 append
-  Associated records are updated in the database or, if not matching any
-  existing record, inserted.
+Associated records are updated in the database or, if not matching any
+existing record, inserted.
 replace
-  Any existing records that do not match the records provided will be deleted
-  from the database. Only provided records will remain (or be inserted).
+Any existing records that do not match the records provided will be deleted
+from the database. Only provided records will remain (or be inserted).
 
 By default the ``append`` saving strategy is used.
 See [has-many-associations](#has-many-associations) for details on defining the ``saveStrategy``.
@@ -935,14 +935,14 @@ When saving belongsToMany associations, you have the choice between two saving
 strategies:
 
 append
-  Only new links will be created between each side of this association. This
-  strategy will not destroy existing links even though they may not be present
-  in the array of entities to be saved.
+Only new links will be created between each side of this association. This
+strategy will not destroy existing links even though they may not be present
+in the array of entities to be saved.
 replace
-  When saving, existing links will be removed and new links will be created in
-  the junction table. If there are existing link in the database to some of
-  the entities intended to be saved, those links will be updated, not deleted
-  and then re-saved.
+When saving, existing links will be removed and new links will be created in
+the junction table. If there are existing link in the database to some of
+the entities intended to be saved, those links will be updated, not deleted
+and then re-saved.
 
 See [belongs-to-many-associations](#belongs-to-many-associations) for details on defining the ``saveStrategy``.
 

@@ -727,8 +727,8 @@ $query
     ->innerJoinWith('Countries');
 ```
 If you don't use an alias, you will see the data in ``_matchingData`` as described
-  by ``matching()`` above.  This is an edge case from ``matching()`` not knowing you
-  manually selected the field.
+by ``matching()`` above.  This is an edge case from ``matching()`` not knowing you
+manually selected the field.
 
 > [!WARNING]
 > You should not combine ``innerJoinWith()`` and ``matching()`` with the same association.

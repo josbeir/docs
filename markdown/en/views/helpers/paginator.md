@@ -118,10 +118,10 @@ PaginatorHelper uses the following templates:
 #### Method `Cake\View\Helper\PaginatorHelper(View $view, array $config = [])::sort($key, $title = null, $options = [])`
 
 
-  :param string $key: The name of the column that the recordset should be sorted.
-  :param string $title: Title for the link. If $title is null, $key will be
-  used converted to "Title Case" format and used as the title.
-  :param array $options: Options for sorting link.
+:param string $key: The name of the column that the recordset should be sorted.
+:param string $title: Title for the link. If $title is null, $key will be
+used converted to "Title Case" format and used as the title.
+:param array $options: Options for sorting link.
 
 Generates a sorting link. Sets querystring parameters for the sort and
 direction. Links will default to sorting by asc. After the first click, links
@@ -181,12 +181,12 @@ The lock option can be used to lock sorting into the specified direction::
 #### Method `Cake\View\Helper\PaginatorHelper(View $view, array $config = [])::sortDir(string $model = null, mixed $options = [])`
 
 
-  Gets the current direction the recordset is sorted.
+Gets the current direction the recordset is sorted.
 
 #### Method `Cake\View\Helper\PaginatorHelper(View $view, array $config = [])::sortKey(string $model = null, mixed $options = [])`
 
 
-  Gets the current key by which the recordset is sorted.
+Gets the current key by which the recordset is sorted.
 
 ## Creating Page Number Links
 
@@ -239,20 +239,20 @@ pages in the paged data set.
 #### Method `Cake\View\Helper\PaginatorHelper(View $view, array $config = [])::prev($title = '<< Previous', $options = [])`
 
 
-  :param string $title: Title for the link.
-  :param mixed $options: Options for pagination link.
+:param string $title: Title for the link.
+:param mixed $options: Options for pagination link.
 
-  Generates a link to the previous page in a set of paged records. Uses
-  the ``prevActive`` and ``prevDisabled`` templates.
+Generates a link to the previous page in a set of paged records. Uses
+the ``prevActive`` and ``prevDisabled`` templates.
 
-  ``$options`` supports the following keys:
+``$options`` supports the following keys:
 
-  - ``escape`` Whether you want the contents HTML entity encoded,
-  defaults to ``true``.
-  - ``disabledTitle`` The text to use when the link is disabled. Defaults to
-  the ``$title`` parameter.
+- ``escape`` Whether you want the contents HTML entity encoded,
+defaults to ``true``.
+- ``disabledTitle`` The text to use when the link is disabled. Defaults to
+the ``$title`` parameter.
 
-  A simple example would be
+A simple example would be
 ```php
 echo $this->Paginator->prev(' << ' . __('previous'));
 ```
@@ -273,42 +273,42 @@ To change the templates used by this method see [paginator-templates](#paginator
 #### Method `Cake\View\Helper\PaginatorHelper(View $view, array $config = [])::next($title = 'Next >>', $options = [])`
 
 
-  This method is identical to `PaginatorHelper::prev()` with a few exceptions. It
-  creates links pointing to the next page instead of the previous one. It also
-  uses ``next`` as the rel attribute value instead of ``prev``. Uses the
-  ``nextActive`` and ``nextDisabled`` templates.
+This method is identical to `PaginatorHelper::prev()` with a few exceptions. It
+creates links pointing to the next page instead of the previous one. It also
+uses ``next`` as the rel attribute value instead of ``prev``. Uses the
+``nextActive`` and ``nextDisabled`` templates.
 
 #### Method `Cake\View\Helper\PaginatorHelper(View $view, array $config = [])::first($first = '<< first', $options = [])`
 
 
-  Returns a first or set of numbers for the first pages. If a string is given,
-  then only a link to the first page with the provided text will be created
+Returns a first or set of numbers for the first pages. If a string is given,
+then only a link to the first page with the provided text will be created
 ```php
 echo $this->Paginator->first('< first');
 ```
 The above creates a single link for the first page. Will output nothing if you
-  are on the first page. You can also use an integer to indicate how many first
-  paging links you want generated
+are on the first page. You can also use an integer to indicate how many first
+paging links you want generated
 ```php
 echo $this->Paginator->first(3);
 ```
 The above will create links for the first 3 pages, once you get to the third or
-  greater page. Prior to that nothing will be output. Uses the ``first``
-  template.
+greater page. Prior to that nothing will be output. Uses the ``first``
+template.
 
-  The options parameter accepts the following:
+The options parameter accepts the following:
 
-  - ``escape`` Whether or not the text should be escaped. Set to ``false`` if your
-  content contains HTML.
+- ``escape`` Whether or not the text should be escaped. Set to ``false`` if your
+content contains HTML.
 
 #### Method `Cake\View\Helper\PaginatorHelper(View $view, array $config = [])::last($last = 'last >>', $options = [])`
 
 
-  This method works very much like the `PaginatorHelper::first()`
-  method. It has a few differences though. It will not generate any links if you
-  are on the last page for a string values of ``$last``. For an integer value of
-  ``$last`` no links will be generated once the user is inside the range of last
-  pages. Uses the ``last`` template.
+This method works very much like the `PaginatorHelper::first()`
+method. It has a few differences though. It will not generate any links if you
+are on the last page for a string values of ``$last``. For an integer value of
+``$last`` no links will be generated once the user is inside the range of last
+pages. Uses the ``last`` template.
 
 ## Creating Header Link Tags
 
@@ -326,7 +326,7 @@ echo $this->Paginator->meta(['first' => true, 'last' => true]);
 #### Method `Cake\View\Helper\PaginatorHelper(View $view, array $config = [])::current()`
 
 
-  Gets the current page of the recordset
+Gets the current page of the recordset
 ```php
 // Our URL is: /comments?page=3
 echo $this->Paginator->current();
@@ -337,22 +337,22 @@ Uses the ``current`` template.
 #### Method `Cake\View\Helper\PaginatorHelper(View $view, array $config = [])::hasNext(string $model = null)`
 
 
-  Returns ``true`` if the given result set is not at the last page.
+Returns ``true`` if the given result set is not at the last page.
 
 #### Method `Cake\View\Helper\PaginatorHelper(View $view, array $config = [])::hasPrev()`
 
 
-  Returns ``true`` if the given result set is not at the first page.
+Returns ``true`` if the given result set is not at the first page.
 
 #### Method `Cake\View\Helper\PaginatorHelper(View $view, array $config = [])::hasPage(int $page = 1)`
 
 
-  Returns ``true`` if the given result set has the page number given by ``$page``.
+Returns ``true`` if the given result set has the page number given by ``$page``.
 
 #### Method `Cake\View\Helper\PaginatorHelper(View $view, array $config = [])::total()`
 
 
-  Returns the total number of pages for the provided model.
+Returns the total number of pages for the provided model.
 
 ## Creating a Page Counter
 
@@ -375,7 +375,7 @@ tokens are replaced with actual values. The available tokens are:
 -  ``{{start}}`` - number of the first record being displayed.
 -  ``{{end}}`` - number of the last record being displayed.
 -  ``{{model}}`` - The pluralized human form of the model name.
-   If your model was 'RecipePage', ``{{model}}`` would be 'recipe pages'.
+If your model was 'RecipePage', ``{{model}}`` would be 'recipe pages'.
 
 You could also supply only a string to the counter method using the tokens
 available. For example
@@ -518,7 +518,7 @@ $this->paginate = [
 ];
 ```
 For more information on using the ``sortableFields`` option, please see
-  [control-which-fields-used-for-ordering](#control-which-fields-used-for-ordering).
+[control-which-fields-used-for-ordering](#control-which-fields-used-for-ordering).
 
 The final ingredient to pagination display in views is the addition of page
 navigation, also supplied by the PaginationHelper

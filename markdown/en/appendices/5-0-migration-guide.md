@@ -25,20 +25,20 @@ changes made:
   incorrect annotations.
 - The ``SECOND``, ``MINUTE``, ``HOUR``, ``DAY``,  ``WEEK``, ``MONTH``, ``YEAR`` constants were removed.
 - Use of ``#[\AllowDynamicProperties]`` removed everywhere. It was used for the following classes:
-   - ``Command/Command``
-   - ``Console/Shell``
-   - ``Controller/Component``
-   - ``Controller/Controller``
-   - ``Mailer/Mailer``
-   - ``View/Cell``
-   - ``View/Helper``
-   - ``View/View``
+- ``Command/Command``
+- ``Console/Shell``
+- ``Controller/Component``
+- ``Controller/Controller``
+- ``Mailer/Mailer``
+- ``View/Cell``
+- ``View/Helper``
+- ``View/View``
 - The supported database engine versions were updated:
-   - MySQL (5.7 or higher)
-   - MariaDB (10.1 or higher)
-   - PostgreSQL (9.6 or higher)
-   - Microsoft SQL Server (2012 or higher)
-   - SQLite 3 (3.16 or higher)
+- MySQL (5.7 or higher)
+- MariaDB (10.1 or higher)
+- PostgreSQL (9.6 or higher)
+- Microsoft SQL Server (2012 or higher)
+- SQLite 3 (3.16 or higher)
 
 ### Auth
 

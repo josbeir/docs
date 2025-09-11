@@ -301,45 +301,45 @@ For details, see the documentation for `Cake\Database\FunctionsBuilder`.
 You can access existing wrappers for several SQL functions through ``SelectQuery::func()``:
 
 ``rand()``
-  Generate a random value between 0 and 1 via SQL.
+Generate a random value between 0 and 1 via SQL.
 ``sum()``
-  Calculate a sum. `Assumes arguments are literal values.`
+Calculate a sum. `Assumes arguments are literal values.`
 ``avg()``
-  Calculate an average. `Assumes arguments are literal values.`
+Calculate an average. `Assumes arguments are literal values.`
 ``min()``
-  Calculate the min of a column. `Assumes arguments are literal values.`
+Calculate the min of a column. `Assumes arguments are literal values.`
 ``max()``
-  Calculate the max of a column. `Assumes arguments are literal values.`
+Calculate the max of a column. `Assumes arguments are literal values.`
 ``count()``
-  Calculate the count. `Assumes arguments are literal values.`
+Calculate the count. `Assumes arguments are literal values.`
 ``cast()``
-  Convert a field or expression from one data type to another.
+Convert a field or expression from one data type to another.
 ``concat()``
-  Concatenate two values together. `Assumes arguments are bound parameters.`
+Concatenate two values together. `Assumes arguments are bound parameters.`
 ``coalesce()``
-  Coalesce values. `Assumes arguments are bound parameters.`
+Coalesce values. `Assumes arguments are bound parameters.`
 ``dateDiff()``
-  Get the difference between two dates/times. `Assumes arguments are bound parameters.`
+Get the difference between two dates/times. `Assumes arguments are bound parameters.`
 ``now()``
-  Defaults to returning date and time, but accepts 'time' or 'date' to return only
-  those values.
+Defaults to returning date and time, but accepts 'time' or 'date' to return only
+those values.
 ``extract()``
-  Returns the specified data part from the SQL expression.
+Returns the specified data part from the SQL expression.
 ``dateAdd()``
-  Add the time unit to the date expression.
+Add the time unit to the date expression.
 ``dayOfWeek()``
-  Returns a FunctionExpression representing a call to SQL WEEKDAY function.
+Returns a FunctionExpression representing a call to SQL WEEKDAY function.
 
 ##### Window-Only Functions
 
 These window-only functions contain a window expression by default:
 
 ``rowNumber()``
-  Returns an Aggregate expression for the ``ROW_NUMBER()`` SQL function.
+Returns an Aggregate expression for the ``ROW_NUMBER()`` SQL function.
 ``lag()``
-  Returns an Aggregate expression for the ``LAG()`` SQL function.
+Returns an Aggregate expression for the ``LAG()`` SQL function.
 ``lead()``
-  Returns an Aggregate expression for the ``LEAD()`` SQL function.
+Returns an Aggregate expression for the ``LEAD()`` SQL function.
 
 When providing arguments for SQL functions, there are two kinds of parameters
 you can use, literal arguments and bound parameters. Identifier/Literal parameters allow
@@ -748,15 +748,15 @@ The ``QueryExpression`` passed to the callback allows you to use both
 **combinators** and **conditions** to build the full expression.
 
 Combinators
-  These create new ``QueryExpression`` objects and set how the conditions added
-  to that expression are joined together.
+These create new ``QueryExpression`` objects and set how the conditions added
+to that expression are joined together.
 
-  - ``and()`` creates new expression objects that joins all conditions with ``AND``.
-  - ``or()``  creates new expression objects that joins all conditions with ``OR``.
+- ``and()`` creates new expression objects that joins all conditions with ``AND``.
+- ``or()``  creates new expression objects that joins all conditions with ``OR``.
 
 Conditions
-  These are added to the expression and automatically joined together
-  depending on which combinator was used.
+These are added to the expression and automatically joined together
+depending on which combinator was used.
 
 The ``QueryExpression`` passed to the callback function defaults to ``and()``
 ```php
@@ -1342,10 +1342,10 @@ When the results for a cached query are fetched the following happens:
 
 1. If the query has results set, those will be returned.
 2. The cache key will be resolved and cache data will be read. If the cache data
-   is not empty, those results will be returned.
+is not empty, those results will be returned.
 3. If the cache misses, the query will be executed, the ``Model.beforeFind`` event
-   will be triggered, and a new ``ResultSet`` will be created. This
-   ``ResultSet`` will be written to the cache and returned.
+will be triggered, and a new ``ResultSet`` will be created. This
+``ResultSet`` will be written to the cache and returned.
 
 > [!NOTE]
 > You cannot cache a streaming query result.
@@ -1359,14 +1359,14 @@ the [/orm/associations](/orm/associations.md) section. This technique of combini
 to fetch associated data from other tables is called **eager loading**.
 
 .. include:: ./retrieving-data-and-resultsets.rst
-  :start-after: start-contain
-  :end-before: end-contain
+:start-after: start-contain
+:end-before: end-contain
 
 ### Filtering by Associated Data
 
 .. include:: ./retrieving-data-and-resultsets.rst
-  :start-after: start-filtering
-  :end-before: end-filtering
+:start-after: start-filtering
+:end-before: end-filtering
 <a id="adding-joins"></a>
 ### Adding Joins
 
@@ -1787,9 +1787,9 @@ can serve a similar purpose to database views or subquery results. Common Table
 Expressions differ from derived tables and views in a couple ways:
 
 #. Unlike views, you don't have to maintain schema for common table expressions.
-   The schema is implicitly based on the result set of the table expression.
+The schema is implicitly based on the result set of the table expression.
 #. You can reference the results of a common table expression multiple times
-   without incurring performance penalties unlike subquery joins.
+without incurring performance penalties unlike subquery joins.
 
 As an example lets fetch a list of customers and the number of orders each of
 them has made. In SQL we would use:

@@ -178,7 +178,7 @@ $table->addColumn('tag_id', 'integer', [
 ]);
 ```
 Remove those lines to prevent foreign key problems. Once adjustments are
-  done
+done
 ```
 bin/cake migrations migrate
 ```

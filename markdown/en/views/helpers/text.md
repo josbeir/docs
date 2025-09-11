@@ -94,5 +94,5 @@ Output::
     <p>contact info@example.com</p>
 
 .. include:: /core-libraries/text.rst
-  :start-after: start-text
-  :end-before: end-text
+:start-after: start-text
+:end-before: end-text

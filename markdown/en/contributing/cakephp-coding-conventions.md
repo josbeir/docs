@@ -59,7 +59,7 @@ In cases where you're using a multi-line function call use the following
 guidelines:
 
 - Opening parenthesis of a multi-line function call must be the last content on
-   the line.
+the line.
 - Only one argument is allowed per line in a multi-line function call.
 - Closing parenthesis of a multi-line function call must be on a line by itself.
 
@@ -105,16 +105,16 @@ if ((expr_1) || (expr_2)) {
 }
 ```
 - In the control structures there should be 1 (one) space before the first
-   parenthesis and 1 (one) space between the last parenthesis and the opening
-   bracket.
+parenthesis and 1 (one) space between the last parenthesis and the opening
+bracket.
 - Always use curly brackets in control structures, even if they are not needed.
-   They increase the readability of the code, and they give you fewer logical
-   errors.
+They increase the readability of the code, and they give you fewer logical
+errors.
 - Opening curly brackets should be placed on the same line as the control
-   structure. Closing curly brackets should be placed on new lines, and they
-   should have same indentation level as the control structure. The statement
-   included in curly brackets should begin on a new line, and code contained
-   within it should gain a new level of indentation.
+structure. Closing curly brackets should be placed on new lines, and they
+should have same indentation level as the control structure. The statement
+included in curly brackets should begin on a new line, and code contained
+within it should gain a new level of indentation.
 - Inline assignments should not be used inside of the control structures.
 ```
 // wrong = no brackets, badly placed statement
@@ -323,8 +323,8 @@ Comments can include the following [phpDocumentor](https://phpdoc.org)
 tags:
 
 - [@deprecated](https://docs.phpdoc.org/latest/guide/references/phpdoc/tags/deprecated.html)
-   Using the ``@version <vector> <description>`` format, where ``version``
-   and ``description`` are mandatory. Version refers to the one it got deprecated in.
+Using the ``@version <vector> <description>`` format, where ``version``
+and ``description`` are mandatory. Version refers to the one it got deprecated in.
 - [@example](https://docs.phpdoc.org/latest/guide/references/phpdoc/tags/example.html)
 - [@ignore](https://docs.phpdoc.org/latest/guide/references/phpdoc/tags/ignore.html)
 - [@internal](https://docs.phpdoc.org/latest/guide/references/phpdoc/tags/internal.html)
@@ -369,29 +369,29 @@ be preceded by a newline.
 Variable types for use in DocBlocks:
 
 Type
-  Description
+Description
 mixed
-  A variable with undefined (or multiple) type.
+A variable with undefined (or multiple) type.
 int
-  Integer type variable (whole number).
+Integer type variable (whole number).
 float
-  Float type (point number).
+Float type (point number).
 bool
-  Logical type (true or false).
+Logical type (true or false).
 string
-  String type (any value in " " or ' ').
+String type (any value in " " or ' ').
 null
-  Null type. Usually used in conjunction with another type.
+Null type. Usually used in conjunction with another type.
 array
-  Array type.
+Array type.
 object
-  Object type. A specific class name should be used if possible.
+Object type. A specific class name should be used if possible.
 resource
-  Resource type (returned by for example mysql\_connect()).
-  Remember that when you specify the type as mixed, you should indicate
-  whether it is unknown, or what the possible types are.
+Resource type (returned by for example mysql\_connect()).
+Remember that when you specify the type as mixed, you should indicate
+whether it is unknown, or what the possible types are.
 callable
-  Callable function.
+Callable function.
 
 You can also combine types using the pipe char
 ```
@@ -506,19 +506,19 @@ long_file_name.php
 For casting we use:
 
 Type
-  Description
+Description
 (bool)
-  Cast to boolean.
+Cast to boolean.
 (int)
-  Cast to integer.
+Cast to integer.
 (float)
-  Cast to float.
+Cast to float.
 (string)
-  Cast to string.
+Cast to string.
 (array)
-  Cast to array.
+Cast to array.
 (object)
-  Cast to object.
+Cast to object.
 
 Please use ``(int)$var`` instead of ``intval($var)`` and ``(float)$var`` instead
 of ``floatval($var)`` when applicable.

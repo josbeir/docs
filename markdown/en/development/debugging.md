@@ -16,7 +16,7 @@ your application.
 
 #### Function `debug(mixed $var, boolean $showHtml = null, $showFrom = true)`
 
-  :noindex:
+:noindex:
 
 The ``debug()`` function is a globally available function that works
 similarly to the PHP function ``print_r()``. The ``debug()`` function

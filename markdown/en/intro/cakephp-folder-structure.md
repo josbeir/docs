@@ -43,18 +43,18 @@ development. Let's look a little closer at the folders inside
 *src*.
 
 Command
-  Contains your application's console commands. See
-  [/console-commands/commands](/console-commands/commands.md) to learn more.
+Contains your application's console commands. See
+[/console-commands/commands](/console-commands/commands.md) to learn more.
 Console
-  Contains the installation script executed by Composer.
+Contains the installation script executed by Composer.
 Controller
-  Contains your application's [/controllers](/controllers.md) and their components.
+Contains your application's [/controllers](/controllers.md) and their components.
 Middleware
-  Stores any [/controllers/middleware](/controllers/middleware.md) for your application.
+Stores any [/controllers/middleware](/controllers/middleware.md) for your application.
 Model
-  Contains your application's tables, entities and behaviors.
+Contains your application's tables, entities and behaviors.
 View
-  Presentational classes are placed here: views, cells, helpers.
+Presentational classes are placed here: views, cells, helpers.
 
 > [!NOTE]
 > The folder ``Command`` is not present by default.

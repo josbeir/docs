@@ -5,7 +5,7 @@
 
 ### Class `Cake\ORM\Table`
 
-  :noindex:
+:noindex:
 
 Table objects provide access to the collection of entities stored in a specific
 table. Each table in your application should have an associated Table class
@@ -372,8 +372,8 @@ of the record being deleted in your Table's method.
 You can manage event priorities in one of a few ways:
 
 #. Change the ``priority`` of a Behavior's listeners using the ``priority``
-   option. This will modify the priority of **all** callback methods in the
-   Behavior
+option. This will modify the priority of **all** callback methods in the
+Behavior
 ```php
 // In a Table initialize() method
 $this->addBehavior('Tree', [
@@ -383,8 +383,8 @@ $this->addBehavior('Tree', [
 ]);
 ```
 #. Modify the ``priority`` in your ``Table`` class by using the
-   ``Model.implementedEvents()`` method. This allows you to assign a different
-   priority per callback-function
+``Model.implementedEvents()`` method. This allows you to assign a different
+priority per callback-function
 ```php
 // In a Table class.
 public function implementedEvents(): array

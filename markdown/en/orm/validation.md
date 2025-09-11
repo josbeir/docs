@@ -5,9 +5,9 @@ will probably want to ensure the data is correct and consistent. In CakePHP we
 have two stages of validation:
 
 1. Before request data is converted into entities, validation rules around
-   data types and formatting can be applied.
+data types and formatting can be applied.
 2. Before data is saved, domain or application rules can be applied. These rules
-   help ensure that your application's data remains consistent.
+help ensure that your application's data remains consistent.
 <a id="validating-request-data"></a>
 ## Validating Data Before Building Entities
 
@@ -33,7 +33,7 @@ When building an entity with validation enabled the following occurs:
 6. Request data will be type-cast into types that match the column types.
 7. Errors will be set into the entity.
 8. Valid data will be set into the entity, while fields that failed validation
-   will be excluded.
+will be excluded.
 
 If you'd like to disable validation when converting request data, set the
 ``validate`` option to false
@@ -177,9 +177,9 @@ Validation rules can use functions defined on any known providers. By default
 CakePHP sets up a few providers:
 
 1. Methods on the table class or its behaviors are available on the ``table``
-   provider.
+provider.
 2. The core `Cake\Validation\Validation` class is setup as the
-   ``default`` provider.
+``default`` provider.
 
 When a validation rule is created you can name the provider of that rule. For
 example, if your table has an ``isValidRole`` method you can use it as

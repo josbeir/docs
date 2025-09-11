@@ -523,32 +523,32 @@ methods are implemented by your controllers
 #### Method `Cake\Controller\Controller::beforeFilter(EventInterface $event)`
 
 
-  Called during the ``Controller.initialize`` event which occurs before every
-  action in the controller.  It's a handy place to check for an active session
-  or inspect user permissions.
+Called during the ``Controller.initialize`` event which occurs before every
+action in the controller.  It's a handy place to check for an active session
+or inspect user permissions.
 
-    > [!NOTE]
-    > The beforeFilter() method will be called for missing actions.
-    >
-  Returning a response from a ``beforeFilter`` method will not prevent other
-  listeners of the same event from being called. You must explicitly
-  [stop the event <stopping-events>](#stop the event <stopping-events>).
+> [!NOTE]
+> The beforeFilter() method will be called for missing actions.
+>
+Returning a response from a ``beforeFilter`` method will not prevent other
+listeners of the same event from being called. You must explicitly
+[stop the event <stopping-events>](#stop the event <stopping-events>).
 
 #### Method `Cake\Controller\Controller::beforeRender(EventInterface $event)`
 
 
-  Called during the ``Controller.beforeRender`` event which occurs after
-  controller action logic, but before the view is rendered. This callback is
-  not used often, but may be needed if you are calling
-  `Cake\Controller\Controller::render()` manually before the end
-  of a given action.
+Called during the ``Controller.beforeRender`` event which occurs after
+controller action logic, but before the view is rendered. This callback is
+not used often, but may be needed if you are calling
+`Cake\Controller\Controller::render()` manually before the end
+of a given action.
 
 #### Method `Cake\Controller\Controller::afterFilter(EventInterface $event)`
 
 
-  Called during the ``Controller.shutdown`` event which is triggered after
-  every controller action, and after rendering is complete. This is the last
-  controller method to run.
+Called during the ``Controller.shutdown`` event which is triggered after
+every controller action, and after rendering is complete. This is the last
+controller method to run.
 
 In addition to controller life-cycle callbacks, [/controllers/components](/controllers/components.md)
 also provide a similar set of callbacks.

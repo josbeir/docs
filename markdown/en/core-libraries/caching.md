@@ -307,7 +307,7 @@ if (!$result) {
 Cache::delete($lockKey);
 ```
 > [!WARNING]
-   File based caching does not support atomic writes.
+File based caching does not support atomic writes.
 
 ### Read Through Caching
 
@@ -595,57 +595,57 @@ The required API for a CacheEngine is
 ### Class `Cake\Cache\CacheEngine`
 
 
-  The base class for all cache engines used with Cache.
+The base class for all cache engines used with Cache.
 
 #### Method `Cake\Cache\CacheEngine::write($key, $value)`
 
 
-  :return: boolean for success.
+:return: boolean for success.
 
-  Write value for a key into cache, Return ``true``
+Write value for a key into cache, Return ``true``
     if the data was successfully cached, ``false`` on failure.
 
 #### Method `Cake\Cache\CacheEngine::read($key)`
 
 
-  :return: The cached value or ``null`` for failure.
+:return: The cached value or ``null`` for failure.
 
-  Read a key from the cache. Return ``null`` to indicate
-  the entry has expired or does not exist.
+Read a key from the cache. Return ``null`` to indicate
+the entry has expired or does not exist.
 
 #### Method `Cake\Cache\CacheEngine::delete($key)`
 
 
-  :return: Boolean ``true`` on success.
+:return: Boolean ``true`` on success.
 
-  Delete a key from the cache. Return ``false`` to indicate that
-  the entry did not exist or could not be deleted.
+Delete a key from the cache. Return ``false`` to indicate that
+the entry did not exist or could not be deleted.
 
 #### Method `Cake\Cache\CacheEngine::clear($check)`
 
 
-  :return: Boolean ``true`` on success.
+:return: Boolean ``true`` on success.
 
-  Delete all keys from the cache. If $check is ``true``, you should
-  validate that each value is actually expired.
+Delete all keys from the cache. If $check is ``true``, you should
+validate that each value is actually expired.
 
 #### Method `Cake\Cache\CacheEngine::clearGroup($group)`
 
 
-  :return: Boolean ``true`` on success.
+:return: Boolean ``true`` on success.
 
-  Delete all keys from the cache belonging to the same group.
+Delete all keys from the cache belonging to the same group.
 
 #### Method `Cake\Cache\CacheEngine::decrement($key, $offset = 1)`
 
 
-  :return: Boolean ``true`` on success.
+:return: Boolean ``true`` on success.
 
-  Decrement a number under the key and return decremented value
+Decrement a number under the key and return decremented value
 
 #### Method `Cake\Cache\CacheEngine::increment($key, $offset = 1)`
 
 
-  :return: Boolean ``true`` on success.
+:return: Boolean ``true`` on success.
 
-  Increment a number under the key and return incremented value
+Increment a number under the key and return incremented value

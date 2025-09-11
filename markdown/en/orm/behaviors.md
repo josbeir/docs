@@ -14,8 +14,8 @@ a perfect fit for.
 ## Using Behaviors
 
 .. include:: ./table-objects.rst
-  :start-after: start-behaviors
-  :end-before: end-behaviors
+:start-after: start-behaviors
+:end-before: end-behaviors
 
 ## Core Behaviors
 

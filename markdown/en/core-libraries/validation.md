@@ -95,16 +95,16 @@ the named field. CakePHP provides empty value support for different shapes
 of data:
 
 #. ``allowEmptyString()`` Should be used when you want to only accept
-   an empty string.
+an empty string.
 #. ``allowEmptyArray()`` Should be used when you want to accept an array.
 #. ``allowEmptyDate()`` Should be used when you want to accept an empty string,
-   or an array that is marshalled into a date field.
+or an array that is marshalled into a date field.
 #. ``allowEmptyTime()`` Should be used when you want to accept an empty string,
-   or an array that is marshalled into a time field.
+or an array that is marshalled into a time field.
 #. ``allowEmptyDateTime()`` Should be used when you want to accept an empty
-   string or an array that is marshalled into a datetime or timestamp field.
+string or an array that is marshalled into a datetime or timestamp field.
 #. ``allowEmptyFile()`` Should be used when you want to accept an array that
-   contains an empty uploaded file.
+contains an empty uploaded file.
 
 You also can use following specific validators: ``notEmptyString()``, ``notEmptyArray()``, ``notEmptyFile()``, ``notEmptyDate()``, ``notEmptyTime()``, ``notEmptyDateTime()``.
 

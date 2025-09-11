@@ -159,7 +159,7 @@ $io->helper('Banner')
 ```
 > [!IMPORTANT]
 > Added in version 5.1.0
-   The ``BannerHelper`` was added in 5.1
+The ``BannerHelper`` was added in 5.1
 
 ## Getting User Input
 
@@ -343,7 +343,7 @@ truthy value enables them.
 Adding a style makes it available on all instances of ConsoleOutput as well,
 so you don't have to redeclare styles for both stdout and stderr objects.
 > **versionchanged:** 5.1.0
-  The ``info.bg``, ``warning.bg``, ``error.bg``, and ``success.bg`` were added.
+The ``info.bg``, ``warning.bg``, ``error.bg``, and ``success.bg`` were added.
 
 ## Turning Off Coloring
 

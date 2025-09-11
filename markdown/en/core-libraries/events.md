@@ -190,7 +190,7 @@ Or using the ``events`` hook in your Application/Plugin class::
 
 > [!IMPORTANT]
 > Added in version 5.0.0
-   The ``Command.beforeExecute`` & ``Command.afterExecute`` events were added in 5.0
+The ``Command.beforeExecute`` & ``Command.afterExecute`` events were added in 5.0
 
 The ``Command.beforeExecute`` & ``Command.afterExecute`` events are triggered before and after
 a command has been executed. Both events contain the ``args`` which are passed to the command

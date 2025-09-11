@@ -5,7 +5,7 @@
 
 ### Class `Cake\ORM\Table`
 
-  :noindex:
+:noindex:
 
 #### Method `Cake\ORM\Table::delete(EntityInterface $entity, array $options = [])`
 
@@ -21,12 +21,12 @@ $result = $this->Articles->delete($entity);
 When deleting entities a few things happen:
 
 1. The [delete rules <application-rules>](#delete rules <application-rules>) will be applied. If the rules
-   fail, deletion will be prevented.
+fail, deletion will be prevented.
 2. The ``Model.beforeDelete`` event is triggered. If this event is stopped, the
-   delete will be aborted and the event's result will be returned.
+delete will be aborted and the event's result will be returned.
 3. The entity will be deleted.
 4. All dependent associations will be deleted. If associations are being deleted
-   as entities, additional events will be dispatched.
+as entities, additional events will be dispatched.
 5. Any junction table records for BelongsToMany associations will be removed.
 6. The ``Model.afterDelete`` event will be triggered.
 

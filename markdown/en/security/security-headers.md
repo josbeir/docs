@@ -31,5 +31,5 @@ Here's a list of [common HTTP headers](https://en.wikipedia.org/wiki/List_of_HTT
 and the Mozilla [recommended settings](https://infosec.mozilla.org/guidelines/web_security.html)
 for securing web applications.
 
-   :title lang=en: Security Header Middleware
-   :keywords lang=en: x-frame-options, cross-domain, referrer-policy, download-options, middleware, content-type-options
+:title lang=en: Security Header Middleware
+:keywords lang=en: x-frame-options, cross-domain, referrer-policy, download-options, middleware, content-type-options

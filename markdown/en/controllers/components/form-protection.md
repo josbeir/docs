@@ -58,22 +58,22 @@ Configuring the form protection component is generally done in the controller's
 Available options are:
 
 validate
-  Set to ``false`` to completely skip the validation of POST
-  requests, essentially turning off form validation.
+Set to ``false`` to completely skip the validation of POST
+requests, essentially turning off form validation.
 
 unlockedFields
-  Set to a list of form fields to exclude from POST validation. Fields can be
-  unlocked either in the Component, or with
-  `FormHelper::unlockField()`. Fields that have been unlocked are
-  not required to be part of the POST and hidden unlocked fields do not have
-  their values checked.
+Set to a list of form fields to exclude from POST validation. Fields can be
+unlocked either in the Component, or with
+`FormHelper::unlockField()`. Fields that have been unlocked are
+not required to be part of the POST and hidden unlocked fields do not have
+their values checked.
 
 unlockedActions
-  Actions to exclude from POST validation checks.
+Actions to exclude from POST validation checks.
 
 validationFailureCallback
-  Callback to call in case of validation failure. Must be a valid Closure.
-  Unset by default in which case exception is thrown on validation failure.
+Callback to call in case of validation failure. Must be a valid Closure.
+Unset by default in which case exception is thrown on validation failure.
 
 ## Disabling form tampering checks
 

@@ -50,7 +50,7 @@ sudo mv phpunit.phar /usr/local/bin/phpunit
 phpunit --version
 ```
 Please refer to the PHPUnit documentation for instructions regarding
-  [Globally installing the PHPUnit PHAR on Windows](https://phpunit.de/manual/current/en/installation.html#installation.phar.windows).
+[Globally installing the PHPUnit PHAR on Windows](https://phpunit.de/manual/current/en/installation.html#installation.phar.windows).
 
 ## Test Database Setup
 
@@ -105,16 +105,16 @@ Like most things in CakePHP, test cases have some conventions. Concerning
 tests:
 
 #. PHP files containing tests should be in your
-   ``tests/TestCase/[Type]`` directories.
+``tests/TestCase/[Type]`` directories.
 #. The filenames of these files should end in **Test.php** instead
-   of just .php.
+of just .php.
 #. The classes containing tests should extend ``Cake\TestSuite\TestCase``,
-   ``Cake\TestSuite\IntegrationTestCase`` or ``\PHPUnit\Framework\TestCase``.
+``Cake\TestSuite\IntegrationTestCase`` or ``\PHPUnit\Framework\TestCase``.
 #. Like other classnames, the test case classnames should match the filename.
    **RouterTest.php** should contain ``class RouterTest extends TestCase``.
 #. The name of any method containing a test (i.e. containing an
-   assertion) should begin with ``test``, as in ``testPublished()``.
-   You can also use the ``@test`` annotation to mark methods as test methods.
+assertion) should begin with ``test``, as in ``testPublished()``.
+You can also use the ``@test`` annotation to mark methods as test methods.
 
 ## Creating Your First Test Case
 

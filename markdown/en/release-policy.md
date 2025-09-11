@@ -37,8 +37,8 @@ Behavior changes that require documentation are made in minor releases, but thes
 still typically backwards compatible. Some exceptions can be made if the issue is severe.
 
 .. note:
-  Minor releases are also known as point releases.
-    
+Minor releases are also known as point releases.
+ 
 ### Patch Releases
 
 Patch releases are always backwards compatible. Only changes that fix broken features
@@ -52,7 +52,7 @@ considered behavior changes and will go into either minor or major releases so u
 migrate.
 
 .. note:
-  Patch releases are also known as bug fix releases.
+Patch releases are also known as bug fix releases.
 
 ### Experimental Features
 
