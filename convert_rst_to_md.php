@@ -1,0 +1,807 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * CakePHP Documentation RST to Markdown Converter
+ *
+ * This script converts CakePHP's RST documentation to Markdown format while preserving
+ * custom Sphinx directives and converting them to appropriate Markdown equivalents.
+ *
+ * Usage: php convert_rst_to_md.php [input_dir] [output_dir]
+ */
+
+class RSTToMarkdownConverter
+{
+    private array $directiveMapping = [
+        'note' => '> [!NOTE]',
+        'warning' => '> [!WARNING]',
+        'tip' => '> [!TIP]',
+        'seealso' => '> [!NOTE]',
+        'important' => '> [!IMPORTANT]',
+        'caution' => '> [!CAUTION]',
+    ];
+
+    public function convertHeadings(string $content): string
+    {
+        $lines = explode("\n", $content);
+        $result = [];
+        $i = 0;
+
+        while ($i < count($lines)) {
+            $line = $lines[$i];
+
+            // Check if next line is a heading underline
+            if ($i + 1 < count($lines)) {
+                $nextLine = $lines[$i + 1];
+
+                // RST heading patterns
+                $headingChars = ['#', '*', '=', '-', '^', '"'];
+
+                foreach ($headingChars as $index => $char) {
+                    if (
+                        trim($nextLine) &&
+                        str_repeat($char, strlen(trim($nextLine))) === trim($nextLine) &&
+                        strlen(trim($nextLine)) >= strlen(trim($line)) &&
+                        trim($line)
+                    ) {
+                        // Determine heading level based on character
+                        $level = $index + 1;
+                        if ($level > 6) {
+                            $level = 6;
+                        }
+
+                        // Convert to Markdown heading
+                        $result[] = str_repeat('#', $level) . ' ' . trim($line);
+                        $i += 2; // Skip both heading line and underline
+                        continue 2;
+                    }
+                }
+            }
+
+            $result[] = $line;
+            $i++;
+        }
+
+        return implode("\n", $result);
+    }
+
+    public function convertPhpDirectives(string $content): string
+    {
+        // Convert .. php:namespace:: directives
+        $content = preg_replace(
+            '/\.\. php:namespace::\s*(.+)/',
+            "**Namespace:** `$1`\n",
+            $content
+        );
+
+        // Convert .. php:class:: directives
+        $content = preg_replace(
+            '/\.\. php:class::\s*(.+)/',
+            "### Class `$1`\n",
+            $content
+        );
+
+        // Convert .. php:method:: directives
+        $content = preg_replace(
+            '/\.\. php:method::\s*(.+)/',
+            "#### Method `$1`\n",
+            $content
+        );
+
+        // Convert .. php:function:: directives
+        $content = preg_replace(
+            '/\.\. php:function::\s*(.+)/',
+            "#### Function `$1`\n",
+            $content
+        );
+
+        // Convert .. php:staticmethod:: directives
+        $content = preg_replace(
+            '/\.\. php:staticmethod::\s*(.+)/',
+            "#### Static Method `$1`\n",
+            $content
+        );
+
+        // Convert .. php:attr:: directives
+        $content = preg_replace(
+            '/\.\. php:attr::\s*(.+)/',
+            "#### Property `$1`\n",
+            $content
+        );
+
+        return $content;
+    }
+
+    public function convertCrossReferences(string $content): string
+    {
+        // Helper function to clean PHP references (remove tilde and convert double backslashes)
+        $cleanPhpReference = function($matches) {
+            $reference = $matches[1];
+            // Remove tilde prefix if present
+            $reference = ltrim($reference, '~');
+            // Convert double backslashes to single backslashes
+            $reference = str_replace('\\\\', '\\', $reference);
+            return '`' . $reference . '`';
+        };
+
+        // Convert :php:class:`ClassName` to `ClassName`
+        $content = preg_replace_callback('/:php:class:`([^`]+)`/', $cleanPhpReference, $content);
+
+        // Convert :php:meth:`Method` to `Method`
+        $content = preg_replace_callback('/:php:meth:`([^`]+)`/', $cleanPhpReference, $content);
+
+        // Convert :php:attr:`Attribute` to `Attribute`
+        $content = preg_replace_callback('/:php:attr:`([^`]+)`/', $cleanPhpReference, $content);
+
+        // Convert :php:func:`Function` to `Function`
+        $content = preg_replace_callback('/:php:func:`([^`]+)`/', $cleanPhpReference, $content);
+
+        // Convert :php:const:`Constant` to `Constant`
+        $content = preg_replace_callback('/:php:const:`([^`]+)`/', $cleanPhpReference, $content);
+
+        // Convert :php:exc:`Exception` to `Exception`
+        $content = preg_replace_callback('/:php:exc:`([^`]+)`/', $cleanPhpReference, $content);
+
+        // Convert :doc:`title <path>` to [title](path.md)
+        $content = preg_replace('/:doc:`([^<]+)<([^>]+)>`/', '[$1]($2.md)', $content);
+
+        // Convert :doc:`path` to [path](path.md)
+        $content = preg_replace('/:doc:`([^`]+)`/', '[$1]($1.md)', $content);
+
+        // Convert :ref:`reference` to [reference](#reference)
+        $content = preg_replace('/:ref:`([^`]+)`/', '[$1](#$1)', $content);
+
+        return $content;
+    }
+
+    public function convertCodeBlocks(string $content): string
+    {
+        $lines = explode("\n", $content);
+        $result = [];
+        $inCodeBlock = false;
+        $codeIndent = 0;
+        $currentLanguage = '';
+
+        $i = 0;
+        while ($i < count($lines)) {
+            $line = $lines[$i];
+
+            // Check for explicit code-block directive
+            if (preg_match('/^\s*\.\.\s+code-block::\s*(.*)/', $line, $matches)) {
+                // Close any existing code block first
+                if ($inCodeBlock) {
+                    $result[] = '```';
+                    $inCodeBlock = false;
+                }
+
+                $language = trim($matches[1]);
+                // Map some language aliases
+                $language = match($language) {
+                    'console' => 'bash',
+                    'mysql' => 'sql',
+                    default => $language
+                };
+                
+                $result[] = '```' . $language;
+                $inCodeBlock = true;
+                $currentLanguage = $language;
+
+                // Find indentation of next non-empty line
+                $j = $i + 1;
+                while ($j < count($lines) && !trim($lines[$j])) {
+                    $result[] = '';
+                    $j++;
+                }
+
+                if ($j < count($lines)) {
+                    $codeIndent = strlen($lines[$j]) - strlen(ltrim($lines[$j]));
+                }
+
+                $i = $j;
+                continue;
+            }
+
+            // Check for code block start (line ending with ::), but exclude admonition directives
+            if (str_ends_with(rtrim($line), '::') && !$inCodeBlock && 
+                !preg_match('/^\s*\.\.\s+(note|warning|tip|important|caution|seealso)::\s*/', $line)) {
+                // Remove :: and add code block start
+                $textBefore = rtrim(substr(rtrim($line), 0, -2));
+                if ($textBefore) {
+                    $result[] = $textBefore;
+                }
+
+                // Detect language based on the next few lines of code
+                $language = $this->detectCodeLanguage($lines, $i + 1);
+                $result[] = '```' . $language;
+                $inCodeBlock = true;
+                $currentLanguage = $language;
+
+                // Find indentation of next non-empty line
+                $j = $i + 1;
+                while ($j < count($lines) && !trim($lines[$j])) {
+                    $result[] = '';
+                    $j++;
+                }
+
+                if ($j < count($lines)) {
+                    $codeIndent = strlen($lines[$j]) - strlen(ltrim($lines[$j]));
+                }
+
+                $i = $j;
+                continue;
+            }
+
+            if ($inCodeBlock) {
+                // Check if we're still in the code block
+                if (!trim($line)) {
+                    $result[] = $line;
+                } elseif ((strlen($line) - strlen(ltrim($line))) >= $codeIndent) {
+                    // Still indented, part of code block
+                    $codeContent = substr($line, $codeIndent);
+                    
+                    // Check for nested ``` markers and escape them
+                    if (preg_match('/^```/', $codeContent)) {
+                        $codeContent = '\\' . $codeContent;
+                    }
+                    
+                    $result[] = $codeContent;
+                } else {
+                    // End of code block
+                    $result[] = '```';
+                    $result[] = '';
+                    $result[] = $line;
+                    $inCodeBlock = false;
+                    $currentLanguage = '';
+                    $codeIndent = 0;
+                }
+            } else {
+                $result[] = $line;
+            }
+
+            $i++;
+        }
+
+        // Close any remaining code block
+        if ($inCodeBlock) {
+            $result[] = '```';
+        }
+
+        // Clean up code blocks: remove extra blank lines at start and end
+        return $this->cleanupCodeBlocks(implode("\n", $result));
+    }
+
+    public function convertReferenceLabels(string $content): string
+    {
+        // Convert RST reference labels like .. _label-name: to HTML anchors
+        $content = preg_replace('/^\s*\.\.\s+_([^:]+):\s*$/m', '<a id="$1"></a>', $content);
+        
+        return $content;
+    }
+
+    public function convertMiscDirectives(string $content): string
+    {
+        // Convert .. versionadded:: and similar directives
+        $content = preg_replace('/^\s*\.\.\s+(versionadded|versionchanged|deprecated)::\s*(.*)$/m', '> **$1:** $2', $content);
+        
+        // Convert .. toctree:: directive - just remove it and its content
+        $lines = explode("\n", $content);
+        $result = [];
+        $inToctree = false;
+        $toctreeIndent = 0;
+        
+        foreach ($lines as $line) {
+            if (preg_match('/^\s*\.\.\s+toctree::\s*$/', $line)) {
+                $inToctree = true;
+                $toctreeIndent = strlen($line) - strlen(ltrim($line));
+                continue;
+            }
+            
+            if ($inToctree) {
+                // Check if we're still in the toctree directive
+                if (trim($line) === '') {
+                    continue;
+                } elseif (preg_match('/^\s*:/', $line)) {
+                    // toctree option, skip it
+                    continue;
+                } elseif ((strlen($line) - strlen(ltrim($line))) > $toctreeIndent) {
+                    // Still indented, part of toctree content, skip it
+                    continue;
+                } else {
+                    // End of toctree
+                    $inToctree = false;
+                    $result[] = $line;
+                }
+            } else {
+                $result[] = $line;
+            }
+        }
+        
+        return implode("\n", $result);
+    }
+
+    private function detectCodeLanguage(array $lines, int $startIndex): string
+    {
+        // Look at the next few lines to detect language
+        $codeLines = [];
+        $j = $startIndex;
+        
+        // Skip empty lines
+        while ($j < count($lines) && !trim($lines[$j])) {
+            $j++;
+        }
+        
+        // Collect first few non-empty code lines
+        $indent = null;
+        while ($j < count($lines) && count($codeLines) < 10) {
+            $line = $lines[$j];
+            if (!trim($line)) {
+                $j++;
+                continue;
+            }
+            
+            $currentIndent = strlen($line) - strlen(ltrim($line));
+            if ($indent === null) {
+                $indent = $currentIndent;
+            } elseif ($currentIndent < $indent && trim($line)) {
+                // Dedented line, probably end of code block
+                break;
+            }
+            
+            $codeLines[] = trim($line);
+            $j++;
+        }
+        
+        $codeText = implode(' ', $codeLines);
+        
+        // PHP detection patterns
+        if (preg_match('/^\s*<\?php/', $codeText) || 
+            preg_match('/namespace\s+\w+/', $codeText) ||
+            preg_match('/class\s+\w+/', $codeText) ||
+            preg_match('/function\s+\w+\s*\(/', $codeText) ||
+            preg_match('/\$\w+/', $codeText) ||
+            preg_match('/public\s+function/', $codeText) ||
+            preg_match('/private\s+function/', $codeText) ||
+            preg_match('/protected\s+function/', $codeText) ||
+            preg_match('/use\s+[\w\\\\]+;/', $codeText)) {
+            return 'php';
+        }
+        
+        // HTML detection
+        if (preg_match('/<[a-zA-Z][^>]*>/', $codeText) ||
+            preg_match('/<\/[a-zA-Z]+>/', $codeText)) {
+            return 'html';
+        }
+        
+        // CSS detection
+        if (preg_match('/[a-zA-Z-]+\s*:\s*[^;]+;/', $codeText) ||
+            preg_match('/[.#]?[\w-]+\s*\{/', $codeText)) {
+            return 'css';
+        }
+        
+        // JavaScript detection
+        if (preg_match('/function\s*\(/', $codeText) ||
+            preg_match('/var\s+\w+/', $codeText) ||
+            preg_match('/let\s+\w+/', $codeText) ||
+            preg_match('/const\s+\w+/', $codeText) ||
+            preg_match('/console\.log/', $codeText)) {
+            return 'javascript';
+        }
+        
+        // JSON detection
+        if (preg_match('/^\s*[\{\[]/', $codeText) ||
+            preg_match('/"[\w-]+"\s*:/', $codeText)) {
+            return 'json';
+        }
+        
+        // SQL detection
+        if (preg_match('/\b(SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER)\b/i', $codeText)) {
+            return 'sql';
+        }
+        
+        // Shell/Bash detection
+        if (preg_match('/^\s*[\$#]/', $codeText) ||
+            preg_match('/\b(cd|ls|mkdir|cp|mv|rm|grep|find)\b/', $codeText)) {
+            return 'bash';
+        }
+        
+        // XML detection
+        if (preg_match('/<\?xml/', $codeText) ||
+            preg_match('/<[\w:-]+[^>]*\/>/', $codeText)) {
+            return 'xml';
+        }
+        
+        // INI/Config detection
+        if (preg_match('/^\s*[\w.]+\s*=/', $codeText) ||
+            preg_match('/^\s*\[[\w\s]+\]/', $codeText)) {
+            return 'ini';
+        }
+        
+        // Default to no language specification for unknown types
+        return '';
+    }
+
+    public function cleanupCodeBlocks(string $content): string
+    {
+        // Use regex to find and clean up code blocks
+        $pattern = '/```(\w*)\n\n+(.*?)\n+```/s';
+        
+        $content = preg_replace_callback($pattern, function ($matches) {
+            $language = $matches[1];
+            $code = $matches[2];
+            
+            // Trim leading and trailing whitespace/newlines from code content
+            $code = trim($code);
+            
+            return '```' . $language . "\n" . $code . "\n```";
+        }, $content);
+        
+        // Also handle cases where there's only one extra newline
+        $pattern2 = '/```(\w*)\n\n(.*?)\n```/s';
+        $content = preg_replace_callback($pattern2, function ($matches) {
+            $language = $matches[1];
+            $code = $matches[2];
+            
+            // Trim leading and trailing whitespace/newlines from code content
+            $code = trim($code);
+            
+            return '```' . $language . "\n" . $code . "\n```";
+        }, $content);
+        
+        // Handle cases with no extra newlines but improper formatting
+        $pattern3 = '/```(\w*)\n([^`]+?)```/s';
+        $content = preg_replace_callback($pattern3, function ($matches) {
+            $language = $matches[1];
+            $code = $matches[2];
+            
+            // Trim leading and trailing whitespace/newlines from code content
+            $code = trim($code);
+            
+            // Ensure proper formatting
+            return '```' . $language . "\n" . $code . "\n```";
+        }, $content);
+        
+        return $content;
+    }
+
+    public function convertAdmonitions(string $content): string
+    {
+        $lines = explode("\n", $content);
+        $result = [];
+        $i = 0;
+
+        while ($i < count($lines)) {
+            $line = $lines[$i];
+
+            // Check for admonition directive
+            if (preg_match('/^(\s*)\.\.\s+(note|warning|tip|important|caution|seealso)::\s*(.*)$/', $line, $matches)) {
+                [$_, $indent, $directive, $contentLine] = $matches;
+
+                // Get the markdown equivalent
+                if (isset($this->directiveMapping[$directive])) {
+                    $result[] = $indent . $this->directiveMapping[$directive];
+
+                    if (trim($contentLine)) {
+                        $result[] = $indent . '> ' . trim($contentLine);
+                    }
+
+                    // Process indented content that follows
+                    $i++;
+                    $isFirstContentLine = !trim($contentLine); // True if we haven't added content yet
+                    
+                    while ($i < count($lines)) {
+                        $nextLine = $lines[$i];
+                        if (!trim($nextLine)) {
+                            // Skip blank lines at the beginning, add them as blockquote lines later
+                            if (!$isFirstContentLine) {
+                                $result[] = $indent . '>';
+                            }
+                        } elseif (str_starts_with($nextLine, $indent . '    ') || str_starts_with($nextLine, $indent . "\t")) {
+                            // Remove extra indentation and add blockquote marker
+                            $contentText = ltrim(substr($nextLine, strlen($indent)));
+                            if ($contentText) {
+                                $result[] = $indent . '> ' . $contentText;
+                                $isFirstContentLine = false;
+                            } elseif (!$isFirstContentLine) {
+                                $result[] = $indent . '>';
+                            }
+                        } else {
+                            break;
+                        }
+                        $i++;
+                    }
+                    continue;
+                }
+            }
+
+            $result[] = $line;
+            $i++;
+        }
+
+        return implode("\n", $result);
+    }
+
+    public function convertLinks(string $content): string
+    {
+        // Convert RST-style inline links with double underscore: `link text <URL>`__ to [link text](URL)
+        $content = preg_replace_callback(
+            '/`([^`<]+)\s*<([^>]+)>`__/',
+            function ($matches) {
+                $linkText = trim($matches[1]);
+                $url = trim($matches[2]);
+                return "[{$linkText}]({$url})";
+            },
+            $content
+        );
+
+        // Convert RST-style inline links with single underscore: `link text <URL>`_ to [link text](URL)
+        $content = preg_replace_callback(
+            '/`([^`<]+)\s*<([^>]+)>`_/',
+            function ($matches) {
+                $linkText = trim($matches[1]);
+                $url = trim($matches[2]);
+                return "[{$linkText}]({$url})";
+            },
+            $content
+        );
+
+        // Also handle the case where the link text might contain backticks (with double underscore)
+        $content = preg_replace_callback(
+            '/`([^<]+)<([^>]+)>`__/',
+            function ($matches) {
+                $linkText = trim($matches[1]);
+                $url = trim($matches[2]);
+                return "[{$linkText}]({$url})";
+            },
+            $content
+        );
+
+        // Also handle the case where the link text might contain backticks (with single underscore)
+        $content = preg_replace_callback(
+            '/`([^<]+)<([^>]+)>`_/',
+            function ($matches) {
+                $linkText = trim($matches[1]);
+                $url = trim($matches[2]);
+                return "[{$linkText}]({$url})";
+            },
+            $content
+        );
+
+        return $content;
+    }
+
+    public function convertLists(string $content): string
+    {
+        // Convert bullet lists (* to -)
+        $content = preg_replace('/^(\s*)\*\s+/m', '$1- ', $content);
+
+        // Convert numbered lists (1. remains the same, but ensure proper format)
+        $content = preg_replace('/^(\s*)(\d+)\.\s+/m', '$1$2. ', $content);
+
+        return $content;
+    }
+
+    public function handleMetaDirective(string $content): string
+    {
+        $lines = explode("\n", $content);
+        $metaContent = [];
+        $result = [];
+        $inMeta = false;
+
+        foreach ($lines as $line) {
+            if (trim($line) === '.. meta::') {
+                $inMeta = true;
+                continue;
+            } elseif ($inMeta) {
+                if (str_starts_with($line, '    :') || str_starts_with($line, "\t:")) {
+                    // Meta property line
+                    $metaLine = trim($line);
+                    if (str_starts_with($metaLine, ':') && str_contains(substr($metaLine, 1), ':')) {
+                        [$prop, $value] = explode(':', substr($metaLine, 1), 2);
+                        $metaContent[] = trim($prop) . ': ' . trim($value);
+                    }
+                } elseif (!trim($line)) {
+                    continue;
+                } else {
+                    $inMeta = false;
+                    $result[] = $line;
+                }
+            } else {
+                $result[] = $line;
+            }
+        }
+
+        // Add YAML front matter if we have meta content
+        if ($metaContent) {
+            $frontMatter = array_merge(['---'], $metaContent, ['---', '']);
+            return implode("\n", array_merge($frontMatter, $result));
+        }
+
+        return implode("\n", $result);
+    }
+
+    public function convertFile(string $rstFile, string $outputDir): void
+    {
+        $content = file_get_contents($rstFile);
+
+        // Apply conversions in order
+        $content = $this->handleMetaDirective($content);
+        $content = $this->convertReferenceLabels($content);
+        $content = $this->convertMiscDirectives($content);
+        $content = $this->convertHeadings($content);
+        $content = $this->convertPhpDirectives($content);
+        $content = $this->convertCrossReferences($content);
+        $content = $this->convertCodeBlocks($content);
+        $content = $this->convertAdmonitions($content);
+        $content = $this->convertLinks($content);
+        $content = $this->convertLists($content);
+
+        // Calculate output file path
+        $inputDir = dirname($rstFile);
+        $relativePath = str_replace(dirname($inputDir) . '/', '', $rstFile);
+        $mdFile = $outputDir . '/' . preg_replace('/\.rst$/', '.md', $relativePath);
+
+        // Ensure output directory exists
+        $mdDir = dirname($mdFile);
+        if (!is_dir($mdDir)) {
+            mkdir($mdDir, 0755, true);
+        }
+
+        // Write converted content
+        file_put_contents($mdFile, $content);
+
+        echo "Converted: $rstFile -> $mdFile\n";
+    }
+
+    public function convertDirectory(string $inputDir, string $outputDir): void
+    {
+        echo "Converting RST files from $inputDir to $outputDir\n";
+
+        // Create output directory
+        if (!is_dir($outputDir)) {
+            mkdir($outputDir, 0755, true);
+        }
+
+        // Copy static files and other assets
+        $staticDir = $inputDir . '/_static';
+        if (is_dir($staticDir)) {
+            $outputStatic = $outputDir . '/_static';
+            if (is_dir($outputStatic)) {
+                $this->removeDirectory($outputStatic);
+            }
+            $this->copyDirectory($staticDir, $outputStatic);
+            echo "Copied static files to $outputStatic\n";
+        }
+
+        // Find and convert all RST files
+        $rstFiles = $this->findRstFiles($inputDir);
+
+        foreach ($rstFiles as $rstFile) {
+            try {
+                $this->convertFile($rstFile, $outputDir);
+            } catch (Exception $e) {
+                echo "Error converting $rstFile: " . $e->getMessage() . "\n";
+            }
+        }
+
+        echo "Conversion complete. Processed " . count($rstFiles) . " files.\n";
+    }
+
+    private function findRstFiles(string $dir): array
+    {
+        $files = [];
+        $iterator = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($dir, RecursiveDirectoryIterator::SKIP_DOTS)
+        );
+
+        foreach ($iterator as $file) {
+            if ($file->getExtension() === 'rst') {
+                $files[] = $file->getPathname();
+            }
+        }
+
+        return $files;
+    }
+
+    private function copyDirectory(string $src, string $dst): void
+    {
+        $dir = opendir($src);
+        if (!is_dir($dst)) {
+            mkdir($dst, 0755, true);
+        }
+
+        while (($file = readdir($dir)) !== false) {
+            if ($file !== '.' && $file !== '..') {
+                if (is_dir($src . '/' . $file)) {
+                    $this->copyDirectory($src . '/' . $file, $dst . '/' . $file);
+                } else {
+                    copy($src . '/' . $file, $dst . '/' . $file);
+                }
+            }
+        }
+
+        closedir($dir);
+    }
+
+    private function removeDirectory(string $dir): void
+    {
+        if (!is_dir($dir)) {
+            return;
+        }
+
+        $files = array_diff(scandir($dir), ['.', '..']);
+        foreach ($files as $file) {
+            $path = $dir . '/' . $file;
+            is_dir($path) ? $this->removeDirectory($path) : unlink($path);
+        }
+
+        rmdir($dir);
+    }
+}
+
+function showHelp(): void
+{
+    echo <<<HELP
+CakePHP Documentation RST to Markdown Converter
+
+USAGE:
+    php convert_rst_to_md.php [input_dir] [output_dir]
+
+ARGUMENTS:
+    input_dir    Input directory containing RST files (default: ./en)
+    output_dir   Output directory for Markdown files (default: ./docs)
+
+OPTIONS:
+    -h, --help   Show this help message
+
+EXAMPLES:
+    php convert_rst_to_md.php
+    php convert_rst_to_md.php ./en ./docs
+    php convert_rst_to_md.php ./en ./output/markdown
+
+DESCRIPTION:
+    This script converts CakePHP's RST documentation to Markdown format while
+    preserving custom Sphinx directives. It handles:
+    
+    - PHP-specific directives (.. php:class::, .. php:method::, etc.)
+    - Cross-references (:php:class:, :doc:, :ref:, etc.)
+    - Standard directives (.. note::, .. warning::, etc.)
+    - Code blocks and syntax highlighting
+    - Heading conversions
+    - List formatting
+    
+    The converter focuses on the /en folder by default but can process any
+    RST directory structure.
+
+HELP;
+}
+
+function main(): int
+{
+    global $argv;
+
+    // Check for help flag
+    if (in_array('-h', $argv) || in_array('--help', $argv)) {
+        showHelp();
+        return 0;
+    }
+
+    // Parse arguments
+    $inputDir = $argv[1] ?? './en';
+    $outputDir = $argv[2] ?? './docs';
+
+    if (!is_dir($inputDir)) {
+        echo "Error: Input directory '$inputDir' does not exist\n";
+        echo "Use -h or --help for usage information\n";
+        return 1;
+    }
+
+    $converter = new RSTToMarkdownConverter();
+    $converter->convertDirectory($inputDir, $outputDir);
+
+    return 0;
+}
+
+// Run the script if called directly
+if (php_sapi_name() === 'cli' && basename(__FILE__) === basename($argv[0])) {
+    exit(main());
+}
