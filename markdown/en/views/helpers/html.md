@@ -18,9 +18,9 @@ helper will enable your application to be more light on its feet,
 and more flexible on where it is placed in relation to the root of
 a domain.
 
-Many HtmlHelper methods include a ``$attributes`` parameter,
+Many HtmlHelper methods include a `$attributes` parameter,
 that allow you to tack on any extra attributes on your tags. Here
-are a few examples of how to use the ``$attributes`` parameter:
+are a few examples of how to use the `$attributes` parameter:
 
 
 ```html
@@ -63,14 +63,14 @@ Will output:
 #### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::css(mixed $path, array $options = [])`
 
 
-Creates a link(s) to a CSS style-sheet. If the ``block`` option is set to
-``true``, the link tags are added to the ``css`` block which you can print
+Creates a link(s) to a CSS style-sheet. If the `block` option is set to
+`true`, the link tags are added to the `css` block which you can print
 inside the head tag of the document.
 
-You can use the ``block`` option to control which block the link element
-will be appended to. By default it will append to the ``css`` block.
+You can use the `block` option to control which block the link element
+will be appended to. By default it will append to the `css` block.
 
-If key 'rel' in ``$options`` array is set to 'import' the stylesheet will be imported.
+If key 'rel' in `$options` array is set to 'import' the stylesheet will be imported.
 
 This method of CSS inclusion assumes that the CSS file specified
 resides inside the **webroot/css** directory if path doesn't start with a '/'.
@@ -98,7 +98,7 @@ you could use the following
 echo $this->Html->css('DebugKit.toolbar.css');
 ```
 If you want to include a CSS file which shares a name with a loaded
-plugin you can do the following. For example if you had a ``Blog`` plugin,
+plugin you can do the following. For example if you had a `Blog` plugin,
 and also wanted to include **webroot/css/Blog.common.css**, you would
 ```php
 echo $this->Html->css('Blog.common.css', ['plugin' => false]);
@@ -129,8 +129,8 @@ Will output::
 
 This method is handy for linking to external resources like RSS/Atom feeds
 and favicons. Like css(), you can specify whether or not you'd like this tag
-to appear inline or appended to the ``meta`` block by setting the 'block'
-key in the $attributes parameter to ``true``, ie - ``['block' => true]``.
+to appear inline or appended to the `meta` block by setting the 'block'
+key in the $attributes parameter to `true`, ie - `['block' => true]`.
 
 If you set the "type" attribute using the $attributes parameter,
 CakePHP contains a few shortcuts:
@@ -212,7 +212,7 @@ In addition to making predefined meta tags, you can create link elements::
 Any attributes provided to meta() when called this way will be added to the
 generated link tag.
 > **versionchanged:** 5.1.0
-The ``csrfToken`` type was added.
+The `csrfToken` type was added.
 
 ### Linking to Images
 
@@ -229,7 +229,7 @@ Will output:
 <img src="/img/cake_logo.png" alt="CakePHP" />
 ```
 To create an image link specify the link destination using the
-``url`` option in ``$attributes``.
+`url` option in `$attributes`.
 ```php
 echo $this->Html->image("recipes/6.jpg", [
     "alt" => "Brownies",
@@ -243,7 +243,7 @@ Will output:
 </a>
 ```
 If you are creating images in emails, or want absolute paths to images you
-can use the ``fullBase`` option
+can use the `fullBase` option
 ```php
 echo $this->Html->image("logo.png", ['fullBase' => true]);
 ```
@@ -258,12 +258,12 @@ You could use the following
 echo $this->Html->image('DebugKit.icon.png');
 ```
 If you want to include an image file which shares a name with a loaded
-plugin you can do the following. For example if you had a ``Blog`` plugin,
+plugin you can do the following. For example if you had a `Blog` plugin,
 and also wanted to include **webroot/img/Blog.icon.png**, you would
 ```php
 echo $this->Html->image('Blog.icon.png', ['plugin' => false]);
 ```
-If you would like the prefix of the URL to not be ``/img``, you can override this setting by specifying the prefix in the ``$options`` array ::
+If you would like the prefix of the URL to not be `/img`, you can override this setting by specifying the prefix in the `$options` array ::
 
     echo $this->Html->image("logo.png", ['pathPrefix' => '']);
 
@@ -276,9 +276,9 @@ Will output:
 #### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::link($title, $url = null, array $options = [])`
 
 
-General purpose method for creating HTML links. Use ``$options`` to
+General purpose method for creating HTML links. Use `$options` to
 specify attributes for the element and whether or not the
-``$title`` should be escaped.
+`$title` should be escaped.
 ```php
 echo $this->Html->link(
     'Enter',
@@ -290,7 +290,7 @@ Will output:
 ```html
 <a href="/pages/home" class="button" target="_blank">Enter</a>
 ```
-Use ``'_full'=>true`` option for absolute URLs::
+Use `'_full'=>true` option for absolute URLs::
 
     echo $this->Html->link(
         'Dashboard',
@@ -301,7 +301,7 @@ Will output:
 ```html
 <a href="http://www.yourdomain.com/dashboards/index">Dashboard</a>
 ```
-Specify ``confirm`` key in options to display a JavaScript ``confirm()``
+Specify `confirm` key in options to display a JavaScript `confirm()`
 dialog
 ```php
 echo $this->Html->link(
@@ -319,7 +319,7 @@ Will output:
     Delete
 </a>
 ```
-Query strings can also be created with ``link()``. ::
+Query strings can also be created with `link()`. ::
 
     echo $this->Html->link('View image', [
         'controller' => 'Images',
@@ -332,9 +332,9 @@ Will output:
 ```html
 <a href="/images/view/1?height=400&width=500">View image</a>
 ```
-HTML special characters in ``$title`` will be converted to HTML
+HTML special characters in `$title` will be converted to HTML
 entities. To disable this conversion, set the escape option to
-``false`` in the ``$options`` array.
+`false` in the `$options` array.
 ```php
 echo $this->Html->link(
     $this->Html->image("recipes/6.jpg", ["alt" => "Brownies"]),
@@ -348,8 +348,8 @@ Will output:
     <img src="/img/recipes/6.jpg" alt="Brownies" />
 </a>
 ```
-Setting ``escape`` to ``false`` will also disable escaping of attributes of the
-link. You can use the option ``escapeTitle`` to disable just
+Setting `escape` to `false` will also disable escaping of attributes of the
+link. You can use the option `escapeTitle` to disable just
 escaping of title and not the attributes.
 ```php
 echo $this->Html->link(
@@ -385,13 +385,13 @@ echo $this->Html->linkFromPath('View', 'MyBackend.Admin/Articles::view', [3]);
 
 Options:
 
-- ``type`` Type of media element to generate, valid values are "audio"
+- `type` Type of media element to generate, valid values are "audio"
   or "video". If type is not provided media type is guessed based on
   file's mime type.
-- ``text`` Text to include inside the video tag
-- ``pathPrefix`` Path prefix to use for relative URLs, defaults to
+- `text` Text to include inside the video tag
+- `pathPrefix` Path prefix to use for relative URLs, defaults to
   'files/'
-- ``fullBase`` If provided the src attribute will get a full address
+- `fullBase` If provided the src attribute will get a full address
   including domain name
 
 Returns a formatted audio/video tag:
@@ -429,14 +429,14 @@ Returns a formatted audio/video tag:
 Include a script file(s), contained either locally or as a remote URL.
 
 By default, script tags are added to the document inline. If you override
-this by setting ``$options['block']`` to ``true``, the script tags will instead
-be added to the ``script`` block which you can print elsewhere in the document.
+this by setting `$options['block']` to `true`, the script tags will instead
+be added to the `script` block which you can print elsewhere in the document.
 If you wish to override which block name is used, you can do so by setting
-``$options['block']``.
+`$options['block']`.
 
-``$options['once']`` controls whether or
+`$options['once']` controls whether or
 not you want to include this script once per request or more than
-once. This defaults to ``true``.
+once. This defaults to `true`.
 
 You can use $options to set additional properties to the
 generated script tag. If an array of script tags is used, the
@@ -475,7 +475,7 @@ Will output:
 <script src="/js/wysiwyg.js"></script>
 <script src="/js/scripts.js"></script>
 ```
-You can append the script tag to a specific block using the ``block``
+You can append the script tag to a specific block using the `block`
 option
 ```php
 $this->Html->script('wysiwyg', ['block' => 'scriptBottom']);
@@ -491,7 +491,7 @@ You could use the following
 echo $this->Html->script('DebugKit.toolbar.js');
 ```
 If you want to include a script file which shares a name with a loaded
-plugin you can do the following. For example if you had a ``Blog`` plugin,
+plugin you can do the following. For example if you had a `Blog` plugin,
 and also wanted to include **webroot/js/Blog.plugins.js**, you would
 ```php
 echo $this->Html->script('Blog.plugins.js', ['plugin' => false]);
@@ -515,8 +515,8 @@ $this->Html->scriptBlock('alert("hi")', ['block' => true]);
 #### Method `Cake\View\Helper\HtmlHelper(View $view, array $config = [])::scriptEnd()`
 
 
-You can use the ``scriptStart()`` method to create a capturing block that will
-output into a ``<script>`` tag. Captured script snippets can be output inline,
+You can use the `scriptStart()` method to create a capturing block that will
+output into a `<script>` tag. Captured script snippets can be output inline,
 or buffered into a block
 ```php
 // Append into the 'script' block.
@@ -660,7 +660,7 @@ Output:
 </tr>
 ```
 You can set attributes per column, these are used instead of the
-defaults provided in the ``$thOptions``
+defaults provided in the `$thOptions`
 ```php
 echo $this->Html->tableHeaders([
     'id',
@@ -785,8 +785,8 @@ When loading files of templates, your file should look like::
     ];
 
 > [!WARNING]
-> Template strings containing a percentage sign (``%``) need special attention,
+> Template strings containing a percentage sign (`%`) need special attention,
 > you should prefix this character with another percentage so it looks like
-> ``%%``. The reason is that internally templates are compiled to be used with
-> ``sprintf()``. Example: ``<div style="width:{{size}}%%">{{content}}</div>``
+> `%%`. The reason is that internally templates are compiled to be used with
+> `sprintf()`. Example: `<div style="width:{{size}}%%">{{content}}</div>`
 >

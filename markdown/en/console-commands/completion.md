@@ -69,7 +69,7 @@ Save the file, then restart your console.
 
 > [!NOTE]
 > If you are using MacOS X, you can install the **bash-completion** library
-> using **homebrew** with the command ``brew install bash-completion``.
+> using **homebrew** with the command `brew install bash-completion`.
 > The target directory for the **cake** file will be
 > **/usr/local/etc/bash_completion.d/**.
 <a id="bash-completion-file-content"></a>

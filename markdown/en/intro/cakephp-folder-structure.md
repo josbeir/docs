@@ -57,6 +57,6 @@ View
 Presentational classes are placed here: views, cells, helpers.
 
 > [!NOTE]
-> The folder ``Command`` is not present by default.
+> The folder `Command` is not present by default.
 > You can add it when you need it.
 >

@@ -6,7 +6,7 @@ implemented as separate classes. This allows them to hook into the
 life-cycle callbacks that models emit, while providing trait-like features.
 
 Behaviors provide a convenient way to package up behavior that is common across
-many models. For example, CakePHP includes a ``TimestampBehavior``. Many
+many models. For example, CakePHP includes a `TimestampBehavior`. Many
 models will want timestamp fields, and the logic to manage these fields is
 not specific to any one model. It is these kinds of scenarios that behaviors are
 a perfect fit for.
@@ -21,19 +21,19 @@ a perfect fit for.
 
 ## Creating a Behavior
 
-In the following examples we will create a very simple ``SluggableBehavior``.
+In the following examples we will create a very simple `SluggableBehavior`.
 This behavior will allow us to populate a slug field with the results of
-``Text::slug()`` based on another field.
+`Text::slug()` based on another field.
 
 Before we create our behavior we should understand the conventions for
 behaviors:
 
 - Behavior files are located in **src/Model/Behavior**, or
-  ``MyPlugin\Model\Behavior``.
-- Behavior classes should be in the ``App\Model\Behavior`` namespace, or
-  ``MyPlugin\Model\Behavior`` namespace.
-- Behavior class names end in ``Behavior``.
-- Behaviors extend ``Cake\ORM\Behavior``.
+  `MyPlugin\Model\Behavior`.
+- Behavior classes should be in the `App\Model\Behavior` namespace, or
+  `MyPlugin\Model\Behavior` namespace.
+- Behavior class names end in `Behavior`.
+- Behaviors extend `Cake\ORM\Behavior`.
 
 To create our sluggable behavior. Put the following into
 **src/Model/Behavior/SluggableBehavior.php**
@@ -47,7 +47,7 @@ class SluggableBehavior extends Behavior
 {
 }
 ```
-Similar to tables, behaviors also have an ``initialize()`` hook where you can
+Similar to tables, behaviors also have an `initialize()` hook where you can
 put your behavior's initialization code, if required
 ```php
 public function initialize(array $config): void
@@ -56,7 +56,7 @@ public function initialize(array $config): void
 }
 ```
 We can now add this behavior to one of our table classes. In this example we'll
-use an ``ArticlesTable``, as articles often have slug properties for creating
+use an `ArticlesTable`, as articles often have slug properties for creating
 friendly URLs
 ```php
 namespace App\Model\Table;
@@ -98,7 +98,7 @@ It could be invoked using::
 
 When creating behaviors, there may be situations where you don't want to expose
 public methods as mixin methods. In these cases you can use the
-``implementedMethods`` configuration key to rename or exclude mixin methods. For
+`implementedMethods` configuration key to rename or exclude mixin methods. For
 example if we wanted to prefix our slug() method we could do the following
 ```php
 protected $_defaultConfig = [
@@ -107,8 +107,8 @@ protected $_defaultConfig = [
     ]
 ];
 ```
-Applying this configuration will make ``slug()`` not callable, however it will
-add a ``superSlug()`` mixin method to the table. Notably if our behavior
+Applying this configuration will make `slug()` not callable, however it will
+add a `superSlug()` mixin method to the table. Notably if our behavior
 implemented other public methods they would **not** be available as mixin
 methods with the above configuration.
 
@@ -188,7 +188,7 @@ Alternatively, you can return false from the callback. This has the same effect 
 Now that we are able to save articles with slug values, we should implement
 a finder method so we can fetch articles by their slug. Behavior finder
 methods, use the same conventions as [custom-find-methods](orm/retrieving-data-and-resultsets.md#custom-find-methods) do. Our
-``find('slug')`` method would look like
+`find('slug')` method would look like
 ```php
 public function findSlug(SelectQuery $query, string $slug): SelectQuery
 {
@@ -203,8 +203,8 @@ Once our behavior has the above method we can call it::
 
 When creating behaviors, there may be situations where you don't want to expose
 finder methods, or you need to rename finders to avoid duplicated methods. In
-these cases you can use the ``implementedFinders`` configuration key to rename
-or exclude finder methods. For example if we wanted to rename our ``find(slug)``
+these cases you can use the `implementedFinders` configuration key to rename
+or exclude finder methods. For example if we wanted to rename our `find(slug)`
 method we could do the following
 ```php
 protected array $_defaultConfig = [
@@ -213,8 +213,8 @@ protected array $_defaultConfig = [
     ]
 ];
 ```
-Applying this configuration will make ``find('slug')`` trigger an error. However
-it will make ``find('slugged')`` available. Notably if our behavior implemented
+Applying this configuration will make `find('slug')` trigger an error. However
+it will make `find('slugged')` available. Notably if our behavior implemented
 other finder methods they would **not** be available, as they are not included
 in the configuration.
 
@@ -231,7 +231,7 @@ $this->addBehavior('Sluggable', [
 ## Transforming Request Data into Entity Properties
 
 Behaviors can define logic for how the custom fields they provide are
-marshalled by implementing the ``Cake\ORM\PropertyMarshalInterface``. This
+marshalled by implementing the `Cake\ORM\PropertyMarshalInterface`. This
 interface requires a single method to be implemented
 ```php
 public function buildMarshalMap($marshaller, $map, $options)
@@ -244,12 +244,12 @@ public function buildMarshalMap($marshaller, $map, $options)
     ];
 }
 ```
-The ``TranslateBehavior`` has a non-trivial implementation of this interface
+The `TranslateBehavior` has a non-trivial implementation of this interface
 that you might want to refer to.
 
 ## Removing Loaded Behaviors
 
-To remove a behavior from your table you can call the ``removeBehavior()`` method
+To remove a behavior from your table you can call the `removeBehavior()` method
 ```php
 // Remove the loaded behavior
 $this->removeBehavior('Sluggable');
@@ -257,7 +257,7 @@ $this->removeBehavior('Sluggable');
 ## Accessing Loaded Behaviors
 
 Once you've attached behaviors to your Table instance you can introspect the
-loaded behaviors, or access specific behaviors using the ``BehaviorRegistry``
+loaded behaviors, or access specific behaviors using the `BehaviorRegistry`
 ```php
 // See which behaviors are loaded
 $table->behaviors()->loaded();
@@ -273,10 +273,10 @@ $table->behaviors()->get('CounterCache');
 ### Re-configuring Loaded Behaviors
 
 To modify the configuration of an already loaded behavior you can combine the
-``BehaviorRegistry::get`` command with ``config`` command provided by the
-``InstanceConfigTrait`` trait.
+`BehaviorRegistry::get` command with `config` command provided by the
+`InstanceConfigTrait` trait.
 
-For example, if a parent class, such as ``AppTable``, loaded the ``Timestamp``
+For example, if a parent class, such as `AppTable`, loaded the `Timestamp`
 behavior you could do the following to add, modify or remove the configurations
 for the behavior. In this case, we will add an event we want Timestamp to
 respond to

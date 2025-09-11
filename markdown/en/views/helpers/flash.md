@@ -7,7 +7,7 @@
 
 
 FlashHelper provides a way to render flash messages that were set in
-``$_SESSION`` by [FlashComponent](controllers/components/flash.md).
+`$_SESSION` by [FlashComponent](controllers/components/flash.md).
 [FlashComponent](controllers/components/flash.md) and FlashHelper
 primarily use elements to render flash messages.  Flash elements are found under
 the **templates/element/flash** directory.  You'll notice that CakePHP's App
@@ -16,7 +16,7 @@ template comes with three flash elements: **success.php**, **default.php**, and
 
 ## Rendering Flash Messages
 
-To render a flash message, you can simply use FlashHelper's ``render()``
+To render a flash message, you can simply use FlashHelper's `render()`
 method in your template file
 
 ```php

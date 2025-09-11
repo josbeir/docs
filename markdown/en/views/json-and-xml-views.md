@@ -5,18 +5,18 @@ keywords: "json,xml,presentation layer,view,ajax,logic,syntax,templates,cakephp"
 
 # JSON and XML views
 
-The ``JsonView`` and ``XmlView`` integration with CakePHP's
+The `JsonView` and `XmlView` integration with CakePHP's
 [controller-viewclasses](controllers.md#controller-viewclasses) features and  let you create JSON and XML responses.
 
 These view classes are most commonly used alongside `Cake\Controller\Controller::viewClasses()`.
 
 There are two ways you can generate data views. The first is by using the
-``serialize`` option, and the second is by creating normal template files.
+`serialize` option, and the second is by creating normal template files.
 
 ## Defining View Classes to Negotiate With
 
-In your ``AppController`` or in an individual controller you can implement the
-``viewClasses()`` method and provide all of the views you want to support
+In your `AppController` or in an individual controller you can implement the
+`viewClasses()` method and provide all of the views you want to support
 
 ```php
 use Cake\View\JsonView;
@@ -28,25 +28,25 @@ public function viewClasses(): array
 }
 ```
 You can optionally enable the json and/or xml extensions with
-[file-extensions](development/routing.md#file-extensions). This will allow you to access the ``JSON``, ``XML`` or
+[file-extensions](development/routing.md#file-extensions). This will allow you to access the `JSON`, `XML` or
 any other special format views by using a custom URL ending with the name of the
-response type as a file extension such as ``http://example.com/articles.json``.
+response type as a file extension such as `http://example.com/articles.json`.
 
-By default, when not enabling [file-extensions](development/routing.md#file-extensions), the ``Accept``
+By default, when not enabling [file-extensions](development/routing.md#file-extensions), the `Accept`
 header in the request is used for selecting which type of format should be rendered to the
-user. An example ``Accept`` format that is used to render ``JSON`` responses is
-``application/json``.
+user. An example `Accept` format that is used to render `JSON` responses is
+`application/json`.
 
 ## Using Data Views with the Serialize Key
 
-The ``serialize`` option indicates which view variable(s) should be
+The `serialize` option indicates which view variable(s) should be
 serialized when using a data view. This lets you skip defining template files
 for your controller actions if you don't need to do any custom formatting before
 your data is converted into json/xml.
 
 If you need to do any formatting or manipulation of your view variables before
 generating the response, you should use template files. The value of
-``serialize`` can be either a string or an array of view variables to
+`serialize` can be either a string or an array of view variables to
 serialize
 ```php
 namespace App\Controller;
@@ -69,7 +69,7 @@ class ArticlesController extends AppController
     }
 }
 ```
-You can also define ``serialize`` as an array of view variables to combine::
+You can also define `serialize` as an array of view variables to combine::
 
     namespace App\Controller;
 
@@ -94,9 +94,9 @@ You can also define ``serialize`` as an array of view variables to combine::
         }
     }
 
-Defining ``serialize`` as an array has added the benefit of automatically
-appending a top-level ``<response>`` element when using `XmlView`.
-If you use a string value for ``serialize`` and XmlView, make sure that your
+Defining `serialize` as an array has added the benefit of automatically
+appending a top-level `<response>` element when using `XmlView`.
+If you use a string value for `serialize` and XmlView, make sure that your
 view variable has a single top-level element. Without a single top-level
 element the Xml will fail to generate.
 
@@ -131,15 +131,15 @@ output the serialized content.
 ### Class `XmlView`
 
 
-By default when using ``serialize`` the XmlView will wrap your serialized
-view variables with a ``<response>`` node. You can set a custom name for
-this node using the ``rootNode`` option.
+By default when using `serialize` the XmlView will wrap your serialized
+view variables with a `<response>` node. You can set a custom name for
+this node using the `rootNode` option.
 
-The XmlView class supports the ``xmlOptions`` option that allows you to
-customize the options, such as ``tags`` or ``attributes``, used to generate XML.
+The XmlView class supports the `xmlOptions` option that allows you to
+customize the options, such as `tags` or `attributes`, used to generate XML.
 
-An example of using ``XmlView`` would be to generate a [sitemap.xml](https://www.sitemaps.org/protocol.html). This document type requires that you
-change ``rootNode`` and set attributes. Attributes are defined using the ``@``
+An example of using `XmlView` would be to generate a [sitemap.xml](https://www.sitemaps.org/protocol.html). This document type requires that you
+change `rootNode` and set attributes. Attributes are defined using the `@`
 prefix
 ```php
 use Cake\View\XmlView;
@@ -178,7 +178,7 @@ public function sitemap()
 ### Class `JsonView`
 
 
-The JsonView class supports the ``jsonOptions`` option that allows you to
+The JsonView class supports the `jsonOptions` option that allows you to
 customize the bit-mask used to generate JSON. See the
 [json_encode](https://php.net/json_encode) documentation for the valid
 values of this option.
@@ -193,16 +193,16 @@ $this->viewBuilder()
 ```
 ### JSONP Responses
 
-When using ``JsonView`` you can use the special view variable ``jsonp`` to
-enable returning a JSONP response. Setting it to ``true`` makes the view class
+When using `JsonView` you can use the special view variable `jsonp` to
+enable returning a JSONP response. Setting it to `true` makes the view class
 check if query string parameter named "callback" is set and if so wrap the json
 response in the function name provided. If you want to use a custom query string
-parameter name instead of "callback" set ``jsonp`` to required name instead of
-``true``.
+parameter name instead of "callback" set `jsonp` to required name instead of
+`true`.
 
 ## Choosing a View Class
 
-While you can use the ``viewClasses`` hook method most of the time, if you want
+While you can use the `viewClasses` hook method most of the time, if you want
 total control over view class selection you can directly choose the view class
 ```php
 // src/Controller/VideosController.php

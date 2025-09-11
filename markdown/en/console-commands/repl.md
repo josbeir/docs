@@ -44,4 +44,4 @@ You can also test generating URLs::
     >>> Cake\Routing\Router::url(['controller' => 'Articles', 'action' => 'edit', 99]);
     // '/articles/edit/99'
 
-To quit the REPL you can use ``CTRL-C`` or by typing ``exit``.
+To quit the REPL you can use `CTRL-C` or by typing `exit`.

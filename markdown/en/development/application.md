@@ -5,25 +5,25 @@ keywords: "http, middleware, psr-7, events, plugins, application, baseapplicatio
 
 # Application
 
-The ``Application`` is the heart of your application. It controls
+The `Application` is the heart of your application. It controls
 how your application is configured, and what plugins, middleware, console
 commands and routes are included.
 
-You can find your ``Application`` class at **src/Application.php**. By default
+You can find your `Application` class at **src/Application.php**. By default
 it will be pretty slim and only define a few default
 [/controllers/middleware`. Applications can define the following hook
 methods:
 
-- ``bootstrap`` Used to load [configuration files](development/configuration.md), define constants and other global functions.
+- `bootstrap` Used to load [configuration files](development/configuration.md), define constants and other global functions.
   By default this will include **config/bootstrap.php**. This is the ideal place
   to load [/plugins](configuration files](development/configuration.md), define constants and other global functions.
   By default this will include **config/bootstrap.php**. This is the ideal place
   to load [/plugins.md) and global [event listeners](core-libraries/events.md).
 *](event listeners](core-libraries/events.md).
-*.md)`routes`` Used to load [routes](development/routing.md). By default this
+*.md)`routes` Used to load [routes](development/routing.md). By default this
   will include **config/routes.php**.
-- ``middleware`` Used to add [middleware](controllers/middleware.md) to your application.
-- ``console`` Used to add [console commands](console-commands.md) to your
+- `middleware` Used to add [middleware](controllers/middleware.md) to your application.
+- `console` Used to add [console commands](console-commands.md) to your
   application. By default this will automatically discover console commands in
   your application and all plugins.
 
@@ -50,7 +50,7 @@ sections there are better ways you add custom logic to your application.
 
 In addition to the **config/bootstrap.php** file which should be used to
 configure low-level concerns of your application, you can also use the
-``Application::bootstrap()`` hook method to load/initialize plugins, and attach
+`Application::bootstrap()`` hook method to load/initialize plugins, and attach
 global event listeners
 
 ```php
@@ -85,6 +85,6 @@ class Application extends BaseApplication
 }
 ```
 
-Loading plugins and events in ``Application::bootstrap()`` makes
+Loading plugins and events in `Application::bootstrap()` makes
 [integration-testing](development/testing.md#integration-testing) easier as events and routes will be re-processed on
 each test method.

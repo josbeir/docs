@@ -19,9 +19,9 @@ DOMDocument objects, and back into arrays again.
 #### Static Method `Cake\Utility\Xml::build($input, array $options = [])`
 
 
-You can load XML-ish data using ``Xml::build()``. Depending on your
-``$options`` parameter, this method will return a SimpleXMLElement (default)
-or DOMDocument object. You can use ``Xml::build()`` to build XML
+You can load XML-ish data using `Xml::build()`. Depending on your
+`$options` parameter, this method will return a SimpleXMLElement (default)
+or DOMDocument object. You can use `Xml::build()` to build XML
 objects from a variety of sources.  For example, you can load XML from
 strings
 
@@ -66,13 +66,13 @@ If your input is invalid, the Xml class will throw an exception::
 >
 ## Loading HTML documents
 
-HTML documents can be parsed into ``SimpleXmlElement`` or ``DOMDocument``
-objects with ``loadHtml()``
+HTML documents can be parsed into `SimpleXmlElement` or `DOMDocument`
+objects with `loadHtml()`
 ```php
 $html = Xml::loadHtml($htmlString, ['return' => 'domdocument']);
 ```
 By default entity loading and huge document parsing are disabled. These modes
-can be enabled with the ``loadEntities`` and ``parseHuge`` options respectively.
+can be enabled with the `loadEntities` and `parseHuge` options respectively.
 
 ## Transforming a XML String in Array
 
@@ -85,7 +85,7 @@ default you'll get a SimpleXml object back
 $xmlString = '<?xml version="1.0"?><root><child>value</child></root>';
 $xmlArray = Xml::toArray(Xml::build($xmlString));
 ```
-If your XML is invalid a ``Cake\Utility\Exception\XmlException`` will be raised.
+If your XML is invalid a `Cake\Utility\Exception\XmlException` will be raised.
 
 ## Transforming an Array into a String of XML
 ```php
@@ -111,7 +111,7 @@ Examples of invalid arrays
 ```
 By default array values will be output as XML tags. If you want to define
 attributes or text values you can prefix the keys that are supposed to be
-attributes with ``@``. For value text, use ``@`` as the key
+attributes with `@`. For value text, use `@` as the key
 ```php
 $xmlArray = [
     'project' => [
@@ -123,15 +123,15 @@ $xmlArray = [
 $xmlObject = Xml::fromArray($xmlArray);
 $xmlString = $xmlObject->asXML();
 ```
-The content of ``$xmlString`` will be::
+The content of `$xmlString` will be::
 
     <?xml version="1.0"?>
     <project id="1">Value of project<name>Name of project, as tag</name></project>
 
 ### Using Namespaces
 
-To use XML Namespaces, create a key in your array with the name ``xmlns:``
-in a generic namespace or input the prefix ``xmlns:`` in a custom namespace. See
+To use XML Namespaces, create a key in your array with the name `xmlns:`
+in a generic namespace or input the prefix `xmlns:` in a custom namespace. See
 the samples
 ```php
 $xmlArray = [
@@ -155,7 +155,7 @@ $xmlArray(
 );
 $xml2 = Xml::fromArray($xmlArray);
 ```
-The value of ``$xml1`` and ``$xml2`` will be, respectively::
+The value of `$xml1` and `$xml2` will be, respectively::
 
     <?xml version="1.0"?>
     <root xmlns="https://cakephp.org"><child>value</child>
@@ -182,5 +182,5 @@ $xml->firstChild->appendChild($child);
 
 > [!TIP]
 > After manipulating your XML using SimpleXMLElement or DomDocument you can
-> use ``Xml::toArray()`` without a problem.
+> use `Xml::toArray()` without a problem.
 >

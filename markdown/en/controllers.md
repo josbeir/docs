@@ -26,8 +26,8 @@ ingredients. However, it's also possible to have controllers work with more than
 one model. In CakePHP, a controller is named after the primary model it
 handles.
 
-Your application's controllers extend the ``AppController`` class, which in turn
-extends the core `Controller` class. The ``AppController``
+Your application's controllers extend the `AppController` class, which in turn
+extends the core `Controller` class. The `AppController`
 class can be defined in **src/Controller/AppController.php** and it should
 contain methods that are shared between all of your application's controllers.
 
@@ -40,10 +40,10 @@ well.
 <a id="app-controller"></a>
 ## The App Controller
 
-As stated in the introduction, the ``AppController`` class is the parent class
-to all of your application's controllers.  ``AppController`` itself extends the
+As stated in the introduction, the `AppController` class is the parent class
+to all of your application's controllers.  `AppController` itself extends the
 `Cake\Controller\Controller` class included in CakePHP.
-``AppController`` is defined in **src/Controller/AppController.php** as
+`AppController` is defined in **src/Controller/AppController.php** as
 follows
 
 ```php
@@ -55,13 +55,13 @@ class AppController extends Controller
 {
 }
 ```
-Controller attributes and methods created in your ``AppController`` will be
+Controller attributes and methods created in your `AppController` will be
 available in all controllers that extend it. Components (which you'll
 learn about later) are best used for code that is used in many (but not
 necessarily all) controllers.
 
-You can use your ``AppController`` to load components that will be used in every
-controller in your application. CakePHP provides a ``initialize()`` method that
+You can use your `AppController` to load components that will be used in every
+controller in your application. CakePHP provides a `initialize()` method that
 is invoked at the end of a Controller's constructor for this kind of use
 ```php
 namespace App\Controller;
@@ -83,7 +83,7 @@ When a request is made to a CakePHP application, CakePHP's
 `Cake\Routing\Router` and `Cake\Routing\Dispatcher`
 classes use [routes-configuration](development/routing.md#routes-configuration) to find and create the correct
 controller instance. The request data is encapsulated in a request object.
-CakePHP puts all of the important request information into the ``$this->request``
+CakePHP puts all of the important request information into the `$this->request`
 property. See the section on [cake-request](controllers/request-response.md#cake-request) for more information on the
 CakePHP request object.
 
@@ -96,7 +96,7 @@ to write.
 
 By convention, CakePHP renders a view with an inflected version of the action
 name. Returning to our online bakery example, our RecipesController might contain the
-``view()``, ``share()``, and ``search()`` actions. The controller would be found
+`view()`, `share()`, and `search()` actions. The controller would be found
 in **src/Controller/RecipesController.php** and contain
 ```php
 // src/Controller/RecipesController.php
@@ -125,8 +125,8 @@ conventional view file name is the lowercased and underscored version of the
 action name.
 
 Controller actions generally use
-``Controller::set()`` to create a context that
-``View`` uses to render the view layer. Because of the conventions that
+`Controller::set()` to create a context that
+`View` uses to render the view layer. Because of the conventions that
 CakePHP uses, you don't need to create and render the view manually. Instead,
 once a controller action has completed, CakePHP will handle rendering and
 delivering the View.
@@ -141,7 +141,7 @@ cover some of the core attributes and methods provided by CakePHP's controllers.
 ## Interacting with Views
 
 Controllers interact with views in a number of ways. First, they
-are able to pass data to the views, using ``Controller::set()``. You can also
+are able to pass data to the views, using `Controller::set()`. You can also
 decide which view class to use, and which view file should be
 rendered from the controller.
 <a id="setting-view_variables"></a>
@@ -150,8 +150,8 @@ rendered from the controller.
 #### Method `Cake\Controller\Controller::set(string $var, mixed $value)`
 
 
-The ``Controller::set()`` method is the main way to send data from your
-controller to your view. Once you've used ``Controller::set()``, the variable
+The `Controller::set()` method is the main way to send data from your
+controller to your view. Once you've used `Controller::set()`, the variable
 can be accessed in your view
 ```php
 // First you pass data from the controller:
@@ -163,7 +163,7 @@ $this->set('color', 'pink');
 
 You have selected <?= h($color) ?> icing for the cake.
 ```
-The ``Controller::set()`` method also takes an
+The `Controller::set()` method also takes an
 associative array as its first parameter. This can often be a quick way to
 assign a set of information to the view
 ```php
@@ -186,7 +186,7 @@ all elements inside the former two.
 
 If you want to customize the view class, layout/template paths, helpers or the
 theme that will be used when rendering the view, you can use the
-``viewBuilder()`` method to get a builder. This builder can be used to define
+`viewBuilder()` method to get a builder. This builder can be used to define
 properties of the view before it is created
 ```php
 $this->viewBuilder()
@@ -202,13 +202,13 @@ view class.
 #### Method `Cake\Controller\Controller::render(string $view, string $layout)`
 
 
-The ``Controller::render()`` method is automatically called at the end of each requested
+The `Controller::render()` method is automatically called at the end of each requested
 controller action. This method performs all the view logic (using the data
-you've submitted using the ``Controller::set()`` method), places the view inside its
-``View::$layout``, and serves it back to the end user.
+you've submitted using the `Controller::set()` method), places the view inside its
+`View::$layout`, and serves it back to the end user.
 
 The default view file used by render is determined by convention.
-If the ``search()`` action of the RecipesController is requested,
+If the `search()` action of the RecipesController is requested,
 the view file in **templates/Recipes/search.php** will be rendered
 ```php
 namespace App\Controller;
@@ -225,25 +225,25 @@ class RecipesController extends AppController
 }
 ```
 Although CakePHP will automatically call it after every action's logic
-(unless you've called ``$this->disableAutoRender()``), you can use it to specify
+(unless you've called `$this->disableAutoRender()`), you can use it to specify
 an alternate view file by specifying a view file name as first argument of
-``Controller::render()`` method.
+`Controller::render()` method.
 
-If ``$view`` starts with '/', it is assumed to be a view or
+If `$view` starts with '/', it is assumed to be a view or
 element file relative to the **templates** folder. This allows
 direct rendering of elements, very useful in AJAX calls
 ```php
 // Render the element in templates/element/ajaxreturn.php
 $this->render('/element/ajaxreturn');
 ```
-The second parameter ``$layout`` of ``Controller::render()`` allows you to specify the layout
+The second parameter `$layout` of `Controller::render()` allows you to specify the layout
 with which the view is rendered.
 
 #### Rendering a Specific Template
 
 In your controller, you may want to render a different view than the
-conventional one. You can do this by calling ``Controller::render()`` directly. Once you
-have called ``Controller::render()``, CakePHP will not try to re-render the view
+conventional one. You can do this by calling `Controller::render()` directly. Once you
+have called `Controller::render()`, CakePHP will not try to re-render the view
 ```php
 namespace App\Controller;
 
@@ -259,7 +259,7 @@ This would render **templates/Posts/custom_file.php** instead of
 **templates/Posts/my_action.php**.
 
 You can also render views inside plugins using the following syntax:
-``$this->render('PluginName.PluginController/custom_file')``.
+`$this->render('PluginName.PluginController/custom_file')`.
 For example
 ```php
 namespace App\Controller;
@@ -281,10 +281,10 @@ This would render **plugins/Users/templates/UserDetails/custom_file.php**
 
 Controllers can define a list of view classes they support. After the
 controller's action is complete CakePHP will use the view list to perform
-content-type negotiation with either [file-extensions](development/routing.md#file-extensions) or ``Accept``
+content-type negotiation with either [file-extensions](development/routing.md#file-extensions) or `Accept`
 headers. This enables your application to re-use the same controller action to
 render an HTML view or render a JSON or XML response. To define the list of
-supported view classes for a controller is done with the ``addViewClasses()``
+supported view classes for a controller is done with the `addViewClasses()`
 method
 ```php
 namespace App\Controller;
@@ -302,10 +302,10 @@ class PostsController extends AppController
     }
 }
 ```
-The application's ``View`` class is automatically used as a fallback when no
-other view can be selected based on the request's ``Accept`` header or routing
+The application's `View` class is automatically used as a fallback when no
+other view can be selected based on the request's `Accept` header or routing
 extension. If your application only supports content types for a specific
-actions, you can call ``addClasses()`` within your action too
+actions, you can call `addClasses()` within your action too
 ```php
 public function export(): void
 {
@@ -327,18 +327,18 @@ if ($this->request->is('json')) {
 }
 ```
 In case your app need more complex logic to decide which view classes to use
-then you can override the ``Controller::viewClasses()`` method and return
+then you can override the `Controller::viewClasses()` method and return
 an array of view classes as required.
 
 > [!NOTE]
-> View classes must implement the static ``contentType()`` hook method to
+> View classes must implement the static `contentType()` hook method to
 > participate in content-type negotiation.
 >
 ## Content Type Negotiation Fallbacks
 
 If no View can be matched with the request's content type preferences, CakePHP
-will use the base ``View`` class. If you want to require content-type
-negotiation, you can use the ``NegotiationRequiredView`` which sets a ``406`` status
+will use the base `View` class. If you want to require content-type
+negotiation, you can use the `NegotiationRequiredView` which sets a `406` status
 code
 ```php
 public function initialize(): void
@@ -349,7 +349,7 @@ public function initialize(): void
     $this->addViewClasses([JsonView::class, NegotiationRequiredView::class]);
 }
 ```
-You can use the ``TYPE_MATCH_ALL`` content type value to build your own fallback
+You can use the `TYPE_MATCH_ALL` content type value to build your own fallback
 view logic
 ```php
 namespace App\View;
@@ -371,7 +371,7 @@ content-type negotiation is attempted.
 ## Using AjaxView
 
 In applications that use hypermedia or AJAX clients, you often need to render
-view contents without the wrapping layout. You can use the ``AjaxView`` that
+view contents without the wrapping layout. You can use the `AjaxView` that
 is bundled with the application skeleton
 ```php
 // In a controller action, or in beforeRender.
@@ -379,19 +379,19 @@ if ($this->request->is('ajax')) {
     $this->viewBuilder()->setClassName('Ajax');
 }
 ```
-``AjaxView`` will respond as ``text/html`` and use the ``ajax`` layout.
+`AjaxView` will respond as `text/html` and use the `ajax` layout.
 Generally this layout is minimal or contains client specific markup. This
-replaces usage of ``RequestHandlerComponent`` automatically using the
-``AjaxView`` in 4.x.
+replaces usage of `RequestHandlerComponent` automatically using the
+`AjaxView` in 4.x.
 
 ## Redirecting to Other Pages
 
 #### Method `Cake\Controller\Controller::redirect(string|array $url, integer $status)`
 
 
-The ``redirect()`` method adds a ``Location`` header and sets the status code of
+The `redirect()` method adds a `Location` header and sets the status code of
 a response and returns it. You should return the response created by
-``redirect()`` to have CakePHP send the redirect instead of completing the
+`redirect()` to have CakePHP send the redirect instead of completing the
 controller action and rendering a view.
 
 You can redirect using :term:`routing array` values
@@ -433,7 +433,7 @@ a life-cycle handler.
 #### Method `Cake\Controller\Controller::fetchTable(string $alias, array $config = [])`
 
 
-The ``fetchTable()`` method comes handy when you need to use an ORM table that is not
+The `fetchTable()` method comes handy when you need to use an ORM table that is not
 the controller's default one
 ```php
 // In a controller method.
@@ -446,7 +446,7 @@ $recentArticles = $this->fetchTable('Articles')->find('all',
 #### Method `Cake\Controller\Controller::fetchModel(string|null $modelClass = null, string|null $modelType = null)`
 
 
-The ``fetchModel()`` method is useful to load non ORM models or ORM tables that
+The `fetchModel()` method is useful to load non ORM models or ORM tables that
 are not the controller's default
 ```php
 // ModelAwareTrait need to be explicity added to your controler first for fetchModel() to work.
@@ -472,9 +472,9 @@ $authors = $this->fetchModel('Authors');
 This method is used for paginating results fetched by your models.
 You can specify page sizes, model find conditions and more. See the
 [pagination](controllers/pagination.md) section for more details on
-how to use ``paginate()``.
+how to use `paginate()`.
 
-The ``$paginate`` attribute gives you a way to customize how ``paginate()``
+The `$paginate` attribute gives you a way to customize how `paginate()`
 behaves
 ```php
 class ArticlesController extends AppController
@@ -491,7 +491,7 @@ class ArticlesController extends AppController
 #### Method `Cake\Controller\Controller::loadComponent($name, $config = [])`
 
 
-In your Controller's ``initialize()`` method you can define any components you
+In your Controller's `initialize()` method you can define any components you
 want loaded, and any configuration data for them
 ```php
 public function initialize(): void
@@ -509,11 +509,11 @@ logic around the request life-cycle:
 
 ### Event List
 
-- ``Controller.initialize``
-- ``Controller.startup``
-- ``Controller.beforeRedirect``
-- ``Controller.beforeRender``
-- ``Controller.shutdown``
+- `Controller.initialize`
+- `Controller.startup`
+- `Controller.beforeRedirect`
+- `Controller.beforeRender`
+- `Controller.shutdown`
 
 ### Controller Callback Methods
 
@@ -523,21 +523,21 @@ methods are implemented by your controllers
 #### Method `Cake\Controller\Controller::beforeFilter(EventInterface $event)`
 
 
-Called during the ``Controller.initialize`` event which occurs before every
+Called during the `Controller.initialize` event which occurs before every
 action in the controller.  It's a handy place to check for an active session
 or inspect user permissions.
 
 > [!NOTE]
 > The beforeFilter() method will be called for missing actions.
 >
-Returning a response from a ``beforeFilter`` method will not prevent other
+Returning a response from a `beforeFilter` method will not prevent other
 listeners of the same event from being called. You must explicitly
 [stop the event](core-libraries/events.md#stopping-events).
 
 #### Method `Cake\Controller\Controller::beforeRender(EventInterface $event)`
 
 
-Called during the ``Controller.beforeRender`` event which occurs after
+Called during the `Controller.beforeRender` event which occurs after
 controller action logic, but before the view is rendered. This callback is
 not used often, but may be needed if you are calling
 `Cake\Controller\Controller::render()` manually before the end
@@ -546,14 +546,14 @@ of a given action.
 #### Method `Cake\Controller\Controller::afterFilter(EventInterface $event)`
 
 
-Called during the ``Controller.shutdown`` event which is triggered after
+Called during the `Controller.shutdown` event which is triggered after
 every controller action, and after rendering is complete. This is the last
 controller method to run.
 
 In addition to controller life-cycle callbacks, [controllers/components](controllers/components.md)
 also provide a similar set of callbacks.
 
-Remember to call ``AppController``'s callbacks within child controller callbacks
+Remember to call `AppController`'s callbacks within child controller callbacks
 for best results
 ```php
 //use Cake\Event\EventInterface;
@@ -582,7 +582,7 @@ By setting a redirect as event result you let CakePHP know that you don't want a
 component callbacks to run, and that the controller should not handle the action
 any further.
 
-As of 4.1.0 you can also raise a ``RedirectException`` to signal a redirect.
+As of 4.1.0 you can also raise a `RedirectException` to signal a redirect.
 
 ## Controller Middleware
 
@@ -591,8 +591,8 @@ As of 4.1.0 you can also raise a ``RedirectException`` to signal a redirect.
 
 [Middleware](controllers/middleware.md) can be defined globally, in
 a routing scope or within a controller. To define middleware for a specific
-controller use the ``middleware()`` method from your controller's
-``initialize()`` method
+controller use the `middleware()` method from your controller's
+`initialize()` method
 ```php
 public function initialize(): void
 {
@@ -607,6 +607,6 @@ public function initialize(): void
 }
 ```
 
-Middleware defined by a controller will be called **before** ``beforeFilter()`` and action methods are called.
+Middleware defined by a controller will be called **before** `beforeFilter()` and action methods are called.
 
 ## More on Controllers

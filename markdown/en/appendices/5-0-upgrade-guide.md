@@ -16,8 +16,8 @@ Now that you can see all the warnings, make sure these are fixed before proceedi
 Some potentially impactful deprecations you should make sure you have addressed
 are:
 
-- ``Table::query()`` was deprecated in 4.5.0. Use ``selectQuery()``,
-  ``updateQuery()``, ``insertQuery()`` and ``deleteQuery()`` instead.
+- `Table::query()` was deprecated in 4.5.0. Use `selectQuery()`,
+  `updateQuery()`, `insertQuery()` and `deleteQuery()` instead.
 
 ## Upgrade to PHP 8.1
 
@@ -31,7 +31,7 @@ If you are not running on **PHP 8.1 or higher**, you will need to upgrade PHP be
 > [!NOTE]
 > The upgrade tool only works on applications running on latest CakePHP 4.x. You cannot run the upgrade tool after updating to CakePHP 5.0.
 >
-Because CakePHP 5 leverages union types and ``mixed``, there are many
+Because CakePHP 5 leverages union types and `mixed`, there are many
 backwards incompatible changes concerning method signatures and file renames.
 To help expedite fixing these tedious changes there is an upgrade CLI tool:
 ```bash
@@ -51,12 +51,12 @@ bin/cake upgrade rector --rules chronos3 <path/to/app/src>
 ## Update CakePHP Dependency
 
 After applying rector refactorings you need to upgrade CakePHP, its plugins, PHPUnit
-and maybe other dependencies in your ``composer.json``.
+and maybe other dependencies in your `composer.json`.
 This process heavily depends on your application so we recommend you compare your
-``composer.json`` with what is present in [cakephp/app](https://github.com/cakephp/app/blob/5.x/composer.json).
+`composer.json` with what is present in [cakephp/app](https://github.com/cakephp/app/blob/5.x/composer.json).
 
-After the version strings are adjusted in your ``composer.json`` execute
-``composer update -W`` and check its output.
+After the version strings are adjusted in your `composer.json` execute
+`composer update -W` and check its output.
 
 ## Update app files based upon latest app template
 

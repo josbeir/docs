@@ -6,9 +6,9 @@ keywords: "session defaults,session classes,utility features,session timeout,ses
 # Sessions
 
 CakePHP provides a wrapper and suite of utility features on top of PHP's native
-``session`` extension. Sessions allow you to identify unique users across
+`session` extension. Sessions allow you to identify unique users across
 requests and store persistent data for specific users. Unlike Cookies, session
-data is not available on the client side. Usage of ``$_SESSION`` is generally
+data is not available on the client side. Usage of `$_SESSION` is generally
 avoided in CakePHP, and instead usage of the Session classes is preferred.
 <a id="session-configuration"></a>
 ## Session Configuration
@@ -16,30 +16,30 @@ avoided in CakePHP, and instead usage of the Session classes is preferred.
 Session configuration is generally defined in **/config/app.php**. The available
 options are:
 
-- ``Session.timeout`` - The number of *minutes* a session can remain 'idle'. If
-  no request is received for ``timeout`` minutes, CakePHP's session
-  handler will expire the session. You can set this option to ``0`` to disable
+- `Session.timeout` - The number of *minutes* a session can remain 'idle'. If
+  no request is received for `timeout` minutes, CakePHP's session
+  handler will expire the session. You can set this option to `0` to disable
   server side idle timeouts.
 
-- ``Session.defaults`` - Allows you to use the built-in default session
+- `Session.defaults` - Allows you to use the built-in default session
   configurations as a base for your session configuration. See below for the
   built-in defaults.
 
-- ``Session.handler`` - Allows you to define a custom session handler. The core
+- `Session.handler` - Allows you to define a custom session handler. The core
   database and cache session handlers use this. See below for additional
   information on Session handlers.
 
-- ``Session.ini`` - Allows you to set additional session ini settings for your
-  config. This combined with ``Session.handler`` replace the custom session
+- `Session.ini` - Allows you to set additional session ini settings for your
+  config. This combined with `Session.handler` replace the custom session
   handling features of previous versions
 
-- ``Session.cookie`` - The name of the cookie to use. Defaults to value set for
-  ``session.name`` php.ini config.
+- `Session.cookie` - The name of the cookie to use. Defaults to value set for
+  `session.name` php.ini config.
 
-- ``Session.cookiePath`` - The url path for which session cookie is set. Maps to
-  the ``session.cookie_path`` php.ini config. Defaults to base path of app.
+- `Session.cookiePath` - The url path for which session cookie is set. Maps to
+  the `session.cookie_path` php.ini config. Defaults to base path of app.
 
-CakePHP's defaults ``session.cookie_secure`` to ``true``, when your application
+CakePHP's defaults `session.cookie_secure` to `true`, when your application
 is on an SSL protocol. If your application serves from both SSL and non-SSL
 protocols, then you might have problems with sessions being lost. If you need
 access to the session on both SSL and non-SSL domains you will want to disable
@@ -53,9 +53,9 @@ Configure::write('Session', [
     ]
 ]);
 ```
-CakePHP also sets the [SameSite](https://owasp.org/www-community/SameSite) attribute to ``Lax``
+CakePHP also sets the [SameSite](https://owasp.org/www-community/SameSite) attribute to `Lax`
 by default for session cookies, which helps protect against CSRF attacks.
-You can change the default value by setting ``session.cookie_samesite`` php.ini config
+You can change the default value by setting `session.cookie_samesite` php.ini config
 ```php
 Configure::write('Session', [
     'defaults' => 'php',
@@ -65,7 +65,7 @@ Configure::write('Session', [
 ]);
 ```
 The session cookie path defaults to app's base path. To change this you can use
-the ``session.cookie_path`` ini value. For example if you want your session to
+the `session.cookie_path` ini value. For example if you want your session to
 persist across all subdomains you can do
 ```php
 Configure::write('Session', [
@@ -77,8 +77,8 @@ Configure::write('Session', [
 ]);
 ```
 By default PHP sets the session cookie to expire as soon as the browser is
-closed, regardless of the configured ``Session.timeout`` value. The cookie
-timeout is controlled by the ``session.cookie_lifetime`` ini value and can be
+closed, regardless of the configured `Session.timeout` value. The cookie
+timeout is controlled by the `session.cookie_lifetime` ini value and can be
 configured using
 ```php
 Configure::write('Session', [
@@ -89,12 +89,12 @@ Configure::write('Session', [
     ]
 ]);
 ```
-The difference between ``Session.timeout`` and the ``session.cookie_lifetime``
+The difference between `Session.timeout` and the `session.cookie_lifetime`
 value is that the latter relies on the client telling the truth about the
 cookie. If you require stricter timeout checking, without relying on what the
-client reports, you should use ``Session.timeout``.
+client reports, you should use `Session.timeout`.
 
-Please note that ``Session.timeout`` corresponds to the total time of
+Please note that `Session.timeout` corresponds to the total time of
 inactivity for a user (i.e. the time without visiting any page where the session
 is used), and does not limit the total amount of minutes a user can stay active
 on the site.
@@ -123,21 +123,21 @@ Configure::write('Session', [
 The above overrides the timeout and cookie name for the 'php' session
 configuration. The built-in configurations are:
 
-- ``php`` - Saves sessions with the standard settings in your php.ini file.
-- ``cake`` - Saves sessions as files inside ``tmp/sessions``. This is a
+- `php` - Saves sessions with the standard settings in your php.ini file.
+- `cake` - Saves sessions as files inside `tmp/sessions`. This is a
   good option when on hosts that don't allow you to write outside your own home
   dir.
-- ``database`` - Use the built-in database sessions. See below for more
+- `database` - Use the built-in database sessions. See below for more
   information.
-- ``cache`` - Use the built-in cache sessions. See below for more information.
+- `cache` - Use the built-in cache sessions. See below for more information.
 
 ### Session Handlers
 
 Session handlers can also be defined in the session config array.  By defining
 the 'handler.engine' config key, you can name the class name, or provide
 a handler instance.  The class/object must implement the
-native PHP ``SessionHandlerInterface``. Implementing this interface will allow
-``Session`` to automatically map the methods for the handler. Both the core
+native PHP `SessionHandlerInterface`. Implementing this interface will allow
+`Session` to automatically map the methods for the handler. Both the core
 Cache and Database session handlers use this method for saving sessions.
 Additional settings for the handler should be placed inside the handler array.
 You can then read those values out from inside your handler
@@ -151,11 +151,11 @@ You can then read those values out from inside your handler
 ```
 The above shows how you could setup the Database session handler with an
 application model. When using class names as your handler.engine, CakePHP will
-expect to find your class in the ``Http\Session`` namespace. For example, if
-you had an ``AppSessionHandler`` class,  the file should be
+expect to find your class in the `Http\Session` namespace. For example, if
+you had an `AppSessionHandler` class,  the file should be
 **src/Http/Session/AppSessionHandler.php**, and the class name should be
-``App\Http\Session\AppSessionHandler``. You can also use session handlers
-from inside plugins. By setting the engine to ``MyPlugin.PluginSessionHandler``.
+`App\Http\Session\AppSessionHandler`. You can also use session handlers
+from inside plugins. By setting the engine to `MyPlugin.PluginSessionHandler`.
 
 ### Database Sessions
 
@@ -178,7 +178,7 @@ PRIMARY KEY (`id`)
 
 You can find a copy of the schema for the sessions table in the [application skeleton](https://github.com/cakephp/app) in **config/schema/sessions.sql**.
 
-You can also use your own ``Table`` class to handle the saving of the sessions
+You can also use your own `Table` class to handle the saving of the sessions
 ```php
 'Session' => [
     'defaults' => 'database',
@@ -189,7 +189,7 @@ You can also use your own ``Table`` class to handle the saving of the sessions
 ]
 ```
 The above will tell Session to use the built-in 'database' defaults, and
-specify that a Table called ``CustomSessions`` will be the delegate for saving
+specify that a Table called `CustomSessions` will be the delegate for saving
 session information to the database.
 <a id="sessions-cache-sessions"></a>
 ### Cache Sessions
@@ -208,9 +208,9 @@ Configure::write('Session', [
     ],
 ]);
 ```
-This will configure Session to use the ``CacheSession`` class as the
+This will configure Session to use the `CacheSession` class as the
 delegate for saving the sessions. You can use the 'config' key which cache
-configuration to use. The default cache configuration is ``'default'``.
+configuration to use. The default cache configuration is `'default'`.
 
 ### Session Locking
 
@@ -220,9 +220,9 @@ The app skeleton comes preconfigured with a session config like this
     'defaults' => 'php',
 ],
 ```
-This means CakePHP will handle sessions via what is configured in your ``php.ini``.
+This means CakePHP will handle sessions via what is configured in your `php.ini`.
 In most cases this will be the default configuration so PHP will save any newly
-created session as a file in e.g. ``/var/lib/php/session``
+created session as a file in e.g. `/var/lib/php/session`
 
 But this also means any computationally heavy task like querying a large dataset
 combined with an active session will **lock that session file** - therefore
@@ -241,9 +241,9 @@ combined with the [Redis Engine](core-libraries/caching.md#caching-redisengine) 
 The built-in defaults attempt to provide a common base for session
 configuration. You may need to tweak specific ini flags as well. CakePHP
 exposes the ability to customize the ini settings for both default
-configurations, as well as custom ones. The ``ini`` key in the session settings,
+configurations, as well as custom ones. The `ini` key in the session settings,
 allows you to specify individual configuration values. For example you can use
-it to control settings like ``session.gc_divisor``
+it to control settings like `session.gc_divisor`
 ```php
 Configure::write('Session', [
     'defaults' => 'php',
@@ -316,7 +316,7 @@ class ComboSession extends DatabaseSession
     }
 }
 ```
-Our class extends the built-in ``DatabaseSession`` so we don't have to duplicate
+Our class extends the built-in `DatabaseSession` so we don't have to duplicate
 all of its logic and behavior. We wrap each operation with
 a `Cake\Cache\Cache` operation. This lets us fetch sessions from
 the fast cache, and not have to worry about what happens when we fill the cache.
@@ -361,8 +361,8 @@ $name = $this->request->getSession()->read('User.name');
 $session = $this->request->getSession();
 $name = $session->read('User.name');
 ```
-In helpers, use ``$this->getView()->getRequest()`` to get the request object;
-In components, use ``$this->getController()->getRequest()``.
+In helpers, use `$this->getView()->getRequest()` to get the request object;
+In components, use `$this->getController()->getRequest()`.
 
 ## Reading & Writing Session Data
 
@@ -387,7 +387,7 @@ for the existence in code itself.
 #### Method `write($key, $value)`
 
 
-``$key`` should be the dot separated path you wish to write ``$value`` to
+`$key` should be the dot separated path you wish to write `$value` to
 ```php
 $session->write('Config.language', 'en');
 ```
@@ -401,7 +401,7 @@ You may also specify one or multiple hashes like so::
 #### Method `delete($key)`
 
 
-When you need to delete data from the session, you can use ``delete()``
+When you need to delete data from the session, you can use `delete()`
 ```php
 $session->delete('Some.value');
 ```
@@ -409,14 +409,14 @@ $session->delete('Some.value');
 
 
 When you need to read and delete data from the session, you can use
-``consume()``
+`consume()`
 ```php
 $session->consume('Some.value');
 ```
 #### Method `check($key)`
 
 
-If you want to see if data exists in the session, you can use ``check()``
+If you want to see if data exists in the session, you can use `check()`
 ```php
 if ($session->check('Config.language')) {
     // Config.language exists and is not null.
@@ -428,7 +428,7 @@ if ($session->check('Config.language')) {
 
 
 Destroying the session is useful when users log out. To destroy a session, use
-the ``destroy()`` method
+the `destroy()` method
 ```php
 $session->destroy();
 ```
@@ -440,9 +440,9 @@ Destroying a session will remove all serverside data in the session, but will
 #### Method `renew()`
 
 
-While the ``Authentication Plugin`` automatically renews the session id when users login and
+While the `Authentication Plugin` automatically renews the session id when users login and
 logout, you may need to rotate the session id's manually. To do this use the
-``renew()`` method
+`renew()` method
 ```php
 $session->renew();
 ```

@@ -19,8 +19,8 @@ class ArticlesController extends AppController
 Now, let's add an action to our controller. Actions are controller methods that
 have routes connected to them. For example, when a user requests
 **www.example.com/articles/index** (which is also the same as
-**www.example.com/articles**), CakePHP will call the ``index`` method of your
-``ArticlesController``. This method should query the model layer, and prepare
+**www.example.com/articles**), CakePHP will call the `index` method of your
+`ArticlesController`. This method should query the model layer, and prepare
 a response by rendering a Template in the View. The code for that action would
 look like this
 ```php
@@ -38,9 +38,9 @@ class ArticlesController extends AppController
     }
 }
 ```
-By defining function ``index()`` in our ``ArticlesController``, users can now
+By defining function `index()` in our `ArticlesController`, users can now
 access the logic there by requesting **www.example.com/articles/index**.
-Similarly, if we were to define a function called ``foobar()``, users would be
+Similarly, if we were to define a function called `foobar()`, users would be
 able to access that at **www.example.com/articles/foobar**. You may be tempted
 to name your controllers and actions in a way that allows you to obtain specific
 URLs. Resist that temptation. Instead, follow the [intro/conventions](intro/conventions.md)
@@ -50,7 +50,7 @@ created.
 
 Our controller action is very simple. It fetches a paginated set of articles
 from the database, using the Articles Model that is automatically loaded via naming
-conventions. It then uses ``set()`` to pass the articles into the Template (which
+conventions. It then uses `set()` to pass the articles into the Template (which
 we'll create soon). CakePHP will automatically render the template after our
 controller action completes.
 
@@ -97,14 +97,14 @@ application:
 </table>
 ```
 In the last section we assigned the 'articles' variable to the view using
-``set()``. Variables passed into the view are available in the view templates as
+`set()`. Variables passed into the view are available in the view templates as
 local variables which we used in the above code.
 
-You might have noticed the use of an object called ``$this->Html``.  This is an
+You might have noticed the use of an object called `$this->Html`.  This is an
 instance of the CakePHP [HtmlHelper](views/helpers/html.md).  CakePHP comes
 with a set of view helpers that make tasks like creating links, forms, and
 pagination buttons. You can learn more about [/views/helpers` in their
-chapter, but what's important to note here is that the ``link()`` method will
+chapter, but what's important to note here is that the `link()` method will
 generate an HTML link with the given link text (the first parameter) and URL
 (the second parameter).
 
@@ -151,14 +151,14 @@ public function view($slug = null)
 }
 ```
 While this is a simple action, we've used some powerful CakePHP features. We
-start our action off by using)`findBySlug()`` which is
+start our action off by using)`findBySlug()` which is
 a [Dynamic Finder](orm/retrieving-data-and-resultsets.md#dynamic-finders). This method allows us to create a basic query that
-finds articles by a given slug. We then use ``firstOrFail()`` to either fetch
-the first record, or throw a ``\Cake\Datasource\Exception\RecordNotFoundException``.
+finds articles by a given slug. We then use `firstOrFail()` to either fetch
+the first record, or throw a `\Cake\Datasource\Exception\RecordNotFoundException`.
 
-Our action takes a ``$slug`` parameter, but where does that parameter come from?
-If a user requests ``/articles/view/first-post``, then the value 'first-post' is
-passed as ``$slug`` by CakePHP's routing and dispatching layers.  If we
+Our action takes a `$slug` parameter, but where does that parameter come from?
+If a user requests `/articles/view/first-post`, then the value 'first-post' is
+passed as `$slug`` by CakePHP's routing and dispatching layers.  If we
 reload our browser with our new action saved, we'd see another CakePHP error
 page telling us we're missing a view template; let's fix that.
 
@@ -174,15 +174,15 @@ Let's create the view for our new 'view' action and place it in
 <p><small>Created: <?= $article->created->format(DATE_RFC850) ?></small></p>
 <p><?= $this->Html->link('Edit', ['action' => 'edit', $article->slug]) ?></p>
 ```
-You can verify that this is working by trying the links at ``/articles/index`` or
+You can verify that this is working by trying the links at `/articles/index` or
 manually requesting an article by accessing URLs like
-``/articles/view/first-post``.
+`/articles/view/first-post`.
 
 ## Adding Articles
 
 With the basic read views created, we need to make it possible for new articles
-to be created. Start by creating an ``add()`` action in the
-``ArticlesController``. Our controller should now look like
+to be created. Start by creating an `add()` action in the
+`ArticlesController`. Our controller should now look like
 ```php
 <?php
 // src/Controller/ArticlesController.php
@@ -228,35 +228,35 @@ class ArticlesController extends AppController
 > [!NOTE]
 > You need to include the [/controllers/components/flash` component in
 > any controller where you will use it. Often it makes sense to include it in
-> your ``AppController``, which is there already for this tutorial.
+> your `AppController`, which is there already for this tutorial.
 >
-Here's what the ``add()`` action does:
+Here's what the `add()` action does:
 
 - If the HTTP method of the request was POST, try to save the data using the Articles model.
 - If for some reason it doesn't save, just render the view. This gives us a
   chance to show the user validation errors or other warnings.
 
 Every CakePHP request includes a request object which is accessible using
-``$this->request``. The request object contains information regarding the
+`$this->request`. The request object contains information regarding the
 request that was just received. We use the
 `Cake\Http\ServerRequest::is()` method to check that the request
 is a HTTP POST request.
 
-Our POST data is available in ``$this->request->getData()``. You can use the
+Our POST data is available in `$this->request->getData()`. You can use the
 `pr()` or `debug()` functions to print it out if you want to
 see what it looks like. To save our data, we first 'marshal' the POST data into
 an Article Entity. The Entity is then persisted using the ArticlesTable we
 created earlier.
 
-After saving our new article we use FlashComponent's ``success()`` method to set
-a message into the session. The ``success`` method is provided using PHP's
+After saving our new article we use FlashComponent's `success()` method to set
+a message into the session. The `success` method is provided using PHP's
 `magic method features](https://php.net/manual/en/language.oop5.overloading.php#object.call.md)_.  Flash
 messages will be displayed on the next page after redirecting. In our layout we have
-``<?= $this->Flash->render() ?>`` which displays flash messages and clears the
+`<?= $this->Flash->render() ?>` which displays flash messages and clears the
 corresponding session variable. Finally, after saving is complete, we use
 `Cake\Controller\Controller::redirect` to send the user back to the
-articles list. The param ``['action' => 'index']`` translates to URL
-``/articles`` i.e the index action of the ``ArticlesController``. You can refer
+articles list. The param `['action' => 'index']` translates to URL
+`/articles` i.e the index action of the `ArticlesController`. You can refer
 to `Cake\Routing\Router::url()` function on the [API](https://api.cakephp.org) to see the formats in which you can specify a URL
 for various CakePHP functions.
 
@@ -278,25 +278,25 @@ Here's our add view template:
 ?>
 ```
 We use the FormHelper to generate the opening tag for an HTML
-form. Here's the HTML that ``$this->Form->create()`` generates:
+form. Here's the HTML that `$this->Form->create()` generates:
 ```html
 <form method="post" action="/articles/add">
 ```
-Because we called ``create()`` without a URL option, ``FormHelper`` assumes we
+Because we called `create()` without a URL option, `FormHelper` assumes we
 want the form to submit back to the current action.
 
-The ``$this->Form->control()`` method is used to create form elements
+The `$this->Form->control()` method is used to create form elements
 of the same name. The first parameter tells CakePHP which field
 they correspond to, and the second parameter allows you to specify
 a wide array of options - in this case, the number of rows for the
 textarea. There's a bit of introspection and conventions used here. The
-``control()`` will output different form elements based on the model
+`control()` will output different form elements based on the model
 field specified, and use inflection to generate the label text. You can
 customize the label, the input or any other aspect of the form controls using
-options. The ``$this->Form->end()`` call closes the form.
+options. The `$this->Form->end()` call closes the form.
 
 Now let's go back and update our **templates/Articles/index.php**
-view to include a new "Add Article" link. Before the ``<table>``, add
+view to include a new "Add Article" link. Before the `<table>`, add
 the following line
 ```php
 <?= $this->Html->link('Add Article', ['action' => 'add']) ?>
@@ -304,7 +304,7 @@ the following line
 ## Adding Simple Slug Generation
 
 If we were to save an Article right now, saving would fail as we are not
-creating a slug attribute, and the column is ``NOT NULL``. Slug values are
+creating a slug attribute, and the column is `NOT NULL`. Slug values are
 typically a URL-safe version of an article's title. We can use the
 [beforeSave() callback](orm/table-objects.md#table-callbacks) of the ORM to populate our slug
 ```php
@@ -335,7 +335,7 @@ fix that later on.
 ## Add Edit Action
 
 Our application can now save articles, but we can't edit them. Lets rectify that
-now. Add the following action to your ``ArticlesController``
+now. Add the following action to your `ArticlesController`
 ```php
 // in src/Controller/ArticlesController.php
 
@@ -361,13 +361,13 @@ public function edit($slug)
 }
 ```
 This action first ensures that the user has tried to access an existing record.
-If they haven't passed in an ``$slug`` parameter, or the article does not exist,
-a ``RecordNotFoundException`` will be thrown, and the CakePHP ErrorHandler will render
+If they haven't passed in an `$slug` parameter, or the article does not exist,
+a `RecordNotFoundException` will be thrown, and the CakePHP ErrorHandler will render
 the appropriate error page.
 
 Next the action checks whether the request is either a POST or a PUT request. If
 it is, then we use the POST/PUT data to update our article entity by using the
-``patchEntity()`` method.  Finally, we call ``save()``, set the appropriate flash
+`patchEntity()` method.  Finally, we call `save()`, set the appropriate flash
 message, and either redirect or display validation errors.
 
 ## Create Edit Template
@@ -446,8 +446,8 @@ public function validationDefault(Validator $validator): Validator
     return $validator;
 }
 ```
-The ``validationDefault()`` method tells CakePHP how to validate your data when
-the ``save()`` method is called. Here, we've specified that both the title, and
+The `validationDefault()` method tells CakePHP how to validate your data when
+the `save()` method is called. Here, we've specified that both the title, and
 body fields must not be empty, and have certain length constraints.
 
 CakePHP's validation engine is powerful and flexible. It provides a suite of
@@ -464,7 +464,7 @@ automatically.
 ## Add Delete Action
 
 Next, let's make a way for users to delete articles. Start with a
-``delete()`` action in the ``ArticlesController``
+`delete()` action in the `ArticlesController`
 ```php
 // src/Controller/ArticlesController.php
 
@@ -482,10 +482,10 @@ public function delete($slug)
     }
 }
 ```
-This logic deletes the article specified by ``$slug``, and uses
-``$this->Flash->success()`` to show the user a confirmation
-message after redirecting them to ``/articles``. If the user attempts to
-delete an article using a GET request, ``allowMethod()`` will throw an exception.
+This logic deletes the article specified by `$slug`, and uses
+`$this->Flash->success()` to show the user a confirmation
+message after redirecting them to `/articles`. If the user attempts to
+delete an article using a GET request, `allowMethod()` will throw an exception.
 Uncaught exceptions are captured by CakePHP's exception handler, and a nice
 error page is displayed. There are many built-in
 [Exceptions](development/errors.md) that can be used to indicate the various
@@ -540,15 +540,15 @@ that allow users to delete articles:
 ```
 Using `Cake\View\Helper\FormHelper::deleteLink()` will create a link
 that uses JavaScript to do a DELETE request deleting our article.
-Prior to CakePHP 5.2 you need to use ``postLink()`` instead.
+Prior to CakePHP 5.2 you need to use `postLink()` instead.
 
 > [!NOTE]
-> This view code also uses the ``FormHelper`` to prompt the user with a
+> This view code also uses the `FormHelper` to prompt the user with a
 > JavaScript confirmation dialog before they attempt to delete an
 > article.
 >
 > [!TIP]
-> The ``ArticlesController`` can also be built with ``bake``:
+> The `ArticlesController` can also be built with ``bake``:
 ```bash
 /bin/cake bake controller articles
 ```

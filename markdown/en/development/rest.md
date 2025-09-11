@@ -12,8 +12,8 @@ interfaces.
 CakePHP provides methods for exposing your controller actions via HTTP methods,
 and serializing view variables based on content-type negotiation. Content-Type
 negotiation allows clients of your application to send requests with serialize
-data and receive responses with serialized data via the ``Accept`` and
-``Content-Type`` headers, or URL extensions.
+data and receive responses with serialized data via the `Accept` and
+`Content-Type` headers, or URL extensions.
 
 ## Getting Started
 
@@ -92,9 +92,9 @@ class RecipesController extends AppController
     }
 }
 ```
-In our ``RecipesController``, we have several actions that define the logic
+In our `RecipesController`, we have several actions that define the logic
 to create, edit, view and delete recipes. In each of our actions we're using
-the ``serialize`` option to tell CakePHP which view variables should be
+the `serialize` option to tell CakePHP which view variables should be
 serialized when making API responses. We'll connect our controller to the
 application URLs with [resource-routes](development/routing.md#resource-routes)
 ```php
@@ -104,25 +104,25 @@ $routes->scope('/', function (RouteBuilder $routes): void {
     $routes->resources('Recipes');
 });
 ```
-These routes will enable URLs like ``/recipes.json`` to return a JSON encoded
-response. Clients could also make a request to ``/recipes`` with the
-``Content-Type: application/json`` header as well.
+These routes will enable URLs like `/recipes.json` to return a JSON encoded
+response. Clients could also make a request to `/recipes` with the
+`Content-Type: application/json` header as well.
 
 ## Encoding Response Data
 
-In the above controller, we're defining a ``viewClasses()`` method. This method
+In the above controller, we're defining a `viewClasses()` method. This method
 defines which views your controller has available for content-negotitation.
-We're including CakePHP's ``JsonView`` which enables JSON based responses. To
+We're including CakePHP's `JsonView` which enables JSON based responses. To
 learn more about it and Xml based views see [views/json-and-xml-views](views/json-and-xml-views.md). is
 used by CakePHP to select a view class to render a REST response with.
 
 Next, we have several methods that expose basic logic to create, edit, view and
-delete recipes. In each of our actions we're using the ``serialize`` option to
+delete recipes. In each of our actions we're using the `serialize` option to
 tell CakePHP which view variables should be serialized when making API
 responses.
 
 If we wanted to modify the data before it is converted into JSON we should not
-define the ``serialize`` option, and instead use template files. We would place
+define the `serialize` option, and instead use template files. We would place
 the REST templates for our RecipesController inside **templates/Recipes/json**.
 
 See the [controller-viewclasses](controllers.md#controller-viewclasses) for more information on how CakePHP's
@@ -134,17 +134,17 @@ Creating the logic for the edit action requires another step. Because our
 resources are serialized as JSON it would be ergonomic if our requests also
 contained the JSON representation.
 
-In our ``Application`` class ensure the following is present
+In our `Application` class ensure the following is present
 ```php
 $middlewareQueue->add(new BodyParserMiddleware());
 ```
 
-This middleware will use the ``content-type`` header to detect the format of
-request data and parse enabled formats. By default only ``JSON`` parsing is
-enabled by default. You can enable XML support by enabling the ``xml``
-constructor option. When a request is made with a ``Content-Type`` of
-``application/json``, CakePHP will decode the request data and update the
-request so that ``$request->getData()`` contains the parsed body.
+This middleware will use the `content-type` header to detect the format of
+request data and parse enabled formats. By default only `JSON` parsing is
+enabled by default. You can enable XML support by enabling the `xml`
+constructor option. When a request is made with a `Content-Type` of
+`application/json`, CakePHP will decode the request data and update the
+request so that `$request->getData()` contains the parsed body.
 
 You can also wire in additional deserializers for alternate formats if you
 need them, using `BodyParserMiddleware::addParser()`.

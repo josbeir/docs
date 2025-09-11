@@ -826,6 +826,93 @@ class RSTToMarkdownConverter
         return $content;
     }
 
+    public function convertIndentedPhpBlocks(string $content): string
+    {
+        $lines = explode("\n", $content);
+        $result = [];
+        $i = 0;
+        
+        while ($i < count($lines)) {
+            $line = $lines[$i];
+            
+            // Check for standalone indented blocks that contain PHP code
+            if (!trim($line)) {
+                $result[] = $line;
+                $i++;
+                continue;
+            }
+            
+            // Look for indented content that follows a line ending with double backticks and ::
+            if (preg_match('/``[^`]+``::$/', $line)) {
+                $result[] = $line; // We'll fix this line in the next method
+                $i++;
+                
+                // Skip empty lines
+                while ($i < count($lines) && !trim($lines[$i])) {
+                    $result[] = $lines[$i];
+                    $i++;
+                }
+                
+                // Check if the next block is indented and contains PHP
+                if ($i < count($lines) && strlen($lines[$i]) > strlen(ltrim($lines[$i]))) {
+                    $blockLines = [];
+                    $indent = strlen($lines[$i]) - strlen(ltrim($lines[$i]));
+                    
+                    // Collect all indented lines
+                    $j = $i;
+                    while ($j < count($lines)) {
+                        $currentLine = $lines[$j];
+                        if (!trim($currentLine)) {
+                            $blockLines[] = '';
+                            $j++;
+                            continue;
+                        }
+                        
+                        $currentIndent = strlen($currentLine) - strlen(ltrim($currentLine));
+                        if ($currentIndent >= $indent) {
+                            $blockLines[] = substr($currentLine, $indent);
+                            $j++;
+                        } else {
+                            break;
+                        }
+                    }
+                    
+                    // Check if this block contains PHP code
+                    $blockContent = implode(' ', array_filter($blockLines, 'trim'));
+                    if ($this->detectCodeLanguage(['', $blockContent], 0) === 'php') {
+                        // Convert to PHP code block
+                        $result[] = '';
+                        $result[] = '```php';
+                        foreach ($blockLines as $blockLine) {
+                            $result[] = $blockLine;
+                        }
+                        $result[] = '```';
+                        $result[] = '';
+                        $i = $j;
+                        continue;
+                    }
+                }
+            }
+            
+            $result[] = $line;
+            $i++;
+        }
+        
+        return implode("\n", $result);
+    }
+
+    public function convertRstInlineCode(string $content): string
+    {
+        // Fix double backticks with trailing colons: ``text``:: -> `text`
+        $content = preg_replace('/``([^`]+)``::/', '`$1`', $content);
+        
+        // Fix standalone double backticks: ``text`` -> `text` 
+        // But exclude code block markers like ```php, ```html, etc.
+        $content = preg_replace('/(?<!`)``([^`]+)``(?!:)(?!`)/', '`$1`', $content);
+        
+        return $content;
+    }
+
     public function convertLists(string $content): string
     {
         // Convert bullet lists (* to -)
@@ -1028,6 +1115,8 @@ class RSTToMarkdownConverter
         $content = $this->convertPhpDirectives($content);
         $content = $this->convertCrossReferences($content);
         $content = $this->convertCodeBlocks($content);
+        $content = $this->convertIndentedPhpBlocks($content);
+        $content = $this->convertRstInlineCode($content);
         $content = $this->convertAdmonitions($content);
         $content = $this->convertContainers($content);
         $content = $this->convertImages($content);

@@ -15,7 +15,7 @@ action if the data is valid. The most common example of this is a contact form.
 
 Generally when using the Form class you'll want to use a subclass to define your
 form. This makes testing easier, and lets you re-use your form. Forms are put
-into **src/Form** and usually have ``Form`` as a class suffix. For example,
+into **src/Form** and usually have `Form` as a class suffix. For example,
 a simple contact form would look like
 
 ```php
@@ -52,12 +52,12 @@ class ContactForm extends Form
 ```
 In the above example we see the 3 hook methods that forms provide:
 
-- ``_buildSchema`` is used to define the schema data that is used by FormHelper
+- `_buildSchema` is used to define the schema data that is used by FormHelper
   to create an HTML form. You can define field type, length, and precision.
-- ``validationDefault`` Gets a `Cake\Validation\Validator` instance
+- `validationDefault` Gets a `Cake\Validation\Validator` instance
   that you can attach validators to.
-- ``_execute`` lets you define the behavior you want to happen when
-  ``execute()`` is called and the data is valid.
+- `_execute` lets you define the behavior you want to happen when
+  `execute()` is called and the data is valid.
 
 You can always define additional public methods as you need as well.
 
@@ -88,18 +88,18 @@ class ContactController extends AppController
     }
 }
 ```
-In the above example, we use the ``execute()`` method to run our form's
-``_execute()`` method only when the data is valid, and set flash messages
+In the above example, we use the `execute()` method to run our form's
+`_execute()` method only when the data is valid, and set flash messages
 accordingly. If we want to use a non-default validation set we can use the
-``validate`` option
+`validate` option
 ```php
 if ($contact->execute($this->request->getData(), 'update')) {
     // Handle form success.
 }
 ```
-This option can also be set to ``false`` to disable validation.
+This option can also be set to `false` to disable validation.
 
-We could have also used the ``validate()`` method to only validate
+We could have also used the `validate()` method to only validate
 the request data
 ```php
 $isValid = $form->validate($this->request->getData());
@@ -110,7 +110,7 @@ $isValid = $form->validate($this->request->getData(), 'update');
 ```
 ## Setting Form Values
 
-You can set default values for modelless forms using the ``setData()`` method.
+You can set default values for modelless forms using the `setData()` method.
 Values set with this method will overwrite existing data in the form object
 ```php
 // In a controller
@@ -145,7 +145,7 @@ class ContactController extends AppController
 ```
 Values should only be defined if the request method is GET, otherwise
 you will overwrite your previous POST Data which might have validation errors
-that need corrections. You can use ``set()`` to add or replace individual fields
+that need corrections. You can use `set()` to add or replace individual fields
 or a subset of fields
 ```php
 // Set one field.
@@ -189,7 +189,7 @@ public function setErrors($errors)
     $this->_errors = $errors;
 }
 ```
-According to how the validator class would have returned the errors, ``$errors``
+According to how the validator class would have returned the errors, `$errors`
 must be in this format
 ```php
 ['fieldName' => ['validatorName' => 'The error message to display']]
@@ -216,6 +216,6 @@ echo $this->Form->button('Submit');
 echo $this->Form->end();
 ```
 
-The above would create an HTML form for the ``ContactForm`` we defined earlier.
+The above would create an HTML form for the `ContactForm` we defined earlier.
 HTML forms created with FormHelper will use the defined schema and validator to
 determine field types, maxlengths, and validation errors.

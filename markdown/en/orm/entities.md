@@ -17,7 +17,7 @@ application. Entities contain methods to manipulate and
 access the data they contain. Fields can also be accessed as properties on the object.
 
 Entities are created for you each time you iterate the query instance returned
-by ``find()`` of a table object or when you call ``all()`` or ``first()`` method
+by `find()` of a table object or when you call `all()` or `first()` method
 of the query instance.
 
 ## Creating Entity Classes
@@ -25,7 +25,7 @@ of the query instance.
 You don't need to create entity classes to get started with the ORM in CakePHP.
 However, if you want to have custom logic in your entities you will need to
 create classes. By convention entity classes live in **src/Model/Entity/**. If
-our application had an ``articles`` table we could create the following entity
+our application had an `articles` table we could create the following entity
 
 ```php
 // src/Model/Entity/Article.php
@@ -62,8 +62,8 @@ $article = new Article([
     'created' => new DateTime('now')
 ]);
 ```
-The preferred way of getting new entities is using the ``newEmptyEntity()`` method from the
-``Table`` objects
+The preferred way of getting new entities is using the `newEmptyEntity()` method from the
+`Table` objects
 ```php
 use Cake\ORM\Locator\LocatorAwareTrait;
 
@@ -75,11 +75,11 @@ $article = $this->fetchTable('Articles')->newEntity([
     'created' => new DateTime('now')
 ]);
 ```
-``$article`` will be an instance of ``App\Model\Entity\Article`` or fallback to
-``Cake\ORM\Entity`` instance if you haven't created the ``Article`` class.
+`$article` will be an instance of `App\Model\Entity\Article` or fallback to
+`Cake\ORM\Entity` instance if you haven't created the `Article` class.
 
 > [!NOTE]
-> Prior to CakePHP 4.3 you need to use ``$this->getTableLocator->get('Articles')``
+> Prior to CakePHP 4.3 you need to use `$this->getTableLocator->get('Articles')`
 > to get the table instance.
 >
 ## Accessing Entity Data
@@ -93,7 +93,7 @@ $article = new Article;
 $article->title = 'This is my first post';
 echo $article->title;
 ```
-You can also use the ``get()`` and ``set()`` methods.
+You can also use the `get()` and `set()` methods.
 
 #### Method `Cake\ORM\Entity::set($field, $value = null, array $options = [])`
 
@@ -109,7 +109,7 @@ echo $article->get('title');
 #### Method `Cake\ORM\Entity::patch(array $fields, array $options = [])`
 
 
-Using ``patch()`` you can mass assign multiple fields at once
+Using `patch()` you can mass assign multiple fields at once
 ```php
 $article->patch([
     'title' => 'My first post',
@@ -117,14 +117,14 @@ $article->patch([
 ]);
 ```
 > [!NOTE]
-> ``patch()`` is available since CakePHP 5.2.0. Prior to that you should use
-> ``set()`` instead.
+> `patch()` is available since CakePHP 5.2.0. Prior to that you should use
+> `set()` instead.
 >
 > [!WARNING]
 > When updating entities with request data you should configure which fields
 > can be set with mass assignment.
 >
-You can check if fields are defined in your entities with ``has()``
+You can check if fields are defined in your entities with `has()`
 ```php
 $article = new Article([
     'title' => 'First post',
@@ -134,8 +134,8 @@ $article->has('title'); // true
 $article->has('user_id'); // true
 $article->has('undefined'); // false
 ```
-The ``has()`` method will return ``true`` if a field is defined. You can use
-``isEmpty()`` and ``hasValue()`` to check if a field contains a 'non-empty'
+The `has()` method will return `true` if a field is defined. You can use
+`isEmpty()` and `hasValue()` to check if a field contains a 'non-empty'
 value
 ```php
 $article = new Article([
@@ -178,11 +178,11 @@ are read or set.
 ### Accessors
 
 Accessors let you customize how fields are read. They use the convention of
-``_get(FieldName)`` with ``(FieldName)`` being the CamelCased version (multiple
+`_get(FieldName)` with `(FieldName)` being the CamelCased version (multiple
 words are joined together to a single word with the first letter of each word
 capitalized) of the field name.
 
-They receive the basic value stored in the ``_fields`` array as their only
+They receive the basic value stored in the `_fields` array as their only
 argument. For example
 ```php
 namespace App\Model\Entity;
@@ -197,7 +197,7 @@ class Article extends Entity
     }
 }
 ```
-The example above converts the value of the ``title`` field to an uppercase
+The example above converts the value of the `title` field to an uppercase
 version each time it is read. It would be run when getting the field through any
 of these two ways
 ```php
@@ -216,7 +216,7 @@ echo $article->get('title'); // returns FOO instead of foo
 ### Mutators
 
 You can customize how fields get set by defining a mutator. They use the
-convention of ``_set(FieldName)`` with ``(FieldName)`` being the CamelCased version
+convention of `_set(FieldName)` with `(FieldName)` being the CamelCased version
 of the field name.
 
 Mutators should always return the value that should be stored in the field.
@@ -240,8 +240,8 @@ class Article extends Entity
 }
 ```
 The example above is doing two things: It stores a modified version of the
-given value in the ``slug`` field and stores an uppercase version in the
-``title`` field. It would be run when setting the field through
+given value in the `slug` field and stores an uppercase version in the
+`title` field. It would be run when setting the field through
 any of these two ways
 ```php
 $user->title = 'foo'; // sets slug field and stores FOO instead of foo
@@ -255,8 +255,8 @@ $user->set('title', 'foo'); // sets slug field and stores FOO instead of foo
 ### Creating Virtual Fields
 
 By defining accessors you can provide access to fields that do not
-actually exist. For example if your users table has ``first_name`` and
-``last_name`` you could create a method for the full name
+actually exist. For example if your users table has `first_name` and
+`last_name` you could create a method for the full name
 ```php
 namespace App\Model\Entity;
 
@@ -271,7 +271,7 @@ class User extends Entity
 }
 ```
 You can access virtual fields as if they existed on the entity. The property
-name will be the lower case and underscored version of the method (``full_name``)
+name will be the lower case and underscored version of the method (`full_name`)
 ```php
 echo $user->full_name;
 echo $user->get('full_name');
@@ -301,7 +301,7 @@ $article->comments[] = $newComment;
 $article->setDirty('comments', true);
 ```
 In addition you can also base your conditional code on the original field
-values by using the ``getOriginal()`` method. This method will either return
+values by using the `getOriginal()` method. This method will either return
 the original value of the field if it has been modified or its actual value.
 
 You can also check for changes to any field in the entity
@@ -309,7 +309,7 @@ You can also check for changes to any field in the entity
 // See if the entity has changed
 $article->isDirty();
 ```
-To remove the dirty mark from fields in an entity, you can use the ``clean()``
+To remove the dirty mark from fields in an entity, you can use the `clean()`
 method
 ```php
 $article->clean();
@@ -319,7 +319,7 @@ by passing an extra option
 ```php
 $article = new Article(['title' => 'New Article'], ['markClean' => true]);
 ```
-To get a list of all dirty fields of an ``Entity`` you may call::
+To get a list of all dirty fields of an `Entity` you may call::
 
     $dirtyFields = $entity->getDirty();
 
@@ -327,7 +327,7 @@ To get a list of all dirty fields of an ``Entity`` you may call::
 
 After you [save an entity](orm/saving-data.md#saving-entities) any validation errors will be
 stored on the entity itself. You can access any validation errors using the
-``getErrors()``, ``getError()`` or ``hasErrors()`` methods
+`getErrors()`, `getError()` or `hasErrors()` methods
 ```php
 // Get all the errors
 $errors = $user->getErrors();
@@ -341,7 +341,7 @@ $user->hasErrors();
 // Does only the root entity have an error
 $user->hasErrors(false);
 ```
-The ``setErrors()`` or ``setError()`` method can also be used to set the errors
+The `setErrors()` or `setError()` method can also be used to set the errors
 on an entity, making it easier to test code that works with error messages
 ```php
 $user->setError('password', ['Password is required']);
@@ -359,8 +359,8 @@ into an entity allows the user to modify any and all columns. When using
 anonymous entity classes or creating the entity class with the [bake](bake.md)
 CakePHP does not protect against mass-assignment.
 
-The ``_accessible`` property allows you to provide a map of fields and
-whether or not they can be mass-assigned. The values ``true`` and ``false``
+The `_accessible` property allows you to provide a map of fields and
+whether or not they can be mass-assigned. The values `true` and `false`
 indicate whether a field can or cannot be mass-assigned
 ```php
 namespace App\Model\Entity;
@@ -375,7 +375,7 @@ class Article extends Entity
     ];
 }
 ```
-In addition to concrete fields there is a special ``*`` field which defines the
+In addition to concrete fields there is a special `*` field which defines the
 fallback behavior if a field is not specifically named
 ```php
 namespace App\Model\Entity;
@@ -392,11 +392,11 @@ class Article extends Entity
 }
 ```
 > [!NOTE]
-> If the ``*`` field is not defined it will default to ``false``.
+> If the `*` field is not defined it will default to `false`.
 >
 ### Avoiding Mass Assignment Protection
 
-When creating a new entity using the ``new`` keyword you can tell it to not
+When creating a new entity using the `new` keyword you can tell it to not
 protect itself against mass assignment
 ```php
 use App\Model\Entity\Article;
@@ -405,7 +405,7 @@ $article = new Article(['id' => 1, 'title' => 'Foo'], ['guard' => false]);
 ```
 ### Modifying the Guarded Fields at Runtime
 
-You can modify the list of guarded fields at runtime using the ``setAccess()``
+You can modify the list of guarded fields at runtime using the `setAccess()`
 method
 ```php
 // Make user_id accessible.
@@ -418,7 +418,7 @@ $article->setAccess('title', false);
 > Modifying accessible fields affects only the instance the method is called
 > on.
 >
-When using the ``newEntity()`` and ``patchEntity()`` methods in the ``Table``
+When using the `newEntity()` and `patchEntity()` methods in the `Table`
 objects you can customize mass assignment protection with options. Please refer
 to the [changing-accessible-fields](orm/saving-data.md#changing-accessible-fields) section for more information.
 
@@ -429,20 +429,20 @@ fields
 ```php
 $article->patch($fields, ['guard' => false]);
 ```
-By setting the ``guard`` option to ``false``, you can ignore the accessible
-field list for a single call to ``patch()``.
+By setting the `guard` option to `false`, you can ignore the accessible
+field list for a single call to `patch()`.
 
 ### Checking if an Entity was Persisted
 
 It is often necessary to know if an entity represents a row that is already
-in the database. In those situations use the ``isNew()`` method
+in the database. In those situations use the `isNew()` method
 ```php
 if (!$article->isNew()) {
     echo 'This article was saved already!';
 }
 ```
 If you are certain that an entity has already been persisted, you can use
-``setNew()``
+`setNew()`
 ```php
 $article->setNew(false);
 
@@ -486,12 +486,12 @@ foreach ($article->comments as $comment) {
 You may find yourself needing the same logic in multiple entity classes. PHP's
 traits are a great fit for this. You can put your application's traits in
 **src/Model/Entity**. By convention traits in CakePHP are suffixed with
-``Trait`` so they can be discernible from classes or interfaces. Traits are
+`Trait` so they can be discernible from classes or interfaces. Traits are
 often a good complement to behaviors, allowing you to provide functionality for
 the table and entity objects.
 
 For example if we had SoftDeletable plugin, it could provide a trait. This trait
-could give methods for marking entities as 'deleted', the method ``softDelete``
+could give methods for marking entities as 'deleted', the method `softDelete`
 could be provided by a trait
 ```php
 // SoftDelete/Model/Entity/SoftDeleteTrait.php
@@ -553,7 +553,7 @@ class User extends Entity
     protected array $_virtual = ['full_name'];
 }
 ```
-This list can be modified at runtime using the ``setVirtual()`` method::
+This list can be modified at runtime using the `setVirtual()` method::
 
     $user->setVirtual(['full_name', 'is_admin']);
 
@@ -574,7 +574,7 @@ class User extends Entity
 }
 ```
 
-This list can be modified at runtime using the ``setHidden()`` method::
+This list can be modified at runtime using the `setHidden()` method::
 
     $user->setHidden(['password', 'recovery_question']);
 

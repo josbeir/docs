@@ -56,7 +56,7 @@ Doing POST and PUT requests is equally simple::
     $http->patch(/* ... */);
 
 If you have created a PSR-7 request object you can send it using
-``sendRequest()``
+`sendRequest()`
 ```php
 use Cake\Http\Client;
 use Cake\Http\Client\Request as ClientRequest;
@@ -82,7 +82,7 @@ The filehandle will be read until its end; it will not be rewound before being r
 ### Building Multipart Request Bodies
 
 There may be times when you need to build a request body in a very specific way.
-In these situations you can often use ``Cake\Http\Client\FormData`` to craft
+In these situations you can often use `Cake\Http\Client\FormData` to craft
 the specific multipart HTTP request you want
 ```php
 use Cake\Http\Client\FormData;
@@ -121,8 +121,8 @@ $response = $http->post(
   ['type' => 'json']
 );
 ```
-The ``type`` key can either be a one of 'json', 'xml' or a full mime type.
-When using the ``type`` option, you should provide the data as a string. If you're
+The `type` key can either be a one of 'json', 'xml' or a full mime type.
+When using the `type` option, you should provide the data as a string. If you're
 doing a GET request that needs both querystring parameters and a request body
 you can do the following
 ```php
@@ -137,36 +137,36 @@ $response = $http->get(
 <a id="http_client_request_options"></a>
 ## Request Method Options
 
-Each HTTP method takes an ``$options`` parameter which is used to provide
-addition request information.  The following keys can be used in ``$options``:
+Each HTTP method takes an `$options` parameter which is used to provide
+addition request information.  The following keys can be used in ``$options`:
 
-- ``headers`` - Array of additional headers
-- ``cookie`` - Array of cookies to use.
-- ``proxy`` - Array of proxy information.
-- ``auth`` - Array of authentication data, the ``type`` key is used to delegate to
+- `headers` - Array of additional headers
+- `cookie` - Array of cookies to use.
+- `proxy` - Array of proxy information.
+- `auth` - Array of authentication data, the `type` key is used to delegate to
   an authentication strategy. By default Basic auth is used.
-- ``ssl_verify_peer`` - defaults to ``true``. Set to ``false`` to disable SSL certification
+- `ssl_verify_peer` - defaults to `true`. Set to `false` to disable SSL certification
   verification (not recommended).
-- ``ssl_verify_peer_name`` - defaults to ``true``. Set to ``false`` to disable
+- `ssl_verify_peer_name` - defaults to `true`. Set to `false` to disable
   host name verification when verifying SSL certificates (not recommended).
-- ``ssl_verify_depth`` - defaults to 5. Depth to traverse in the CA chain.
-- ``ssl_verify_host`` - defaults to ``true``. Validate the SSL certificate against the host name.
-- ``ssl_cafile`` - defaults to built in cafile. Overwrite to use custom CA bundles.
-- ``timeout`` - Duration to wait before timing out in seconds.
-- ``type`` - Send a request body in a custom content type. Requires ``$data`` to
-  either be a string, or the ``_content`` option to be set when doing GET
+- `ssl_verify_depth` - defaults to 5. Depth to traverse in the CA chain.
+- `ssl_verify_host` - defaults to `true`. Validate the SSL certificate against the host name.
+- `ssl_cafile` - defaults to built in cafile. Overwrite to use custom CA bundles.
+- `timeout` - Duration to wait before timing out in seconds.
+- `type` - Send a request body in a custom content type. Requires `$data` to
+  either be a string, or the `_content` option to be set when doing GET
   requests.
-- ``redirect`` - Number of redirects to follow. Defaults to ``false``.
-- ``curl`` - An array of additional curl options (if the curl adapter is used),
-  for example, ``[CURLOPT_SSLKEY => 'key.pem']``.
+- `redirect` - Number of redirects to follow. Defaults to `false`.
+- `curl` - An array of additional curl options (if the curl adapter is used),
+  for example, `[CURLOPT_SSLKEY => 'key.pem']`.
 
 The options parameter is always the 3rd parameter in each of the HTTP methods.
-They can also be used when constructing ``Client`` to create
+They can also be used when constructing `Client` to create
 [scoped clients](core-libraries/httpclient.md#http_client_scoped_client).
 
 ## Authentication
 
-``Cake\Http\Client`` supports a few different authentication systems.  Different
+`Cake\Http\Client`` supports a few different authentication systems.  Different
 authentication strategies can be added by developers. Auth strategies are called
 before the request is sent, and allow headers to be added to the request
 context.
@@ -180,8 +180,8 @@ $response = $http->get('http://example.com/profile/1', [], [
   'auth' => ['username' => 'mark', 'password' => 'secret'],
 ]);
 ```
-By default ``Cake\Http\Client`` will use basic authentication if there is no
-``'type'`` key in the auth option.
+By default `Cake\Http\Client` will use basic authentication if there is no
+`'type'` key in the auth option.
 
 ### Using Digest Authentication
 
@@ -278,12 +278,12 @@ $http = new Client([
 $response = $http->get('/test.php');
 ```
 If your scoped client only needs information from the URL you can use
-``createFromUrl()``
+`createFromUrl()`
 ```php
 $http = Client::createFromUrl('https://api.example.com/v1/test');
 ```
-The above would create a client instance with the ``protocol``, ``host``, and
-``basePath`` options set.
+The above would create a client instance with the `protocol`, `host`, and
+`basePath` options set.
 
 The following information can be used when creating a scoped client:
 
@@ -331,14 +331,14 @@ $response = $http->get('/');
 $response2 = $http->get('/changelogs');
 ```
 You can always override the auto-included cookies by setting them in the
-request's ``$options`` parameters
+request's `$options` parameters
 ```php
 // Replace a stored cookie with a custom value.
 $response = $http->get('/changelogs', [], [
     'cookies' => ['sessionid' => '123abc'],
 ]);
 ```
-You can add cookie objects to the client after creating it using the ``addCookie()``
+You can add cookie objects to the client after creating it using the `addCookie()`
 method
 ```php
 use Cake\Http\Cookie\Cookie;
@@ -350,12 +350,12 @@ $http->addCookie(new Cookie('session', 'abc123'));
 ```
 ## Client Events
 
-``Client`` will emit events when requests are sent. The
-``HttpClient.beforeSend`` event is fired before a request is sent, and
-``HttpClient.afterSend`` is fired after a request is sent. You can modify the
-request, or set a response in a ``beforeSend`` listener. The ``afterSend`` event
+`Client` will emit events when requests are sent. The
+`HttpClient.beforeSend` event is fired before a request is sent, and
+`HttpClient.afterSend` is fired after a request is sent. You can modify the
+request, or set a response in a `beforeSend` listener. The `afterSend` event
 is triggered for all requests, even those that have their responses set by
-a ``beforeSend`` event.
+a `beforeSend` event.
 <a id="httpclient-response-objects"></a>
 ## Response Objects
 
@@ -388,7 +388,7 @@ You can also access the stream object for the response and use its methods::
 
 Since JSON and XML responses are commonly used, response objects provide a way
 to use accessors to read decoded data. JSON data is decoded into an array, while
-XML data is decoded into a ``SimpleXMLElement`` tree
+XML data is decoded into a `SimpleXMLElement` tree
 ```php
 // Get some XML
 $http = new Client();
@@ -450,7 +450,7 @@ $response->getStatusCode();
 ```
 ## Changing Transport Adapters
 
-By default ``Http\Client`` will prefer using a ``curl`` based transport adapter.
+By default `Http\Client` will prefer using a `curl` based transport adapter.
 If the curl extension is not available a stream based adapter will be used
 instead. You can force select a transport adapter using a constructor option
 ```php
@@ -497,7 +497,7 @@ $http->getEventManager()->on(
         array $adapterOptions,
         int $redirects,
         bool $requestSent // Indicates whether the request was actually sent
-                          // or response returned from ``beforeSend`` event
+                          // or response returned from `beforeSend` event
     ) {
         // Get the response
         $response = $event->getResponse();
@@ -517,7 +517,7 @@ $http->getEventManager()->on(
 .. php:trait:: HttpClientTrait
 
 In tests you will often want to create mock responses to external APIs. You can
-use the ``HttpClientTrait`` to define responses to the requests your application
+use the `HttpClientTrait` to define responses to the requests your application
 is making
 ```php
 use Cake\Http\TestSuite\HttpClientTrait;
@@ -550,7 +550,7 @@ There are methods to mock the most commonly used HTTP methods::
 #### Method `Cake\Http\TestSuite\Response::newClientResponse(int $code = 200, array $headers = [], string $body = '')`
 
 
-As seen above you can use the ``newClientResponse()`` method to create responses
+As seen above you can use the `newClientResponse()` method to create responses
 for the requests your application will make. The headers need to be a list of
 strings
 ```php

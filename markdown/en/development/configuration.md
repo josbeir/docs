@@ -21,7 +21,7 @@ Configuration is generally stored in either PHP or INI files, and loaded during
 the application bootstrap. CakePHP comes with one configuration file by default,
 but if required you can add additional configuration files and load them in
 your application's bootstrap code. `Cake\Core\Configure` is used
-for global configuration, and classes like ``Cache`` provide ``setConfig()``
+for global configuration, and classes like `Cache` provide `setConfig()`
 methods to make configuration simple and transparent.
 
 The application skeleton features a **config/app.php** file which should contain
@@ -29,7 +29,7 @@ configuration that doesn't vary across the various environments your application
 is deployed in. The **config/app_local.php** file should contain the
 configuration data that varies between environments and should be managed by
 configuration management, or your deployment tooling. Both of these files reference environment variables
-through the ``env()`` function that enables configuration values to set through
+through the `env()` function that enables configuration values to set through
 the server environment.
 
 ### Loading Additional Configuration Files
@@ -56,26 +56,26 @@ Environment variables allow your application to require less state making your
 application easier to manage when it is deployed across a number of
 environments.
 
-As you can see in your **app.php**, the ``env()`` function is used to read
+As you can see in your **app.php**, the `env()` function is used to read
 configuration from the environment, and build the application configuration.
 CakePHP uses :term:`DSN` strings for databases, logs, email transports and cache
 configurations allowing you to easily vary these libraries in each environment.
 
 For local development, CakePHP leverages [dotenv](https://github.com/josegonzalez/php-dotenv) to make local development
 automatically reload environment variables. Use composer to require this library
-and then there is a block of code in ``bootstrap.php`` that needs to be
+and then there is a block of code in `bootstrap.php` that needs to be
 uncommented to harness it.
 
-You will see a ``config/.env.example`` in your
-application. By copying this file into ``config/.env`` and customizing the
+You will see a `config/.env.example` in your
+application. By copying this file into `config/.env` and customizing the
 values you can configure your application.
 
-You should avoid committing the ``config/.env`` file to your repository and
-instead use the ``config/.env.example`` as a template with placeholder values so
+You should avoid committing the `config/.env` file to your repository and
+instead use the `config/.env.example` as a template with placeholder values so
 everyone on your team knows what environment variables are in use and what
 should go in each one.
 
-Once your environment variables have been set, you can use ``env()`` to read
+Once your environment variables have been set, you can use `env()` to read
 data from the environment
 ```php
 $debug = env('APP_DEBUG', false);
@@ -89,8 +89,8 @@ Below is a description of the variables and how they affect your CakePHP
 application.
 
 debug
-Changes CakePHP debugging output. ``false`` = Production mode. No error
-messages, errors, or warnings shown. ``true`` = Errors and warnings shown.
+Changes CakePHP debugging output. `false` = Production mode. No error
+messages, errors, or warnings shown. `true` = Errors and warnings shown.
 App.namespace
 The namespace to find app classes under.
 
@@ -98,15 +98,15 @@ The namespace to find app classes under.
 > When changing the namespace in your configuration, you will also
 > need to update your **composer.json** file to use this namespace
 > as well. Additionally, create a new autoloader by running
-> ``php composer.phar dumpautoload``.
+> `php composer.phar dumpautoload`.
 <a id="core-configuration-baseurl"></a>
 App.baseUrl
 Un-comment this definition if you **don’t** plan to use Apache’s
 mod\_rewrite with CakePHP. Don’t forget to remove your .htaccess
 files too.
 App.base
-The base directory the app resides in. If ``false`` this
-will be auto detected. If not ``false``, ensure your string starts
+The base directory the app resides in. If `false` this
+will be auto detected. If not `false`, ensure your string starts
 with a `/` and does NOT end with a `/`. For example, `/basedir` is a valid
 App.base.
 App.encoding
@@ -120,9 +120,9 @@ The file path to webroot.
 App.fullBaseUrl
 The fully qualified domain name (including protocol) to your application's
 root. This is used when generating absolute URLs. By default this value
-is generated using the ``$_SERVER`` environment. However, you should define it
+is generated using the `$_SERVER` environment. However, you should define it
 manually to optimize performance or if you are concerned about people
-manipulating the ``Host`` header.
+manipulating the `Host` header.
 In a CLI context (from command) the `fullBaseUrl` cannot be read from $_SERVER,
 as there is no webserver involved. You do need to specify it yourself if
 you do need to generate URLs from a shell (for example, when sending emails).
@@ -137,11 +137,11 @@ Web path to the public js directory under webroot. If you are using
     a :term:`CDN` you should set this value to the CDN's location.
 App.paths
 Configure paths for non class based resources. Supports the
-``plugins``, ``templates``, ``locales`` subkeys, which allow the definition
+`plugins`, `templates`, `locales` subkeys, which allow the definition
 of paths for plugins, view templates and locale files respectively.
 App.uploadedFilesAsObjects
-Defines whether uploaded files are being represented as objects (``true``),
-or arrays (``false``). This option is being treated as enabled by default.
+Defines whether uploaded files are being represented as objects (`true`),
+or arrays (`false`). This option is being treated as enabled by default.
 See the [File Uploads section](controllers/request-response.md#request-file-uploads) in the Request &
 Response Objects chapter for more information.
 Security.salt
@@ -152,32 +152,32 @@ Appends a timestamp which is last modified time of the particular
 file at the end of asset files URLs (CSS, JavaScript, Image) when
 using proper helpers. Valid values:
 
-- (bool) ``false`` - Doesn't do anything (default)
-- (bool) ``true`` - Appends the timestamp when debug is ``true``
+- (bool) `false` - Doesn't do anything (default)
+- (bool) `true` - Appends the timestamp when debug is `true`
 - (string) 'force' - Always appends the timestamp.
 Asset.cacheTime
-Sets the asset cache time. This determines the http header ``Cache-Control``'s
-``max-age``, and the http header's ``Expire``'s time for assets.
+Sets the asset cache time. This determines the http header `Cache-Control`'s
+`max-age`, and the http header's `Expire`'s time for assets.
 This can take anything that you version of PHP's [strtotime function](https://php.net/manual/en/function.strtotime.php) can take.
-The default is ``+1 day``.
+The default is `+1 day`.
 
 ### Using a CDN
 
-To use a CDN for loading your static assets, change ``App.imageBaseUrl``,
-``App.cssBaseUrl``, ``App.jsBaseUrl`` to point the CDN URI, for example:
-``https://mycdn.example.com/`` (note the trailing ``/``).
+To use a CDN for loading your static assets, change `App.imageBaseUrl`,
+`App.cssBaseUrl`, `App.jsBaseUrl` to point the CDN URI, for example:
+`https://mycdn.example.com/` (note the trailing `/`).
 
 All images, scripts and styles loaded via HtmlHelper will prepend the absolute
 CDN path, matching the same relative path used in the application. Please note
 there is a specific use case when using plugin based assets: plugins will not
-use the plugin's prefix when absolute ``...BaseUrl`` URI is used, for example By
+use the plugin's prefix when absolute `...BaseUrl` URI is used, for example By
 default:
 
-- ``$this->Helper->assetUrl('TestPlugin.logo.png')`` resolves to ``test_plugin/logo.png``
+- `$this->Helper->assetUrl('TestPlugin.logo.png')` resolves to `test_plugin/logo.png`
 
-If you set ``App.imageBaseUrl`` to ``https://mycdn.example.com/``:
+If you set `App.imageBaseUrl` to ``https://mycdn.example.com/`:
 
-- ``$this->Helper->assetUrl('TestPlugin.logo.png')`` resolves to ``https://mycdn.example.com/logo.png``.
+- `$this->Helper->assetUrl('TestPlugin.logo.png')` resolves to `https://mycdn.example.com/logo.png`.
 
 ### Database Configuration
 
@@ -217,7 +217,7 @@ on configuring routing and creating routes for your application.
 ## Additional Class Paths
 
 Additional class paths are setup through the autoloaders your application uses.
-When using ``composer`` to generate your autoloader, you could do the following,
+When using `composer`` to generate your autoloader, you could do the following,
 to provide fallback paths for controllers in your application
 ```json
 "autoload": {
@@ -227,7 +227,7 @@ to provide fallback paths for controllers in your application
     }
 }
 ```
-The above would setup paths for both the ``App`` and ``App\Controller``
+The above would setup paths for both the `App` and `App\Controller`
 namespace. The first key will be searched, and if that path does not contain the
 class/file the second key will be searched. You can also map a single namespace
 to multiple directories with the following
@@ -291,13 +291,13 @@ won't end up breaking the MVC structure CakePHP provides.
 #### Static Method `Cake\Core\Configure::write($key, $value)`
 
 
-Use ``write()`` to store data in the application's configuration
+Use `write()` to store data in the application's configuration
 ```php
 Configure::write('Company.name', 'Pizza, Inc.');
 Configure::write('Company.slogan', 'Pizza for your body and soul');
 ```
 > [!NOTE]
-> The :term:`dot notation` used in the ``$key`` parameter can be used to
+> The :term:`dot notation` used in the `$key` parameter can be used to
 > organize your configuration settings into logical groups.
 >
 The above example could also be written in a single call
@@ -307,11 +307,11 @@ Configure::write('Company', [
     'slogan' => 'Pizza for your body and soul'
 ]);
 ```
-You can use ``Configure::write('debug', $bool)`` to switch between debug and
+You can use `Configure::write('debug', $bool)` to switch between debug and
 production modes on the fly.
 
 > [!NOTE]
-> Any configuration changes done using ``Configure::write()`` are in memory
+> Any configuration changes done using `Configure::write()` are in memory
 > and will not persist across requests.
 >
 >
@@ -337,7 +337,7 @@ Configure::read('Company');
 // Returns 'fallback' as Company.nope is undefined.
 Configure::read('Company.nope', 'fallback');
 ```
-If ``$key`` is left null, all values in Configure will be returned.
+If `$key` is left null, all values in Configure will be returned.
 
 #### Static Method `Cake\Core\Configure::readOrFail($key)`
 
@@ -430,7 +430,7 @@ Configure::configured('default');
 #### Static Method `Cake\Core\Configure::drop($name)`
 
 
-You can also remove attached engines. ``Configure::drop('default')``
+You can also remove attached engines. `Configure::drop('default')`
 would remove the default engine alias. Any future attempts to load configuration
 files with that engine would fail
 ```php
@@ -450,7 +450,7 @@ Configure::load('my_file', 'default');
 ```
 Loaded configuration files merge their data with the existing runtime
 configuration in Configure. This allows you to overwrite and add new values into
-the existing runtime configuration. By setting ``$merge`` to ``true``, values
+the existing runtime configuration. By setting `$merge` to `true`, values
 will not ever overwrite the existing configuration.
 
 > [!WARNING]
@@ -496,7 +496,7 @@ Save only the error handling configuration::
 
     Configure::dump('error', 'default', ['Error', 'Exception']);
 
-``Configure::dump()`` can be used to either modify or overwrite
+`Configure::dump()` can be used to either modify or overwrite
 configuration files that are readable with `Configure::load()`
 
 ### Storing Runtime Configuration
@@ -521,7 +521,7 @@ Stored configuration data is persisted in the named cache configuration. See the
 
 
 Once you've stored runtime configuration, you'll probably need to restore it
-so you can access it again. ``Configure::restore()`` does exactly that
+so you can access it again. `Configure::restore()` does exactly that
 ```php
 // Restore runtime configuration from the cache.
 Configure::restore('user_1234', 'default');
@@ -542,4 +542,4 @@ The built in configuration engines are:
 - [IniConfig](https://api.cakephp.org/5.x/class-Cake.Core.Configure.Engine.IniConfig.html)
 - [PhpConfig](https://api.cakephp.org/5.x/class-Cake.Core.Configure.Engine.PhpConfig.html)
 
-By default your application will use ``PhpConfig``.
+By default your application will use `PhpConfig`.

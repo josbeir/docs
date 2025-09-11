@@ -76,7 +76,7 @@ Join the CakePHP family by signing up.
 
 [https://stackoverflow.com/](https://stackoverflow.com/questions/tagged/cakephp/)
 
-Tag your questions with ``cakephp`` and the specific version you are using to
+Tag your questions with `cakephp` and the specific version you are using to
 enable existing users of stackoverflow to find your questions.
 
 ## Where to get Help in your Language

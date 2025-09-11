@@ -32,17 +32,17 @@ class InboxCell extends Cell
 Save this file into **src/View/Cell/InboxCell.php**. As you can see, like other
 classes in CakePHP, Cells have a few conventions:
 
-- Cells live in the ``App\View\Cell`` namespace. If you are making a cell in
-  a plugin, the namespace would be ``PluginName\View\Cell``.
+- Cells live in the `App\View\Cell` namespace. If you are making a cell in
+  a plugin, the namespace would be `PluginName\View\Cell`.
 - Class names should end in Cell.
-- Classes should inherit from ``Cake\View\Cell``.
+- Classes should inherit from `Cake\View\Cell`.
 
-We added an empty ``display()`` method to our cell; this is the conventional
+We added an empty `display()` method to our cell; this is the conventional
 default method when rendering a cell. We'll cover how to use other methods later
 in the docs. Now, create the file **templates/cell/Inbox/display.php**. This
 will be our template for our new cell.
 
-You can generate this stub code quickly using ``bake``
+You can generate this stub code quickly using `bake`
 ```bash
 bin/cake bake cell Inbox
 ```
@@ -51,7 +51,7 @@ Would generate the code we created above.
 ## Implementing the Cell
 
 Assume that we are working on an application that allows users to send messages
-to each other. We have a ``Messages`` model, and we want to show the count of
+to each other. We have a `Messages` model, and we want to show the count of
 unread messages without having to pollute AppController. This is a perfect use
 case for a cell. In the class we just made, add the following
 ```php
@@ -68,8 +68,8 @@ class InboxCell extends Cell
     }
 }
 ```
-Because Cells use the ``LocatorAwareTrait`` and ``ViewVarsTrait``, they behave
-very much like a controller would.  We can use the ``fetchTable()`` and ``set()``
+Because Cells use the `LocatorAwareTrait` and `ViewVarsTrait`, they behave
+very much like a controller would.  We can use the `fetchTable()` and `set()`
 methods just like we would in a controller. In our template file, add the
 following
 ```php
@@ -86,7 +86,7 @@ following
 >
 ## Loading Cells
 
-Cells can be loaded from views using the ``cell()`` method and works the same in
+Cells can be loaded from views using the `cell()` method and works the same in
 both contexts
 ```php
 // Load an application cell
@@ -95,14 +95,14 @@ $cell = $this->cell('Inbox');
 // Load a plugin cell
 $cell = $this->cell('Messaging.Inbox');
 ```
-The above will load the named cell class and execute the ``display()`` method.
+The above will load the named cell class and execute the `display()` method.
 You can execute other methods using the following
 ```php
 // Run the expanded() method on the Inbox cell
 $cell = $this->cell('Inbox::expanded');
 ```
 If you need controller logic to decide which cells to load in a request, you can
-use the ``CellTrait`` in your controller to enable the ``cell()`` method there
+use the `CellTrait` in your controller to enable the `cell()` method there
 ```php
 namespace App\Controller;
 
@@ -119,7 +119,7 @@ class DashboardsController extends AppController
 ## Passing Arguments to a Cell
 
 You will often want to parameterize cell methods to make cells more flexible.
-By using the second and third arguments of ``cell()``, you can pass action
+By using the second and third arguments of `cell()`, you can pass action
 parameters and additional options to your cell classes, as an indexed array
 ```php
 $cell = $this->cell('Inbox::recent', ['-3 days']);
@@ -140,14 +140,14 @@ easiest way to render a cell is to echo it
 This will render the template matching the lowercased and underscored version of
 our action name like **display.php**.
 
-Because cells use ``View`` to render templates, you can load additional cells
+Because cells use `View` to render templates, you can load additional cells
 within a cell template if required.
 
 > [!NOTE]
-> Echoing a cell uses the PHP ``__toString()`` magic method which prevents PHP
+> Echoing a cell uses the PHP `__toString()` magic method which prevents PHP
 > from showing the filename and line number for any fatal errors raised. To
 > obtain a meaningful error message, it is recommended to use the
-> ``Cell::render()`` method, for example ``<?= $cell->render() ?>``.
+> `Cell::render()` method, for example `<?= $cell->render() ?>`.
 >
 ### Rendering Alternate Templates
 
@@ -168,7 +168,7 @@ echo $cell;
 
 When rendering a cell you may want to cache the rendered output if the contents
 don't change often or to help improve performance of your application. You can
-define the ``cache`` option when creating a cell to enable & configure caching
+define the `cache` option when creating a cell to enable & configure caching
 ```php
 // Cache using the default config and a generated key
 $cell = $this->cell('Inbox', [], ['cache' => true]);
@@ -185,10 +185,10 @@ If a key is generated the underscored version of the cell class and template
 name will be used.
 
 > [!NOTE]
-> A new ``View`` instance is used to render each cell and these new objects
+> A new `View` instance is used to render each cell and these new objects
 > do not share context with the main template / layout. Each cell is
 > self-contained and only has access to variables passed as arguments to the
-> ``View::cell()`` call.
+> `View::cell()` call.
 >
 ## Paginating Data inside a Cell
 
@@ -229,7 +229,7 @@ class FavoritesCell extends Cell
     }
 }
 ```
-The above cell would paginate the ``Messages`` model using [scoped
+The above cell would paginate the `Messages` model using [scoped
 pagination parameters](controllers/pagination.md#paginating-multiple-queries).
 
 ## Cell Options
@@ -256,7 +256,7 @@ class FavoritesCell extends Cell
     }
 }
 ```
-Here we have defined a ``$limit`` property and add ``limit`` as a cell option.
+Here we have defined a `$limit` property and add `limit` as a cell option.
 This will allow us to define the option when creating the cell
 ```php
 $cell = $this->cell('Favorites', [$user->id], ['limit' => 10])
@@ -267,7 +267,7 @@ to override default values.
 ## Using Helpers inside a Cell
 
 Cells have their own context and their own View instance but Helpers loaded inside your
-``AppView::initialize()`` function are still loaded as usual.
+`AppView::initialize()` function are still loaded as usual.
 
 Loading a specific Helper just for a specific cell can be done via the following example
 ```php
@@ -288,8 +288,8 @@ class FavoritesCell extends Cell
 
 Cells trigger the following events around the cell action:
 
-- ``Cell.beforeAction``
-- ``Cell.afterAction``
+- `Cell.beforeAction`
+- `Cell.afterAction`
 
 > [!IMPORTANT]
 > Added in version 5.1.0

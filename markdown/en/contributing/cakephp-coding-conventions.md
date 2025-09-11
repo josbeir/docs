@@ -24,7 +24,7 @@ should be passed before committing them to the repository.
 Please make sure your IDE is set up to "trim right" on whitespaces.
 There should be no trailing spaces per line.
 
-Most modern IDEs also support an ``.editorconfig`` file. The CakePHP app
+Most modern IDEs also support an `.editorconfig` file. The CakePHP app
 skeleton ships with it by default. It already contains best practise defaults.
 
 We recommend to use the [IdeHelper](https://github.com/dereuromark/cakephp-ide-helper) plugin if you
@@ -93,8 +93,8 @@ In short:
 
 ## Control Structures
 
-Control structures are for example "``if``", "``for``", "``foreach``",
-"``while``", "``switch``" etc. Below, an example with "``if``"
+Control structures are for example "`if`", "`for`", "`foreach`",
+"`while`", "`switch`" etc. Below, an example with "`if`"
 ```php
 if ((expr_1) || (expr_2)) {
     // action_1;
@@ -143,7 +143,7 @@ if ($variable) {
 ### Ternary Operator
 
 Ternary operators are permissible when the entire ternary operation fits on one
-line. Longer ternaries should be split into ``if else`` statements. Ternary
+line. Longer ternaries should be split into `if else` statements. Ternary
 operators should not ever be nested. Optionally parentheses can be used around
 the condition check of the ternary for clarity
 ```php
@@ -217,7 +217,7 @@ public function someFunction($arg1, $arg2 = '')
 }
 ```
 Parameters with a default value, should be placed last in function definition.
-Try to make your functions return something, at least ``true`` or ``false``, so
+Try to make your functions return something, at least `true` or `false`, so
 it can be determined whether the function call was successful
 ```php
 public function connection($dns, $persistent = false)
@@ -279,11 +279,11 @@ public function foo(Table $table, array $array, callable $callback, $boolean)
 {
 }
 ```
-Here ``$table`` must be an instance of ``\Cake\ORM\Table``, ``$array`` must be
-an ``array`` and ``$callback`` must be of type ``callable`` (a valid callback).
+Here `$table` must be an instance of `\Cake\ORM\Table`, `$array` must be
+an `array` and `$callback` must be of type `callable` (a valid callback).
 
-Note that if you want to allow ``$array`` to be also an instance of
-``\ArrayObject`` you should not typehint as ``array`` accepts only the primitive
+Note that if you want to allow `$array` to be also an instance of
+`\ArrayObject` you should not typehint as `array` accepts only the primitive
 type
 ```php
 /**
@@ -323,8 +323,8 @@ Comments can include the following [phpDocumentor](https://phpdoc.org)
 tags:
 
 - [@deprecated](https://docs.phpdoc.org/latest/guide/references/phpdoc/tags/deprecated.html)
-Using the ``@version <vector> <description>`` format, where ``version``
-and ``description`` are mandatory. Version refers to the one it got deprecated in.
+Using the `@version <vector> <description>` format, where `version`
+and `description` are mandatory. Version refers to the one it got deprecated in.
 - [@example](https://docs.phpdoc.org/latest/guide/references/phpdoc/tags/example.html)
 - [@ignore](https://docs.phpdoc.org/latest/guide/references/phpdoc/tags/ignore.html)
 - [@internal](https://docs.phpdoc.org/latest/guide/references/phpdoc/tags/internal.html)
@@ -397,9 +397,9 @@ You can also combine types using the pipe char
 ```
 int|bool
 ```
-For more than two types it is usually best to just use ``mixed``.
+For more than two types it is usually best to just use `mixed`.
 
-When returning the object itself (for example, for chaining), one should use ``$this``
+When returning the object itself (for example, for chaining), one should use `$this`
 instead
 ```php
 /**
@@ -413,7 +413,7 @@ public function foo()
 ```
 ## Including Files
 
-``include``, ``require``, ``include_once`` and ``require_once`` do not have
+`include`, `require`, `include_once` and `require_once` do not have
 parentheses
 ```php
 // wrong = parentheses
@@ -429,14 +429,14 @@ When including files with classes or libraries, use only and always the
 
 ## PHP Tags
 
-Always use long tags (``<?php ?>``) instead of short tags (``<? ?>``). The short
+Always use long tags (`<?php ?>`) instead of short tags (`<? ?>`). The short
 echo should be used in template files where appropriate.
 
 ### Short Echo
 
-The short echo should be used in template files in place of ``<?php echo``. It
+The short echo should be used in template files in place of `<?php echo`. It
 should be immediately followed by a single space, the variable or function value
-to ``echo``, a single space, and the php closing tag
+to `echo`, a single space, and the php closing tag
 ```php
 // wrong = semicolon, no spaces
 <td><?=$name;?></td>
@@ -444,8 +444,8 @@ to ``echo``, a single space, and the php closing tag
 // good = spaces, no semicolon
 <td><?= $name ?></td>
 ```
-As of PHP 5.4 the short echo tag (``<?=``) is no longer to be consider a 'short
-tag' is always available regardless of the ``short_open_tag`` ini directive.
+As of PHP 5.4 the short echo tag (`<?=`) is no longer to be consider a 'short
+tag' is always available regardless of the `short_open_tag` ini directive.
 
 ## Naming Convention
 
@@ -480,7 +480,7 @@ $dispatcher = new Dispatcher();
 ```
 ### Member Visibility
 
-Use PHP's ``public``, ``protected`` and ``private`` keywords for methods and variables.
+Use PHP's `public`, `protected` and `private` keywords for methods and variables.
 
 ### Example Addresses
 
@@ -520,8 +520,8 @@ Cast to array.
 (object)
 Cast to object.
 
-Please use ``(int)$var`` instead of ``intval($var)`` and ``(float)$var`` instead
-of ``floatval($var)`` when applicable.
+Please use `(int)$var` instead of `intval($var)` and `(float)$var` instead
+of `floatval($var)` when applicable.
 
 ### Constants
 
@@ -536,7 +536,7 @@ define('LONG_NAMED_CONSTANT', 2);
 ```
 ### Enums
 
-Enum cases are defined in ``CamelCase`` style
+Enum cases are defined in `CamelCase` style
 ```css
 enum ArticleStatus: string
 {
@@ -546,11 +546,11 @@ enum ArticleStatus: string
 ```
 ## Careful when using empty()/isset()
 
-While ``empty()`` often seems correct to use, it can mask errors
-and cause unintended effects when ``'0'`` and ``0`` are given. When variables or
-properties are already defined, the usage of ``empty()`` is not recommended.
+While `empty()` often seems correct to use, it can mask errors
+and cause unintended effects when `'0'` and `0` are given. When variables or
+properties are already defined, the usage of `empty()` is not recommended.
 When working with variables, it is better to rely on type-coercion to boolean
-instead of ``empty()``
+instead of `empty()`
 ```php
 function manipulate($var)
 {
@@ -568,8 +568,8 @@ function manipulate($var)
     }
 }
 ```
-When dealing with defined properties you should favour ``null`` checks over
-``empty()``/``isset()`` checks
+When dealing with defined properties you should favour `null` checks over
+`empty()`/`isset()` checks
 ```php
 class Thing
 {
@@ -589,7 +589,7 @@ class Thing
 }
 ```
 When working with arrays, it is better to merge in defaults over using
-``empty()`` checks. By merging in defaults, you can ensure that required keys
+`empty()` checks. By merging in defaults, you can ensure that required keys
 are defined
 ```php
 function doWork(array $array)

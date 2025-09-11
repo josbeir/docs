@@ -22,7 +22,7 @@ CSRF
     submissions and forged requests from other domains.
 
 DI Container
-    In ``Application::services()`` you can configure application services
+    In `Application::services()` you can configure application services
     and their dependencies. Application services are automatically injected
     into Controller actions, and Command Constructors. See
     [development/dependency-injection](development/dependency-injection.md).
@@ -32,7 +32,7 @@ DSN
     CakePHP supports DSNs for Cache, Database, Log and Email connections.
 
 dot notation
-    Dot notation defines an array path, by separating nested levels with ``.``
+    Dot notation defines an array path, by separating nested levels with `.`
     For example::
 
         Cache.default.engine
@@ -66,7 +66,7 @@ HTML attributes
         // Would generate
         class="my-class" target="_blank"
 
-    If an option can be minimized or accepts its name as the value, then ``true``
+    If an option can be minimized or accepts its name as the value, then `true`
     can be used::
 
         // Given
@@ -94,7 +94,7 @@ plugin syntax
         'AcmeCorp/Tools.Toolbar'
 
 routes.php
-    A file in ``config`` directory that contains routing configuration.
+    A file in `config` directory that contains routing configuration.
     This file is included before each request is processed.
     It should connect all the routes your application needs so
     requests can be routed to the correct controller + action.

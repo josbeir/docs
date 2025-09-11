@@ -12,8 +12,8 @@ keywords: "time,format time,timezone,unix epoch,time strings,time zone offset,ut
 ### Class `Cake\I18n\DateTime`
 
 
-If you need `TimeHelper` functionalities outside of a ``View``,
-use the ``DateTime`` class
+If you need `TimeHelper` functionalities outside of a `View`,
+use the `DateTime` class
 
 ```php
 use Cake\I18n\DateTime;
@@ -38,8 +38,8 @@ class UsersController extends AppController
 }
 ```
 Under the hood, CakePHP uses [Chronos](https://github.com/cakephp/chronos)
-to power its ``DateTime`` utility. Anything you can do with ``Chronos`` and
-PHP's ``DateTimeImmutable``, you can do with ``DateTime``.
+to power its `DateTime` utility. Anything you can do with `Chronos` and
+PHP's `DateTimeImmutable`, you can do with `DateTime`.
 
 For more details on Chronos please see [the API documentation](https://api.cakephp.org/chronos/).
 
@@ -47,10 +47,10 @@ For more details on Chronos please see [the API documentation](https://api.cakep
 
 ## Creating DateTime Instances
 
-``DateTime`` are immutable objects as immutability prevents accidental changes
+`DateTime` are immutable objects as immutability prevents accidental changes
 to data, and avoids order based dependency issues.
 
-There are a few ways to create ``DateTime`` instances
+There are a few ways to create `DateTime` instances
 ```php
 use Cake\I18n\DateTime;
 
@@ -72,11 +72,11 @@ $time = new DateTime('2021-01-31 22:11:30', 'America/New_York');
 
 $time = new DateTime('2 hours ago');
 ```
-The ``DateTime`` class constructor can take any parameter that the internal ``DateTimeImmutable``
+The `DateTime` class constructor can take any parameter that the internal `DateTimeImmutable`
 PHP class can. When passing a number or numeric string, it will be interpreted
 as a UNIX timestamp.
 
-In test cases, you can mock out ``now()`` using ``setTestNow()``
+In test cases, you can mock out `now()` using `setTestNow()`
 ```php
 // Fixate time.
 $time = new DateTime('2021-01-31 22:11:30');
@@ -92,7 +92,7 @@ echo $now->i18nFormat('yyyy-MM-dd HH:mm:ss');
 ```
 ## Manipulation
 
-Remember, ``DateTime`` instance always return a new instance from setters
+Remember, `DateTime` instance always return a new instance from setters
 instead of modifying itself
 ```php
 $time = DateTime::now();
@@ -104,11 +104,11 @@ $newTime = $time->year(2013)
 // Outputs '2013-10-31 22:11:30'
 echo $newTime->i18nFormat('yyyy-MM-dd HH:mm:ss');
 ```
-You can also use the methods provided by PHP's built-in ``DateTime`` class::
+You can also use the methods provided by PHP's built-in `DateTime` class::
 
     $time = $time->setDate(2013, 10, 31);
 
-Failing to reassign the new ``DateTime`` instances will result in the
+Failing to reassign the new `DateTime` instances will result in the
 original, unmodified instance being used
 ```php
 $time->year(2013)
@@ -165,13 +165,13 @@ Date::setJsonEncodeFormat(static function($time) {
 > ICU date formatting string as specified in the following resource:
 > https://unicode-org.github.io/icu/userguide/format_parse/datetime/#datetime-format-syntax.
 > **versionchanged:** 4.1.0
-The ``callable`` parameter type was added.
+The `callable` parameter type was added.
 
 
 #### Method `Cake\I18n\DateTime::i18nFormat($format = null, $timezone = null, $locale = null)`
 
 
-A very common thing to do with ``Time`` instances is to print out formatted
+A very common thing to do with `Time` instances is to print out formatted
 dates. CakePHP makes this a snap
 ```php
 $time = DateTime::parse('2021-01-31 22:11:30');
@@ -242,7 +242,7 @@ $time = DateTime::parse('2021-01-31 22:11:30', new \DateTimeZone('America/New_Yo
 echo $time->nice();
 ```
 You can alter the timezone in which the date is displayed without altering the
-``DateTime`` object itself. This is useful when you store dates in one timezone, but
+`DateTime` object itself. This is useful when you store dates in one timezone, but
 want to display them in a user's own timezone
 ```php
 // Outputs 'Monday, February 1, 2021 at 4:11:30 AM Central European Standard Time'
@@ -254,7 +254,7 @@ echo $time->i18nFormat(\IntlDateFormatter::FULL, 'Asia/Tokyo');
 // Timezone is unchanged. Outputs 'America/New_York'
 echo $time->timezoneName;
 ```
-Leaving the first parameter as ``null`` will use the default formatting string::
+Leaving the first parameter as `null` will use the default formatting string::
 
     // Outputs '2/1/21, 4:11 AM'
     echo $time->i18nFormat(null, 'Europe/Paris');
@@ -269,8 +269,8 @@ echo $time->nice('Europe/Paris', 'fr-FR');
 ```
 ### Setting the Default Locale and Format String
 
-The default locale in which dates are displayed when using ``nice``
-``i18nFormat`` is taken from the directive
+The default locale in which dates are displayed when using `nice`
+`i18nFormat` is taken from the directive
 [intl.default_locale](https://www.php.net/manual/en/intl.configuration.php#ini.intl.default-locale).
 You can, however, modify this default at runtime
 ```php
@@ -284,7 +284,7 @@ From now on, datetimes will be displayed in the Spanish preferred format unless
 a different locale is specified directly in the formatting method.
 
 Likewise, it is possible to alter the default formatting string to be used for
-``i18nFormat``
+`i18nFormat`
 ```php
 DateTime::setToStringFormat(\IntlDateFormatter::SHORT); // For any DateTime
 Date::setToStringFormat(\IntlDateFormatter::SHORT); // For any Date
@@ -323,8 +323,8 @@ echo $time->timeAgoInWords(
     ['format' => 'MMM d, YYY', 'end' => '+1 year']
 );
 ```
-The ``end`` option lets you define at which point after which relative times
-should be formatted using the ``format`` option. The ``accuracy`` option lets
+The `end` option lets you define at which point after which relative times
+should be formatted using the `format` option. The `accuracy` option lets
 us control what level of detail should be used for each interval range
 ```php
 // Outputs '4 months ago'
@@ -333,7 +333,7 @@ echo $time->timeAgoInWords([
     'end' => '1 year'
 ]);
 ```
-By setting ``accuracy`` to a string, you can specify what is the maximum level
+By setting `accuracy` to a string, you can specify what is the maximum level
 of detail you want output
 ```php
 $time = new DateTime('+23 hours');
@@ -347,7 +347,7 @@ echo $time->timeAgoInWords([
 #### Method `Cake\I18n\DateTime::toQuarter()`
 
 
-Once created, you can convert ``DateTime`` instances into timestamps or quarter
+Once created, you can convert `DateTime` instances into timestamps or quarter
 values
 ```php
 $time = new DateTime('2021-01-31');
@@ -365,7 +365,7 @@ echo $time->toUnixString();  // Outputs '1612069200'
 #### Method `Cake\I18n\DateTime::isThisYear()`
 
 
-You can compare a ``DateTime`` instance with the present in a variety of ways
+You can compare a `DateTime` instance with the present in a variety of ways
 ```php
 $time = new DateTime('+3 days');
 
@@ -374,16 +374,16 @@ debug($time->isThisWeek());
 debug($time->isThisMonth());
 debug($time->isThisYear());
 ```
-Each of the above methods will return ``true``/``false`` based on whether or
-not the ``DateTime`` instance matches the present.
+Each of the above methods will return `true`/`false` based on whether or
+not the `DateTime` instance matches the present.
 
 ## Comparing With Intervals
 
 #### Method `Cake\I18n\DateTime::isWithinNext($interval)`
 
 
-You can see if a ``DateTime`` instance falls within a given range using
-``wasWithinLast()`` and ``isWithinNext()``
+You can see if a `DateTime` instance falls within a given range using
+`wasWithinLast()` and `isWithinNext()`
 ```php
 $time = new DateTime('+3 days');
 
@@ -396,7 +396,7 @@ debug($time->isWithinNext('2 weeks'));
 #### Method `Cake\I18n\DateTime::wasWithinLast($interval)`
 
 
-You can also compare a ``DateTime`` instance within a range in the past
+You can also compare a `DateTime` instance within a range in the past
 ```php
 $time = new DateTime('-72 hours');
 
@@ -417,22 +417,22 @@ debug($time->wasWithinLast('2 weeks'));
 ### Class `Cake\I18n\Date`
 
 
-The immutable ``Date`` class in CakePHP represents calendar dates unaffected by
-time and timezones. The ``Date`` class wraps the ``Cake\\Chronos\\ChronosDate`` class.
+The immutable `Date` class in CakePHP represents calendar dates unaffected by
+time and timezones. The `Date` class wraps the `Cake\\Chronos\\ChronosDate` class.
 
 > [!NOTE]
-> Unlike the ``DateTime`` class, ``Date`` does not extends the ``DateTimeInterface``.
-> So you cannot cannot directly compare a ``Date`` instance with a ``DateTime`` instance.
-> But you can do comparisons like ``$dateTime->toNative() > $date->toNative()``.
+> Unlike the `DateTime` class, `Date` does not extends the `DateTimeInterface`.
+> So you cannot cannot directly compare a `Date` instance with a `DateTime` instance.
+> But you can do comparisons like `$dateTime->toNative() > $date->toNative()`.
 >
 ## Time
 
 ### Class `Cake\I18n\Time`
 
 
-The ``Time`` class represents clock times independent of date or time zones
-Similar to the ``DateTime`` and ```Date`` classes, the ``Time`` class is also immutable.
-It wraps the ``Cake\\Chronos\\ChronosTime`` class.
+The `Time` class represents clock times independent of date or time zones
+Similar to the `DateTime` and ```Date` classes, the `Time` class is also immutable.
+It wraps the `Cake\\Chronos\\ChronosTime`` class.
 
 ## Accepting Localized Request Data
 

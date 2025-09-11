@@ -48,24 +48,24 @@ As seen in the example above, validators are built with a fluent interface that
 allows you to define rules for each field you want to validate.
 
 There were a few methods called in the example above, so let's go over the
-various features. The ``add()`` method allows you to add new rules to
+various features. The `add()` method allows you to add new rules to
 a validator. You can either add rules individually or in groups as seen above.
 
 ### Requiring Field Presence
 
-The ``requirePresence()`` method requires the field to be present in any
+The `requirePresence()` method requires the field to be present in any
 validated array. If the field is absent, validation will fail. The
-``requirePresence()`` method has 4 modes:
+`requirePresence()` method has 4 modes:
 
-- ``true`` The field's presence is always required.
-- ``false`` The field's presence is not required.
-- ``create`` The field's presence is required when validating a **create**
+- `true` The field's presence is always required.
+- `false` The field's presence is not required.
+- `create` The field's presence is required when validating a **create**
   operation.
-- ``update`` The field's presence is required when validating an **update**
+- `update` The field's presence is required when validating an **update**
   operation.
 
-By default, ``true`` is used. Key presence is checked by using
-``array_key_exists()`` so that null values will count as present. You can set
+By default, `true` is used. Key presence is checked by using
+`array_key_exists()` so that null values will count as present. You can set
 the mode using the second parameter
 ```php
 $validator->requirePresence('author_id', 'create');
@@ -94,29 +94,29 @@ which empty values are accepted and not forwarded to other validation rules for
 the named field. CakePHP provides empty value support for different shapes
 of data:
 
-#. ``allowEmptyString()`` Should be used when you want to only accept
+#. `allowEmptyString()` Should be used when you want to only accept
 an empty string.
-#. ``allowEmptyArray()`` Should be used when you want to accept an array.
-#. ``allowEmptyDate()`` Should be used when you want to accept an empty string,
+#. `allowEmptyArray()` Should be used when you want to accept an array.
+#. `allowEmptyDate()` Should be used when you want to accept an empty string,
 or an array that is marshalled into a date field.
-#. ``allowEmptyTime()`` Should be used when you want to accept an empty string,
+#. `allowEmptyTime()` Should be used when you want to accept an empty string,
 or an array that is marshalled into a time field.
-#. ``allowEmptyDateTime()`` Should be used when you want to accept an empty
+#. `allowEmptyDateTime()` Should be used when you want to accept an empty
 string or an array that is marshalled into a datetime or timestamp field.
-#. ``allowEmptyFile()`` Should be used when you want to accept an array that
+#. `allowEmptyFile()` Should be used when you want to accept an array that
 contains an empty uploaded file.
 
-You also can use following specific validators: ``notEmptyString()``, ``notEmptyArray()``, ``notEmptyFile()``, ``notEmptyDate()``, ``notEmptyTime()``, ``notEmptyDateTime()``.
+You also can use following specific validators: `notEmptyString()`, `notEmptyArray()`, `notEmptyFile()`, `notEmptyDate()`, `notEmptyTime()`, `notEmptyDateTime()`.
 
-The ``allowEmpty*`` methods support a ``when`` parameter that allows you to control
+The `allowEmpty*` methods support a `when` parameter that allows you to control
 when a field can or cannot be empty:
 
-- ``false`` The field is not allowed to be empty.
-- ``create`` The field can be empty when validating a **create**
+- `false` The field is not allowed to be empty.
+- `create` The field can be empty when validating a **create**
   operation.
-- ``update`` The field can be empty when validating an **update**
+- `update` The field can be empty when validating an **update**
   operation.
-- A callback that returns ``true`` or ``false`` to indicate whether a field is
+- A callback that returns `true` or `false` to indicate whether a field is
   allowed to be empty. See the [conditional-validation](core-libraries/validation.md#conditional-validation) section for examples on
   how to use this parameter.
 
@@ -130,7 +130,7 @@ $validator->allowEmptyDateTime('published')
 ```
 ### Adding Validation Rules
 
-The ``Validator`` class provides methods that make building validators simple
+The `Validator` class provides methods that make building validators simple
 and expressive. For example adding validation rules to a username could look
 like
 ```php
@@ -145,7 +145,7 @@ full set of validator methods.
 <a id="custom-validation-rules"></a>
 ### Using Custom Validation Rules
 
-In addition to using methods on the ``Validator``, and coming from providers, you
+In addition to using methods on the `Validator`, and coming from providers, you
 can also use any callable, including anonymous functions, as validation rules
 ```php
 // Use a global function
@@ -200,7 +200,7 @@ return a boolean, indicating whether the validation succeeded, or they can retur
 a string, which means that the validation failed, and that the returned string
 should be used as the error message.
 
-Possible existing error messages defined via the ``message`` option will be
+Possible existing error messages defined via the `message` option will be
 overwritten by the ones returned from the validation rule method
 ```php
 $validator->add('length', 'custom', [
@@ -225,9 +225,9 @@ $validator->add('length', 'custom', [
 <a id="conditional-validation"></a>
 ### Conditional Validation
 
-When defining validation rules, you can use the ``on`` key to define when
+When defining validation rules, you can use the `on` key to define when
 a validation rule should be applied. If left undefined, the rule will always be
-applied. Other valid values are ``create`` and ``update``. Using one of these
+applied. Other valid values are `create` and `update`. Using one of these
 values will make the rule apply to only create or update operations.
 
 Additionally, you can provide a callable function that will determine whether or
@@ -240,16 +240,16 @@ $validator->add('picture', 'file', [
     }
 ]);
 ```
-You can access the other submitted field values using the ``$context['data']``
+You can access the other submitted field values using the `$context['data']`
 array.  The above example will make the rule for 'picture' optional depending on
-whether the value for ``show_profile_picture`` is empty. You could also use the
-``uploadedFile`` validation rule to create optional file upload inputs
+whether the value for `show_profile_picture` is empty. You could also use the
+`uploadedFile` validation rule to create optional file upload inputs
 ```php
 $validator->add('picture', 'file', [
     'rule' => ['uploadedFile', ['optional' => true]],
 ]);
 ```
-The ``allowEmpty*``, ``notEmpty*`` and ``requirePresence()`` methods will also
+The `allowEmpty*`, `notEmpty*` and `requirePresence()` methods will also
 accept a callback function as their last argument. If present, the callback
 determines whether or not the rule should be applied. For example, a field is
 sometimes allowed to be empty
@@ -265,7 +265,7 @@ $validator->notEmptyString('email_frequency', 'This field is required', function
     return !empty($context['data']['wants_newsletter']);
 });
 ```
-In the above example, the ``email_frequency`` field cannot be left empty if the
+In the above example, the `email_frequency` field cannot be left empty if the
 the user wants to receive the newsletter.
 
 Further it's also possible to require a field to be present under certain
@@ -280,18 +280,18 @@ $validator->requirePresence('full_name', function ($context) {
 });
 $validator->requirePresence('email');
 ```
-This would require the ``full_name`` field to be present only in case the user
-wants to create a subscription, while the ``email`` field would always be
+This would require the `full_name` field to be present only in case the user
+wants to create a subscription, while the `email` field would always be
 required.
 
-The ``$context`` parameter passed to custom conditional callbacks contains the
+The `$context` parameter passed to custom conditional callbacks contains the
 following keys:
 
-- ``data`` The data being validated.
-- ``newRecord`` a boolean indicating whether a new or existing record is being
+- `data` The data being validated.
+- `newRecord` a boolean indicating whether a new or existing record is being
   validated.
-- ``field`` The current field being validated.
-- ``providers`` The validation providers attached to the current validator.
+- `field` The current field being validated.
+- `providers` The validation providers attached to the current validator.
 
 
 ### Marking Rules as the Last to Run
@@ -299,7 +299,7 @@ following keys:
 When fields have multiple rules, each validation rule will be run even if the
 previous one has failed. This allows you to collect as many validation errors as
 you can in a single pass. If you want to stop execution after
-a specific rule has failed, you can set the ``last`` option to ``true``
+a specific rule has failed, you can set the `last` option to `true`
 ```php
 $validator = new Validator();
 $validator
@@ -320,8 +320,8 @@ run.
 
 ## Make Rules 'last' by default
 
-You can have the ``last`` option automatically applied to each rule you can use
-the ``setStopOnFailure()`` method to enable this behavior
+You can have the `last` option automatically applied to each rule you can use
+the `setStopOnFailure()` method to enable this behavior
 ```php
 public function validationDefault(Validator $validator): Validator
 {
@@ -340,14 +340,14 @@ appear under the form field.
 <a id="adding-validation-providers"></a>
 ### Adding Validation Providers
 
-The ``Validator``, ``ValidationSet`` and ``ValidationRule`` classes do not
+The `Validator`, `ValidationSet` and `ValidationRule` classes do not
 provide any validation methods themselves. Validation rules come from
 'providers'. You can bind any number of providers to a Validator object.
 Validator instances come with a 'default' provider setup automatically. The
 default provider is mapped to the `Cake\Validation\Validation`
 class. This makes it simple to use the methods on that class as validation
 rules. When using Validators and the ORM together, additional providers are
-configured for the table and entity objects. You can use the ``setProvider()``
+configured for the table and entity objects. You can use the `setProvider()`
 method to add any additional providers your application needs
 ```php
 $validator = new Validator();
@@ -360,7 +360,7 @@ $validator->setProvider('custom', 'App\Model\Validation');
 ```
 Validation providers can be objects, or class names. If a class name is used the
 methods must be static. To use a provider other than 'default', be sure to set
-the ``provider`` key in your rule
+the `provider` key in your rule
 ```php
 // Use a rule from the table provider
 $validator->add('title', 'custom', [
@@ -368,8 +368,8 @@ $validator->add('title', 'custom', [
     'provider' => 'table'
 ]);
 ```
-If you wish to add a ``provider`` to all ``Validator`` objects that are created
-in the future, you can use the ``addDefaultProvider()`` method as follows
+If you wish to add a `provider` to all `Validator` objects that are created
+in the future, you can use the `addDefaultProvider()` method as follows
 ```php
 use Cake\Validation\Validator;
 
@@ -380,7 +380,7 @@ Validator::addDefaultProvider('custom', $myObject);
 Validator::addDefaultProvider('custom', 'App\Model\Validation');
 ```
 > [!NOTE]
-> DefaultProviders must be added before the ``Validator`` object is created
+> DefaultProviders must be added before the `Validator` object is created
 > therefore **config/bootstrap.php** is the best place to set up your
 > default providers.
 >
@@ -448,8 +448,8 @@ To validate the comments you would use a nested validator::
     // Get all errors including those from nested validators.
     $validator->validate($data);
 
-You can create 1:1 'relationships' with ``addNested()`` and 1:N 'relationships'
-with ``addNestedMany()``. With both methods, the nested validator's errors will
+You can create 1:1 'relationships' with `addNested()` and 1:N 'relationships'
+with `addNestedMany()`. With both methods, the nested validator's errors will
 contribute to the parent validator's errors and influence the final result.
 Like other validator features, nested validators support error messages and
 conditional application
@@ -461,13 +461,13 @@ $validator->addNestedMany(
     'create'
 );
 ```
-The error message for a nested validator can be found in the ``_nested`` key.
+The error message for a nested validator can be found in the `_nested` key.
 <a id="reusable-validators"></a>
 ### Creating Reusable Validators
 
 While defining validators inline where they are used makes for good example
 code, it doesn't lead to maintainable applications. Instead, you should
-create ``Validator`` sub-classes for your reusable validation logic
+create `Validator` sub-classes for your reusable validation logic
 ```php
 // In src/Model/Validation/ContactValidator.php
 namespace App\Model\Validation;
@@ -509,7 +509,7 @@ if (empty($errors)) {
     // Send an email.
 }
 ```
-The ``getErrors()`` method will return a non-empty array when there are validation
+The `getErrors()` method will return a non-empty array when there are validation
 failures. The returned array of errors will be structured like
 ```php
 $errors = [
@@ -517,7 +517,7 @@ $errors = [
 ];
 ```
 If you have multiple errors on a single field, an array of error messages will
-be returned per field. By default the ``getErrors()`` method applies rules for
+be returned per field. By default the `getErrors()` method applies rules for
 the 'create' mode. If you'd like to apply 'update' rules you can do the
 following
 ```php
@@ -539,8 +539,8 @@ if (!$errors) {
 Validation is meant for checking request data coming from forms or other user
 interfaces used to populate the entities.
 
-The request data is validated automatically when using the ``newEntity()``,
-``newEntities()``, ``patchEntity()`` or ``patchEntities()`` methods of ``Table`` class
+The request data is validated automatically when using the `newEntity()`,
+`newEntities()`, `patchEntity()` or `patchEntities()` methods of `Table` class
 ```php
 // In the ArticlesController class
 $article = $this->Articles->newEntity($this->request->getData());
@@ -549,7 +549,7 @@ if ($article->getErrors()) {
 }
 ```
 Similarly, when you need to validate multiple entities at a time, you can
-use the ``newEntities()`` method
+use the `newEntities()` method
 ```php
 // In the ArticlesController class
 $entities = $this->Articles->newEntities($this->request->getData());
@@ -559,9 +559,9 @@ foreach ($entities as $entity) {
     }
 }
 ```
-The ``newEntity()``, ``patchEntity()``, ``newEntities()`` and ``patchEntities()``
+The `newEntity()`, `patchEntity()`, `newEntities()` and `patchEntities()`
 methods allow you to specify which associations are validated, and which
-validation sets to apply using the ``options`` parameter
+validation sets to apply using the `options` parameter
 ```php
 $valid = $this->Articles->newEntity($article, [
     'associated' => [
@@ -579,12 +579,12 @@ them in the [Applying Application Rules](orm/validation.md#application-rules) se
 
 ## Core Validation Rules
 
-CakePHP provides a basic suite of validation methods in the ``Validation``
+CakePHP provides a basic suite of validation methods in the `Validation`
 class. The Validation class contains a variety of static methods that provide
 validators for several common validation situations.
 
 The [API documentation](https://api.cakephp.org/5.x/class-Cake.Validation.Validation.html) for the
-``Validation`` class provides a good list of the validation rules that are
+`Validation` class provides a good list of the validation rules that are
 available, and their basic usage.
 
 Some of the validation methods accept additional parameters to define boundary
@@ -602,5 +602,5 @@ $validator
 ```
 
 Core rules that take additional parameters should have an array for the
-``rule`` key that contains the rule as the first element, and the additional
+`rule` key that contains the rule as the first element, and the additional
 parameters as the remaining parameters.

@@ -12,7 +12,7 @@ Use composer to install the Authorization Plugin:
 ```bash
 composer require "cakephp/authorization:^3.0"
 ```
-Load the plugin by adding the following statement to the ``bootstrap()`` method in **src/Application.php**::
+Load the plugin by adding the following statement to the `bootstrap()` method in **src/Application.php**::
 
     $this->addPlugin('Authorization');
 
@@ -29,20 +29,20 @@ use Authorization\AuthorizationServiceProviderInterface;
 use Authorization\Middleware\AuthorizationMiddleware;
 use Authorization\Policy\OrmResolver;
 ```
-Add the ``AuthorizationServiceProviderInterface`` to the implemented interfaces on your application::
+Add the `AuthorizationServiceProviderInterface` to the implemented interfaces on your application::
 
     class Application extends BaseApplication
         implements AuthenticationServiceProviderInterface,
         AuthorizationServiceProviderInterface
 
-Then add the following to your ``middleware()`` method
+Then add the following to your `middleware()` method
 ```php
 // Add authorization **after** authentication
 $middlewareQueue->add(new AuthorizationMiddleware($this));
 ```
-The ``AuthorizationMiddleware`` will call a hook method on your application when
+The `AuthorizationMiddleware` will call a hook method on your application when
 it starts handling the request. This hook method allows your application to
-define the ``AuthorizationService`` it wants to use. Add the following method your
+define the `AuthorizationService` it wants to use. Add the following method your
 **src/Application.php**
 ```php
 public function getAuthorizationService(ServerRequestInterface $request): AuthorizationServiceInterface
@@ -56,8 +56,8 @@ The OrmResolver lets the authorization plugin find policy classes for ORM
 entities and queries. Other resolvers can be used to find policies for other
 resources types.
 
-Next, lets add the ``AuthorizationComponent`` to ``AppController``. In
-**src/Controller/AppController.php** add the following to the ``initialize()``
+Next, lets add the `AuthorizationComponent` to `AppController`. In
+**src/Controller/AppController.php** add the following to the `initialize()`
 method
 ```php
 $this->loadComponent('Authorization.Authorization');
@@ -69,7 +69,7 @@ authorization by adding the following to
 // In the add, login, and logout methods
 $this->Authorization->skipAuthorization();
 ```
-The ``skipAuthorization()`` method should be called in any controller action
+The `skipAuthorization()` method should be called in any controller action
 that should be accessible to all users even those who have not logged in yet.
 
 ## Creating our First Policy
@@ -82,7 +82,7 @@ queries. Lets use bake to generate a basic policy:
 ```bash
 bin/cake bake policy --type entity Article
 ```
-This will generate an empty policy class for our ``Article`` entity. You can
+This will generate an empty policy class for our `Article` entity. You can
 find the generated policy in **src/Policy/ArticlePolicy.php**. Next update the
 policy to look like the following
 ```php
@@ -127,7 +127,7 @@ With our policy created we can start checking authorization in each controller
 action. If we forget to check or skip authorization in an controller action the
 Authorization plugin will raise an exception letting us know we forgot to apply
 authorization. In **src/Controller/ArticlesController.php** add the following to
-the ``add``, ``edit`` and ``delete`` methods
+the `add`, `edit` and `delete` methods
 ```php
 public function add()
 {
@@ -155,15 +155,15 @@ public function delete($slug)
     // Rest of the method.
 }
 ```
-The ``AuthorizationComponent::authorize()`` method will use the current
+The `AuthorizationComponent::authorize()` method will use the current
 controller action name to generate the policy method to call. If you'd like to
-call a different policy method you can call ``authorize`` with the operation
+call a different policy method you can call `authorize` with the operation
 name
 ```php
 $this->Authorization->authorize($article, 'update');
 ```
-Lastly add the following to the ``tags``, ``view``, and ``index`` methods on the
-``ArticlesController``
+Lastly add the following to the `tags`, `view`, and `index` methods on the
+`ArticlesController`
 ```php
 // View, index and tags actions are public methods
 // and don't require authorization checks.
@@ -172,10 +172,10 @@ $this->Authorization->skipAuthorization();
 ## Fixing the Add & Edit Actions
 
 While we've blocked access to the edit action, we're still open to users
-changing the ``user_id`` attribute of articles during edit. We
-will solve these problems next. First up is the ``add`` action.
+changing the `user_id` attribute of articles during edit. We
+will solve these problems next. First up is the `add` action.
 
-When creating articles, we want to fix the ``user_id`` to be the currently
+When creating articles, we want to fix the `user_id` to be the currently
 logged in user. Replace your add action with the following
 ```php
 // in src/Controller/ArticlesController.php
@@ -203,7 +203,7 @@ public function add()
 }
 ```
 
-Next we'll update the ``edit`` action. Replace the edit method with the following::
+Next we'll update the `edit` action. Replace the edit method with the following::
 
     // in src/Controller/ArticlesController.php
 
@@ -232,8 +232,8 @@ Next we'll update the ``edit`` action. Replace the edit method with the followin
     }
 
 Here we're modifying which properties can be mass-assigned, via the options
-for ``patchEntity()``. See the [changing-accessible-fields](orm/saving-data.md#changing-accessible-fields) section for
-more information. Remember to remove the ``user_id`` control from
+for `patchEntity()`. See the [changing-accessible-fields](orm/saving-data.md#changing-accessible-fields) section for
+more information. Remember to remove the `user_id` control from
 **templates/Articles/edit.php** as we no longer need it.
 
 ## Wrapping Up

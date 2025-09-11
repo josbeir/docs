@@ -35,9 +35,9 @@ class ArticlesTable extends Table
 ```
 Note that we did not tell the ORM which table to use for our class. By
 convention table objects will use a table that matches the lower cased and
-underscored version of the class name. In the above example the ``articles``
-table will be used. If our table class was named ``BlogPosts`` your table should
-be named ``blog_posts``. You can specify the table to use by using the ``setTable()``
+underscored version of the class name. In the above example the `articles`
+table will be used. If our table class was named `BlogPosts` your table should
+be named `blog_posts`. You can specify the table to use by using the `setTable()`
 method
 ```php
 namespace App\Model\Table;
@@ -53,8 +53,8 @@ class ArticlesTable extends Table
 }
 ```
 No inflection conventions will be applied when specifying a table. By convention
-the ORM also expects each table to have a primary key with the name of ``id``.
-If you need to modify this you can use the ``setPrimaryKey()`` method
+the ORM also expects each table to have a primary key with the name of `id`.
+If you need to modify this you can use the `setPrimaryKey()` method
 ```php
 namespace App\Model\Table;
 
@@ -71,10 +71,10 @@ class ArticlesTable extends Table
 ### Customizing the Entity Class a Table Uses
 
 By default table objects use an entity class based on naming conventions. For
-example if your table class is called ``ArticlesTable`` the entity would be
-``Article``. If the table class was ``PurchaseOrdersTable`` the entity would be
-``PurchaseOrder``. If however, you want to use an entity that doesn't follow the
-conventions you can use the ``setEntityClass()`` method to change things up
+example if your table class is called `ArticlesTable` the entity would be
+`Article`. If the table class was `PurchaseOrdersTable` the entity would be
+`PurchaseOrder`. If however, you want to use an entity that doesn't follow the
+conventions you can use the `setEntityClass()` method to change things up
 ```php
 class PurchaseOrdersTable extends Table
 {
@@ -84,20 +84,20 @@ class PurchaseOrdersTable extends Table
     }
 }
 ```
-As seen in the examples above Table objects have an ``initialize()`` method
+As seen in the examples above Table objects have an `initialize()` method
 which is called at the end of the constructor. It is recommended that you use
 this method to do initialization logic instead of overriding the constructor.
 
 ### Getting Instances of a Table Class
 
 Before you can query a table, you'll need to get an instance of the table. You
-can do this by using the ``TableLocator`` class
+can do this by using the `TableLocator` class
 ```php
 // In a controller
 
 $articles = $this->fetchTable('Articles');
 ```
-``TableLocator`` provides the various dependencies for constructing
+`TableLocator` provides the various dependencies for constructing
 a table, and maintains a registry of all the constructed table instances making
 it easier to build relations and configure the ORM. See
 [table-locator-usage](orm/table-objects.md#table-locator-usage) for more information.
@@ -122,7 +122,7 @@ overriding methods. Event listeners can be defined in table or behavior classes.
 You can also use a table's event manager to bind listeners in.
 
 When using callback methods behaviors attached in the
-``initialize()`` method will have their listeners fired **before** the table
+`initialize()` method will have their listeners fired **before** the table
 callback methods are triggered. This follows the same sequencing as controllers
 & components.
 
@@ -148,32 +148,32 @@ public function afterSaveCommit(Event $event, EntityInterface $entity, ArrayObje
 ```
 ### Event List
 
-- ``Model.initialize``
-- ``Model.beforeMarshal``
-- ``Model.afterMarshal``
-- ``Model.beforeFind``
-- ``Model.buildValidator``
-- ``Model.buildRules``
-- ``Model.beforeRules``
-- ``Model.afterRules``
-- ``Model.beforeSave``
-- ``Model.afterSave``
-- ``Model.afterSaveCommit``
-- ``Model.beforeDelete``
-- ``Model.afterDelete``
-- ``Model.afterDeleteCommit``
+- `Model.initialize`
+- `Model.beforeMarshal`
+- `Model.afterMarshal`
+- `Model.beforeFind`
+- `Model.buildValidator`
+- `Model.buildRules`
+- `Model.beforeRules`
+- `Model.afterRules`
+- `Model.beforeSave`
+- `Model.afterSave`
+- `Model.afterSaveCommit`
+- `Model.beforeDelete`
+- `Model.afterDelete`
+- `Model.afterDeleteCommit`
 
 ### initialize
 
 #### Method `Cake\ORM\Table::initialize(EventInterface $event, ArrayObject $data, ArrayObject $options)`
 
 
-The ``Model.initialize`` event is fired after the constructor and initialize
-methods are called. The ``Table`` classes do not listen to this event by
-default, and instead use the ``initialize`` hook method.
+The `Model.initialize` event is fired after the constructor and initialize
+methods are called. The `Table` classes do not listen to this event by
+default, and instead use the `initialize` hook method.
 
-To respond to the ``Model.initialize`` event you can create a listener class
-which implements ``EventListenerInterface``
+To respond to the `Model.initialize` event you can create a listener class
+which implements `EventListenerInterface`
 ```php
 use Cake\Event\EventListenerInterface;
 class ModelInitializeListener implements EventListenerInterface
@@ -192,20 +192,20 @@ class ModelInitializeListener implements EventListenerInterface
     }
 }
 ```
-and attach the listener to the ``EventManager`` as below::
+and attach the listener to the `EventManager` as below::
 
     use Cake\Event\EventManager;
     $listener = new ModelInitializeListener();
     EventManager::instance()->attach($listener);
 
-This will call the ``initializeEvent`` when any ``Table`` class is constructed.
+This will call the `initializeEvent` when any `Table` class is constructed.
 
 ### beforeMarshal
 
 #### Method `Cake\ORM\Table::beforeMarshal(EventInterface $event, ArrayObject $data, ArrayObject $options)`
 
 
-The ``Model.beforeMarshal`` event is fired before request data is converted
+The `Model.beforeMarshal` event is fired before request data is converted
 into entities. See the [before-marshal](orm/saving-data.md#before-marshal) documentation for more information.
 
 ### afterMarshal
@@ -213,16 +213,16 @@ into entities. See the [before-marshal](orm/saving-data.md#before-marshal) docum
 #### Method `Cake\ORM\Table::afterMarshal(EventInterface $event, EntityInterface $entity, ArrayObject $data, ArrayObject $options)`
 
 
-The ``Model.afterMarshal`` event is fired after request data is converted
+The `Model.afterMarshal` event is fired after request data is converted
 into entities. Event handlers will get the converted entities, original request
-data and the options provided to the ``patchEntity()`` or ``newEntity()`` call.
+data and the options provided to the `patchEntity()` or `newEntity()` call.
 
 ### beforeFind
 
 #### Method `Cake\ORM\Table::beforeFind(EventInterface $event, SelectQuery $query, ArrayObject $options, boolean $primary)`
 
 
-The ``Model.beforeFind`` event is fired before each find operation. By stopping
+The `Model.beforeFind` event is fired before each find operation. By stopping
 the event, and feeding the query with a custom result set, you can bypass the find
 operation entirely
 ```php
@@ -237,20 +237,20 @@ public function beforeFind(EventInterface $event, SelectQuery $query, ArrayObjec
     // ...
 }
 ```
-In this example, no further ``beforeFind`` events will be triggered on the
+In this example, no further `beforeFind` events will be triggered on the
 related table or its attached behaviors (though behavior events are usually
 invoked earlier given their default priorities), and the query will return
-the empty result set that was passed via ``SelectQuery::setResult()``.
+the empty result set that was passed via `SelectQuery::setResult()`.
 
-Any changes done to the ``$query`` instance will be retained for the rest
-of the find. The ``$primary`` parameter indicates whether or not this is the root
+Any changes done to the `$query` instance will be retained for the rest
+of the find. The `$primary` parameter indicates whether or not this is the root
 query, or an associated query. All associations participating in a query will
-have a ``Model.beforeFind`` event triggered. For associations that use joins,
+have a `Model.beforeFind` event triggered. For associations that use joins,
 a dummy query will be provided. In your event listener you can set additional
 fields, conditions, joins or result formatters. These options/features will be
 copied onto the root query.
 
-In previous versions of CakePHP there was an ``afterFind`` callback, this has
+In previous versions of CakePHP there was an `afterFind` callback, this has
 been replaced with the [map-reduce](orm/retrieving-data-and-resultsets.md#map-reduce) features and entity constructors.
 
 ### buildValidator
@@ -258,7 +258,7 @@ been replaced with the [map-reduce](orm/retrieving-data-and-resultsets.md#map-re
 #### Method `Cake\ORM\Table::buildValidator(EventInterface $event, Validator $validator, $name)`
 
 
-The ``Model.buildValidator`` event is fired when ``$name`` validator is created.
+The `Model.buildValidator` event is fired when `$name` validator is created.
 Behaviors, can use this hook to add in validation methods.
 
 ### buildRules
@@ -266,15 +266,15 @@ Behaviors, can use this hook to add in validation methods.
 #### Method `Cake\ORM\Table::buildRules(RulesChecker $rules): RulesChecker`
 
 
-The ``Model.buildRules`` event is fired after a rules instance has been
-created and after the ``Table::buildRules()`` method has been called.
+The `Model.buildRules` event is fired after a rules instance has been
+created and after the `Table::buildRules()` method has been called.
 
 ### beforeRules
 
 #### Method `Cake\ORM\Table::beforeRules(EventInterface $event, EntityInterface $entity, ArrayObject $options, $operation)`
 
 
-The ``Model.beforeRules`` event is fired before an entity has had rules applied. By
+The `Model.beforeRules` event is fired before an entity has had rules applied. By
 stopping this event, you can halt the rules checking and set the result
 of applying rules.
 
@@ -283,7 +283,7 @@ of applying rules.
 #### Method `Cake\ORM\Table::afterRules(EventInterface $event, EntityInterface $entity, ArrayObject $options, $result, $operation)`
 
 
-The ``Model.afterRules`` event is fired after an entity has rules applied. By
+The `Model.afterRules` event is fired after an entity has rules applied. By
 stopping this event, you can return the final value of the rules checking
 operation.
 
@@ -292,7 +292,7 @@ operation.
 #### Method `Cake\ORM\Table::beforeSave(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
 
 
-The ``Model.beforeSave`` event is fired before each entity is saved. Stopping
+The `Model.beforeSave` event is fired before each entity is saved. Stopping
 this event will abort the save operation. When the event is stopped the result
 of the event will be returned.
 
@@ -301,17 +301,17 @@ of the event will be returned.
 #### Method `Cake\ORM\Table::afterSave(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
 
 
-The ``Model.afterSave`` event is fired after an entity is saved.
+The `Model.afterSave` event is fired after an entity is saved.
 
 ### afterSaveCommit
 
 #### Method `Cake\ORM\Table::afterSaveCommit(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
 
 
-The ``Model.afterSaveCommit`` event is fired after the transaction in which the
+The `Model.afterSaveCommit` event is fired after the transaction in which the
 save operation is wrapped has been committed. It's also triggered for non atomic
 saves where database operations are implicitly committed. The event is triggered
-only for the primary table on which ``save()`` is directly called. The event is
+only for the primary table on which `save()` is directly called. The event is
 not triggered if a transaction is started before calling save.
 
 ### beforeDelete
@@ -319,7 +319,7 @@ not triggered if a transaction is started before calling save.
 #### Method `Cake\ORM\Table::beforeDelete(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
 
 
-The ``Model.beforeDelete`` event is fired before an entity is deleted. By
+The `Model.beforeDelete` event is fired before an entity is deleted. By
 stopping this event you will abort the delete operation. When the event is stopped the result
 of the event will be returned.
 
@@ -328,17 +328,17 @@ of the event will be returned.
 #### Method `Cake\ORM\Table::afterDelete(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
 
 
-The ``Model.afterDelete`` event is fired after an entity has been deleted.
+The `Model.afterDelete` event is fired after an entity has been deleted.
 
 ### afterDeleteCommit
 
 #### Method `Cake\ORM\Table::afterDeleteCommit(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
 
 
-The ``Model.afterDeleteCommit`` event is fired after the transaction in which the
+The `Model.afterDeleteCommit` event is fired after the transaction in which the
 delete operation is wrapped has been is committed. It's also triggered for non
 atomic deletes where database operations are implicitly committed. The event is
-triggered only for the primary table on which ``delete()`` is directly called.
+triggered only for the primary table on which `delete()` is directly called.
 The event is not triggered if a transaction is started before calling delete.
 
 ### Stopping Table Events
@@ -364,14 +364,14 @@ and the order listeners are attached. Behavior events are attached before Table
 events are. With the default priorities this means that Behavior callbacks are
 triggered **before** the Table event with the same name.
 
-As an example, if your Table is using ``TreeBehavior`` the
-``TreeBehavior::beforeDelete()`` method will be called before your table's
-``beforeDelete()`` method, and you will not be able to work wth the child nodes
+As an example, if your Table is using `TreeBehavior` the
+`TreeBehavior::beforeDelete()` method will be called before your table's
+`beforeDelete()` method, and you will not be able to work wth the child nodes
 of the record being deleted in your Table's method.
 
 You can manage event priorities in one of a few ways:
 
-#. Change the ``priority`` of a Behavior's listeners using the ``priority``
+#. Change the `priority` of a Behavior's listeners using the `priority`
 option. This will modify the priority of **all** callback methods in the
 Behavior
 ```php
@@ -382,8 +382,8 @@ $this->addBehavior('Tree', [
     'priority' => 2,
 ]);
 ```
-#. Modify the ``priority`` in your ``Table`` class by using the
-``Model.implementedEvents()`` method. This allows you to assign a different
+#. Modify the `priority` in your `Table` class by using the
+`Model.implementedEvents()` method. This allows you to assign a different
 priority per callback-function
 ```php
 // In a Table class.
@@ -410,8 +410,8 @@ related to table classes. You may be wondering why behaviors are regular classes
 and not traits. The primary reason for this is event listeners. While traits
 would allow for re-usable pieces of logic, they would complicate binding events.
 
-To add a behavior to your table you can call the ``addBehavior()`` method.
-Generally the best place to do this is in the ``initialize()`` method
+To add a behavior to your table you can call the `addBehavior()` method.
+Generally the best place to do this is in the `initialize()` method
 ```php
 namespace App\Model\Table;
 
@@ -454,9 +454,9 @@ CakePHP in the chapter on [orm/behaviors](orm/behaviors.md).
 <a id="configuring-table-connections"></a>
 ## Configuring Connections
 
-By default all table instances use the ``default`` database connection. If your
+By default all table instances use the `default` database connection. If your
 application uses multiple database connections you will want to configure which
-tables use which connections. This is the ``defaultConnectionName()`` method
+tables use which connections. This is the `defaultConnectionName()` method
 ```php
 namespace App\Model\Table;
 
@@ -470,7 +470,7 @@ class ArticlesTable extends Table
 }
 ```
 > [!NOTE]
-> The ``defaultConnectionName()`` method **must** be static.
+> The `defaultConnectionName()` method **must** be static.
 <a id="table-registry-usage"></a>
 <a id="table-locator-usage"></a>
 ## Using the TableLocator
@@ -488,7 +488,7 @@ few other useful features as well.
 
 
 When loading tables from the registry you can customize their dependencies, or
-use mock objects by providing an ``$options`` array
+use mock objects by providing an `$options` array
 ```php
 $articles = FactoryLocator::get('Table')->get('Articles', [
     'className' => 'App\Custom\ArticlesTable',
@@ -502,15 +502,15 @@ $articles = FactoryLocator::get('Table')->get('Articles', [
 ```
 Pay attention to the connection and schema configuration settings, they aren't
 string values but objects. The connection will take an object of
-``Cake\Database\Connection`` and schema ``Cake\Database\Schema\Collection``.
+`Cake\Database\Connection` and schema `Cake\Database\Schema\Collection`.
 
 > [!NOTE]
-> If your table also does additional configuration in its ``initialize()`` method,
+> If your table also does additional configuration in its `initialize()` method,
 > those values will overwrite the ones provided to the registry.
 >
-You can also pre-configure the registry using the ``setConfig()`` method.
+You can also pre-configure the registry using the `setConfig()` method.
 Configuration data is stored *per alias*, and can be overridden by an object's
-``initialize()`` method
+`initialize()` method
 ```php
 FactoryLocator::get('Table')->setConfig('Users', ['table' => 'my_users']);
 ```
@@ -533,7 +533,7 @@ FactoryLocator::get('Table')->clear();
 
 If you have not followed the conventions it is likely that your Table or
 Entity classes will not be detected by CakePHP. In order to fix this, you can
-set a namespace with the ``Cake\Core\Configure::write`` method. As an example
+set a namespace with the `Cake\Core\Configure::write` method. As an example
 ```
 /src
     /App

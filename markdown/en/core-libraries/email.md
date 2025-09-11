@@ -11,7 +11,7 @@ keywords: "sending mail,email sender,envelope sender,php class,database configur
 ### Class `Cake\Mailer\Mailer(string|array|null $profile = null)`
 
 
-``Mailer`` is a convenience class for sending email. With this class you can send
+`Mailer` is a convenience class for sending email. With this class you can send
 email from any place inside of your application.
 
 ## Basic Usage
@@ -21,7 +21,7 @@ First of all, you should ensure the class is loaded
 ```php
 use Cake\Mailer\Mailer;
 ```
-After you've loaded ``Mailer``, you can send an email with the following::
+After you've loaded `Mailer`, you can send an email with the following::
 
     $mailer = new Mailer('default');
     $mailer->setFrom(['me@example.com' => 'My Site'])
@@ -29,11 +29,11 @@ After you've loaded ``Mailer``, you can send an email with the following::
         ->setSubject('About')
         ->deliver('My message');
 
-Since ``Mailer``'s setter methods return the instance of the class, you are able
+Since `Mailer`'s setter methods return the instance of the class, you are able
 to set its properties with method chaining.
 
-``Mailer`` has several methods for defining recipients - ``setTo()``, ``setCc()``,
-``setBcc()``, ``addTo()``, ``addCc()`` and ``addBcc()``. The main difference being
+`Mailer` has several methods for defining recipients - `setTo()`, `setCc()`,
+`setBcc()`, `addTo()`, `addCc()` and `addBcc()`. The main difference being
 that the first three will overwrite what was already set and the latter will just
 add more recipients to their respective field
 ```php
@@ -47,7 +47,7 @@ $mailer->setTo('test@example.com', 'ToTest Example');
 ### Choosing the Sender
 
 When sending email on behalf of other people, it's often a good idea to define the
-original sender using the Sender header. You can do so using ``setSender()``
+original sender using the Sender header. You can do so using `setSender()`
 ```php
 $mailer = new Mailer();
 $mailer->setSender('app@example.com', 'MyApp emailer');
@@ -60,16 +60,16 @@ $mailer->setSender('app@example.com', 'MyApp emailer');
 ## Configuration
 
 Mailer profiles and email transport settings are defined in your application's
-configuration files. The ``Email`` and ``EmailTransport`` keys define mailer
+configuration files. The `Email` and `EmailTransport` keys define mailer
 profiles and email transport configurations respectively. During application
-bootstrap configuration settings are passed from ``Configure`` into the
-``Mailer`` and ``TransportFactory`` classes using ``setConfig()``. By defining
+bootstrap configuration settings are passed from `Configure` into the
+`Mailer` and `TransportFactory` classes using `setConfig()`. By defining
 profiles and transports, you can keep your application code free of
 configuration data, and avoid duplication that makes maintenance and deployment
 more difficult.
 
-To load a predefined configuration, you can use the ``setProfile()`` method or
-pass it to the constructor of ``Mailer``
+To load a predefined configuration, you can use the `setProfile()` method or
+pass it to the constructor of `Mailer`
 ```php
 $mailer = new Mailer();
 $mailer->setProfile('default');
@@ -93,53 +93,53 @@ Defining delivery profiles allows you to consolidate common email settings into
 re-usable profiles. Your application can have as many profiles as necessary. The
 following configuration keys are used:
 
-- ``'from'``: Mailer or array of sender. See ``Mailer::setFrom()``.
-- ``'sender'``: Mailer or array of real sender. See ``Mailer::setSender()``.
-- ``'to'``: Mailer or array of destination. See ``Mailer::setTo()``.
-- ``'cc'``: Mailer or array of carbon copy. See ``Mailer::setCc()``.
-- ``'bcc'``: Mailer or array of blind carbon copy. See ``Mailer::setBcc()``.
-- ``'replyTo'``: Mailer or array to reply the e-mail. See ``Mailer::setReplyTo()``.
-- ``'readReceipt'``: Mailer address or an array of addresses to receive the
-  receipt of read. See ``Mailer::setReadReceipt()``.
-- ``'returnPath'``: Mailer address or an array of addresses to return if have
-  some error. See ``Mailer::setReturnPath()``.
-- ``'messageId'``: Message ID of e-mail. See ``Mailer::setMessageId()``.
-- ``'subject'``: Subject of the message. See ``Mailer::setSubject()``.
-- ``'message'``: Content of message. Do not set this field if you are using rendered content.
-- ``'priority'``: Priority of the email as numeric value (usually from 1 to 5 with 1 being the highest).
-- ``'headers'``: Headers to be included. See ``Mailer::setHeaders()``.
-- ``'viewRenderer'``: If you are using rendered content, set the view classname.
-  See ``ViewBuilder::setClassName()``.
-- ``'template'``: If you are using rendered content, set the template name. See
-  ``ViewBuilder::setTemplate()``.
-- ``'theme'``: Theme used when rendering template. See ``ViewBuilder::setTheme()``.
-- ``'layout'``: If you are using rendered content, set the layout to render. See
-  ``ViewBuilder::setTemplate()``.
-- ``'autoLayout'``: If you want to render a template without layout, set this field to
-  ``false``. See ``ViewBuilder::disableAutoLayout()``.
-- ``'viewVars'``: If you are using rendered content, set the array with
-  variables to be used in the view. See ``Mailer::setViewVars()``.
-- ``'attachments'``: List of files to attach. See ``Mailer::setAttachments()``.
-- ``'emailFormat'``: Format of email (html, text or both). See ``Mailer::setEmailFormat()``.
-- ``'transport'``: Transport configuration name. See [email-transport](core-libraries/email.md#email-transport).
-- ``'log'``: Log level to log the email headers and message. ``true`` will use
-  LOG_DEBUG. See [logging-levels](core-libraries/logging.md#logging-levels). Note that logs will be emitted under the scope named ``email``.
+- ``'from'`: Mailer or array of sender. See `Mailer::setFrom()`.
+- `'sender'`: Mailer or array of real sender. See `Mailer::setSender()`.
+- `'to'`: Mailer or array of destination. See `Mailer::setTo()`.
+- `'cc'`: Mailer or array of carbon copy. See `Mailer::setCc()`.
+- `'bcc'`: Mailer or array of blind carbon copy. See `Mailer::setBcc()`.
+- `'replyTo'`: Mailer or array to reply the e-mail. See `Mailer::setReplyTo()`.
+- `'readReceipt'`: Mailer address or an array of addresses to receive the
+  receipt of read. See `Mailer::setReadReceipt()`.
+- `'returnPath'`: Mailer address or an array of addresses to return if have
+  some error. See `Mailer::setReturnPath()`.
+- `'messageId'`: Message ID of e-mail. See `Mailer::setMessageId()`.
+- `'subject'`: Subject of the message. See `Mailer::setSubject()`.
+- `'message'`: Content of message. Do not set this field if you are using rendered content.
+- `'priority'`: Priority of the email as numeric value (usually from 1 to 5 with 1 being the highest).
+- `'headers'`: Headers to be included. See `Mailer::setHeaders()`.
+- `'viewRenderer'`: If you are using rendered content, set the view classname.
+  See `ViewBuilder::setClassName()`.
+- `'template'`: If you are using rendered content, set the template name. See
+  `ViewBuilder::setTemplate()`.
+- `'theme'`: Theme used when rendering template. See `ViewBuilder::setTheme()`.
+- `'layout'`: If you are using rendered content, set the layout to render. See
+  `ViewBuilder::setTemplate()`.
+- `'autoLayout'`: If you want to render a template without layout, set this field to
+  `false`. See `ViewBuilder::disableAutoLayout()`.
+- `'viewVars'`: If you are using rendered content, set the array with
+  variables to be used in the view. See `Mailer::setViewVars()`.
+- `'attachments'`: List of files to attach. See `Mailer::setAttachments()`.
+- `'emailFormat'`: Format of email (html, text or both). See `Mailer::setEmailFormat()`.
+- `'transport'`: Transport configuration name. See [email-transport](core-libraries/email.md#email-transport).
+- `'log'`: Log level to log the email headers and message. `true` will use
+  LOG_DEBUG. See [logging-levels](core-libraries/logging.md#logging-levels). Note that logs will be emitted under the scope named `email`.
   See also [logging-scopes](core-libraries/logging.md#logging-scopes).
-- ``'helpers'``: Array of helpers used in the email template.
-  ``ViewBuilder::setHelpers()``/``ViewBuilder::addHelpers()``.
+- `'helpers'`: Array of helpers used in the email template.
+  `ViewBuilder::setHelpers()`/`ViewBuilder::addHelpers()`.
 
 > [!NOTE]
 > The values of above keys using Mailer or array, like from, to, cc, etc will be passed
 > as first parameter of corresponding methods. The equivalent for:
-> ``$mailer->setFrom('my@example.com', 'My Site')``
-> would be defined as  ``'from' => ['my@example.com' => 'My Site']`` in your config
+> `$mailer->setFrom('my@example.com', 'My Site')`
+> would be defined as  `'from' => ['my@example.com' => 'My Site']` in your config
 >
 ## Setting Headers
 
-In ``Mailer`` you are free to set whatever headers you want. Do not forget to
-put the ``X-`` prefix for your custom headers.
+In `Mailer` you are free to set whatever headers you want. Do not forget to
+put the `X-` prefix for your custom headers.
 
-See ``Mailer::setHeaders()`` and ``Mailer::addHeaders()``
+See `Mailer::setHeaders()` and `Mailer::addHeaders()`
 
 ## Sending Templated Emails
 
@@ -147,7 +147,7 @@ Emails are often much more than just a simple text message. In order
 to facilitate that, CakePHP provides a way to send emails using CakePHP's
 [view layer](views.md).
 
-The templates for emails reside in a special folder ``templates/email`` of your
+The templates for emails reside in a special folder `templates/email`` of your
 application. Mailer views can also use layouts and elements just like normal views
 ```php
 $mailer = new Mailer();
@@ -184,26 +184,26 @@ This would use the following template files:
 - **templates/layout/email/html/fancy.php**
 
 When sending templated emails you have the option of sending either
-``text``, ``html`` or ``both``.
+`text`, `html` or `both`.
 
 You can set all view related config using the view builder instance got by
-``Mailer::viewBuilder()`` similar to how you do the same in controller.
+`Mailer::viewBuilder()` similar to how you do the same in controller.
 
-You can set view variables with ``Mailer::setViewVars()``
+You can set view variables with `Mailer::setViewVars()`
 ```php
 $mailer = new Mailer('templated');
 $mailer->setViewVars(['value' => 12345]);
 ```
-Or you can use the view builder methods ``ViewBuilder::setVar()`` and
-``ViewBuilder::setVars()``.
+Or you can use the view builder methods `ViewBuilder::setVar()` and
+`ViewBuilder::setVars()`.
 
 In your email templates you can use these with
 ```php
 <p>Here is your value: <b><?= $value ?></b></p>
 ```
 You can use helpers in emails as well, much like you can in normal template files.
-By default only the ``HtmlHelper`` is loaded. You can load additional
-helpers using the ``ViewBuilder::addHelpers()`` method
+By default only the `HtmlHelper` is loaded. You can load additional
+helpers using the `ViewBuilder::addHelpers()` method
 ```php
 $mailer->viewBuilder()->addHelpers(['Html', 'Custom', 'Text']);
 ```
@@ -211,7 +211,7 @@ When adding helpers be sure to include 'Html' or it will be removed from the
 helpers loaded in your email template.
 
 > [!NOTE]
-> In versions prior to 4.3.0, you will need to use ``setHelpers()`` instead.
+> In versions prior to 4.3.0, you will need to use `setHelpers()` instead.
 >
 If you want to send email using templates in a plugin you can use the familiar
 :term:`plugin syntax` to do so
@@ -229,7 +229,7 @@ $mailer->viewBuilder()
     ->setLayout('Blog.auto_message')
     ->setTheme('TestTheme');
 ```
-This allows you to override the ``new_comment`` template in your theme without
+This allows you to override the `new_comment` template in your theme without
 modifying the Blog plugin. The template file needs to be created in the
 following path:
 **templates/plugin/TestTheme/plugin/Blog/email/text/new_comment.php**.
@@ -243,10 +243,10 @@ You can attach files to email messages as well. There are a few
 different formats depending on what kind of files you have, and how
 you want the filenames to appear in the recipient's mail client:
 
-1. Array: ``$mailer->setAttachments(['/full/file/path/file.png'])`` will
+1. Array: `$mailer->setAttachments(['/full/file/path/file.png'])` will
 attach this file with the name file.png..
 2. Array with key:
-``$mailer->setAttachments(['photo.png' => '/full/some_hash.png'])`` will
+`$mailer->setAttachments(['photo.png' => '/full/some_hash.png'])` will
 attach some_hash.png with the name photo.png. The recipient will see
 photo.png, not some_hash.png.
 3. Nested arrays
@@ -263,15 +263,15 @@ The above will attach the file with different mimetype and with custom
 Content ID (when set the content ID the attachment is transformed to inline).
 The mimetype and contentId are optional in this form.
 
-3.1. When you are using the ``contentId``, you can use the file in the HTML
-body like ``<img src="cid:my-content-id">``.
+3.1. When you are using the `contentId`, you can use the file in the HTML
+body like `<img src="cid:my-content-id">`.
 
-3.2. You can use the ``contentDisposition`` option to disable the
-``Content-Disposition`` header for an attachment. This is useful when
+3.2. You can use the `contentDisposition` option to disable the
+`Content-Disposition` header for an attachment. This is useful when
 sending ical invites to clients using outlook.
 
-3.3 Instead of the ``file`` option you can provide the file contents as
-a string using the ``data`` option. This allows you to attach files without
+3.3 Instead of the `file` option you can provide the file contents as
+a string using the `data` option. This allows you to attach files without
 needing file paths to them.
 
 ### Relaxing Address Validation Rules
@@ -296,21 +296,21 @@ set the domain name for Mailer to use. It will serve as the host name for the
 message id (since there is no host name in a CLI environment)
 ```php
 $mailer->setDomain('www.example.org');
-// Results in message ids like ``<UUID@www.example.org>`` (valid)
+// Results in message ids like `<UUID@www.example.org>` (valid)
 // Instead of `<UUID@>`` (invalid)
 ```
 A valid message id can help to prevent emails ending up in spam folders.
 
 ## Creating Reusable Emails
 
-Until now we have seen how to directly use the the ``Mailer`` class to create and
+Until now we have seen how to directly use the the `Mailer` class to create and
 send one emails. But main feature of mailer is to allow creating reusable emails
 throughout your application. They can also be used to contain multiple email
 configurations in one location. This helps keep your code DRYer and keeps email
 configuration noise out of other areas in your application.
 
-In this example we will be creating a ``Mailer`` that contains user-related
-emails. To create our ``UserMailer``, create the file
+In this example we will be creating a `Mailer` that contains user-related
+emails. To create our `UserMailer`, create the file
 **src/Mailer/UserMailer.php**. The contents of the file should look like the
 following
 ```php
@@ -340,9 +340,9 @@ class UserMailer extends Mailer
 ```
 In our example we have created two methods, one for sending a welcome email, and
 another for sending a password reset email. Each of these methods expect a user
-``Entity`` and utilizes its properties for configuring each email.
+`Entity` and utilizes its properties for configuring each email.
 
-We are now able to use our ``UserMailer`` to send out our user-related emails
+We are now able to use our `UserMailer` to send out our user-related emails
 from anywhere in our application. For example, if we wanted to send our welcome
 email we could do the following
 ```php
@@ -368,10 +368,10 @@ class UsersController extends AppController
 }
 ```
 If we wanted to completely separate sending a user their welcome email from our
-application's code, we can have our ``UserMailer`` subscribe to the
-``Model.afterSave`` event. By subscribing to an event, we can keep our
+application's code, we can have our `UserMailer` subscribe to the
+`Model.afterSave` event. By subscribing to an event, we can keep our
 application's user-related classes completely free of email-related logic and
-instructions. For example, we could add the following to our ``UserMailer``
+instructions. For example, we could add the following to our `UserMailer`
 ```php
 public function implementedEvents(): array
 {
@@ -388,7 +388,7 @@ public function onRegistration(EventInterface $event, EntityInterface $entity, A
 }
 ```
 You can now register the mailer as an event listener and the
-``onRegistration()`` method will be invoked every time the ``Model.afterSave``
+`onRegistration()` method will be invoked every time the `Model.afterSave`
 event is fired
 ```php
 // attach to Users event manager
@@ -401,7 +401,7 @@ $this->Users->getEventManager()->on($this->getMailer('User'));
 ## Configuring Transports
 
 Email messages are delivered by transports. Different transports allow you to
-send messages via PHP's ``mail()`` function, SMTP servers, or not at all which
+send messages via PHP's `mail()` function, SMTP servers, or not at all which
 is useful for debugging. Configuring transports allows you to keep configuration
 data out of your application code and makes deployment simpler as you can simply
 change the configuration data. An example transport configuration looks like
@@ -424,7 +424,7 @@ change the configuration data. An example transport configuration looks like
 ],
 ```
 Transports can also be configured at runtime using
-``TransportFactory::setConfig()``
+`TransportFactory::setConfig()`
 ```php
 use Cake\Mailer\TransportFactory;
 
@@ -437,9 +437,9 @@ TransportFactory::setConfig('gmail', [
     'className' => 'Smtp'
 ]);
 ```
-You can configure SSL SMTP servers, like Gmail. To do so, put the ``ssl://``
+You can configure SSL SMTP servers, like Gmail. To do so, put the `ssl://`
 prefix in the host and configure the port value accordingly. You can also
-enable TLS SMTP using the ``tls`` option
+enable TLS SMTP using the `tls` option
 ```php
 use Cake\Mailer\TransportFactory;
 
@@ -513,15 +513,15 @@ class ExampleTransport extends AbstractTransport
     }
 }
 ```
-You must implement the method ``send(Message $message)`` with your custom logic.
+You must implement the method `send(Message $message)` with your custom logic.
 
 ## Sending emails without using Mailer
 
-The ``Mailer`` is a higher level abstraction class which acts as a bridge between
-the ``Cake\Mailer\Message``, ``Cake\Mailer\Renderer`` and ``Cake\Mailer\AbstractTransport``
+The `Mailer` is a higher level abstraction class which acts as a bridge between
+the `Cake\Mailer\Message`, `Cake\Mailer\Renderer` and `Cake\Mailer\AbstractTransport`
 classes to configure emails with a fluent interface.
 
-If you want you can use these classes directly with the ``Mailer`` too.
+If you want you can use these classes directly with the `Mailer` too.
 
 For example
 ```php
@@ -539,13 +539,13 @@ $message
 $transport = new \Cake\Mailer\Transport\MailTransport();
 $result = $transport->send($message);
 ```
-You can even skip using the ``Renderer`` and set the message body directly
-using ``Message::setBodyText()`` and ``Message::setBodyHtml()`` methods.
+You can even skip using the `Renderer` and set the message body directly
+using `Message::setBodyText()` and `Message::setBodyHtml()` methods.
 <a id="email-testing"></a>
 ## Testing Mailers
 
-To test mailers, add ``Cake\TestSuite\EmailTrait`` to your test case.
-The ``MailerTrait`` uses PHPUnit hooks to replace your application's email transports
+To test mailers, add `Cake\TestSuite\EmailTrait` to your test case.
+The `MailerTrait` uses PHPUnit hooks to replace your application's email transports
 with a proxy that intercepts email messages and allows you to do assertions
 on the mail that would be delivered.
 
@@ -591,7 +591,7 @@ public function testName()
 ```
 ### Assertion methods
 
-The ``Cake\TestSuite\EmailTrait`` trait provides the following assertions
+The `Cake\TestSuite\EmailTrait` trait provides the following assertions
 ```php
 // Asserts an expected number of emails were sent
 $this->assertMailCount($count);

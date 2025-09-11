@@ -34,21 +34,21 @@ App::className('DebugKit.Toolbar', 'Controller/Component', 'Component');
 App::className('App\Cache\ComboCache');
 // Returns App\Cache\ComboCache
 ```
-When resolving classes, the ``App`` namespace will be tried, and if the
-class does not exist the ``Cake`` namespace will be attempted. If both
-class names do not exist, ``false`` will be returned.
+When resolving classes, the `App` namespace will be tried, and if the
+class does not exist the `Cake` namespace will be attempted. If both
+class names do not exist, `false` will be returned.
 
 ## Finding Paths to Resources
 
 #### Static Method `Cake\Core\App::path(string $package, ?string $plugin = null)`
 
 
-The method returns paths set using ``App.paths`` app config
+The method returns paths set using `App.paths` app config
 ```php
-// Get the templates path set using ``App.paths.templates`` app config.
+// Get the templates path set using `App.paths.templates` app config.
 App::path('templates');
 ```
-The same way you can retrieve paths for ``locales``, ``plugins``.
+The same way you can retrieve paths for `locales`, `plugins`.
 
 ## Finding Paths to Namespaces
 
@@ -62,7 +62,7 @@ App::classPath('Controller');
 ```
 This can be done for all namespaces that are part of your application.
 
-``App::classPath()`` will only return the default path, and will not be able to
+`App::classPath()` will only return the default path, and will not be able to
 provide any information about additional paths the autoloader is configured
 for.
 
@@ -81,16 +81,16 @@ a theme.
 
 ## Loading Vendor Files
 
-Ideally vendor files should be autoloaded with ``Composer``, if you have vendor
+Ideally vendor files should be autoloaded with `Composer`, if you have vendor
 files that cannot be autoloaded or installed with Composer you will need to use
-``require`` to load them.
+`require` to load them.
 
 If you cannot install a library with Composer, it is best to install each library in
-a directory following Composer's convention of ``vendor/$author/$package``.
+a directory following Composer's convention of `vendor/$author/$package`.
 If you had a library called AcmeLib, you could install it into
-``vendor/Acme/AcmeLib``. Assuming it did not use PSR-0 compatible classnames
-you could autoload the classes within it using ``classmap`` in your
-application's ``composer.json``
+`vendor/Acme/AcmeLib`. Assuming it did not use PSR-0 compatible classnames
+you could autoload the classes within it using `classmap` in your
+application's `composer.json`
 ```php
 "autoload": {
     "psr-4": {
@@ -104,7 +104,7 @@ application's ``composer.json``
 ```
 If your vendor library does not use classes, and instead provides functions, you
 can configure Composer to load these files at the beginning of each request
-using the ``files`` autoloading strategy
+using the `files` autoloading strategy
 ```php
 "autoload": {
     "psr-4": {

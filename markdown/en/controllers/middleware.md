@@ -32,21 +32,21 @@ on [The Packagist](https://packagist.org).
 
 CakePHP provides several middleware to handle common tasks in web applications:
 
-- ``Cake\Error\Middleware\ErrorHandlerMiddleware`` traps exceptions from the
+- `Cake\Error\Middleware\ErrorHandlerMiddleware` traps exceptions from the
   wrapped middleware and renders an error page using the
   [/development/errors` Exception handler.
-- ``Cake\Routing\AssetMiddleware`` checks whether the request is referring to a
+- `Cake\Routing\AssetMiddleware` checks whether the request is referring to a
   theme or plugin asset file, such as a CSS, JavaScript or image file stored in
   either a plugin's webroot folder or the corresponding one for a Theme.
-- ``Cake\Routing\Middleware\RoutingMiddleware`` uses the ``Router`` to parse the
+- `Cake\Routing\Middleware\RoutingMiddleware` uses the `Router` to parse the
   incoming URL and assign routing parameters to the request.
-- ``Cake\I18n\Middleware\LocaleSelectorMiddleware`` enables automatic language
-  switching from the ``Accept-Language`` header sent by the browser.
-- ``Cake\Http\Middleware\EncryptedCookieMiddleware`` gives you the ability to
+- `Cake\I18n\Middleware\LocaleSelectorMiddleware` enables automatic language
+  switching from the `Accept-Language` header sent by the browser.
+- `Cake\Http\Middleware\EncryptedCookieMiddleware` gives you the ability to
   manipulate encrypted cookies in case you need to manipulate cookie with
   obfuscated data.
-- ``Cake\Http\Middleware\BodyParserMiddleware`` allows you to decode JSON, XML
-  and other encoded request bodies based on ``Content-Type`` header.
+- `Cake\Http\Middleware\BodyParserMiddleware` allows you to decode JSON, XML
+  and other encoded request bodies based on `Content-Type` header.
 - [Cake\Http\Middleware\HttpsEnforcerMiddleware](security/https-enforcer.md)
   requires HTTPS to be used.
 - [Cake\Http\Middleware\CsrfProtectionMiddleware](security/csrf.md) adds
@@ -65,7 +65,7 @@ CakePHP provides several middleware to handle common tasks in web applications:
 - [Cake\Http\Middleware\CspMiddleware](security/content-security-policy.md)
   makes it simpler to add Content-Security-Policy headers to your application.
 - [Cake\Http\Middleware\SecurityHeadersMiddleware](security/security-headers.md)
-  makes it possible to add security related headers like.md)`X-Frame-Options`` to
+  makes it possible to add security related headers like.md)`X-Frame-Options` to
   responses.
 <a id="using-middleware"></a>
 ## Using Middleware
@@ -73,10 +73,10 @@ CakePHP provides several middleware to handle common tasks in web applications:
 Middleware can be applied to your application globally, to individual
 routing scopes, or to specific controllers.
 
-To apply middleware to all requests, use the ``middleware`` method of your
-``App\Application`` class. Your application's ``middleware`` hook method will be
+To apply middleware to all requests, use the `middleware` method of your
+`App\Application` class. Your application's `middleware` hook method will be
 called at the beginning of the request process, you can use the
-``MiddlewareQueue`` object to attach middleware
+`MiddlewareQueue`` object to attach middleware
 
 ```php
 namespace App;
@@ -103,7 +103,7 @@ class Application extends BaseApplication
     }
 }
 ```
-In addition to adding to the end of the ``MiddlewareQueue`` you can do
+In addition to adding to the end of the `MiddlewareQueue` you can do
 a variety of operations
 ```php
 $layer = new \App\Middleware\CustomMiddleware;
@@ -140,7 +140,7 @@ or [Controller middleware](controllers.md#controller-middleware).
 
 ### Adding Middleware from Plugins
 
-Plugins can use their ``middleware`` hook method to apply any middleware they
+Plugins can use their `middleware` hook method to apply any middleware they
 have to the application's middleware queue
 ```php
 // in plugins/ContactManager/src/Plugin.php
@@ -163,17 +163,17 @@ class Plugin extends BasePlugin
 ## Creating Middleware
 
 Middleware can either be implemented as anonymous functions (Closures), or classes
-which extend ``Psr\Http\Server\MiddlewareInterface``. While Closures are suitable
+which extend `Psr\Http\Server\MiddlewareInterface`. While Closures are suitable
 for smaller tasks they make testing harder, and can create a complicated
-``Application`` class. Middleware classes in CakePHP have a few conventions:
+`Application` class. Middleware classes in CakePHP have a few conventions:
 
 - Middleware class files should be put in **src/Middleware**. For example:
   **src/Middleware/CorsMiddleware.php**
-- Middleware classes should be suffixed with ``Middleware``. For example:
-  ``LinkMiddleware``.
-- Middleware must implement ``Psr\Http\Server\MiddlewareInterface``.
+- Middleware classes should be suffixed with `Middleware`. For example:
+  `LinkMiddleware`.
+- Middleware must implement `Psr\Http\Server\MiddlewareInterface`.
 
-Middleware can return a response either by calling ``$handler->handle()`` or by
+Middleware can return a response either by calling `$handler->handle()` or by
 creating their own response. We can see both options in our simple middleware
 ```php
 // In src/Middleware/TrackingCookieMiddleware.php
@@ -268,14 +268,14 @@ $middlewareQueue->add($cookies);
 > *exclusively* for cookie data.
 >
 The encryption algorithms and padding style used by the cookie middleware are
-backwards compatible with ``CookieComponent`` from earlier versions of CakePHP.
+backwards compatible with `CookieComponent` from earlier versions of CakePHP.
 <a id="body-parser-middleware"></a>
 ## Body Parser Middleware
 
 If your application accepts JSON, XML or other encoded request bodies, the
-``BodyParserMiddleware`` will let you decode those requests into an array that
-is available via ``$request->getParsedData()`` and ``$request->getData()``. By
-default only ``json`` bodies will be parsed, but XML parsing can be enabled with
+`BodyParserMiddleware` will let you decode those requests into an array that
+is available via `$request->getParsedData()` and `$request->getData()`. By
+default only `json` bodies will be parsed, but XML parsing can be enabled with
 an option. You can also define your own parsers
 ```php
 use Cake\Http\Middleware\BodyParserMiddleware;

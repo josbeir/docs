@@ -23,39 +23,39 @@ only what you need.
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::create(mixed $context = null, array $options = [])`
 
 
-- ``$context`` - The context for which the form is being defined. Can be an ORM
-  entity, ORM resultset, ``Form`` instance, array of metadata or ``null`` (to make a
+- `$context` - The context for which the form is being defined. Can be an ORM
+  entity, ORM resultset, `Form` instance, array of metadata or `null` (to make a
   model-less form).
-- ``$options`` - An array of options and/or HTML attributes.
+- `$options` - An array of options and/or HTML attributes.
 
 The first method you'll need to use in order to take advantage of the FormHelper
-is ``create()``. This method outputs an opening form tag.
+is `create()`. This method outputs an opening form tag.
 
-All parameters are optional. If ``create()`` is called with no parameters
+All parameters are optional. If `create()` is called with no parameters
 supplied, it assumes you are building a form that submits to the current
 controller, via the current URL. The default method for form submission is POST.
-If you were to call ``create()`` inside the view for ``UsersController::add()``,
+If you were to call `create()` inside the view for `UsersController::add()`,
 you would see something like the following output in the rendered view:
 
 
 ```html
 <form method="post" action="/users/add">
 ```
-The ``$context`` argument is used as the form's 'context'. There are several
+The `$context` argument is used as the form's 'context'. There are several
 built-in form contexts and you can add your own, which we'll cover below, in
 a following section. The built-in providers map to the following values of
-``$context``:
+``$context`:
 
-- An ``Entity`` instance or an iterator will map to
+- An `Entity`` instance or an iterator will map to
   [EntityContext](https://api.cakephp.org/5.x/class-Cake.View.Form.EntityContext.html);
   this context class allows FormHelper to work with results from the
   built-in ORM.
 
-- An array containing the ``'schema'`` key, will map to
+- An array containing the `'schema'` key, will map to
   [ArrayContext](https://api.cakephp.org/5.x/class-Cake.View.Form.ArrayContext.html)
   which allows you to create simple data structures to build forms against.
 
-- ``null`` will map to
+- `null` will map to
   [NullContext](https://api.cakephp.org/5.x/class-Cake.View.Form.NullContext.html);
   this context class
   simply satisfies the interface FormHelper requires. This context is useful if
@@ -64,7 +64,7 @@ a following section. The built-in providers map to the following values of
 Once a form has been created with a context, all controls you create will use the
 active context. In the case of an ORM backed form, FormHelper can access
 associated data, validation errors and schema metadata. You can close the active
-context using the ``end()`` method, or by calling ``create()`` again.
+context using the `end()` method, or by calling `create()` again.
 
 To create a form for an entity, do the following
 ```php
@@ -76,9 +76,9 @@ Output:
 ```html
 <form method="post" action="/articles/add">
 ```
-This will POST the form data to the ``add()`` action of ArticlesController.
+This will POST the form data to the `add()` action of ArticlesController.
 However, you can also use the same logic to create an edit form. The FormHelper
-uses the ``Entity`` object to automatically detect whether to
+uses the `Entity` object to automatically detect whether to
 create an *add* or *edit* form. If the provided entity is not 'new', the form
 will be created as an *edit* form.
 
@@ -106,59 +106,59 @@ Output:
 <input type="hidden" name="_method" value="PUT">
 ```
 > [!NOTE]
-> Since this is an *edit* form, a hidden ``input`` field is generated to
+> Since this is an *edit* form, a hidden `input` field is generated to
 > override the default HTTP method.
 >
-In some cases, the entity's ID is automatically appended to the end of the form's ``action`` URL. If you would like to *avoid* an ID being added to the URL, you can pass a string to ``$options['url']``, such as ``'/my-account'`` or ``\Cake\Routing\Router::url(['controller' => 'Users', 'action' => 'myAccount'])``.
+In some cases, the entity's ID is automatically appended to the end of the form's `action` URL. If you would like to *avoid* an ID being added to the URL, you can pass a string to `$options['url']`, such as `'/my-account'` or `\Cake\Routing\Router::url(['controller' => 'Users', 'action' => 'myAccount'])`.
 
 ### Options for Form Creation
 
-The ``$options`` array is where most of the form configuration
+The `$options` array is where most of the form configuration
 happens. This special array can contain a number of different
 key-value pairs that affect the way the form tag is generated.
 Valid values:
 
-- ``'type'`` - Allows you to choose the type of form to create. If no type is
+- `'type'` - Allows you to choose the type of form to create. If no type is
   provided then it will be autodetected based on the form context.
   Valid values:
 
-  - ``'get'`` - Will set the form method to HTTP GET.
-  - ``'file'`` - Will set the form method to POST and the ``'enctype'`` to
+  - `'get'` - Will set the form method to HTTP GET.
+  - `'file'` - Will set the form method to POST and the `'enctype'` to
 "multipart/form-data".
-  - ``'post'`` - Will set the method to POST.
-  - ``'put', 'delete', 'patch'`` - Will override the HTTP method with PUT,
+  - `'post'` - Will set the method to POST.
+  - `'put', 'delete', 'patch'` - Will override the HTTP method with PUT,
 DELETE or PATCH respectively, when the form is submitted.
 
-- ``'method'`` - Valid values are the same as above. Allows you to explicitly
+- `'method'` - Valid values are the same as above. Allows you to explicitly
   override the form's method.
 
-- ``'url'`` - Specify the URL the form will submit to. Can be a string or a URL
+- `'url'` - Specify the URL the form will submit to. Can be a string or a URL
   array.
 
-- ``'encoding'`` - Sets the ``accept-charset`` encoding for the form. Defaults
-  to ``Configure::read('App.encoding')``.
+- `'encoding'` - Sets the `accept-charset` encoding for the form. Defaults
+  to `Configure::read('App.encoding')`.
 
-- ``'enctype'`` - Allows you to set the form encoding explicitly.
+- `'enctype'` - Allows you to set the form encoding explicitly.
 
-- ``'templates'`` - The templates you want to use for this form. Any templates
+- `'templates'` - The templates you want to use for this form. Any templates
   provided will be merged on top of the already loaded templates. Can be either
-  a filename (without extension) from ``/config`` or an array of templates to use.
+  a filename (without extension) from `/config` or an array of templates to use.
 
-- ``'context'`` - Additional options for the form context class. (For example
-  the ``EntityContext`` accepts a ``'table'`` option that allows you to set the
+- `'context'` - Additional options for the form context class. (For example
+  the `EntityContext` accepts a `'table'` option that allows you to set the
   specific Table class the form should be based on.)
 
-- ``'idPrefix'`` - Prefix for generated ID attributes.
+- `'idPrefix'` - Prefix for generated ID attributes.
 
-- ``'templateVars'`` - Allows you to provide template variables for the
-  ``formStart`` template.
+- `'templateVars'` - Allows you to provide template variables for the
+  `formStart` template.
 
-- ``autoSetCustomValidity`` - Set to ``true`` to use custom required and notBlank
-  validation messages in the control's HTML5 validity message. Default is ``true``.
+- `autoSetCustomValidity` - Set to `true` to use custom required and notBlank
+  validation messages in the control's HTML5 validity message. Default is `true`.
 
 > [!TIP]
-> Besides the above options you can provide, in the ``$options`` argument,
-> any valid HTML attributes that you want to pass to the created ``form``
+> Besides the above options you can provide, in the `$options` argument,
+> any valid HTML attributes that you want to pass to the created `form`
 > element.
 <a id="form-values-from-query-string"></a>
 ### Getting form values from other values sources
@@ -166,17 +166,17 @@ DELETE or PATCH respectively, when the form is submitted.
 A FormHelper's values sources define where its rendered elements, such as
 input-tags, receive their values from.
 
-The supported sources are ``context``, ``data`` and ``query``. You can use one
-or more sources by setting ``valueSources`` option or by using ``setValuesSource()``.
-Any widgets generated by ``FormHelper`` will gather their values from the sources,
+The supported sources are `context`, `data` and `query`. You can use one
+or more sources by setting `valueSources` option or by using `setValuesSource()`.
+Any widgets generated by `FormHelper` will gather their values from the sources,
 in the order you setup.
 
-By default ``FormHelper`` draws its values from ``data`` or ``context``, i.e. it will
-fetch data from ``$request->getData()`` or, if not present, from the active context's
-data, that are the entity's data in the case of ``EntityContext``.
+By default `FormHelper` draws its values from `data` or `context`, i.e. it will
+fetch data from `$request->getData()` or, if not present, from the active context's
+data, that are the entity's data in the case of `EntityContext`.
 
 If however, you are building a form that needs to read from the query string, you can
-change where ``FormHelper`` reads input data from
+change where `FormHelper` reads input data from
 ```php
 // Use query string instead of request data:
 echo $this->Form->create($article, [
@@ -191,19 +191,19 @@ echo $this->Form
 ```
 When input data has to be processed by the entity, i.e. marshal transformations, table
 query result or entity computations, and displayed after one or multiple form submissions
-where request data is retained, you need to put ``context`` first
+where request data is retained, you need to put `context` first
 ```php
 // Prioritize context over request data:
 echo $this->Form->create($article,
     'valueSources' => ['context', 'data'],
 ]);
 ```
-The value sources will be reset to the default ``['data', 'context']`` when ``end()``
+The value sources will be reset to the default `['data', 'context']` when `end()`
 is called.
 
 ### Changing the HTTP Method for a Form
 
-By using the ``type`` option you can change the HTTP method a form will use
+By using the `type` option you can change the HTTP method a form will use
 ```php
 echo $this->Form->create($article, ['type' => 'get']);
 ```
@@ -211,10 +211,10 @@ Output:
 ```html
 <form method="get" action="/articles/edit/5">
 ```
-Specifying a ``'file'`` value for ``type``, changes the form submission method
-to 'post', and includes an ``enctype`` of "multipart/form-data" on the form tag.
+Specifying a `'file'` value for `type`, changes the form submission method
+to 'post', and includes an `enctype` of "multipart/form-data" on the form tag.
 This is to be used if there are any file elements inside the form. The absence
-of the proper ``enctype`` attribute will cause the file uploads not to function.
+of the proper `enctype` attribute will cause the file uploads not to function.
 
 For example
 ```php
@@ -224,7 +224,7 @@ Output:
 ```html
 <form enctype="multipart/form-data" method="post" action="/articles/add">
 ```
-When using ``'put'``, ``'patch'`` or ``'delete'`` as ``'type'`` values, your
+When using `'put'`, `'patch'` or `'delete'` as `'type'` values, your
 form will be functionally equivalent to a 'post' form, but when submitted, the
 HTTP request method will be overridden with 'PUT', 'PATCH' or 'DELETE',
 respectively.
@@ -232,12 +232,12 @@ This allows CakePHP to emulate proper REST support in web browsers.
 
 ### Setting a URL for the Form
 
-Using the ``'url'`` option allows you to point the form to a specific action in
+Using the `'url'` option allows you to point the form to a specific action in
 your current controller or another controller in your application.
 
 For example,
-if you'd like to point the form to the ``publish()`` action of the current
-controller, you would supply an ``$options`` array, like the following
+if you'd like to point the form to the `publish()` action of the current
+controller, you would supply an `$options` array, like the following
 ```php
 echo $this->Form->create($article, ['url' => ['action' => 'publish']]);
 ```
@@ -271,7 +271,7 @@ Output:
 ```html
 <form method="get" action="https://www.google.com/search">
 ```
-Use ``'url' => false`` if you don't want to output a URL as the form action.
+Use `'url' => false` if you don't want to output a URL as the form action.
 
 ### Using Custom Validators
 
@@ -284,8 +284,8 @@ echo $this->Form->create($user, [
     'context' => ['validator' => 'register'],
 ]);
 ```
-The above will use validation rules defined in the ``register`` validator, which
-are defined by ``UsersTable::validationRegister()``, for ``$user`` and all
+The above will use validation rules defined in the `register` validator, which
+are defined by `UsersTable::validationRegister()`, for `$user` and all
 related associations. If you are creating a form for associated entities, you
 can define validation rules for each association by using an array
 ```php
@@ -298,14 +298,14 @@ echo $this->Form->create($user, [
     ],
 ]);
 ```
-The above would use ``register`` for the user, and ``default`` for the user's
+The above would use `register` for the user, and `default` for the user's
 comments. FormHelper uses validators to generate HTML5 required attributes,
 relevant ARIA attributes, and set error messages with the [browser validator API](https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms/Form_validation#Customized_error_messages)
 . If you would like to disable HTML5 validation messages use
 ```php
 $this->Form->setConfig('autoSetCustomValidity', false);
 ```
-This will not disable ``required``/``aria-required`` attributes.
+This will not disable `required`/`aria-required` attributes.
 
 ### Creating context classes
 
@@ -314,7 +314,7 @@ encounter you may need to build a new context class if you are using a different
 ORM. In these situations you need to implement the
 [Cake\\View\\Form\\ContextInterface](https://api.cakephp.org/5.x/interface-Cake.View.Form.ContextInterface.html) . Once
 you have implemented this interface you can wire your new context into the
-FormHelper. It is often best to do this in a ``View.beforeRender`` event
+FormHelper. It is often best to do this in a `View.beforeRender` event
 listener, or in an application view class
 ```php
 $this->Form->addContextProvider('myprovider', function ($request, $data) {
@@ -332,26 +332,26 @@ return an object. If there is no match return null.
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::control(string $fieldName, array $options = [])`
 
 
-- ``$fieldName`` - A field name in the form ``'Modelname.fieldname'``.
-- ``$options`` - An optional array that can include both
+- `$fieldName` - A field name in the form `'Modelname.fieldname'`.
+- `$options` - An optional array that can include both
   [control-specific-options](views/helpers/form.md#control-specific-options), and options of the other methods (which
-  ``control()`` employs internally to generate various HTML elements) as
+  `control()` employs internally to generate various HTML elements) as
   well as any valid HTML attributes.
 
-The ``control()`` method lets you generate complete form controls. These
-controls will include a wrapping ``div``, ``label``, control widget, and validation error if
+The `control()` method lets you generate complete form controls. These
+controls will include a wrapping `div`, `label`, control widget, and validation error if
 necessary. By using the metadata in the form context, this method will choose an
-appropriate control type for each field. Internally ``control()`` uses the other
+appropriate control type for each field. Internally `control()` uses the other
 methods of FormHelper.
 
 > [!TIP]
-> Please note that while the fields generated by the ``control()`` method are
+> Please note that while the fields generated by the `control()` method are
 > called generically "inputs" on this page, technically speaking, the
-> ``control()`` method can generate not only all of the HTML ``input`` type
-> elements, but also other HTML form elements such as ``select``,
-> ``button``, ``textarea``.
+> `control()` method can generate not only all of the HTML `input` type
+> elements, but also other HTML form elements such as `select`,
+> `button`, `textarea`.
 >
-By default the ``control()`` method will employ the following widget templates
+By default the `control()` method will employ the following widget templates
 ```html
 'inputContainer' => '<div class="{{constainerClass}} {{type}}{{required}}">{{content}}</div>'
 'input' => '<input type="{{type}}" name="{{name}}"{{attrs}}>'
@@ -401,33 +401,33 @@ select with years
 binary
 file
 
-The ``$options`` parameter allows you to choose a specific control type if
+The `$options` parameter allows you to choose a specific control type if
 you need to
 ```php
 echo $this->Form->control('published', ['type' => 'checkbox']);
 ```
 > [!TIP]
-> As a small subtlety, generating specific elements via the ``control()``
-> form method will always also generate the wrapping ``div``, by default.
+> As a small subtlety, generating specific elements via the `control()`
+> form method will always also generate the wrapping `div`, by default.
 > Generating the same type of element via one of the specific form methods
-> (e.g. ``$this->Form->checkbox('published');``) in most cases won't generate
-> the wrapping ``div``. Depending on your needs you can use one or another.
+> (e.g. `$this->Form->checkbox('published');`) in most cases won't generate
+> the wrapping `div`. Depending on your needs you can use one or another.
 <a id="html5-required"></a>
-The wrapping ``div`` will have a ``required`` class name appended if the
+The wrapping `div` will have a `required` class name appended if the
 validation rules for the model's field indicate that it is required and not
-allowed to be empty. You can disable automatic ``required`` flagging using the
-``'required'`` option
+allowed to be empty. You can disable automatic `required` flagging using the
+`'required'` option
 ```php
 echo $this->Form->control('title', ['required' => false]);
 ```
 To skip browser validation triggering for the whole form you can set option
-``'formnovalidate' => true`` for the input button you generate using
-`Cake\View\Helper\FormHelper::submit()` or set ``'novalidate' =>
-true`` in options for `Cake\View\Helper\FormHelper::create()`.
+`'formnovalidate' => true` for the input button you generate using
+`Cake\View\Helper\FormHelper::submit()` or set `'novalidate' =>
+true` in options for `Cake\View\Helper\FormHelper::create()`.
 
 For example, let's assume that your Users model includes fields for a
 *username* (varchar), *password* (varchar), *approved* (datetime) and
-*quote* (text). You can use the ``control()`` method of the FormHelper to
+*quote* (text). You can use the `control()` method of the FormHelper to
 create appropriate controls for all of these form fields
 ```php
 echo $this->Form->create($user);
@@ -455,9 +455,9 @@ A more extensive example showing some options for a date field::
 Besides the specific [control-specific-options](views/helpers/form.md#control-specific-options),
 you also can specify any option accepted by corresponding specific method
 for the chosen (or inferred by CakePHP)
-control type and any HTML attribute (for instance ``onfocus``).
+control type and any HTML attribute (for instance `onfocus`).
 
-If you want to create a ``select`` form field while using a *belongsTo* (or
+If you want to create a `select` form field while using a *belongsTo* (or
 *hasOne*) relation, you can add the following to your UsersController
 (assuming your User *belongsTo* Group)
 ```php
@@ -467,7 +467,7 @@ Afterwards, add the following to your view template::
 
     echo $this->Form->control('group_id', ['options' => $groups]);
 
-To make a ``select`` box for a *belongsToMany* Groups association you can
+To make a `select` box for a *belongsToMany* Groups association you can
 add the following to your UsersController
 ```php
 $this->set('groups', $this->Users->Groups->find('list')->all());
@@ -477,7 +477,7 @@ Afterwards, add the following to your view template::
     echo $this->Form->control('groups._ids', ['options' => $groups]);
 
 If your model name consists of two or more words (e.g.
-"UserGroups"), when passing the data using ``set()`` you should name your
+"UserGroups"), when passing the data using `set()` you should name your
 data in a pluralised and
 [lower camelCased](https://en.wikipedia.org/wiki/Camel_case#Variations_and_synonyms)
 format as follows
@@ -485,46 +485,46 @@ format as follows
 $this->set('userGroups', $this->UserGroups->find('list')->all());
 ```
 > [!NOTE]
-> You should not use ``FormHelper::control()`` to generate submit buttons. Use
+> You should not use `FormHelper::control()` to generate submit buttons. Use
 > `Cake\View\Helper\FormHelper::submit()` instead.
 >
 ### Field Naming Conventions
 
 When creating control widgets you should name your fields after the matching
 attributes in the form's entity. For example, if you created a form for an
-``$article`` entity, you would create fields named after the properties. E.g.
-``title``, ``body`` and ``published``.
+`$article` entity, you would create fields named after the properties. E.g.
+`title`, `body` and `published`.
 
 You can create controls for associated models, or arbitrary models by passing in
-``association.fieldname`` as the first parameter
+`association.fieldname` as the first parameter
 ```php
 echo $this->Form->control('association.fieldname');
 ```
 Any dots in your field names will be converted into nested request data. For
-example, if you created a field with a name ``0.comments.body`` you would get
-a name attribute that looks like ``0[comments][body]``. This convention matches
+example, if you created a field with a name `0.comments.body` you would get
+a name attribute that looks like `0[comments][body]`. This convention matches
 the conventions you use with the ORM. Details for the various association types
 can be found in the [associated-form-inputs](views/helpers/form.md#associated-form-inputs) section.
 
 When creating datetime related controls, FormHelper will append a field-suffix.
-You may notice additional fields named ``year``, ``month``, ``day``, ``hour``,
-``minute``, or ``meridian`` being added. These fields will be automatically
-converted into ``DateTime`` objects when entities are marshalled.
+You may notice additional fields named `year`, `month`, `day`, `hour`,
+`minute`, or `meridian` being added. These fields will be automatically
+converted into `DateTime` objects when entities are marshalled.
 <a id="control-specific-options"></a>
 ### Options for Control
 
-``FormHelper::control()`` supports a large number of options via its ``$options``
-argument. In addition to its own options, ``control()`` accepts options for the
-inferred/chosen generated control types (e.g. for ``checkbox`` or ``textarea``),
+`FormHelper::control()` supports a large number of options via its `$options`
+argument. In addition to its own options, `control()` accepts options for the
+inferred/chosen generated control types (e.g. for `checkbox` or `textarea`),
 as well as HTML attributes. This subsection will cover the options specific to
-``FormHelper::control()``.
+`FormHelper::control()`.
 
-- ``$options['type']`` - A string that specifies the widget type
+- `$options['type']` - A string that specifies the widget type
   to be generated. In addition to the field types found in the
-  [automagic-form-elements](views/helpers/form.md#automagic-form-elements), you can also create ``'file'``,
-  ``'password'``, and any other type supported by HTML5. By specifying a
-  ``'type'`` you will force the type of the generated control, overriding model
-  introspection. Defaults to ``null``.
+  [automagic-form-elements](views/helpers/form.md#automagic-form-elements), you can also create `'file'`,
+  `'password'`, and any other type supported by HTML5. By specifying a
+  `'type'` you will force the type of the generated control, overriding model
+  introspection. Defaults to `null`.
 
   For example
 ```php
@@ -542,10 +542,10 @@ Output:
     <input type="email" name="email" value="" id="email">
 </div>
 ```
-- ``$options['label']`` - Either a string caption or an array of
+- `$options['label']` - Either a string caption or an array of
   [options for the label](views/helpers/form.md#create-label). You can set this key to the
   string you would like to be displayed within the label that usually
-  accompanies the ``input`` HTML element. Defaults to ``null``.
+  accompanies the `input` HTML element. Defaults to `null`.
 
   For example
 ```php
@@ -560,8 +560,8 @@ Output:
     <input name="name" type="text" value="" id="name">
 </div>
 ```
-Alternatively, set this key to ``false`` to disable the generation of the
-  ``label`` element.
+Alternatively, set this key to `false` to disable the generation of the
+  `label` element.
 
   For example
 ```php
@@ -573,11 +573,11 @@ Output:
     <input name="name" type="text" value="" id="name">
 </div>
 ```
-If the label is disabled, and a ``placeholder`` attribute is provided, the
-  generated input will have ``aria-label`` set.
+If the label is disabled, and a `placeholder` attribute is provided, the
+  generated input will have `aria-label` set.
 
-  Set the ``label`` option to an array to provide additional options for the
-  ``label`` element. If you do this, you can use a ``'text'`` key in
+  Set the `label` option to an array to provide additional options for the
+  `label` element. If you do this, you can use a `'text'` key in
   the array to customize the label text.
 
   For example
@@ -596,16 +596,16 @@ Output:
     <input name="name" type="text" value="" id="name">
 </div>
 ```
-- ``$options['options']`` - You can provide in here an array containing
-  the elements to be generated for widgets such as ``radio`` or ``select``,
+- `$options['options']` - You can provide in here an array containing
+  the elements to be generated for widgets such as `radio` or `select`,
   which require an array of items as an argument (see
   [create-radio-button](views/helpers/form.md#create-radio-button) and [create-select-picker](views/helpers/form.md#create-select-picker) for more details).
-  Defaults to ``null``.
+  Defaults to `null`.
 
-- ``$options['error']`` - Using this key allows you to override the default
+- `$options['error']` - Using this key allows you to override the default
   model error messages and can be used, for example, to set i18n messages. To
-  disable the error message output & field classes set the ``'error'`` key to
-  ``false``. Defaults to ``null``.
+  disable the error message output & field classes set the `'error'` key to
+  `false`. Defaults to `null`.
 
   For example
 ```php
@@ -624,35 +624,35 @@ As seen above you can set the error message for each validation
   rule you have in your models. In addition you can provide i18n
   messages for your forms.
 
-  To disable the HTML entity encoding for error messages only, the ``'escape'``
+  To disable the HTML entity encoding for error messages only, the `'escape'`
   sub key can be used
 ```php
 $this->Form->control('name', [
     'error' => ['escape' => false],
 ]);
 ```
-- ``$options['nestedInput']`` - Used with checkboxes and radio buttons.
+- `$options['nestedInput']` - Used with checkboxes and radio buttons.
   Controls whether the input element is generated
-  inside or outside the ``label`` element. When ``control()`` generates a
-  checkbox or a radio button, you can set this to ``false`` to force the
-  generation of the HTML ``input`` element outside of the ``label`` element.
+  inside or outside the `label` element. When `control()` generates a
+  checkbox or a radio button, you can set this to `false` to force the
+  generation of the HTML `input` element outside of the `label` element.
 
-  On the other hand you can set this to ``true`` for any control type to force the
+  On the other hand you can set this to `true` for any control type to force the
   generated input element inside the label. If you change this for radio buttons
   then you need to also modify the default
   [radioWrapper](views/helpers/form.md#create-radio-button) template. Depending on the generated
-  control type it defaults to ``true`` or ``false``.
+  control type it defaults to `true` or `false`.
 
-- ``$options['templates']`` - The templates you want to use for this input. Any
+- `$options['templates']` - The templates you want to use for this input. Any
   specified templates will be merged on top of the already loaded templates.
-  This option can be either a filename (without extension) in ``/config`` that
+  This option can be either a filename (without extension) in `/config` that
   contains the templates you want to load, or an array of templates to use.
 
-- ``$options['labelOptions']`` - Set this to ``false`` to disable labels around
+- `$options['labelOptions']` - Set this to `false` to disable labels around
   nestedWidgets or set it to an array of attributes to be provided to the
-  ``label`` tag.
+  `label` tag.
 
-- ``$options['readonly']`` - Set the field to ``readonly`` in form.
+- `$options['readonly']` - Set the field to `readonly` in form.
 
   For example
 ```php
@@ -660,7 +660,7 @@ echo $this->Form->control('name', ['readonly' => true]);
 ```
 ## Generating Specific Types of Controls
 
-In addition to the generic ``control()`` method, ``FormHelper`` has specific
+In addition to the generic `control()` method, `FormHelper` has specific
 methods for generating a number of different types of controls. These can be used
 to generate just the control widget itself, and combined with other methods like
 `Cake\View\Helper\FormHelper::label()` and
@@ -670,16 +670,16 @@ form layouts.
 ### Common Options For Specific Controls
 
 Many of the various control element methods support a common set of options which,
-depending on the form method used, must be provided inside the ``$options`` or
-in the ``$attributes`` array argument. All of these options are also supported
-by the ``control()`` method.
+depending on the form method used, must be provided inside the `$options` or
+in the `$attributes` array argument. All of these options are also supported
+by the `control()` method.
 To reduce repetition, the common options shared by all control methods are
 as follows:
 
-- ``'id'`` - Set this key to force the value of the DOM id for the control.
-  This will override the ``'idPrefix'`` that may be set.
+- `'id'` - Set this key to force the value of the DOM id for the control.
+  This will override the `'idPrefix'` that may be set.
 
-- ``'default'`` - Used to set a default value for the control field. The
+- `'default'` - Used to set a default value for the control field. The
   value is used if the data passed to the form does not contain a value for the
   field (or if no data is passed at all). If no default value is provided, the
   column's default value will be used.
@@ -688,29 +688,29 @@ as follows:
 ```php
 echo $this->Form->text('ingredient', ['default' => 'Sugar']);
 ```
-Example with ``select`` field (size "Medium" will be selected as
+Example with `select` field (size "Medium" will be selected as
   default)
 ```php
 $sizes = ['s' => 'Small', 'm' => 'Medium', 'l' => 'Large'];
 echo $this->Form->select('size', $sizes, ['default' => 'm']);
 ```
 > [!NOTE]
-> You cannot use ``default`` to check a checkbox - instead you might
-> set the value in ``$this->request->getData()`` in your controller,
-> or set the control option ``'checked'`` to ``true``.
+> You cannot use `default` to check a checkbox - instead you might
+> set the value in `$this->request->getData()` in your controller,
+> or set the control option `'checked'` to `true`.
 >
-> Beware of using ``false`` to assign a default value. A ``false`` value is
-> used to disable/exclude options of a control field, so ``'default' => false``
-> would not set any value at all. Instead use ``'default' => 0``.
+> Beware of using `false` to assign a default value. A `false` value is
+> used to disable/exclude options of a control field, so `'default' => false`
+> would not set any value at all. Instead use `'default' => 0`.
 >
-- ``'value'`` - Used to set a specific value for the control field. This
+- `'value'` - Used to set a specific value for the control field. This
   will override any value that may else be injected from the context, such as
-  Form, Entity or ``request->getData()`` etc.
+  Form, Entity or `request->getData()` etc.
 
 > [!NOTE]
 > If you want to set a field to not render its value fetched from
-> context or valuesSource you will need to set ``'value'`` to ``''``
-> (instead of setting it to ``null``).
+> context or valuesSource you will need to set `'value'` to `''`
+> (instead of setting it to `null`).
 >
 In addition to the above options, you can mixin any HTML attribute you wish to
 use. Any non-special option name will be treated as an HTML attribute, and
@@ -720,7 +720,7 @@ applied to the generated HTML control element.
 
 The rest of the methods available in the FormHelper are for
 creating specific form elements. Many of these methods also make
-use of a special ``$options`` or ``$attributes`` parameter. In this case,
+use of a special `$options` or `$attributes` parameter. In this case,
 however, this parameter is used primarily to specify HTML tag attributes
 (such as the value or DOM id of an element in the form).
 
@@ -729,11 +729,11 @@ however, this parameter is used primarily to specify HTML tag attributes
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::text(string $name, array $options)`
 
 
-- ``$name`` - A field name in the form ``'Modelname.fieldname'``.
-- ``$options`` - An optional array including any of the
+- `$name` - A field name in the form `'Modelname.fieldname'`.
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options) as well as any valid HTML attributes.
 
-Creates a simple ``input`` HTML element of ``text`` type.
+Creates a simple `input` HTML element of `text` type.
 
 For example
 ```php
@@ -748,11 +748,11 @@ Will output:
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::password(string $fieldName, array $options)`
 
 
-- ``$fieldName`` - A field name in the form ``'Modelname.fieldname'``.
-- ``$options`` - An optional array including any of the
+- `$fieldName` - A field name in the form `'Modelname.fieldname'`.
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options) as well as any valid HTML attributes.
 
-Creates a simple ``input`` element of ``password`` type.
+Creates a simple `input` element of `password` type.
 
 For example
 ```php
@@ -767,8 +767,8 @@ Will output:
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::hidden(string $fieldName, array $options)`
 
 
-- ``$fieldName`` - A field name in the form ``'Modelname.fieldname'``.
-- ``$options`` - An optional array including any of the
+- `$fieldName` - A field name in the form `'Modelname.fieldname'`.
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options) as well as any valid HTML attributes.
 
 Creates a hidden form input.
@@ -786,8 +786,8 @@ Will output:
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::textarea(string $fieldName, array $options)`
 
 
-- ``$fieldName`` - A field name in the form ``'Modelname.fieldname'``.
-- ``$options`` - An optional array including any of the
+- `$fieldName` - A field name in the form `'Modelname.fieldname'`.
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options), of the specific textarea options (see below)
   as well as any valid HTML attributes.
 
@@ -803,9 +803,9 @@ Will output:
 ```html
 <textarea name="notes"></textarea>
 ```
-If the form is being edited (i.e. the array ``$this->request->getData()``
-contains the information previously saved for the ``User`` entity), the value
-corresponding to ``notes`` field will automatically be added to the HTML
+If the form is being edited (i.e. the array `$this->request->getData()`
+contains the information previously saved for the `User` entity), the value
+corresponding to `notes` field will automatically be added to the HTML
 generated.
 
 Example:
@@ -816,11 +816,11 @@ Example:
 ```
 **Options for Textarea**
 
-In addition to the [general-control-options](views/helpers/form.md#general-control-options), ``textarea()`` supports a
+In addition to the [general-control-options](views/helpers/form.md#general-control-options), `textarea()` supports a
 couple of specific options:
 
-- ``'escape'`` - Determines whether or not the contents of the textarea should
-  be escaped. Defaults to ``true``.
+- `'escape'` - Determines whether or not the contents of the textarea should
+  be escaped. Defaults to `true`.
 
   For example
 ```php
@@ -828,8 +828,8 @@ echo $this->Form->textarea('notes', ['escape' => false]);
 // OR....
 echo $this->Form->control('notes', ['type' => 'textarea', 'escape' => false]);
 ```
-- ``'rows', 'cols'`` - You can use these two keys to set the HTML attributes
-  which specify the number of rows and columns for the ``textarea`` field.
+- `'rows', 'cols'` - You can use these two keys to set the HTML attributes
+  which specify the number of rows and columns for the `textarea` field.
 
   For example
 ```php
@@ -847,31 +847,31 @@ all grouped in this subsection for easier reference.
 <a id="checkbox-radio-select-options"></a>
 #### Options for Select, Checkbox and Radio Controls
 
-You can find below the options which are shared by ``select()``,
-``checkbox()`` and ``radio()`` (the options particular only to one of the
+You can find below the options which are shared by `select()`,
+`checkbox()` and `radio()` (the options particular only to one of the
 methods are described in each method's own section.)
 
-- ``'value'`` - Sets or selects the value of the affected element(s):
+- `'value'` - Sets or selects the value of the affected element(s):
 
-  - For checkboxes, it sets the HTML ``'value'`` attribute assigned
-to the ``input`` element to whatever you provide as value.
+  - For checkboxes, it sets the HTML `'value'` attribute assigned
+to the `input` element to whatever you provide as value.
 
   - For radio buttons or select pickers it defines which element will be
-selected when the form is rendered (in this case ``'value'`` must be
+selected when the form is rendered (in this case `'value'` must be
 assigned a valid, existent element value). May also be used in
 combination with any select-type control,
-such as ``date()``, ``time()``, ``dateTime()``
+such as `date()`, `time()`, `dateTime()`
 ```php
 echo $this->Form->time('close_time', [
     'value' => '13:30:00',
 ]);
 ```
 > [!NOTE]
-> The ``'value'`` key for ``date()`` and ``dateTime()`` controls may also have
+> The `'value'` key for `date()` and `dateTime()` controls may also have
 > as value a UNIX timestamp, or a DateTime object.
 >
-  For a ``select`` control where you set the ``'multiple'`` attribute to
-  ``true``, you can provide an array with the values you want to select
+  For a `select` control where you set the `'multiple'` attribute to
+  `true`, you can provide an array with the values you want to select
   by default
 ```php
 // HTML <option> elements with values 1 and 3 will be rendered preselected
@@ -884,17 +884,17 @@ echo $this->Form->select(
     ]
 );
 ```
-- ``'empty'`` - Applies to ``radio()`` and ``select()``. Defaults to ``false``.
+- `'empty'` - Applies to `radio()` and `select()`. Defaults to `false`.
 
-  - When passed to ``radio()`` and set to ``true`` it will create an extra
-input element as the first radio button, with a value of ``''`` and a
-label caption equal to the string ``'empty'``. If you want to control
+  - When passed to `radio()` and set to `true` it will create an extra
+input element as the first radio button, with a value of `''` and a
+label caption equal to the string `'empty'`. If you want to control
 the label caption set this option to a string instead.
 
-  - When passed to a ``select`` method, this creates a blank HTML ``option``
+  - When passed to a `select` method, this creates a blank HTML `option`
 element with an empty value in your drop down list. If you want to have an
-empty value with text displayed instead of just a blank ``option``, pass a
-string to ``'empty'``
+empty value with text displayed instead of just a blank `option`, pass a
+string to `'empty'`
 ```php
 echo $this->Form->select(
     'field',
@@ -913,29 +913,33 @@ Output:
     <option value="4">5</option>
 </select>
 ```
-- ``'hiddenField'`` - For checkboxes and radio buttons, by default,
-  a hidden ``input`` element is also created, along with the main
-  element, so that the key in ``$this->request->getData()``
+- `'hiddenField'` - For checkboxes and radio buttons, by default,
+  a hidden `input` element is also created, along with the main
+  element, so that the key in `$this->request->getData()`
   will exist even without a value specified. For checkboxes its value
-  defaults to ``0`` and for radio buttons to ``''``.
+  defaults to `0` and for radio buttons to `''`.
 
   Example of default output:
 ```html
 <input type="hidden" name="published" value="0">
 <input type="checkbox" name="published" value="1">
 ```
-This can be disabled by setting ``'hiddenField'`` to ``false``::
+This can be disabled by setting `'hiddenField'` to `false`
 
-      echo $this->Form->checkbox('published', ['hiddenField' => false]);
+
+```php
+echo $this->Form->checkbox('published', ['hiddenField' => false]);
+
+```
 
   Which outputs:
 ```html
 <input type="checkbox" name="published" value="1">
 ```
 If you want to create multiple blocks of controls on a form, that are
-  all grouped together, you should set this parameter to ``false`` on all
+  all grouped together, you should set this parameter to `false` on all
   controls except the first. If the hidden input is on the page in multiple
-  places, only the last group of ``inputs``' values will be saved.
+  places, only the last group of `inputs`' values will be saved.
 
   In this example, only the tertiary colors would be passed, and the
   primary colors would be overridden:
@@ -972,7 +976,7 @@ If you want to create multiple blocks of controls on a form, that are
     Orange
 </label>
 ```
-Disabling ``'hiddenField'`` on the second control group would
+Disabling `'hiddenField'` on the second control group would
   prevent this behavior.
 
   You can set a hidden field to a value other than 0, such as 'N'
@@ -987,12 +991,12 @@ echo $this->Form->checkbox('published', [
 It's possible to use the Collection class to build your options array. This approach is ideal if you already have a
 collection of entities and would like to build a select element from them.
 
-You can use the ``combine`` method to build a basic options array.
+You can use the `combine` method to build a basic options array.
 ```php
 $options = $examples->combine('id', 'name');
 ```
 It's also possible to add extra attributes by expanding the array. The following will create a data attribute on the
-option element, using the ``map`` collection method.
+option element, using the `map` collection method.
 ```php
 $options = $examples->map(function ($value, $key) {
     return [
@@ -1007,25 +1011,25 @@ $options = $examples->map(function ($value, $key) {
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::checkbox(string $fieldName, array $options)`
 
 
-- ``$fieldName`` - A field name in the form ``'Modelname.fieldname'``.
-- ``$options`` - An optional array including any of the
+- `$fieldName` - A field name in the form `'Modelname.fieldname'`.
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options), or of the [checkbox-radio-select-options](views/helpers/form.md#checkbox-radio-select-options)
   above, of the checkbox-specific options (see below), as well as any valid
   HTML attributes.
 
-Creates a ``checkbox`` form element. The widget template used is
+Creates a `checkbox` form element. The widget template used is
 ```html
 'checkbox' => '<input type="checkbox" name="{{name}}" value="{{value}}"{{attrs}}>'
 ```
 **Options for Checkboxes**
 
-- ``'checked'`` - Boolean to indicate whether this checkbox will be checked.
-  Defaults to ``false``.
+- `'checked'` - Boolean to indicate whether this checkbox will be checked.
+  Defaults to `false`.
 
-- ``'disabled'`` - Create a disabled checkbox input.
+- `'disabled'` - Create a disabled checkbox input.
 
 This method also generates an associated hidden
-form ``input`` element to force the submission of data for
+form `input` element to force the submission of data for
 the specified field.
 
 For example
@@ -1038,7 +1042,7 @@ Will output:
 <input type="checkbox" name="done" value="1">
 ```
 It is possible to specify the value of the checkbox by using the
-``$options`` array.
+`$options` array.
 
 For example
 ```php
@@ -1050,7 +1054,7 @@ Will output:
 <input type="checkbox" name="done" value="555">
 ```
 If you don't want the FormHelper to create a hidden input use
-``'hiddenField'``.
+`'hiddenField'`.
 
 For example
 ```php
@@ -1066,13 +1070,13 @@ Will output:
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::radio(string $fieldName, array $options, array $attributes)`
 
 
-- ``$fieldName`` - A field name in the form ``'Modelname.fieldname'``.
-- ``$options`` - An optional array containing at minimum the labels for the
+- `$fieldName` - A field name in the form `'Modelname.fieldname'`.
+- `$options` - An optional array containing at minimum the labels for the
   radio buttons. Can also contain values and HTML attributes.
   When this array is missing, the method will either generate only
-  the hidden input (if ``'hiddenField'`` is ``true``) or no element at all
-  (if ``'hiddenField'`` is ``false``).
-- ``$attributes`` - An optional array including any of the
+  the hidden input (if `'hiddenField'` is `true`) or no element at all
+  (if `'hiddenField'` is `false`).
+- `$attributes` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options), or of the [checkbox-radio-select-options](views/helpers/form.md#checkbox-radio-select-options),
   of the radio button specific attributes (see below), as well as any valid
   HTML attributes.
@@ -1084,19 +1088,19 @@ Creates a set of radio button inputs. The default widget templates used are
 ```
 **Attributes for Radio Buttons**
 
-- ``'label'`` - Boolean to indicate whether or not labels for widgets should be
-  displayed, or an array of attributes to apply to all labels. In case a ``class``
-  attribute is defined, ``selected`` will be added to the ``class`` attribute of
-  checked buttons. Defaults to ``true``.
+- `'label'` - Boolean to indicate whether or not labels for widgets should be
+  displayed, or an array of attributes to apply to all labels. In case a `class`
+  attribute is defined, `selected` will be added to the `class` attribute of
+  checked buttons. Defaults to `true`.
 
-- ``'hiddenField'`` - If set to ``true`` a hidden input with a value of ``''``
+- `'hiddenField'` - If set to `true` a hidden input with a value of `''`
   will be included. This is useful for creating radio sets that are
-  non-continuous. Defaults to ``true``.
+  non-continuous. Defaults to `true`.
 
-- ``'disabled'`` - Set to ``true`` or ``'disabled'`` to disable all the radio
-  buttons. Defaults to ``false``.
+- `'disabled'` - Set to `true` or `'disabled'` to disable all the radio
+  buttons. Defaults to `false`.
 
-You must provide the label captions for the radio buttons via the ``$options``
+You must provide the label captions for the radio buttons via the `$options`
 argument.
 
 For example
@@ -1119,7 +1123,7 @@ Will output:
     Neuter
 </label>
 ```
-Generally ``$options`` contains simple ``key => value`` pairs. However, if you
+Generally `$options` contains simple `key => value` pairs. However, if you
 need to put custom attributes on your radio buttons you can use an expanded
 format.
 
@@ -1172,30 +1176,30 @@ Will output:
     Blue
 </label>
 ```
-If the ``label`` key is used on an option, the attributes in
-``$attributes['label']`` will be ignored.
+If the `label` key is used on an option, the attributes in
+`$attributes['label']` will be ignored.
 <a id="create-select-picker"></a>
 #### Creating Select Pickers
 
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::select(string $fieldName, array $options, array $attributes)`
 
 
-- ``$fieldName`` - A field name in the form ``'fieldname'`` or ``'related_entity.fieldname'``. This
-  will provide the ``name`` attribute of the ``select`` element.
-- ``$options`` - An optional array containing the list of items for the select
+- `$fieldName` - A field name in the form `'fieldname'` or `'related_entity.fieldname'`. This
+  will provide the `name` attribute of the `select` element.
+- `$options` - An optional array containing the list of items for the select
   picker. When this array is missing, the method will generate only the
-  empty ``select`` HTML element without any ``option`` elements inside it.
-- ``$attributes`` - An optional array including any of the
+  empty `select` HTML element without any `option` elements inside it.
+- `$attributes` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options), or of the [checkbox-radio-select-options](views/helpers/form.md#checkbox-radio-select-options),
   or of the select-specific attributes (see below), as well as any valid
   HTML attributes.
 
-Creates a ``select`` element, populated with the items from the ``$options``
-array. If ``$attributes['value']`` is provided, then the HTML ``option``
+Creates a `select` element, populated with the items from the `$options`
+array. If `$attributes['value']` is provided, then the HTML `option`
 element(s) which have the specified value(s) will be shown as selected when
 rendering the select picker.
 
-By default ``select`` uses the following widget templates
+By default `select` uses the following widget templates
 ```html
 'select' => '<select name="{{name}}"{{attrs}}>{{content}}</select>'
 'option' => '<option value="{{value}}"{{attrs}}>{{text}}</option>'
@@ -1207,22 +1211,22 @@ May also use::
 
 **Attributes for Select Pickers**
 
-- ``'multiple'`` - If set to ``true`` allows multiple selections in the select
-  picker. If set to ``'checkbox'``, multiple checkboxes will be created instead.
-  Defaults to ``null``.
+- `'multiple'` - If set to `true` allows multiple selections in the select
+  picker. If set to `'checkbox'`, multiple checkboxes will be created instead.
+  Defaults to `null`.
 
-- ``'escape'`` - Boolean. If ``true`` the contents of the ``option`` elements
-  inside the select picker will be HTML entity encoded. Defaults to ``true``.
+- `'escape'` - Boolean. If `true` the contents of the `option` elements
+  inside the select picker will be HTML entity encoded. Defaults to `true`.
 
-- ``'val'`` - Allows preselecting a value in the select picker.
+- `'val'` - Allows preselecting a value in the select picker.
 
-- ``'disabled'`` - Controls the ``disabled`` attribute. If set to ``true``
+- `'disabled'` - Controls the `disabled` attribute. If set to `true`
   disables the whole select picker. If set to an array it will disable
-  only those specific ``option`` elements whose values are provided in
+  only those specific `option` elements whose values are provided in
   the array.
 
-The ``$options`` argument allows you to manually specify
-the contents of the ``option`` elements of a ``select`` control.
+The `$options` argument allows you to manually specify
+the contents of the `option` elements of a `select` control.
 
 For example
 ```php
@@ -1238,7 +1242,7 @@ Output:
     <option value="4">5</option>
 </select>
 ```
-The array for ``$options`` can also be supplied as key-value pairs.
+The array for `$options` can also be supplied as key-value pairs.
 
 For example
 ```php
@@ -1256,10 +1260,10 @@ Output:
     <option value="Value 3">Label 3</option>
 </select>
 ```
-If you would like to generate a ``select`` with optgroups, just pass
+If you would like to generate a `select` with optgroups, just pass
 data in hierarchical format (nested array). This works on multiple
-checkboxes and radio buttons too, but instead of ``optgroup`` it wraps
-the elements in ``fieldset`` elements.
+checkboxes and radio buttons too, but instead of `optgroup` it wraps
+the elements in `fieldset` elements.
 
 For example
 ```php
@@ -1286,7 +1290,7 @@ Output:
     </optgroup>
 </select>
 ```
-To generate HTML attributes within an ``option`` tag::
+To generate HTML attributes within an `option` tag::
 
     $options = [
         ['text' => 'Description 1', 'value' => 'value 1', 'attr_name' => 'attr_value 1'],
@@ -1305,11 +1309,11 @@ Output:
 ```
 **Controlling Select Pickers via Attributes**
 
-By using specific options in the ``$attributes`` parameter you can control
-certain behaviors of the ``select()`` method.
+By using specific options in the `$attributes` parameter you can control
+certain behaviors of the `select()` method.
 
-- ``'empty'`` - Set the ``'empty'`` key in the ``$attributes`` argument
-  to ``true`` (the default value is ``false``) to add a blank option with an
+- `'empty'` - Set the `'empty'` key in the `$attributes` argument
+  to `true` (the default value is `false`) to add a blank option with an
   empty value at the top of your dropdown list.
 
   For example
@@ -1325,9 +1329,9 @@ Will output:
     <option value="F">Female</option>
 </select>
 ```
-- ``'escape'`` - The ``select()`` method allows for an attribute
-  called ``'escape'`` which accepts a boolean value and determines
-  whether to HTML entity encode the contents of the ``select``'s ``option``
+- `'escape'` - The `select()` method allows for an attribute
+  called `'escape'` which accepts a boolean value and determines
+  whether to HTML entity encode the contents of the `select`'s `option`
   elements.
 
   For example
@@ -1336,14 +1340,14 @@ Will output:
 $options = ['M' => 'Male', 'F' => 'Female'];
 echo $this->Form->select('gender', $options, ['escape' => false]);
 ```
-- ``'multiple'`` - If set to ``true``, the select picker will allow
+- `'multiple'` - If set to `true`, the select picker will allow
   multiple selections.
 
   For example
 ```php
 echo $this->Form->select('field', $options, ['multiple' => true]);
 ```
-Alternatively, set ``'multiple'`` to ``'checkbox'`` in order to output a
+Alternatively, set `'multiple'` to `'checkbox'` in order to output a
   list of related checkboxes
 ```php
 $options = [
@@ -1370,9 +1374,9 @@ Output:
     </label>
 </div>
 ```
-- ``'disabled'`` - This option can be set in order to disable all or some
-  of the ``select``'s ``option`` items. To disable all items set ``'disabled'``
-  to ``true``. To disable only certain items, assign to ``'disabled'``
+- `'disabled'` - This option can be set in order to disable all or some
+  of the `select`'s `option` items. To disable all items set `'disabled'`
+  to `true`. To disable only certain items, assign to `'disabled'`
   an array containing the keys of the items to be disabled.
 
   For example
@@ -1394,16 +1398,20 @@ Will output:
     <option value="N" disabled="disabled">Neuter</option>
 </select>
 ```
-This option also works when ``'multiple'`` is set to ``'checkbox'``::
+This option also works when `'multiple'` is set to `'checkbox'`
 
-      $options = [
-          'Value 1' => 'Label 1',
-          'Value 2' => 'Label 2'
-      ];
-      echo $this->Form->select('field', $options, [
-          'multiple' => 'checkbox',
-          'disabled' => ['Value 1']
-      ]);
+
+```php
+$options = [
+    'Value 1' => 'Label 1',
+    'Value 2' => 'Label 2'
+];
+echo $this->Form->select('field', $options, [
+    'multiple' => 'checkbox',
+    'disabled' => ['Value 1']
+]);
+
+```
 
   Output:
 ```html
@@ -1426,8 +1434,8 @@ This option also works when ``'multiple'`` is set to ``'checkbox'``::
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::file(string $fieldName, array $options)`
 
 
-- ``$fieldName`` - A field name in the form ``'Modelname.fieldname'``.
-- ``$options`` - An optional array including any of the
+- `$fieldName` - A field name in the form `'Modelname.fieldname'`.
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options) as well as any valid HTML attributes.
 
 Creates a file upload field in the form.
@@ -1436,9 +1444,9 @@ The widget template used by default is
 'file' => '<input type="file" name="{{name}}"{{attrs}}>'
 ```
 To add a file upload field to a form, you must first make sure that
-the form enctype is set to ``'multipart/form-data'``.
+the form enctype is set to `'multipart/form-data'`.
 
-So start off with a ``create()`` method such as the following
+So start off with a `create()` method such as the following
 ```php
 echo $this->Form->create($document, ['enctype' => 'multipart/form-data']);
 // OR
@@ -1459,9 +1467,9 @@ echo $this->Form->file('submittedfile');
 > default values into input fields of type 'file'. Each time the form
 > is displayed, the value inside will be empty.
 >
-To prevent the ``submittedfile`` from being over-written as blank, remove it
-from ``$_accessible``.  Alternatively, you can unset the index by using
-``beforeMarshal``
+To prevent the `submittedfile` from being over-written as blank, remove it
+from `$_accessible`.  Alternatively, you can unset the index by using
+`beforeMarshal`
 ```php
 public function beforeMarshal(\Cake\Event\EventInterface $event, \ArrayObject $data, \ArrayObject $options): void
 {
@@ -1470,7 +1478,7 @@ public function beforeMarshal(\Cake\Event\EventInterface $event, \ArrayObject $d
    }
 }
 ```
-Upon submission, file fields can be accessed though ``UploadedFileInterface``
+Upon submission, file fields can be accessed though `UploadedFileInterface`
 objects on the request. To move uploaded files to a permanent location, you can
 use
 ```php
@@ -1481,18 +1489,18 @@ $destination = UPLOAD_DIRECTORY . $fileobject->getClientFilename();
 $fileobject->moveTo($destination);
 ```
 > [!NOTE]
-> When using ``$this->Form->file()``, remember to set the form
-> encoding-type, by setting the ``'type'`` option to ``'file'`` in
-> ``$this->Form->create()``.
+> When using `$this->Form->file()`, remember to set the form
+> encoding-type, by setting the `'type'` option to `'file'` in
+> `$this->Form->create()`.
 <a id="create-datetime-controls"></a>
 ### Creating Date & Time Related Controls
 
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::dateTime(string $fieldName, array $options = [])`
 
 
-- ``$fieldName`` - A string that will be used as a prefix for the HTML ``name``
-  attribute of the ``select`` elements.
-- ``$options`` - An optional array including any of the
+- `$fieldName` - A string that will be used as a prefix for the HTML `name`
+  attribute of the `select` elements.
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options) as well as any valid HTML attributes.
 
 This method will generate an input tag with type "datetime-local".
@@ -1505,7 +1513,7 @@ Output:
 ```html
 <input type="datetime-local" name="registered">
 ```
-The value for the input can be any valid datetime string or ``DateTime`` instance.
+The value for the input can be any valid datetime string or `DateTime` instance.
 
 For example
 ```php
@@ -1520,9 +1528,9 @@ Output:
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::date(string $fieldName, array $options = [])`
 
 
-- ``$fieldName`` - A field name that will be used as a prefix for the HTML
-  ``name`` attribute of the ``select`` elements.
-- ``$options`` - An optional array including any of the
+- `$fieldName` - A field name that will be used as a prefix for the HTML
+  `name` attribute of the `select` elements.
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options) as well as any valid HTML attributes.
 
 This method will generate an input tag with type "date".
@@ -1540,9 +1548,9 @@ Output:
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::time(string $fieldName, array $options = [])`
 
 
-- ``$fieldName`` - A field name that will be used as a prefix for the HTML
-  ``name`` attribute of the ``select`` elements.
-- ``$options`` - An optional array including any of the
+- `$fieldName` - A field name that will be used as a prefix for the HTML
+  `name` attribute of the `select` elements.
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options) as well as any valid HTML attributes.
 
 This method will generate an input tag with type "time".
@@ -1560,9 +1568,9 @@ Output:
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::month(string $fieldName, array $attributes)`
 
 
-- ``$fieldName`` - A field name that will be used as a prefix for the HTML
-  ``name`` attribute of the ``select`` element.
-- ``$options`` - An optional array including any of the
+- `$fieldName` - A field name that will be used as a prefix for the HTML
+  `name` attribute of the `select` element.
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options) as well as any valid HTML attributes.
 
 This method will generate an input tag with type "month".
@@ -1580,21 +1588,21 @@ Will output:
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::year(string $fieldName, array $options = [])`
 
 
-- ``$fieldName`` - A field name that will be used as a prefix for the HTML
-  ``name`` attribute of the ``select`` element.
-- ``$options`` - An optional array including any of the
+- `$fieldName` - A field name that will be used as a prefix for the HTML
+  `name` attribute of the `select` element.
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options) as well as any valid HTML attributes.
   Other valid options are:
 
-  - ``min``: The lowest value to use in the year select picker.
-  - ``max``: The maximum value to use in the year select picker.
-  - ``order``: The order of year values in the year select picker.
-Possible values are ``'asc'`` and ``'desc'``. Defaults to ``'desc'``.
+  - ``min`: The lowest value to use in the year select picker.
+  - `max`: The maximum value to use in the year select picker.
+  - `order`: The order of year values in the year select picker.
+Possible values are `'asc'` and `'desc'`. Defaults to `'desc'`.
 
-Creates a ``select`` element populated with the years from ``min`` to ``max``
+Creates a `select` element populated with the years from `min` to `max`
 (when these options are provided) or else with values starting from -5 years
 to +5 years counted from today. Additionally, HTML attributes may be supplied
-in ``$options``. If ``$options['empty']`` is ``false``, the select picker will
+in `$options`. If `$options['empty']` is `false``, the select picker will
 not include an empty item in the list.
 
 For example, to create a year range from 2000 to the current year you
@@ -1627,14 +1635,14 @@ If it was 2009, you would get the following:
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::label(string $fieldName, string $text, array $options)`
 
 
-- ``$fieldName`` - A field name in the form ``'Modelname.fieldname'``.
-- ``$text`` - An optional string providing the label caption text.
-- ``$options`` - Optional. Array containing any of the
+- `$fieldName` - A field name in the form `'Modelname.fieldname'`.
+- `$text` - An optional string providing the label caption text.
+- `$options` - Optional. Array containing any of the
   [general-control-options](views/helpers/form.md#general-control-options) as well as any valid HTML attributes.
 
-Creates a ``label`` element. The argument ``$fieldName`` is used for generating
-the HTML ``for`` attribute of the element; if ``$text`` is undefined,
-``$fieldName`` will also be used to inflect the label's ``text`` attribute.
+Creates a `label` element. The argument `$fieldName` is used for generating
+the HTML `for` attribute of the element; if `$text` is undefined,
+`$fieldName` will also be used to inflect the label's `text` attribute.
 
 For example
 ```php
@@ -1646,7 +1654,7 @@ Output:
 <label for="name">Name</label>
 <label for="name">Your username</label>
 ```
-With the third parameter ``$options`` you can set the id or class::
+With the third parameter `$options` you can set the id or class::
 
     echo $this->Form->label('name', null, ['id' => 'user-label']);
     echo $this->Form->label('name', 'Your username', ['class' => 'highlight']);
@@ -1666,16 +1674,16 @@ field errors and when necessary display customized error messages.
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::error(string $fieldName, mixed $text, array $options)`
 
 
-- ``$fieldName`` - A field name in the form ``'Modelname.fieldname'``.
-- ``$text`` - Optional. A string or array providing the error message(s). If an
+- `$fieldName` - A field name in the form `'Modelname.fieldname'`.
+- `$text` - Optional. A string or array providing the error message(s). If an
   array, then it should be a hash of key names => messages.  Defaults to
-  ``null``.
-- ``$options`` - An optional array that can only contain a boolean with the key
-  ``'escape'``, which will define whether to HTML escape the
-  contents of the error message. Defaults to ``true``.
+  `null`.
+- `$options` - An optional array that can only contain a boolean with the key
+  `'escape'`, which will define whether to HTML escape the
+  contents of the error message. Defaults to `true`.
 
-Shows a validation error message, specified by ``$text``, for the given
-field, in the event that a validation error has occurred. If ``$text`` is not
+Shows a validation error message, specified by `$text`, for the given
+field, in the event that a validation error has occurred. If `$text` is not
 provided then the default validation error message for that field will be used.
 
 Uses the following template widgets
@@ -1684,7 +1692,7 @@ Uses the following template widgets
 'errorList' => '<ul>{{content}}</ul>'
 'errorItem' => '<li>{{text}}</li>'
 ```
-The ``'errorList'`` and ``'errorItem'`` templates are used to format mutiple
+The `'errorList'` and `'errorItem'` templates are used to format mutiple
 error messages per field.
 
 Example
@@ -1712,12 +1720,12 @@ for the *Ticket* field, your form would output:
 ```
 > [!NOTE]
 > When using `Cake\View\Helper\FormHelper::control()`, errors are
-> rendered by default, so you don't need to use ``isFieldError()`` or call
-> ``error()`` manually.
+> rendered by default, so you don't need to use `isFieldError()` or call
+> `error()` manually.
 >
 > [!TIP]
 > If you use a certain model field to generate multiple form fields via
-> ``control()``, and you want the same validation error message displayed for
+> `control()`, and you want the same validation error message displayed for
 > each one, you will probably be better off defining a custom error message
 > inside the respective [validator rules](core-libraries/validation.md#creating-validators).
 >
@@ -1726,10 +1734,10 @@ for the *Ticket* field, your form would output:
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::isFieldError(string $fieldName)`
 
 
-- ``$fieldName`` - A field name in the form ``'Modelname.fieldname'``.
+- `$fieldName` - A field name in the form `'Modelname.fieldname'`.
 
-Returns ``true`` if the supplied ``$fieldName`` has an active validation
-error, otherwise returns ``false``.
+Returns `true` if the supplied `$fieldName` has an active validation
+error, otherwise returns `false`.
 
 Example
 ```php
@@ -1740,15 +1748,15 @@ if ($this->Form->isFieldError('gender')) {
 <a id="html5-validity-messages"></a>
 ### Displaying validation messages in HTML5 validity messages
 
-If the ``autoSetCustomValidity`` FormHelper option is set to ``true``, error messages for
+If the `autoSetCustomValidity` FormHelper option is set to `true`, error messages for
 the field's required and notBlank validation rules will be used in lieu of the default
-browser HTML5 required messages. Enabling the option will add the ``onvalid`` and ``oninvalid``
+browser HTML5 required messages. Enabling the option will add the `onvalid` and `oninvalid`
 event attributes to your fields, for example
 ```html
 <input type="text" name="field" required onvalid="this.setCustomValidity('')" oninvalid="this.setCustomValidity('Custom notBlank message')">
 ```
-If you want to manually set those events with custom JavaScript, you can set the ``autoSetCustomValidity``
-option to ``false`` and use the special ``customValidityMessage`` template variable instead. This
+If you want to manually set those events with custom JavaScript, you can set the `autoSetCustomValidity`
+option to `false` and use the special `customValidityMessage` template variable instead. This
 template variable is added when a field is required
 ```php
 // example template
@@ -1759,7 +1767,7 @@ template variable is added when a field is required
 // would create an input like this
 <input type="text" name="field" required data-error-message="Custom notBlank message" />
 ```
-You could then use JavaScript to set the ``onvalid`` and ``oninvalid`` events as you like.
+You could then use JavaScript to set the `onvalid` and `oninvalid` events as you like.
 
 ## Creating Buttons and Submit Elements
 
@@ -1768,14 +1776,14 @@ You could then use JavaScript to set the ``onvalid`` and ``oninvalid`` events as
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::submit(string $caption, array $options)`
 
 
-- ``$caption`` - An optional string providing the button's text caption or a
-  path to an image. Defaults to ``'Submit'``.
-- ``$options`` - An optional array including any of the
+- `$caption` - An optional string providing the button's text caption or a
+  path to an image. Defaults to `'Submit'`.
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options), or of the specific submit options (see below)
   as well as any valid HTML attributes.
 
-Creates an ``input`` element of ``submit`` type, with ``$caption`` as value.
-If the supplied ``$caption`` is a URL pointing to an image (i.e. if the string
+Creates an `input` element of `submit` type, with `$caption` as value.
+If the supplied `$caption` is a URL pointing to an image (i.e. if the string
 contains '://' or contains any of the extensions '.jpg, .jpe, .jpeg, .gif'),
 an image submit button will be generated, using the specified image if it
 exists. If the first character is '/' then the image path is relative to
@@ -1789,13 +1797,13 @@ By default it will use the following widget templates
 ```
 **Options for Submit**
 
-- ``'type'`` - Set this option to ``'reset'`` in order to generate reset buttons.
-  It defaults to ``'submit'``.
+- `'type'` - Set this option to `'reset'` in order to generate reset buttons.
+  It defaults to `'submit'`.
 
-- ``'templateVars'`` - Set this array to provide additional template variables
+- `'templateVars'` - Set this array to provide additional template variables
   for the input element and its container.
 
-- Any other provided attributes will be assigned to the ``input`` element.
+- Any other provided attributes will be assigned to the `input` element.
 
 The following
 ```php
@@ -1815,40 +1823,40 @@ Will output:
 <div class="submit"><input type="image" src="/img/ok.png"></div>
 ```
 Submit inputs are useful when you only need basic text or images. If you need
-more complex button content you should use ``button()``.
+more complex button content you should use `button()`.
 
 ### Creating Button Elements
 
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::button(string $title, array $options = [])`
 
 
-- ``$title`` - Mandatory string providing the button's text caption.
-- ``$options`` - An optional array including any of the
+- `$title` - Mandatory string providing the button's text caption.
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options), or of the specific button options (see below)
   as well as any valid HTML attributes.
 
 Creates an HTML button with the specified title and a default type
-of ``'button'``.
+of `'button'`.
 
 **Options for Button**
 
-- ``'type'`` - You can set this to one of the following three
+- `'type'` - You can set this to one of the following three
   possible values:
 
-  #. ``'submit'`` - Similarly to the ``$this->Form->submit()`` method it will
-create a submit button. However this won't generate a wrapping ``div``
-as ``submit()`` does. This is the default type.
-  #. ``'reset'`` - Creates a form reset button.
-  #. ``'button'`` - Creates a standard push button.
+  #. `'submit'` - Similarly to the `$this->Form->submit()` method it will
+create a submit button. However this won't generate a wrapping `div`
+as `submit()` does. This is the default type.
+  #. `'reset'` - Creates a form reset button.
+  #. `'button'` - Creates a standard push button.
 
-- ``'escapeTitle'`` - Boolean. If set to ``true`` it will HTML encode
-  the value provided inside ``$title``. Defaults to ``true``.
+- `'escapeTitle'` - Boolean. If set to `true` it will HTML encode
+  the value provided inside `$title`. Defaults to `true`.
 
-- ``'escape'`` - Boolean. If set to ``true`` it will HTML encode
-  all the HTML attributes generated for the button. Defaults to ``true``.
+- `'escape'` - Boolean. If set to `true` it will HTML encode
+  all the HTML attributes generated for the button. Defaults to `true`.
 
-- ``'confirm'`` - The confirmation message to display on click. Defaults to
-  ``null``.
+- `'confirm'` - The confirmation message to display on click. Defaults to
+  `null`.
 
 For example
 ```php
@@ -1864,7 +1872,7 @@ Will output:
 <button type="reset">Reset the Form</button>
 <button type="submit">Submit Form</button>
 ```
-Example use of the ``'escapeTitle'`` option::
+Example use of the `'escapeTitle'` option::
 
     // Will render unescaped HTML.
     echo $this->Form->button('<em>Submit Form</em>', [
@@ -1877,12 +1885,12 @@ Example use of the ``'escapeTitle'`` option::
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::end($secureAttributes = [])`
 
 
-- ``$secureAttributes`` - Optional. Allows you to provide secure attributes
+- `$secureAttributes` - Optional. Allows you to provide secure attributes
   which will be passed as HTML attributes into the hidden input elements
   generated for the FormProtectionComponent.
 
-The ``end()`` method closes and completes a form. Often, ``end()`` will only
-output a closing form tag, but using ``end()`` is a good practice as it
+The `end()` method closes and completes a form. Often, `end()` will only
+output a closing form tag, but using `end()` is a good practice as it
 enables FormHelper to insert the hidden form elements that
 `Cake\Controller\Component\FormProtectionComponent` requires:
 ```php
@@ -1893,7 +1901,7 @@ enables FormHelper to insert the hidden form elements that
 <?= $this->Form->end(); ?>
 ```
 If you need to add additional attributes to the generated hidden inputs
-you can use the ``$secureAttributes`` argument.
+you can use the `$secureAttributes` argument.
 
 For example
 ```php
@@ -1911,7 +1919,7 @@ Will output:
 > [!NOTE]
 > If you are using
 > `Cake\Controller\Component\FormProtectionComponent` in your
-> application you should always end your forms with ``end()``.
+> application you should always end your forms with `end()`.
 >
 ## Creating Standalone Buttons and POST Links
 
@@ -1920,28 +1928,28 @@ Will output:
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::postButton(string $title, mixed $url, array $options = [])`
 
 
-- ``$title`` - Mandatory string providing the button's text caption. By default
+- `$title` - Mandatory string providing the button's text caption. By default
   not HTML encoded.
-- ``$url`` - The URL of the form provided as a string or as array.
-- ``$options`` - An optional array including any of the
+- `$url` - The URL of the form provided as a string or as array.
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options), or of the specific options (see below) as well
   as any valid HTML attributes.
 
-Creates a ``<button>`` tag with a surrounding ``<form>`` element that submits
+Creates a `<button>` tag with a surrounding `<form>` element that submits
 via POST, by default. Also, by default, it generates hidden input fields for the
 FormProtectionComponent.
 
 **Options for POST Button**
 
-- ``'data'`` - Array with key/value to pass in hidden input.
+- `'data'` - Array with key/value to pass in hidden input.
 
-- ``'method'`` - Request method to use. E.g. set to ``'delete'`` to
-  simulate a HTTP/1.1 DELETE request. Defaults to ``'post'``.
+- `'method'` - Request method to use. E.g. set to `'delete'` to
+  simulate a HTTP/1.1 DELETE request. Defaults to `'post'`.
 
-- ``'form'`` - Array with any option that ``FormHelper::create()`` can take.
+- `'form'` - Array with any option that `FormHelper::create()` can take.
 
-- Also, the ``postButton()`` method will accept the options which are valid for
-  the ``button()`` method.
+- Also, the `postButton()` method will accept the options which are valid for
+  the `button()` method.
 
 For example
 ```php
@@ -1962,7 +1970,7 @@ Will output HTML similar to:
     </div>
 </form>
 ```
-Since this method generates a ``form`` element, do not use this method in an
+Since this method generates a `form` element, do not use this method in an
 already opened form. Instead use
 `Cake\View\Helper\FormHelper::submit()`
 or `Cake\View\Helper\FormHelper::button()` to create buttons
@@ -1973,11 +1981,11 @@ inside opened forms.
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::postLink(string $title, array|string|null $url = null, array $options = [])`
 
 
-- ``$title`` - Mandatory string providing the text to be wrapped in ``<a>``
+- `$title` - Mandatory string providing the text to be wrapped in `<a>`
   tags.
-- ``$url`` - Optional. String or array which contains the URL
-  of the form (Cake-relative or external URL starting with ``http://``).
-- ``$options`` - An optional array including any of the
+- `$url` - Optional. String or array which contains the URL
+  of the form (Cake-relative or external URL starting with `http://`).
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options), or of the specific options (see below) as well
   as any valid HTML attributes.
 
@@ -1993,22 +2001,22 @@ Creates an HTML link, but accesses the URL using the method you specify
 ```
 **Options for POST Link**
 
-- ``'data'`` - Array with key/value to pass in hidden input.
+- `'data'` - Array with key/value to pass in hidden input.
 
-- ``'method'`` - Request method to use. For example, setting it to ``'delete'``
-  will simulate a HTTP/1.1 DELETE request. Defaults to ``'post'``.
+- `'method'` - Request method to use. For example, setting it to `'delete'`
+  will simulate a HTTP/1.1 DELETE request. Defaults to `'post'`.
 
-- ``'confirm'`` - The confirmation message to display on click. Defaults to
-  ``null``.
+- `'confirm'` - The confirmation message to display on click. Defaults to
+  `null`.
 
-- ``'block'`` - Set this option to ``true`` to append the form to view block
-  ``'postLink'`` or provide a custom block name. Defaults to ``null``.
+- `'block'` - Set this option to `true` to append the form to view block
+  `'postLink'` or provide a custom block name. Defaults to `null`.
 
-- Also, the ``postLink`` method will accept the options which are valid for
-  the ``link()`` method.
+- Also, the `postLink` method will accept the options which are valid for
+  the `link()` method.
 
-This method creates a ``<form>`` element. If you want to use this method
-inside of an existing form, you must use the ``block`` option so that the
+This method creates a `<form>` element. If you want to use this method
+inside of an existing form, you must use the `block` option so that the
 new form is being set to a [view block](views.md#view-blocks) that can be
 rendered outside of the main form.
 
@@ -2018,18 +2026,18 @@ use `Cake\View\Helper\FormHelper::button()` or
 
 > [!NOTE]
 > Be careful to not put a postLink inside an open form. Instead use the
-> ``block`` option to buffer the form into a [view block](views.md#view-blocks)
+> `block` option to buffer the form into a [view block](views.md#view-blocks)
 <a id="customizing-templates"></a>
 ### Creating DELETE Links
 
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::deleteLink(string $title, array|string|null $url = null, array $options = [])`
 
 
-- ``$title`` - Mandatory string providing the text to be wrapped in ``<a>``
+- `$title` - Mandatory string providing the text to be wrapped in `<a>`
   tags.
-- ``$url`` - Optional. String or array which contains the URL
-  of the form (Cake-relative or external URL starting with ``http://``).
-- ``$options`` - An optional array including any of the
+- `$url` - Optional. String or array which contains the URL
+  of the form (Cake-relative or external URL starting with `http://`).
+- `$options` - An optional array including any of the
   [general-control-options](views/helpers/form.md#general-control-options), or of the specific options (see below) as well
   as any valid HTML attributes.
 
@@ -2045,7 +2053,7 @@ Creates an HTML link, but accesses the URL using the method you specify
 ```
 > [!IMPORTANT]
 > Added in version 5.2.0
-> The ``deleteLink`` method was added.
+> The `deleteLink` method was added.
 >
 ## Customizing the Templates FormHelper Uses
 
@@ -2053,7 +2061,7 @@ Like many helpers in CakePHP, FormHelper uses string templates to format the
 HTML it creates. While the default templates are intended to be a reasonable set
 of defaults, you may need to customize the templates to suit your application.
 
-To change the templates when the helper is loaded you can set the ``'templates'``
+To change the templates when the helper is loaded you can set the `'templates'`
 option when including the helper in your controller
 ```php
 // In a View class
@@ -2072,7 +2080,7 @@ return [
 Any templates you define will replace the default ones included in the helper.
 Templates that are not replaced, will continue to use the default values.
 
-You can also change the templates at runtime using the ``setTemplates()`` method
+You can also change the templates at runtime using the `setTemplates()` method
 ```php
 $myTemplates = [
     'inputContainer' => '<div class="form-control">{{content}}</div>',
@@ -2080,10 +2088,10 @@ $myTemplates = [
 $this->Form->setTemplates($myTemplates);
 ```
 > [!WARNING]
-> Template strings containing a percentage sign (``%``) need special attention;
+> Template strings containing a percentage sign (`%`) need special attention;
 > you should prefix this character with another percentage so it looks like
-> ``%%``. The reason is that internally templates are compiled to be used with
-> ``sprintf()``. Example: ``'<div style="width:{{size}}%%">{{content}}</div>'``
+> `%%`. The reason is that internally templates are compiled to be used with
+> `sprintf()`. Example: `'<div style="width:{{size}}%%">{{content}}</div>'`
 >
 ### List of Templates
 
@@ -2092,10 +2100,10 @@ expect can be found in the
 [FormHelper API documentation](https://api.cakephp.org/5.x/class-Cake.View.Helper.FormHelper.html#%24_defaultConfig).
 
 #### Using Distinct Custom Control Containers
-In addition to these templates, the ``control()`` method will attempt to use
+In addition to these templates, the `control()` method will attempt to use
 distinct templates for each control container. For example, when creating
-a datetime control the ``datetimeContainer`` will be used if it is present.
-If that container is missing the ``inputContainer`` template will be used.
+a datetime control the `datetimeContainer` will be used if it is present.
+If that container is missing the `inputContainer` template will be used.
 
 For example
 ```php
@@ -2112,11 +2120,11 @@ echo $this->Form->control('email_notifications', [
 ```
 #### Using Distinct Custom Form Groups
 
-Similar to controlling containers, the ``control()`` method will also attempt to use
+Similar to controlling containers, the `control()` method will also attempt to use
 distinct templates for each form group. A form group is a combo of label and
-control. For example, when creating a radio control the ``radioFormGroup`` will be
-used if it is present. If that template is missing by default each set of ``label``
-& ``input`` is rendered using the default ``formGroup`` template.
+control. For example, when creating a radio control the `radioFormGroup` will be
+used if it is present. If that template is missing by default each set of `label`
+& `input` is rendered using the default `formGroup` template.
 
 For example
 ```php
@@ -2155,8 +2163,8 @@ Output:
 ```
 ### Moving Checkboxes & Radios Outside of a Label
 
-By default CakePHP nests checkboxes created via ``control()`` and radio buttons
-created by both ``control()`` and ``radio()`` within label elements.
+By default CakePHP nests checkboxes created via `control()` and radio buttons
+created by both `control()` and `radio()` within label elements.
 This helps make it easier to integrate popular CSS frameworks. If you need to
 place checkbox/radio inputs outside of the label you can do so by modifying the
 templates
@@ -2175,18 +2183,18 @@ This will make radio buttons and checkboxes render outside of their labels.
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::controls(array $fields = [], array $options = [])`
 
 
-- ``$fields`` - An array of fields to generate. Allows setting
+- `$fields` - An array of fields to generate. Allows setting
   custom types, labels and other options for each specified field.
-- ``$options`` - Optional. An array of options. Valid keys are:
+- `$options` - Optional. An array of options. Valid keys are:
 
-  #. ``'fieldset'`` - Set this to ``false`` to disable the fieldset.
+  #. `'fieldset'` - Set this to `false` to disable the fieldset.
 If empty, the fieldset will be enabled. Can also be an array of parameters
-to be applied as HTML attributes to the ``fieldset`` tag.
-  #. ``legend`` - String used to customize the ``legend`` text. Set this to
-``false`` to disable the legend for the generated input set.
+to be applied as HTML attributes to the `fieldset` tag.
+  #. `legend` - String used to customize the `legend` text. Set this to
+`false` to disable the legend for the generated input set.
 
 Generates a set of controls for the given context wrapped in a
-``fieldset``. You can specify the generated fields by including them
+`fieldset`. You can specify the generated fields by including them
 ```php
 echo $this->Form->controls([
     'name',
@@ -2198,13 +2206,13 @@ You can customize the legend text using an option::
     echo $this->Form->controls($fields, ['legend' => 'Update news post']);
 
 You can customize the generated controls by defining additional options in the
-``$fields`` parameter
+`$fields` parameter
 ```php
 echo $this->Form->controls([
     'name' => ['label' => 'custom label'],
 ]);
 ```
-When customizing, ``$fields``, you can use the ``$options`` parameter to
+When customizing, `$fields`, you can use the `$options` parameter to
 control the generated legend/fieldset.
 
 For example
@@ -2218,27 +2226,27 @@ echo $this->Form->controls(
     ]
 );
 ```
-If you disable the ``fieldset``, the ``legend`` will not print.
+If you disable the `fieldset`, the `legend` will not print.
 
 ### Creating Controls for a Whole Entity
 
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::allControls(array $fields, array $options = [])`
 
 
-- ``$fields`` - Optional. An array of customizations for the fields that will
+- `$fields` - Optional. An array of customizations for the fields that will
   be generated. Allows setting custom types, labels and other options.
-- ``$options`` - Optional. An array of options. Valid keys are:
+- `$options` - Optional. An array of options. Valid keys are:
 
-  #. ``'fieldset'`` - Set this to ``false`` to disable the fieldset.
+  #. `'fieldset'` - Set this to `false` to disable the fieldset.
 If empty, the fieldset will be enabled. Can also be an array of
-parameters to be applied as HTMl attributes to the ``fieldset`` tag.
-  #. ``legend`` - String used to customize the ``legend`` text. Set this to
-``false`` to disable the legend for the generated control set.
+parameters to be applied as HTMl attributes to the `fieldset` tag.
+  #. `legend` - String used to customize the `legend` text. Set this to
+`false` to disable the legend for the generated control set.
 
-This method is closely related to ``controls()``, however the ``$fields`` argument
+This method is closely related to `controls()`, however the `$fields` argument
 is defaulted to *all* fields in the current top-level entity. To exclude
-specific fields from the generated controls, set them to ``false`` in the
-``$fields`` parameter
+specific fields from the generated controls, set them to `false` in the
+`$fields` parameter
 ```php
 echo $this->Form->allControls(['password' => false]);
 ```
@@ -2322,13 +2330,13 @@ means you can override any core widget with your own implementation as well.
 
 Widget classes have a very simple required interface. They must implement the
 `Cake\View\Widget\WidgetInterface`. This interface requires
-the ``render(array $data)`` and ``secureFields(array $data)`` methods to be
-implemented. The ``render()`` method expects an array of data to build the
+the `render(array $data)` and `secureFields(array $data)` methods to be
+implemented. The `render()` method expects an array of data to build the
 widget and is expected to return a string of HTML for the widget.
-The ``secureFields()`` method expects an array of data as well and is expected
+The `secureFields()` method expects an array of data as well and is expected
 to return an array containing the list of fields to secure for this widget.
 If CakePHP is constructing your widget you can expect to
-get a ``Cake\View\StringTemplate`` instance as the first argument, followed by
+get a `Cake\View\StringTemplate` instance as the first argument, followed by
 any dependencies you define. If we wanted to build an Autocomplete widget you
 could do the following
 ```php
@@ -2392,7 +2400,7 @@ For more information on string templates, see [customizing-templates](views/help
 ### Using Widgets
 
 You can load custom widgets when loading FormHelper or by using the
-``addWidget()`` method. When loading FormHelper, widgets are defined as
+`addWidget()` method. When loading FormHelper, widgets are defined as
 a setting
 ```php
 // In View class
@@ -2415,11 +2423,11 @@ $this->loadHelper('Form', [
     ],
 ]);
 ```
-In the above example, the ``autocomplete`` widget would depend on the ``text`` and
-``label`` widgets. If your widget needs access to the View, you should use the
-``_view`` 'widget'.  When the ``autocomplete`` widget is created, it will be passed
-the widget objects that are related to the ``text`` and ``label`` names. To add
-widgets using the ``addWidget()`` method would look like
+In the above example, the `autocomplete` widget would depend on the `text` and
+`label` widgets. If your widget needs access to the View, you should use the
+`_view` 'widget'.  When the `autocomplete` widget is created, it will be passed
+the widget objects that are related to the `text` and `label` names. To add
+widgets using the `addWidget()` method would look like
 ```php
 // Using a classname.
 $this->Form->addWidget(
@@ -2439,8 +2447,8 @@ Once added/replaced, widgets can be used as the control 'type'::
 
     echo $this->Form->control('search', ['type' => 'autocomplete']);
 
-This will create the custom widget with a ``label`` and wrapping ``div`` just
-like ``controls()`` always does. Alternatively, you can create just the control
+This will create the custom widget with a `label` and wrapping `div` just
+like `controls()` always does. Alternatively, you can create just the control
 widget using the magic method
 ```php
 echo $this->Form->autocomplete('search', $options);
@@ -2449,21 +2457,21 @@ echo $this->Form->autocomplete('search', $options);
 
 `Cake\Controller\Component\FormProtectionComponent` offers several
 features that make your forms safer and more secure. By simply including the
-``FormProtectionComponent`` in your controller, you'll automatically benefit from
+`FormProtectionComponent` in your controller, you'll automatically benefit from
 form tampering-prevention features.
 
 As mentioned previously when using FormProtectionComponent, you should always close
 your forms using `Cake\View\Helper\FormHelper::end()`. This will
-ensure that the special ``_Token`` inputs are generated.
+ensure that the special `_Token` inputs are generated.
 
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::unlockField($name)`
 
 
-- ``$name`` - Optional. The dot-separated name for the field.
+- `$name` - Optional. The dot-separated name for the field.
 
-Unlocks a field making it exempt from the ``FormProtectionComponent`` field
+Unlocks a field making it exempt from the `FormProtectionComponent` field
 hashing. This also allows the fields to be manipulated by JavaScript.
-The ``$name`` parameter should be the entity property name for the field
+The `$name` parameter should be the entity property name for the field
 ```php
 $this->Form->unlockField('id');
 ```
@@ -2471,13 +2479,13 @@ $this->Form->unlockField('id');
 #### Method `Cake\View\Helper\FormHelper(View $view, array $config = [])::secure(array $fields = [], array $secureAttributes = [])`
 
 
-- ``$fields`` - Optional. An array containing the list of fields to use when
-  generating the hash. If not provided, then ``$this->fields`` will be used.
-- ``$secureAttributes`` - Optional. An array of HTML attributes to be passed
+- `$fields` - Optional. An array containing the list of fields to use when
+  generating the hash. If not provided, then `$this->fields` will be used.
+- `$secureAttributes` - Optional. An array of HTML attributes to be passed
   into the generated hidden input elements.
 
-Generates a hidden ``input`` field with a security hash based on the fields used
+Generates a hidden `input` field with a security hash based on the fields used
 in the form or an empty string when secured forms are not in use.
-If ``$secureAttributes`` is set, these HTML attributes will be
+If `$secureAttributes` is set, these HTML attributes will be
 merged into the hidden input tags generated for the FormProtectionComponent. This is
-especially useful to set HTML5 attributes like ``'form'``.
+especially useful to set HTML5 attributes like `'form'`.

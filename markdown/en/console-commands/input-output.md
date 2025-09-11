@@ -5,7 +5,7 @@
 ### Class `Cake\Console\ConsoleIo`
 
 
-CakePHP provides the ``ConsoleIo`` object to commands so that they can
+CakePHP provides the `ConsoleIo` object to commands so that they can
 interactively read user input and output information to the user.
 <a id="command-helpers"></a>
 ## Command Helpers
@@ -60,12 +60,12 @@ We can then use this new helper in one of our shell commands by calling it::
     // With ~~~~ on either side
     $this->helper('Heading')->output(['It works!', '~', 4]);
 
-Helpers generally implement the ``output()`` method which takes an array of
+Helpers generally implement the `output()` method which takes an array of
 parameters. However, because Console Helpers are vanilla classes they can
 implement additional methods that take any form of arguments.
 
 > [!NOTE]
-> Helpers can also live in ``src/Shell/Helper`` for backwards compatibility.
+> Helpers can also live in `src/Shell/Helper` for backwards compatibility.
 >
 ## Built-In Helpers
 
@@ -89,7 +89,7 @@ $io->helper('Table')->output($data);
 | Longer thing | short         | Longest Value |
 +--------------+---------------+---------------+
 ```
-You can use the ``<text-right>`` formatting tag in tables to right align
+You can use the `<text-right>` formatting tag in tables to right align
 content
 ```php
 $data = [
@@ -118,10 +118,10 @@ $io->helper('Progress')->output(['callback' => function ($progress) {
 ```
 You can control the progress bar more by providing additional options:
 
-- ``total`` The total number of items in the progress bar. Defaults
+- `total` The total number of items in the progress bar. Defaults
   to 100.
-- ``width`` The width of the progress bar. Defaults to 80.
-- ``callback`` The callback that will be called in a loop to advance the
+- `width` The width of the progress bar. Defaults to 80.
+- `callback` The callback that will be called in a loop to advance the
   progress bar.
 
 An example of all the options in use would be
@@ -149,7 +149,7 @@ $progress->draw();
 ```
 ### Banner Helper
 
-The ``BannerHelper`` can be used to format one or more lines of text into
+The `BannerHelper` can be used to format one or more lines of text into
 a banner with a background and horizontal padding
 ```php
 $io->helper('Banner')
@@ -159,7 +159,7 @@ $io->helper('Banner')
 ```
 > [!IMPORTANT]
 > Added in version 5.1.0
-The ``BannerHelper`` was added in 5.1
+The `BannerHelper` was added in 5.1
 
 ## Getting User Input
 
@@ -183,7 +183,7 @@ Selection validation is case-insensitive.
 
 
 Creating files is often important part of many console commands that help
-automate development and deployment. The ``createFile()`` method gives you
+automate development and deployment. The `createFile()` method gives you
 a simple interface for creating files with interactive confirmation
 ```php
 // Create a file with confirmation on overwrite
@@ -197,7 +197,7 @@ $io->createFile('bower.json', $stuff, true);
 .. php:method:out($message, $newlines, $level)
 .. php:method:err($message, $newlines)
 
-Writing to ``stdout`` and ``stderr`` is another common operation in CakePHP
+Writing to `stdout` and `stderr` is another common operation in CakePHP
 ```php
 // Write to stdout
 $io->out('Normal message');
@@ -223,10 +223,10 @@ $io->error('Error text');
 // Yellow text on stderr
 $io->warning('Warning text');
 ```
-Color formatting will automatically be disabled if ``posix_isatty`` returns
-true, or if the ``NO_COLOR`` environment variable is set.
+Color formatting will automatically be disabled if `posix_isatty` returns
+true, or if the `NO_COLOR` environment variable is set.
 
-``ConsoleIo`` provides two convenience methods regarding the output level
+`ConsoleIo` provides two convenience methods regarding the output level
 ```php
 // Would only appear when verbose output is enabled (-v)
 $io->verbose('Verbose message');
@@ -263,11 +263,11 @@ flag output appropriately. The user of the shell, can then decide what level of
 detail they are interested in by setting the correct flag when calling the
 command. There are 3 levels:
 
-- ``QUIET`` - Only absolutely important information should be marked for quiet
+- `QUIET` - Only absolutely important information should be marked for quiet
   output.
-- ``NORMAL`` - The default level, and normal usage.
-- ``VERBOSE`` - Mark messages that may be too noisy for everyday use, but
-  helpful for debugging as ``VERBOSE``.
+- `NORMAL` - The default level, and normal usage.
+- `VERBOSE` - Mark messages that may be too noisy for everyday use, but
+  helpful for debugging as `VERBOSE`.
 
 You can mark output as follows
 ```php
@@ -284,14 +284,14 @@ $io->verbose('Verbose output');
 $io->out('extra message', 1, ConsoleIo::VERBOSE);
 $io->verbose('Verbose output');
 ```
-You can control the output level of commands, by using the ``--quiet`` and
-``--verbose`` options. These options are added by default, and allow you to
+You can control the output level of commands, by using the `--quiet` and
+`--verbose` options. These options are added by default, and allow you to
 consistently control output levels inside your CakePHP comands.
 
-The ``--quiet`` and ``--verbose`` options also control how logging data is
+The `--quiet` and `--verbose` options also control how logging data is
 output to stdout/stderr. Normally info and higher log messages are output to
-stdout/stderr. When ``--verbose`` is used, debug logs will be output to stdout.
-When ``--quiet`` is used, only warning and higher log messages will be output to
+stdout/stderr. When `--verbose` is used, debug logs will be output to stdout.
+When `--quiet` is used, only warning and higher log messages will be output to
 stderr.
 
 ## Styling Output
@@ -301,27 +301,27 @@ These tags will be replaced with the correct ansi code sequence, or
 stripped if you are on a console that doesn't support ansi codes. There
 are several built-in styles, and you can create more. The built-in ones are
 
-- ``success`` Success messages. Green text.
-- ``error`` Error messages. Red text.
-- ``warning`` Warning messages. Yellow text.
-- ``info`` Informational messages. Cyan text.
-- ``comment`` Additional text. Blue text.
-- ``question`` Text that is a question, added automatically by shell.
-- ``info.bg`` White background with cyan text.
-- ``warning.bg`` Yellow background with black text.
-- ``error.bg`` Red background with black text.
-- ``success.bg`` Green background with black text.
+- `success` Success messages. Green text.
+- `error` Error messages. Red text.
+- `warning` Warning messages. Yellow text.
+- `info` Informational messages. Cyan text.
+- `comment` Additional text. Blue text.
+- `question` Text that is a question, added automatically by shell.
+- `info.bg` White background with cyan text.
+- `warning.bg` Yellow background with black text.
+- `error.bg` Red background with black text.
+- `success.bg` Green background with black text.
 
-You can create additional styles using ``$io->setStyle()``. To declare a
+You can create additional styles using `$io->setStyle()`. To declare a
 new output style you could do
 ```php
 $io->setStyle('flashy', ['text' => 'magenta', 'blink' => true]);
 ```
-This would then allow you to use a ``<flashy>`` tag in your shell output, and if
+This would then allow you to use a `<flashy>` tag in your shell output, and if
 ansi colors are enabled, the following would be rendered as blinking magenta
-text ``$this->out('<flashy>Whoooa</flashy> Something went wrong');``. When
-defining styles you can use the following colors for the ``text`` and
-``background`` attributes:
+text `$this->out('<flashy>Whoooa</flashy> Something went wrong');`. When
+defining styles you can use the following colors for the `text` and
+`background` attributes:
 
 - black
 - blue
@@ -343,7 +343,7 @@ truthy value enables them.
 Adding a style makes it available on all instances of ConsoleOutput as well,
 so you don't have to redeclare styles for both stdout and stderr objects.
 > **versionchanged:** 5.1.0
-The ``info.bg``, ``warning.bg``, ``error.bg``, and ``success.bg`` were added.
+The `info.bg`, `warning.bg`, `error.bg`, and `success.bg` were added.
 
 ## Turning Off Coloring
 
@@ -356,13 +356,13 @@ $io->outputAs(ConsoleOutput::RAW);
 The above will put the output object into raw output mode. In raw output mode,
 no styling is done at all. There are three modes you can use.
 
-- ``ConsoleOutput::COLOR`` - Output with color escape codes in place.
-- ``ConsoleOutput::PLAIN`` - Plain text output, known style tags will be
+- `ConsoleOutput::COLOR` - Output with color escape codes in place.
+- `ConsoleOutput::PLAIN` - Plain text output, known style tags will be
   stripped from the output.
-- ``ConsoleOutput::RAW`` - Raw output, no styling or formatting will be done.
+- `ConsoleOutput::RAW` - Raw output, no styling or formatting will be done.
   This is a good mode to use if you are outputting XML or, want to debug why
   your styling isn't working.
 
 By default on \*nix systems ConsoleOutput objects default to color output.
-On Windows systems, plain output is the default unless the ``ANSICON``
+On Windows systems, plain output is the default unless the `ANSICON`
 environment variable is present.

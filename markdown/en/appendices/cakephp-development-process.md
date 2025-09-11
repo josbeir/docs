@@ -23,15 +23,15 @@ backwards compatible and a breaking changes.
 ## Major Releases
 
 Major releases introduce new features and can remove functionality deprecated in
-an earlier release. These releases live in ``next`` branches that match their
-version number such as ``5.next``. Once released they are promoted into ``master``
-and then ``5.next`` branch is used for future feature releases.
+an earlier release. These releases live in `next` branches that match their
+version number such as `5.next`. Once released they are promoted into `master`
+and then `5.next` branch is used for future feature releases.
 
 ## Feature Releases
 
 Feature releases are where new features or extensions to existing features are
-shipped. Each release series receiving updates will have a ``next`` branch. For
-example ``4.next``. If you would like to contribute a new feature please target
+shipped. Each release series receiving updates will have a `next` branch. For
+example `4.next`. If you would like to contribute a new feature please target
 these branches.
 
 ## Patch Releases
@@ -39,7 +39,7 @@ these branches.
 Patch releases fix bugs in existing code/documentation and should always be
 compatible with earlier patch releases from the same feature release. These
 releases are created from the stable branches. Stable branches are often named
-after the release series such as ``3.x``.
+after the release series such as `3.x`.
 
 ## Release Cadence
 
@@ -56,8 +56,8 @@ after the release series such as ``3.x``.
 Before a feature can be removed in a major release it needs to be deprecated.
 When a behavior is deprecated in release **A.x** it will continue to work for
 remainder of all **A.x** releases. Deprecations are generally indicated via PHP
-warnings. You can enable deprecation warnings by adding ``E_USER_DEPRECATED`` to
-your application's ``Error.level`` value.
+warnings. You can enable deprecation warnings by adding `E_USER_DEPRECATED` to
+your application's `Error.level` value.
 
 Once deprecated behavior is not removed until the next major release. For
-example behavior deprecated in ``4.1`` will be removed in ``5.0``.
+example behavior deprecated in `4.1` will be removed in `5.0`.

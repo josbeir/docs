@@ -13,10 +13,10 @@ keywords: "slug,transliterate,ascii,array php,array name,string options,data opt
 
 The Text class includes convenience methods for creating and manipulating
 strings and is normally accessed statically. Example:
-``Text::uuid()``.
+`Text::uuid()`.
 
 If you need `Cake\View\Helper\TextHelper` functionalities outside
-of a ``View``, use the ``Text`` class
+of a `View`, use the `Text` class
 
 ```php
 namespace App\Controller;
@@ -52,10 +52,10 @@ class UsersController extends AppController
 Transliterate by default converts all characters in provided string into
 equivalent ASCII characters. The method expects UTF-8 encoding. The character
 conversion can be controlled using transliteration identifiers which you can
-pass using the ``$transliteratorId`` argument or change the default identifier
-string using ``Text::setTransliteratorId()``. ICU transliteration identifiers
-are basically of form ``<source script>:<target script>`` and you can specify
-multiple conversion pairs separated by ``;``. You can find more info about
+pass using the `$transliteratorId` argument or change the default identifier
+string using `Text::setTransliteratorId()`. ICU transliteration identifiers
+are basically of form `<source script>:<target script>` and you can specify
+multiple conversion pairs separated by `;`. You can find more info about
 transliterator identifiers
 [here](https://unicode-org.github.io/icu/userguide/transforms/general/#transliterator-identifiers)
 ```php
@@ -73,15 +73,15 @@ Text::transliterate('Übérmensch', 'Latin-ASCII;');
 Slug transliterates all characters into ASCII versions and converting unmatched
 characters and spaces to dashes. The slug method expects UTF-8 encoding.
 
-You can provide an array of options that controls slug. ``$options`` can also be
+You can provide an array of options that controls slug. `$options` can also be
 a string in which case it will be used as replacement string. The supported
 options are:
 
-- ``replacement`` Replacement string, defaults to '-'.
-- ``transliteratorId`` A valid tranliterator id string. If default ``null``
-  ``Text::$_defaultTransliteratorId`` to be used.
-  If ``false`` no transliteration will be done, only non words will be removed.
-- ``preserve`` Specific non-word character to preserve. Defaults to ``null``.
+- `replacement` Replacement string, defaults to '-'.
+- `transliteratorId` A valid tranliterator id string. If default `null`
+  `Text::$_defaultTransliteratorId` to be used.
+  If `false` no transliteration will be done, only non words will be removed.
+- `preserve` Specific non-word character to preserve. Defaults to `null`.
   For example, this option can be set to '.' to generate clean file names
 ```php
 // apple-puree
@@ -100,7 +100,7 @@ Text::slug('foo bar.tar.gz', ['preserve' => '.']);
 
 The UUID method is used to generate unique identifiers as per :rfc:`4122`. The
 UUID is a 128-bit string in the format of
-``485fc381-e790-47a3-9794-1337c0a8fe68``.
+`485fc381-e790-47a3-9794-1337c0a8fe68`.
 ```php
 Text::uuid(); // 485fc381-e790-47a3-9794-1337c0a8fe68
 ```
@@ -109,8 +109,8 @@ Text::uuid(); // 485fc381-e790-47a3-9794-1337c0a8fe68
 #### Static Method `Cake\Utility\Text::tokenize(string $data, string $separator = ',', string $leftBound = '(', string $rightBound = ')')`
 
 
-Tokenizes a string using ``$separator``, ignoring any instance of ``$separator``
-that appears between ``$leftBound`` and ``$rightBound``.
+Tokenizes a string using `$separator`, ignoring any instance of `$separator`
+that appears between `$leftBound` and `$rightBound`.
 
 This method can be useful when splitting up data that has regular formatting
 such as tag lists
@@ -145,11 +145,11 @@ Text::insert(
 #### Static Method `Cake\Utility\Text::cleanInsert(string $str, array $options)`
 
 
-Cleans up a ``Text::insert`` formatted string with given ``$options`` depending
-on the 'clean' key in ``$options``. The default method used is text but html is
+Cleans up a `Text::insert` formatted string with given `$options` depending
+on the 'clean' key in `$options`. The default method used is text but html is
 also available. The goal of this function is to replace all whitespace and
 unneeded markup around placeholders that did not get replaced by
-``Text::insert``.
+`Text::insert`.
 
 You can use the following options in the options array
 ```php
@@ -179,18 +179,18 @@ never ends.
 You can provide an array of options that control how wrapping is done. The
 supported options are:
 
-- ``width`` The width to wrap to. Defaults to 72.
-- ``wordWrap`` Whether or not to wrap whole words. Defaults to ``true``.
-- ``indent`` The character to indent lines with. Defaults to ''.
-- ``indentAt`` The line number to start indenting text. Defaults to 0.
+- `width` The width to wrap to. Defaults to 72.
+- `wordWrap` Whether or not to wrap whole words. Defaults to `true`.
+- `indent` The character to indent lines with. Defaults to ''.
+- `indentAt` The line number to start indenting text. Defaults to 0.
 
 #### Static Method `Cake\Utility\Text::wrapBlock(string $text, array|int $options = [])`
 
 
 If you need to ensure that the total width of the generated block won't
 exceed a certain length even with internal indentation, you need to use
-``wrapBlock()`` instead of ``wrap()``. This is particularly useful to generate
-text for the console for example. It accepts the same options as ``wrap()``
+`wrapBlock()` instead of `wrap()`. This is particularly useful to generate
+text for the console for example. It accepts the same options as `wrap()`
 ```php
 $text = 'This is the song that never ends. This is the song that never ends.';
 $result = Text::wrapBlock($text, [
@@ -212,14 +212,14 @@ This is the song that
 #### Method `Cake\Utility\Text::highlight(string $text, array|string $phrase, array $options = [])`
 
 
-Highlights ``$phrase`` in ``$text`` using the ``$options['format']`` string
+Highlights `$phrase` in `$text` using the `$options['format']` string
 specified or a default string.
 
 Options:
 
--  ``format`` string - The piece of HTML with the phrase that will be
+-  `format` string - The piece of HTML with the phrase that will be
 highlighted
--  ``html`` bool - If ``true``, will ignore any HTML tags, ensuring that only
+-  `html` bool - If `true`, will ignore any HTML tags, ensuring that only
 the correct text is highlighted
 
 Example
@@ -252,13 +252,13 @@ Highlights $phrase in $text <span class="highlight">using</span> the
 #### Method `Cake\Utility\Text::truncate(string $text, int $length = 100, array $options = [])`
 
 
-If ``$text`` is longer than ``$length``, this method truncates it at ``$length``
-and adds a suffix consisting of ``'ellipsis'``, if defined. If ``'exact'`` is
-passed as ``false``, the truncation will occur at the first whitespace after the
-point at which ``$length`` is exceeded. If ``'html'`` is passed as ``true``,
+If `$text` is longer than `$length`, this method truncates it at `$length`
+and adds a suffix consisting of `'ellipsis'`, if defined. If `'exact'` is
+passed as `false`, the truncation will occur at the first whitespace after the
+point at which `$length` is exceeded. If `'html'` is passed as `true`,
 HTML tags will be respected and will not be cut off.
 
-``$options`` is used to pass all extra parameters, and has the following
+`$options` is used to pass all extra parameters, and has the following
 possible keys by default, all of which are optional
 ```php
 [
@@ -300,13 +300,13 @@ The killer crept...
 #### Method `Cake\Utility\Text::tail(string $text, int $length = 100, array $options = [])`
 
 
-If ``$text`` is longer than ``$length``, this method removes an initial
+If `$text` is longer than `$length`, this method removes an initial
 substring with length consisting of the difference and prepends a prefix
-consisting of ``'ellipsis'``, if defined. If ``'exact'`` is passed as ``false``,
+consisting of `'ellipsis'`, if defined. If `'exact'` is passed as `false`,
 the truncation will occur at the first whitespace prior to the point at which
 truncation would otherwise take place.
 
-``$options`` is used to pass all extra parameters, and has the following
+`$options` is used to pass all extra parameters, and has the following
 possible keys by default, all of which are optional
 ```php
 [
@@ -350,9 +350,9 @@ Output
 #### Method `Cake\Utility\Text::excerpt(string $text, string $phrase, int $radius = 100, string $ellipsis = '…')`
 
 
-Extracts an excerpt from ``$text`` surrounding the ``$phrase`` with a number
-of characters on each side determined by ``$radius``, and prefix/suffix with
-``$ellipsis``. This method is especially handy for search results. The query
+Extracts an excerpt from `$text` surrounding the `$phrase` with a number
+of characters on each side determined by `$radius`, and prefix/suffix with
+`$ellipsis`. This method is especially handy for search results. The query
 string or keywords can be shown within the resulting document.
 ```php
 // Called as TextHelper

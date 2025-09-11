@@ -49,8 +49,8 @@ those changes in the other languages.
 For example, if a new English file is created in **en/file.rst**, we should:
 
 - Add the file in all other languages : **fr/file.rst**, **zh/file.rst**, ...
-- Delete the content, but keeping the ``title``, ``meta`` information and
-  eventual ``toc-tree`` elements. The following note will be added while nobody
+- Delete the content, but keeping the `title`, `meta` information and
+  eventual `toc-tree` elements. The following note will be added while nobody
   has translated the file
 
 ```html
@@ -80,7 +80,7 @@ For example, if a new English file is created in **en/file.rst**, we should:
 - Do compare to the English content before submitting a correction
   (if you correct something, but don't integrate an 'upstream' change
   your submission won't be accepted).
-- If you need to write an English term, wrap it in ``<em>`` tags.
+- If you need to write an English term, wrap it in `<em>` tags.
   For example, "asdf asdf *Controller* asdf" or "asdf asdf Kontroller
   (*Controller*) asfd".
 - Do not submit partial translations.
@@ -111,11 +111,11 @@ long URLs, and code snippets.
 Section headers are created by underlining the title with punctuation characters
 at least the length of the text.
 
-- ``#`` Is used to denote page titles.
-- ``=`` Is used for sections in a page.
-- ``-`` Is used for subsections.
-- ``~`` Is used for sub-subsections.
-- ``^`` Is used for sub-sub-subsections.
+- `#` Is used to denote page titles.
+- `=` Is used for sections in a page.
+- `-` Is used for subsections.
+- `~` Is used for sub-subsections.
+- `^` Is used for sub-sub-subsections.
 
 Headings should not be nested more than 5 levels deep. Headings should be
 preceded and followed by a blank line.
@@ -130,15 +130,15 @@ indentation. Paragraphs should be separated by one blank line.
 - One asterisk: *text* for emphasis (italics)
   We'll use it for general highlighting/emphasis.
 
-  - ``*text*``.
+  - `*text*`.
 
 - Two asterisks: **text** for strong emphasis (boldface)
   We'll use it for working directories, bullet list subject, table names and
   excluding the following word "table".
 
-  - ``**/config/Migrations**``, ``**articles**``, etc.
+  - `**/config/Migrations**`, `**articles**`, etc.
 
-- Two backquotes: ``text`` for code samples
+- Two backquotes: `text` for code samples
   We'll use it for names of method options, names of table columns, object
   names, excluding the following word "object" and for method/function
   names -- include "()".
@@ -152,15 +152,15 @@ inline markup delimiters, they have to be escaped with a backslash.
 Inline markup has a few restrictions:
 
 - It **may not** be nested.
-- Content may not start or end with whitespace: ``* text*`` is wrong.
+- Content may not start or end with whitespace: `* text*` is wrong.
 - Content must be separated from surrounding text by non-word characters. Use a
-  backslash escaped space to work around that: ``onelong\ *bolded*\ word``.
+  backslash escaped space to work around that: `onelong\ *bolded*\ word`.
 
 ### Lists
 
 List markup is very similar to markdown. Unordered lists are indicated by
 starting a line with a single asterisk and a space. Numbered lists can be
-created with either numerals, or ``#`` for auto numbering::
+created with either numerals, or `#` for auto numbering::
 
     - This is a bullet
     - So is this. But this line
@@ -209,12 +209,12 @@ The resulting link would look like this: [External Link to php.net](https://php.
 
 .. rst:role:: doc
 
-    Other pages in the documentation can be linked to using the ``:doc:`` role.
+    Other pages in the documentation can be linked to using the `:doc:` role.
     You can link to the specified document using either an absolute or relative
-    path reference. You should omit the ``.rst`` extension. For example, if
-    the reference ``[form](form.md)`` appears in the document ``core-helpers/html``,
-    then the link references ``core-helpers/form``. If the reference was
-    ``[core-helpers](core-helpers.md)``, it would always reference ``/core-helpers``
+    path reference. You should omit the `.rst` extension. For example, if
+    the reference `[form](form.md)` appears in the document `core-helpers/html`,
+    then the link references `core-helpers/form`. If the reference was
+    `[core-helpers](core-helpers.md)`, it would always reference `/core-helpers`
     regardless of where it was used.
 
 #### Cross Referencing Links
@@ -222,9 +222,9 @@ The resulting link would look like this: [External Link to php.net](https://php.
 .. rst:role:: ref
 
     You can cross reference any arbitrary title in any document using the
-    ``:ref:`` role. Link label targets must be unique across the entire
+    `:ref:` role. Link label targets must be unique across the entire
     documentation. When creating labels for class methods, it's best to use
-    ``class-method`` as the format for your link label.
+    `class-method` as the format for your link label.
 
     The most common use of labels is above a title. Example::
 <a id="label-name"></a>
@@ -232,9 +232,9 @@ The resulting link would look like this: [External Link to php.net](https://php.
 
         More content here.
 
-    Elsewhere you could reference the above section using ``[label-name](contributing/documentation.md#label-name)``.
+    Elsewhere you could reference the above section using `[label-name](contributing/documentation.md#label-name)`.
     The link's text would be the title that the link preceded. You can also
-    provide custom link text using ``[Link text](contributing/documentation.md#label-name)``.
+    provide custom link text using `[Link text](contributing/documentation.md#label-name)`.
 
 #### Prevent Sphinx to Output Warnings
 
@@ -242,7 +242,7 @@ Sphinx will output warnings if a file is not referenced in a toc-tree. It's
 a great way to ensure that all files have a link directed to them, but
 sometimes, you don't need to insert a link for a file, eg. for our
 `epub-contents` and `pdf-contents` files. In those cases, you can add
-``:orphan:`` at the top of the file, to suppress warnings that the file is not
+`:orphan:` at the top of the file, to suppress warnings that the file is not
 in the toc-tree.
 
 ### Describing Classes and their Contents
@@ -329,8 +329,8 @@ a great way to ensure that you did not add a function two times, but
 sometimes, you actually want to write a function in two or more files, eg.
 `debug object` is referenced in `/development/debugging` and in
 `/core-libraries/global-constants-and-functions`. In this case, you can add
-``:noindex:`` under the function debug to suppress warnings. Keep only
-one reference **without** ``:no-index:`` to still have the function referenced::
+`:noindex:` under the function debug to suppress warnings. Keep only
+one reference **without** `:no-index:` to still have the function referenced::
 
     .. php:function:: debug(mixed $var, boolean $showHtml = null, $showFrom = true)
         :noindex:
@@ -346,7 +346,7 @@ matching directive is found:
 
 .. rst:role:: php:global
 
-   Reference a global variable whose name has ``$`` prefix.
+   Reference a global variable whose name has `$` prefix.
 
 .. rst:role:: php:const
 
@@ -380,7 +380,7 @@ matching directive is found:
 
 ### Source Code
 
-Literal code blocks are created by ending a paragraph with ``::``. The literal
+Literal code blocks are created by ending a paragraph with `::`. The literal
 block must be indented, and like all paragraphs be separated by single lines::
 
     This is a paragraph::
@@ -400,20 +400,20 @@ There are often times when you want to inform the reader of an important tip,
 special note or a potential hazard. Admonitions in sphinx are used for just
 that. There are fives kinds of admonitions.
 
-- ``.. tip::`` Tips are used to document or re-iterate interesting or important
+- `.. tip::` Tips are used to document or re-iterate interesting or important
   information. The content of the directive should be written in complete
   sentences and include all appropriate punctuation.
-- ``.. note::`` Notes are used to document an especially important piece of
+- `.. note::` Notes are used to document an especially important piece of
   information. The content of the directive should be written in complete
   sentences and include all appropriate punctuation.
-- ``.. warning::`` Warnings are used to document potential stumbling blocks, or
+- `.. warning::` Warnings are used to document potential stumbling blocks, or
   information pertaining to security. The content of the directive should be
   written in complete sentences and include all appropriate punctuation.
-- ``.. versionadded:: X.Y.Z`` "Version added" admonitions are used to display notes
-  specific to new features added at a specific version, ``X.Y.Z`` being the version on
+- `.. versionadded:: X.Y.Z` "Version added" admonitions are used to display notes
+  specific to new features added at a specific version, `X.Y.Z` being the version on
   which the said feature was added.
-- ``.. deprecated:: X.Y.Z`` As opposed to "version added" admonitions, "deprecated"
-  admonition are used to notify of a deprecated feature, ``X.Y.Z`` being the version on
+- `.. deprecated:: X.Y.Z` As opposed to "version added" admonitions, "deprecated"
+  admonition are used to notify of a deprecated feature, `X.Y.Z` being the version on
   which the said feature was deprecated.
 
 All admonitions are made the same::

@@ -12,43 +12,43 @@ into error pages automatically.
 ## Configuration
 
 Error configuration is done in your application's **config/app.php** file. By
-default CakePHP uses ``Cake\Error\ErrorTrap`` and ``Cake\Error\ExceptionTrap``
+default CakePHP uses `Cake\Error\ErrorTrap` and `Cake\Error\ExceptionTrap`
 to handle both PHP errors and exceptions respectively. The error configuration
 allows you to customize error handling for your application. The following
 options are supported:
 
-- ``errorLevel`` - int - The level of errors you are interested in capturing.
+- `errorLevel` - int - The level of errors you are interested in capturing.
   Use the built-in PHP error constants, and bitmasks to select the level of
   error you are interested in. See [deprecation-warnings](development/errors.md#deprecation-warnings) to disable
   deprecation warnings.
-- ``trace`` - bool - Include stack traces for errors in log files. Stack
+- `trace` - bool - Include stack traces for errors in log files. Stack
   traces will be included in the log after each error. This is helpful for
   finding where/when errors are being raised.
-- ``exceptionRenderer`` - string - The class responsible for rendering uncaught
+- `exceptionRenderer` - string - The class responsible for rendering uncaught
   exceptions. If you choose a custom class you should place the file for that
-  class in **src/Error**. This class needs to implement a ``render()`` method.
-- ``log`` - bool - When ``true``, exceptions + their stack traces will be
+  class in **src/Error**. This class needs to implement a `render()` method.
+- `log` - bool - When `true`, exceptions + their stack traces will be
   logged to `Cake\Log\Log`.
-- ``skipLog`` - array - An array of exception classnames that should not be
+- `skipLog` - array - An array of exception classnames that should not be
   logged. This is useful to remove NotFoundExceptions or other common, but
   uninteresting log messages.
-- ``extraFatalErrorMemory`` - int - Set to the number of megabytes to increase
+- `extraFatalErrorMemory` - int - Set to the number of megabytes to increase
   the memory limit by when a fatal error is encountered. This allows breathing
   room to complete logging or error handling.
-- ``logger`` (prior to 4.4.0 use ``errorLogger``) -
-  ``Cake\Error\ErrorLoggerInterface`` - The class responsible for logging
-  errors and unhandled exceptions. Defaults to ``Cake\Error\ErrorLogger``.
-- ``errorRenderer`` - ``Cake\Error\ErrorRendererInterface`` - The class responsible
+- `logger` (prior to 4.4.0 use `errorLogger`) -
+  `Cake\Error\ErrorLoggerInterface` - The class responsible for logging
+  errors and unhandled exceptions. Defaults to `Cake\Error\ErrorLogger`.
+- `errorRenderer` - `Cake\Error\ErrorRendererInterface` - The class responsible
   for rendering errors. Default is chosen based on PHP SAPI.
-- ``ignoredDeprecationPaths`` - array - A list of glob compatible paths that
+- `ignoredDeprecationPaths` - array - A list of glob compatible paths that
   deprecation errors should be ignored in. Added in 4.2.0
 
-By default, PHP errors are displayed when ``debug`` is ``true``, and logged
-when debug is ``false``. The fatal error handler will be called independent
-of ``debug`` level or ``errorLevel`` configuration, but the result will be
-different based on ``debug`` level. The default behavior for fatal errors is
-show a page to internal server error (``debug`` disabled) or a page with the
-message, file and line (``debug`` enabled).
+By default, PHP errors are displayed when `debug` is `true`, and logged
+when debug is `false`. The fatal error handler will be called independent
+of `debug` level or `errorLevel` configuration, but the result will be
+different based on `debug` level. The default behavior for fatal errors is
+show a page to internal server error (`debug` disabled) or a page with the
+message, file and line (`debug` enabled).
 
 > [!NOTE]
 > If you use a custom error handler, the supported options will
@@ -59,7 +59,7 @@ message, file and line (``debug`` enabled).
 CakePHP uses deprecation warnings to indicate when features have been
 deprecated. We also recommend this system for use in your plugins and
 application code when useful. You can trigger deprecation warnings with
-``deprecationWarning()``
+`deprecationWarning()`
 
 ```php
 deprecationWarning('5.0', 'The example() method is deprecated. Use getExample() instead.');
@@ -67,9 +67,9 @@ deprecationWarning('5.0', 'The example() method is deprecated. Use getExample() 
 When upgrading CakePHP or plugins you may encounter new deprecation warnings.
 You can temporarily disable deprecation warnings in one of a few ways:
 
-#. Using the ``Error.errorLevel`` setting to ``E_ALL ^ E_USER_DEPRECATED`` to
+#. Using the `Error.errorLevel` setting to `E_ALL ^ E_USER_DEPRECATED` to
 ignore *all* deprecation warnings.
-#. Using the ``Error.ignoredDeprecationPaths`` configuration option to ignore
+#. Using the `Error.ignoredDeprecationPaths` configuration option to ignore
 deprecations with glob compatible expressions. For example
 ```php
 'Error' => [
@@ -79,8 +79,8 @@ deprecations with glob compatible expressions. For example
     ],
 ],
 ```
-Would ignore all deprecations from your ``Models`` directory and the
-``Contacts`` plugin in your application.
+Would ignore all deprecations from your `Models` directory and the
+`Contacts` plugin in your application.
 
 ## Changing Exception Handling
 
@@ -98,14 +98,14 @@ pages are rendered.
 pages and logging are performed.
 #. *Create & register your own traps* This gives you complete
 control over how errors & exceptions are handled, logged and rendered. Use
-``Cake\Error\ExceptionTrap`` and ``Cake\Error\ErrorTrap`` as reference when
+`Cake\Error\ExceptionTrap` and `Cake\Error\ErrorTrap` as reference when
 implementing your traps.
 
 ## Listen to Events
 
-The ``ErrorTrap`` and ``ExceptionTrap`` handlers will trigger CakePHP events
-when they handle errors. You can listen to the ``Error.beforeRender`` event to be
-notified of PHP errors. The ``Exception.beforeRender`` event is dispatched when an
+The `ErrorTrap` and `ExceptionTrap` handlers will trigger CakePHP events
+when they handle errors. You can listen to the `Error.beforeRender` event to be
+notified of PHP errors. The `Exception.beforeRender` event is dispatched when an
 exception is handled
 ```php
 $errorTrap = new ErrorTrap(Configure::read('Error'));
@@ -116,15 +116,15 @@ $errorTrap->getEventManager()->on(
     }
 );
 ```
-Within an ``Error.beforeRender`` handler you have a few options:
+Within an `Error.beforeRender` handler you have a few options:
 
 - Stop the event to prevent rendering.
 - Return a string to skip rendering and use the provided string instead
 
-Within an ``Exception.beforeRender`` handler you have a few options:
+Within an `Exception.beforeRender` handler you have a few options:
 
 - Stop the event to prevent rendering.
-- Set the ``exception`` data attribute with ``setData('exception', $err)``
+- Set the `exception` data attribute with `setData('exception', $err)`
   to replace the exception that is being rendered.
 - Return a response from the event listener to skip rendering and use
   the provided response instead.
@@ -132,30 +132,30 @@ Within an ``Exception.beforeRender`` handler you have a few options:
 ## Custom Templates
 
 The default exception trap renders all uncaught exceptions your application
-raises with the help of ``Cake\Error\Renderer\WebExceptionRenderer``, and your application's
-``ErrorController``.
+raises with the help of `Cake\Error\Renderer\WebExceptionRenderer`, and your application's
+`ErrorController`.
 
 The error page views are located at **templates/Error/**. All 4xx errors use
 the **error400.php** template, and 5xx errors use the **error500.php**. Your
 error templates will have the following variables available:
 
-- ``message`` The exception message.
-- ``code`` The exception code.
-- ``url`` The request URL.
-- ``error`` The exception object.
+- `message` The exception message.
+- `code` The exception code.
+- `url` The request URL.
+- `error` The exception object.
 
-In debug mode if your error extends ``Cake\Core\Exception\CakeException`` the
-data returned by ``getAttributes()`` will be exposed as view variables as well.
+In debug mode if your error extends `Cake\Core\Exception\CakeException` the
+data returned by `getAttributes()` will be exposed as view variables as well.
 
 > [!NOTE]
-> You will need to set ``debug`` to false, to see your **error404** and
+> You will need to set `debug` to false, to see your **error404** and
 > **error500** templates. In debug mode, you'll see CakePHP's development
 > error page.
 >
 ### Custom Error Page Layout
 
 By default error templates use **templates/layout/error.php** for a layout.
-You can use the ``layout`` property to pick a different layout
+You can use the `layout` property to pick a different layout
 ```php
 // inside templates/Error/error400.php
 $this->layout = 'my_error';
@@ -169,13 +169,13 @@ mode. With debug turned off all exceptions raised by CakePHP will use either
 
 ## Custom Controller
 
-The ``App\Controller\ErrorController`` class is used by CakePHP's exception
+The `App\Controller\ErrorController` class is used by CakePHP's exception
 rendering to render the error page view and receives all the standard request
 life-cycle events. By modifying this class you can control which components are
 used and which templates are rendered.
 
 If your application uses [prefix-routing](development/routing.md#prefix-routing) you can create custom error
-controllers for each routing prefix. For example, if you had an ``Admin``
+controllers for each routing prefix. For example, if you had an `Admin`
 prefix. You could create the following class
 ```php
 namespace App\Controller\Admin;
@@ -202,9 +202,9 @@ controller, and allows you to define prefix specific logic/templates as needed.
 ### Exception specific logic
 
 Within your controller you can define public methods to handle custom
-application errors. For example a ``MissingWidgetException`` would be handled by
-a ``missingWidget()`` controller method, and CakePHP would use
-``templates/Error/missing_widget.php`` as the template. For example
+application errors. For example a `MissingWidgetException` would be handled by
+a `missingWidget()` controller method, and CakePHP would use
+`templates/Error/missing_widget.php` as the template. For example
 ```php
 namespace App\Controller\Admin;
 
@@ -226,13 +226,13 @@ class ErrorController extends AppController
 ## Custom ExceptionRenderer
 
 If you want to control the entire exception rendering and logging process you
-can use the ``Error.exceptionRenderer`` option in **config/app.php** to choose
+can use the `Error.exceptionRenderer` option in **config/app.php** to choose
 a class that will render exception pages. Changing the ExceptionRenderer is
 useful when you want to change the logic used to create an error controller,
 choose the template, or control the overall rendering process.
 
 Your custom exception renderer class should be placed in **src/Error**. Let's
-assume our application uses ``App\Exception\MissingWidgetException`` to indicate
+assume our application uses `App\Exception\MissingWidgetException` to indicate
 a missing widget. We could create an exception renderer that renders specific
 error pages when this error is handled
 ```php
@@ -258,12 +258,12 @@ $middlewareQueue->add(new ErrorHandlerMiddleware(
 ));
 // ...
 ```
-The above would handle our ``MissingWidgetException``,
+The above would handle our `MissingWidgetException`,
 and allow us to provide custom display/handling logic for those application
 exceptions.
 
 Exception rendering methods receive the handled exception as an argument, and
-should return a ``Response`` object. You can also implement methods to add
+should return a `Response` object. You can also implement methods to add
 additional logic when handling CakePHP errors
 ```php
 // In src/Error/AppExceptionRenderer.php
@@ -283,7 +283,7 @@ class AppExceptionRenderer extends WebExceptionRenderer
 
 The exception renderer dictates which controller is used for exception
 rendering. If you want to change which controller is used to render exceptions,
-override the ``_getController()`` method in your exception renderer
+override the `_getController()` method in your exception renderer
 ```php
 // in src/Error/AppExceptionRenderer
 namespace App\Error;
@@ -312,7 +312,7 @@ $middlewareQueue->add(new ErrorHandlerMiddleware(
 ## Creating your own Application Exceptions
 
 You can create your own application exceptions using any of the built in [SPL
-exceptions](https://php.net/manual/en/spl.exceptions.php), ``Exception``
+exceptions](https://php.net/manual/en/spl.exceptions.php), `Exception`
 itself, or `Cake\Core\Exception\Exception`.
 If your application contained the following exception
 ```php
@@ -326,13 +326,13 @@ You could provide nice development errors, by creating
 **templates/Error/missing_widget.php**. When in production mode, the above
 error would be treated as a 500 error and use the **error500** template.
 
-Exceptions that subclass ``Cake\Http\Exception\HttpException``, will have their
-error code used as an HTTP status code if the error code is between ``400`` and
-``506``.
+Exceptions that subclass `Cake\Http\Exception\HttpException`, will have their
+error code used as an HTTP status code if the error code is between `400` and
+`506`.
 
 The constructor for `Cake\Core\Exception\CakeException` allows you to
 pass in additional data. This additional data is interpolated into the the
-``_messageTemplate``. This allows you to create data rich exceptions, that
+`_messageTemplate`. This allows you to create data rich exceptions, that
 provide more context around your errors
 ```php
 use Cake\Core\Exception\CakeException;
@@ -348,18 +348,18 @@ class MissingWidgetException extends CakeException
 
 throw new MissingWidgetException(['widget' => 'Pointy']);
 ```
-When rendered, this your view template would have a ``$widget`` variable set. If
-you cast the exception as a string or use its ``getMessage()`` method you will
-get ``Seems that Pointy is missing.``.
+When rendered, this your view template would have a `$widget` variable set. If
+you cast the exception as a string or use its `getMessage()` method you will
+get `Seems that Pointy is missing.`.
 
 > [!NOTE]
-> Prior to CakePHP 4.2.0 use class ``Cake\Core\Exception\Exception`` instead
-> of ``Cake\Core\Exception\CakeException``
+> Prior to CakePHP 4.2.0 use class `Cake\Core\Exception\Exception` instead
+> of `Cake\Core\Exception\CakeException`
 >
 ### Logging Exceptions
 
 Using the built-in exception handling, you can log all the exceptions that are
-dealt with by ErrorTrap by setting the ``log`` option to ``true`` in your
+dealt with by ErrorTrap by setting the `log` option to `true` in your
 **config/app.php**. Enabling this will log every exception to
 `Cake\Log\Log` and the configured loggers.
 
@@ -647,9 +647,9 @@ If necessary, you can swap out CakePHP's error handling logic with your own.
 
 ### Custom Error Logging
 
-Error handlers use instances of ``Cake\Error\ErrorLoggingInterface`` to create
+Error handlers use instances of `Cake\Error\ErrorLoggingInterface` to create
 log messages and log them to the appropriate place. You can replace the error
-logger using the ``Error.errorLogger`` configure value. An example error
+logger using the `Error.errorLogger` configure value. An example error
 logger
 ```php
 namespace App\Error;
@@ -714,5 +714,5 @@ class CustomErrorRenderer implements ErrorRendererInterface
 
 The constructor of your renderer will be passed an array of all the Error
 configuration. You connect your custom error renderer to CakePHP via the
-``Error.errorRenderer`` config value. When replacing error handling you will
+`Error.errorRenderer` config value. When replacing error handling you will
 need to account for both web and command line environments.

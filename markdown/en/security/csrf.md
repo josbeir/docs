@@ -11,11 +11,11 @@ knowledge or consent.
 
 CakePHP offers two forms of CSRF protection:
 
-- ``SessionCsrfProtectionMiddleware`` stores CSRF tokens in the session. This
+- `SessionCsrfProtectionMiddleware` stores CSRF tokens in the session. This
   requires that your application opens the session on every request with
   side-effects. The benefits of session based CSRF tokens is that they are
   scoped to a specific user, and only valid for the duration a session is live.
-- ``CsrfProtectionMiddleware`` stores CSRF tokens in a cookie. Using a cookie
+- `CsrfProtectionMiddleware` stores CSRF tokens in a cookie. Using a cookie
   allows CSRF checks to be done without any state on the server. Cookie values
   are verified for authenticity using an HMAC check. However, due to their
   stateless nature, CSRF tokens are re-usable across users and sessions.
@@ -78,25 +78,25 @@ $routes->scope('/', function (RouteBuilder $routes) {
 
 The available configuration options are:
 
-- ``cookieName`` The name of the cookie to send. Defaults to ``csrfToken``.
-- ``expiry`` How long the CSRF token should last. Defaults to browser session.
-- ``secure`` Whether or not the cookie will be set with the Secure flag. That is,
+- `cookieName` The name of the cookie to send. Defaults to `csrfToken`.
+- `expiry` How long the CSRF token should last. Defaults to browser session.
+- `secure` Whether or not the cookie will be set with the Secure flag. That is,
   the cookie will only be set on a HTTPS connection and any attempt over normal HTTP
-  will fail. Defaults to ``false``.
-- ``httponly`` Whether or not the cookie will be set with the HttpOnly flag.
-  Defaults to ``false``. Prior to 4.1.0 use the ``httpOnly`` option.
-- ``samesite`` Allows you to declare if your cookie should be restricted to a
-  first-party or same-site context. Possible values are ``Lax``, ``Strict`` and
-  ``None``. Defaults to ``null``.
-- ``field`` The form field to check. Defaults to ``_csrfToken``. Changing this
+  will fail. Defaults to `false`.
+- `httponly` Whether or not the cookie will be set with the HttpOnly flag.
+  Defaults to `false`. Prior to 4.1.0 use the `httpOnly` option.
+- `samesite` Allows you to declare if your cookie should be restricted to a
+  first-party or same-site context. Possible values are `Lax`, `Strict` and
+  `None`. Defaults to `null`.
+- `field` The form field to check. Defaults to `_csrfToken`. Changing this
   will also require configuring FormHelper.
 
 ### Session based CSRF middleware options
 
 The available configuration options are:
 
-- ``key`` The session key to use. Defaults to `csrfToken`
-- ``field`` The form field to check. Changing this will also require configuring
+- `key` The session key to use. Defaults to `csrfToken`
+- `field` The form field to check. Changing this will also require configuring
   FormHelper.
 
 
@@ -110,7 +110,7 @@ Should you need to rotate or replace the session CSRF token you can do so with::
 
 > [!IMPORTANT]
 > Added in version 4.3.0
-> The ``replaceToken`` method was added.
+> The `replaceToken` method was added.
 >
 ### Skipping CSRF checks for specific actions
 
@@ -148,24 +148,24 @@ public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
 >
 ### Integration with FormHelper
 
-The ``CsrfProtectionMiddleware`` integrates seamlessly with ``FormHelper``. Each
-time you create a form with ``FormHelper``, it will insert a hidden field containing
+The `CsrfProtectionMiddleware` integrates seamlessly with `FormHelper`. Each
+time you create a form with `FormHelper`, it will insert a hidden field containing
 the CSRF token.
 
 > [!NOTE]
 > When using CSRF protection you should always start your forms with the
-> ``FormHelper``. If you do not, you will need to manually create hidden inputs in
+> `FormHelper`. If you do not, you will need to manually create hidden inputs in
 > each of your forms.
 >
 ### CSRF Protection and AJAX Requests
 
 In addition to request data parameters, CSRF tokens can be submitted through
-a special ``X-CSRF-Token`` header. Using a header often makes it easier to
+a special `X-CSRF-Token` header. Using a header often makes it easier to
 integrate a CSRF token with JavaScript heavy applications, or XML/JSON based API
 endpoints.
 
-The CSRF Token can be obtained in JavaScript via the Cookie ``csrfToken``, or in PHP
-via the request object attribute named ``csrfToken``. Using the cookie might be easier
+The CSRF Token can be obtained in JavaScript via the Cookie `csrfToken`, or in PHP
+via the request object attribute named `csrfToken`. Using the cookie might be easier
 when your JavaScript code resides in files separate from the CakePHP view templates,
 and when you already have functionality for parsing cookies via JavaScript.
 
@@ -178,15 +178,15 @@ echo $this->Html->scriptBlock(sprintf(
     json_encode($this->request->getAttribute('csrfToken'))
 ));
 ```
-You can then access the token as ``csrfToken`` or ``window.csrfToken`` in any script
+You can then access the token as `csrfToken` or `window.csrfToken` in any script
 file that is loaded after this script block.
 
 Another alternative would be to put the token in a custom meta tag like this
 ```php
 echo $this->Html->meta('csrfToken', $this->request->getAttribute('csrfToken'));
 ```
-which could then be accessed in your scripts by looking for the ``meta`` element with
-the name ``csrfToken``, which could be as simple as this when using jQuery
+which could then be accessed in your scripts by looking for the `meta` element with
+the name `csrfToken`, which could be as simple as this when using jQuery
 ```javascript
 var csrfToken = $('meta[name="csrfToken"]').attr('content');
 ```

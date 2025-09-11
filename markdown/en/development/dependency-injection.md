@@ -40,7 +40,7 @@ public function services(ContainerInterface $container): void
     $container->add(UsersService::class);
 }
 ```
-In this example, the ``UsersController::ssoCallback()`` action needs to fetch
+In this example, the `UsersController::ssoCallback()` action needs to fetch
 a user from a Single-Sign-On provider and ensure it exists in the local
 database. Because this service is injected into our controller, we can easily
 swap the implementation out with a mock object or a dummy sub-class when
@@ -76,8 +76,8 @@ public function services(ContainerInterface $container): void
 }
 ```
 The injection process is a bit different here. Instead of adding the
-``UsersService`` to the container we first have to add the Command as
-a whole to the Container and add the ``UsersService`` as an argument.
+`UsersService` to the container we first have to add the Command as
+a whole to the Container and add the `UsersService` as an argument.
 With that you can then access that service inside the constructor
 of the command.
 
@@ -119,7 +119,7 @@ simplest definition is via a class name
 $container->add(BillingService::class);
 ```
 Your application and plugins define the services they have in the
-``services()`` hook method
+`services()` hook method
 ```php
 // in src/Application.php
 namespace App;
@@ -164,7 +164,7 @@ $container->add('apiKey', 'abc123');
 $container->add(BillingService::class)
     ->addArgument('apiKey');
 ```
-Your services can depend on ``ServerRequest`` in controller actions as it will
+Your services can depend on `ServerRequest` in controller actions as it will
 be added automatically.
 
 ### Adding Shared Services
@@ -212,8 +212,8 @@ use Cake\Core\ServiceConfig;
 // Use a shared instance
 $container->addShared(ServiceConfig::class);
 ```
-The ``ServiceConfig`` class provides a read-only view of all the data available
-in ``Configure`` so you don't have to worry about accidentally changing
+The `ServiceConfig` class provides a read-only view of all the data available
+in `Configure` so you don't have to worry about accidentally changing
 configuration.
 
 ## Service Providers
@@ -247,15 +247,15 @@ class BillingServiceProvider extends ServiceProvider
     }
 }
 ```
-Service providers use their ``services()`` method to define all the services they
-will provide. Additionally those services  **must be** defined in the ``$provides``
-property. Failing to include a service in the ``$provides`` property will result
+Service providers use their `services()` method to define all the services they
+will provide. Additionally those services  **must be** defined in the `$provides`
+property. Failing to include a service in the `$provides` property will result
 in it not be loadable from the container.
 
 ### Using Service Providers
 
 To load a service provider add it into the container using the
-``addServiceProvider()`` method
+`addServiceProvider()` method
 ```php
 // in your Application::services() method.
 $container->addServiceProvider(new BillingServiceProvider());
@@ -263,7 +263,7 @@ $container->addServiceProvider(new BillingServiceProvider());
 ### Bootable ServiceProviders
 
 If your service provider needs to run logic when it is added to the container,
-you can implement the ``bootstrap()`` method. This situation can come up when your
+you can implement the `bootstrap()` method. This situation can come up when your
 service provider needs to load additional configuration files, load additional
 service providers or modify a service defined elsewhere in your application. An
 example of a bootable service would be
@@ -289,7 +289,7 @@ class BillingServiceProvider extends ServiceProvider
 <a id="mocking-services-in-tests"></a>
 ## Mocking Services in Tests
 
-In tests that use ``ConsoleIntegrationTestTrait`` or ``IntegrationTestTrait``
+In tests that use `ConsoleIntegrationTestTrait` or `IntegrationTestTrait`
 you can replace services that are injected via the container with mocks or
 stubs
 ```php

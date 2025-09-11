@@ -9,14 +9,14 @@ application.
 ```bash
 bin/cake counter_cache --assoc Comments Articles
 ```
-This would rebuild the ``Comments`` related counters on the ``Articles`` table.
+This would rebuild the `Comments` related counters on the `Articles` table.
 For very large tables you may need to rebuild counters in batches. You can use
-the ``--limit`` and ``--page`` options to incrementally rebuild counter state.
+the `--limit` and `--page` options to incrementally rebuild counter state.
 ```bash
 bin/cake counter_cache --assoc Comments --limit 100 --page 2 Articles
 ```
 
-When ``limit`` and ``page`` are used, records will be ordered by the table's
+When `limit` and `page` are used, records will be ordered by the table's
 primary key.
 
 > [!IMPORTANT]

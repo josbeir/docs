@@ -16,8 +16,8 @@ protect against SQL injection attacks.
 
 ## The SelectQuery Object
 
-The easiest way to create a ``SelectQuery`` object is to use ``find()`` from a
-``Table`` object. This method will return an incomplete query ready to be
+The easiest way to create a `SelectQuery` object is to use `find()` from a
+`Table` object. This method will return an incomplete query ready to be
 modified. You can also use a table's connection object to access the lower level
 query builder that does not include ORM features, if necessary. See the
 [database-queries](orm/database-basics.md#database-queries) section for more information
@@ -47,12 +47,12 @@ foreach ($query->all() as $article) {
     debug($article->title);
 }
 ```
-For the remaining examples, assume that ``$articles`` is a
+For the remaining examples, assume that `$articles` is a
 `Cake\ORM\Table`. When inside controllers, you can use
-``$this->Articles`` instead of ``$articles``.
+`$this->Articles` instead of `$articles`.
 
-Almost every method in a ``SelectQuery`` object will return the same query, this means
-that ``SelectQuery`` objects are lazy, and will not be executed unless you tell them
+Almost every method in a `SelectQuery` object will return the same query, this means
+that `SelectQuery` objects are lazy, and will not be executed unless you tell them
 to
 ```php
 $query->where(['id' => 1]); // Return the same query object
@@ -70,7 +70,7 @@ You can of course chain the methods you call on SelectQuery objects::
         debug($article->created);
     }
 
-If you try to call ``debug()`` on a SelectQuery object, you will see its internal
+If you try to call `debug()` on a SelectQuery object, you will see its internal
 state and the SQL that will be executed in the database
 ```php
 debug($articles->find()->where(['id' => 1]));
@@ -80,8 +80,8 @@ debug($articles->find()->where(['id' => 1]));
 // 'sql' => 'SELECT * FROM articles where id = ?'
 // ...
 ```
-You can execute a query directly without having to use ``foreach`` on it.
-The easiest way is to either call the ``all()`` or ``toList()`` methods
+You can execute a query directly without having to use `foreach` on it.
+The easiest way is to either call the `all()` or `toList()` methods
 ```php
 $resultsIteratorObject = $articles
     ->find()
@@ -104,18 +104,18 @@ foreach ($resultsArray as $article) {
 
 debug($resultsArray[0]->title);
 ```
-In the above example, ``$resultsIteratorObject`` will be an instance of
-``Cake\ORM\ResultSet``, an object you can iterate and apply several extracting
+In the above example, `$resultsIteratorObject` will be an instance of
+`Cake\ORM\ResultSet`, an object you can iterate and apply several extracting
 and traversing methods on.
 
-Often, there is no need to call ``all()``, you can simply iterate the
+Often, there is no need to call `all()`, you can simply iterate the
 SelectQuery object to get its results. Query objects can also be used directly as the
-result object; trying to iterate the query, calling ``toList()`` or ``toArray()``, will
+result object; trying to iterate the query, calling `toList()` or `toArray()`, will
 result in the query being executed and results returned to you.
 
 ### Selecting A Single Row From A Table
 
-You can use the ``first()`` method to get the first result in the query
+You can use the `first()` method to get the first result in the query
 ```php
 $article = $articles
     ->find()
@@ -149,7 +149,7 @@ refer to [table-find-list](orm/retrieving-data-and-resultsets.md#table-find-list
 Once you get familiar with the Query object methods, it is strongly encouraged
 that you visit the [Collection](core-libraries/collections.md) section to
 improve your skills in efficiently traversing the results. The ResultSet (returned
-by calling the ``SelectQuery``'s ``all()`` method) implements the collection interface
+by calling the `SelectQuery`'s `all()` method) implements the collection interface
 ```php
 // Use the combine() method from the collections library
 // This is equivalent to find('list')
@@ -177,14 +177,14 @@ foreach ($results as $id => $trimmedTitle) {
 Query objects are lazily evaluated. This means a query is not executed until one
 of the following things occur:
 
-- The query is iterated with ``foreach``.
-- The query's ``execute()`` method is called. This will return the underlying
+- The query is iterated with `foreach`.
+- The query's `execute()` method is called. This will return the underlying
   statement object, and is to be used with insert/update/delete queries.
-- The query's ``first()`` method is called. This will return the first result in the set
-  built by ``SELECT`` (it adds ``LIMIT 1`` to the query).
-- The query's ``all()`` method is called. This will return the result set and
-  can only be used with ``SELECT`` statements.
-- The query's ``toList()`` or ``toArray()`` method is called.
+- The query's `first()` method is called. This will return the first result in the set
+  built by `SELECT` (it adds `LIMIT 1` to the query).
+- The query's `all()` method is called. This will return the result set and
+  can only be used with `SELECT` statements.
+- The query's `toList()` or `toArray()` method is called.
 
 Until one of these conditions are met, the query can be modified without additional
 SQL being sent to the database. It also means that if a Query hasn't been
@@ -196,8 +196,8 @@ database [query logging](orm/database-basics.md#database-query-logging) on.
 
 ## Selecting Data
 
-CakePHP makes building ``SELECT`` queries simple. To limit the fields fetched,
-you can use the ``select()`` method
+CakePHP makes building `SELECT` queries simple. To limit the fields fetched,
+you can use the `select()` method
 ```php
 $query = $articles->find();
 $query->select(['id', 'title', 'body']);
@@ -211,14 +211,14 @@ You can set aliases for fields by providing fields as an associative array::
     $query = $articles->find();
     $query->select(['pk' => 'id', 'aliased_title' => 'title', 'body']);
 
-To select distinct fields, you can use the ``distinct()`` method
+To select distinct fields, you can use the `distinct()` method
 ```php
 // Results in SELECT DISTINCT country FROM ...
 $query = $articles->find();
 $query->select(['country'])
     ->distinct(['country']);
 ```
-To set some basic conditions you can use the ``where()`` method::
+To set some basic conditions you can use the `where()` method::
 
     // Conditions are combined with AND
     $query = $articles->find();
@@ -229,10 +229,10 @@ To set some basic conditions you can use the ``where()`` method::
     $query->where(['title' => 'First Post'])
         ->where(['published' => true]);
 
-You can also pass an anonymous function to the ``where()`` method. The passed
+You can also pass an anonymous function to the `where()` method. The passed
 anonymous function will receive an instance of
-``\Cake\Database\Expression\QueryExpression`` as its first argument, and
-``\Cake\ORM\Query\SelectQuery`` as its second
+`\Cake\Database\Expression\QueryExpression` as its first argument, and
+`\Cake\ORM\Query\SelectQuery` as its second
 ```php
 $query = $articles->find();
 $query->where(function (QueryExpression $exp, SelectQuery $q) {
@@ -240,19 +240,19 @@ $query->where(function (QueryExpression $exp, SelectQuery $q) {
 });
 ```
 See the [advanced-query-conditions](orm/query-builder.md#advanced-query-conditions) section to find out how to construct
-more complex ``WHERE`` conditions.
+more complex `WHERE` conditions.
 
 
 ### Selecting Specific Fields
 
 By default a query will select all fields from a table, the exception is when you
-call the ``select()`` function yourself and pass certain fields
+call the `select()` function yourself and pass certain fields
 ```php
 // Only select id and title from the articles table
 $articles->find()->select(['id', 'title']);
 ```
 If you wish to still select all fields from a table after having called
-``select($fields)``, you can pass the table instance to ``select()`` for this
+`select($fields)`, you can pass the table instance to `select()` for this
 purpose
 ```php
 // Only all fields from the articles table including
@@ -262,28 +262,28 @@ $query
     ->select(['slug' => $query->func()->concat(['title' => 'identifier', '-', 'id' => 'identifier'])])
     ->select($articlesTable); // Select all fields from articles
 ```
-You can use ``selectAlso()`` to select all fields on a table and
+You can use `selectAlso()` to select all fields on a table and
 *also* select some additional fields
 ```php
 $query = $articlesTable->find();
 $query->selectAlso(['count' => $query->func()->count('*')]);
 ```
 If you want to select all but a few fields on a table, you can use
-``selectAllExcept()``
+`selectAllExcept()`
 ```php
 $query = $articlesTable->find();
 
 // Get all fields except the published field.
 $query->selectAllExcept($articlesTable, ['published']);
 ```
-You can also pass an ``Association`` object when working with contained
+You can also pass an `Association` object when working with contained
 associations.
 <a id="using-sql-functions"></a>
 ### Using SQL Functions
 
 CakePHP's ORM offers abstraction for some commonly used SQL functions. Using the
 abstraction allows the ORM to select the platform specific implementation of the
-function you want. For example, ``concat`` is implemented differently in MySQL,
+function you want. For example, `concat` is implemented differently in MySQL,
 PostgreSQL and SQL Server. Using the abstraction allows your code to be
 portable
 ```php
@@ -298,48 +298,48 @@ $query->select(['minDate' => $query->func()->min('date', ['date']);
 ```
 For details, see the documentation for `Cake\Database\FunctionsBuilder`.
 
-You can access existing wrappers for several SQL functions through ``SelectQuery::func()``:
+You can access existing wrappers for several SQL functions through ``SelectQuery::func()`:
 
-``rand()``
+`rand()`
 Generate a random value between 0 and 1 via SQL.
-``sum()``
+`sum()``
 Calculate a sum. `Assumes arguments are literal values.`
-``avg()``
+`avg()`
 Calculate an average. `Assumes arguments are literal values.`
-``min()``
+`min()`
 Calculate the min of a column. `Assumes arguments are literal values.`
-``max()``
+`max()`
 Calculate the max of a column. `Assumes arguments are literal values.`
-``count()``
+`count()`
 Calculate the count. `Assumes arguments are literal values.`
-``cast()``
+`cast()`
 Convert a field or expression from one data type to another.
-``concat()``
+`concat()`
 Concatenate two values together. `Assumes arguments are bound parameters.`
-``coalesce()``
+`coalesce()`
 Coalesce values. `Assumes arguments are bound parameters.`
-``dateDiff()``
+`dateDiff()`
 Get the difference between two dates/times. `Assumes arguments are bound parameters.`
-``now()``
+`now()`
 Defaults to returning date and time, but accepts 'time' or 'date' to return only
 those values.
-``extract()``
+`extract()`
 Returns the specified data part from the SQL expression.
-``dateAdd()``
+`dateAdd()`
 Add the time unit to the date expression.
-``dayOfWeek()``
+`dayOfWeek()`
 Returns a FunctionExpression representing a call to SQL WEEKDAY function.
 
 ##### Window-Only Functions
 
 These window-only functions contain a window expression by default:
 
-``rowNumber()``
-Returns an Aggregate expression for the ``ROW_NUMBER()`` SQL function.
-``lag()``
-Returns an Aggregate expression for the ``LAG()`` SQL function.
-``lead()``
-Returns an Aggregate expression for the ``LEAD()`` SQL function.
+`rowNumber()`
+Returns an Aggregate expression for the `ROW_NUMBER()` SQL function.
+`lag()`
+Returns an Aggregate expression for the `LAG()` SQL function.
+`lead()`
+Returns an Aggregate expression for the `LEAD()` SQL function.
 
 When providing arguments for SQL functions, there are two kinds of parameters
 you can use, literal arguments and bound parameters. Identifier/Literal parameters allow
@@ -359,8 +359,8 @@ $concat = $query->func()->concat([
 ]);
 $query->select(['link_title' => $concat]);
 ```
-Both ``literal`` and ``identifier`` arguments allow you to reference other columns
-and SQL literals while ``identifier`` will be appropriately quoted if auto-quoting
+Both `literal` and `identifier` arguments allow you to reference other columns
+and SQL literals while `identifier` will be appropriately quoted if auto-quoting
 is enabled.  If not marked as literal or identifier, arguments will be bound
 parameters allowing you to safely pass user data to the function.
 
@@ -374,13 +374,13 @@ SELECT CONCAT(
     (DATEDIFF(NOW(), Articles.created))
 ) FROM articles;
 ```
-The ``:c0`` argument will have ``' - CAT:'`` text bound when the query is
-executed. The ``dateDiff`` expression was translated to the appropriate SQL.
+The `:c0` argument will have `' - CAT:'` text bound when the query is
+executed. The `dateDiff` expression was translated to the appropriate SQL.
 
 ##### Custom Functions
 
-If ``func()`` does not already wrap the SQL function you need, you can call
-it directly through ``func()`` and still safely pass arguments and user data
+If `func()` does not already wrap the SQL function you need, you can call
+it directly through `func()` and still safely pass arguments and user data
 as described. Make sure you pass the appropriate argument type for custom
 functions or they will be treated as bound parameters
 ```php
@@ -404,19 +404,19 @@ SELECT YEAR(created) as yearCreated,
 FROM articles;
 ```
 > [!NOTE]
-> Use ``func()`` to pass untrusted user data to any SQL function.
+> Use `func()` to pass untrusted user data to any SQL function.
 >
 ### Ordering Results
 
-To apply ordering, you can use the ``order`` method
+To apply ordering, you can use the `order` method
 ```php
 $query = $articles->find()
     ->orderBy(['title' => 'ASC', 'id' => 'ASC']);
 ```
-When calling ``orderBy()`` multiple times on a query, multiple clauses will be
+When calling `orderBy()` multiple times on a query, multiple clauses will be
 appended.  However, when using finders you may sometimes need to overwrite the
-``ORDER BY``.  Set the second parameter of ``orderBy()`` (as well as
-``orderByAsc()`` or ``orderByDesc()``) to ``SelectQuery::OVERWRITE`` or to ``true``
+`ORDER BY`.  Set the second parameter of `orderBy()` (as well as
+`orderByAsc()` or `orderByDesc()`) to `SelectQuery::OVERWRITE` or to `true`
 ```php
 $query = $articles->find()
     ->orderBy(['title' => 'ASC']);
@@ -424,7 +424,7 @@ $query = $articles->find()
 $query = $articles->find()
     ->orderBy(['created' => 'DESC'], SelectQuery::OVERWRITE);
 ```
-The ``orderByAsc`` and ``orderByDesc`` methods can be used when you need to sort on
+The `orderByAsc` and `orderByDesc` methods can be used when you need to sort on
 complex expressions
 ```php
 $query = $articles->find();
@@ -443,8 +443,8 @@ To build complex order clauses, use a Closure to build order expressions::
 
 ### Limiting Results
 
-To limit the number of rows or set the row offset you can use the ``limit()``
-and ``page()`` methods
+To limit the number of rows or set the row offset you can use the `limit()`
+and `page()` methods
 ```php
 // Fetch rows 50 to 100
 $query = $articles->find()
@@ -457,8 +457,8 @@ calls.
 
 ### Aggregates - Group and Having
 
-When using aggregate functions like ``count`` and ``sum`` you may want to use
-``group by`` and ``having`` clauses
+When using aggregate functions like `count` and `sum` you may want to use
+`group by` and `having` clauses
 ```php
 $query = $articles->find();
 $query->select([
@@ -470,8 +470,8 @@ $query->select([
 ```
 ### Case Statements
 
-The ORM also offers the SQL ``case`` expression. The ``case`` expression allows
-for implementing ``if ... then ... else`` logic inside your SQL. This can be useful
+The ORM also offers the SQL `case` expression. The `case` expression allows
+for implementing `if ... then ... else` logic inside your SQL. This can be useful
 for reporting on data where you need to conditionally sum or count data, or where you
 need to specific data based on a condition.
 
@@ -499,7 +499,7 @@ To do this with the query builder, we'd use the following code::
         'number_unpublished' => $query->func()->count($unpublishedCase)
     ]);
 
-The ``when()`` method accepts SQL snippets, array conditions, and ``Closure``
+The `when()` method accepts SQL snippets, array conditions, and `Closure`
 for when you need additional logic to build the cases. If we wanted to classify
 cities into SMALL, MEDIUM, or LARGE based on population size, we could do the
 following
@@ -528,7 +528,7 @@ $case->when($requestData['published']);
 // Instead pass user data as values to array conditions
 $case->when(['published' => $requestData['published']]);
 ```
-For more complex scenarios you can use ``QueryExpression`` objects and bound
+For more complex scenarios you can use `QueryExpression` objects and bound
 values
 ```php
 $userValue = $query->newExpr()
@@ -541,23 +541,27 @@ $query->select(['val' => $userValue])
 ```
 By using bindings you can safely embed user data into complex raw SQL snippets.
 
-``then()``, ``when()`` and ``else()`` will try to infer the
+`then()`, `when()` and `else()` will try to infer the
 value type based on the parameter type. If you need to bind a value as
 a different type you can declare the desired type
 ```php
 $case->when(['published' => true])->then('1', 'integer');
 ```
-You can create ``if ... then ... else`` conditions by using ``else()``::
+You can create `if ... then ... else` conditions by using `else()`
 
-    $published = $query->newExpr()
-        ->case()
-        ->when(['published' => true])
-        ->then('Y');
-        ->else('N');
 
-    # CASE WHEN published = true THEN 'Y' ELSE 'N' END;
+```php
+$published = $query->newExpr()
+    ->case()
+    ->when(['published' => true])
+    ->then('Y');
+    ->else('N');
 
-Also, it's possible to create the simple variant by passing a value to ``case()``
+# CASE WHEN published = true THEN 'Y' ELSE 'N' END;
+
+```
+
+Also, it's possible to create the simple variant by passing a value to `case()`
 ```php
 $published = $query->newExpr()
     ->case($query->identifier('published'))
@@ -567,8 +571,8 @@ $published = $query->newExpr()
 
 # CASE published WHEN true THEN 'Y' ELSE 'N' END;
 ```
-The ``addCase`` function can also chain together multiple statements to create
-``if .. then .. [elseif .. then .. ] [ .. else ]`` logic inside your SQL.
+The `addCase` function can also chain together multiple statements to create
+`if .. then .. [elseif .. then .. ] [ .. else ]` logic inside your SQL.
 
 If we wanted to classify cities into SMALL, MEDIUM, or LARGE based on population
 size, we could do the following
@@ -591,8 +595,8 @@ $query = $cities->find()
 #   WHEN population >= 999001 THEN 'LARGE'
 #   END
 ```
-Any time there are fewer case conditions than values, ``addCase`` will
-automatically produce an ``if .. then .. else`` statement
+Any time there are fewer case conditions than values, `addCase` will
+automatically produce an `if .. then .. else` statement
 ```php
 $query = $cities->find()
     ->where(function (QueryExpression $exp, SelectQuery $q) {
@@ -629,7 +633,7 @@ After executing those lines, your result should look similar to this::
 ### Adding Calculated Fields
 
 After your queries, you may need to do some post-processing. If you need to add
-a few calculated fields or derived data, you can use the ``formatResults()``
+a few calculated fields or derived data, you can use the `formatResults()`
 method. This is a lightweight way to map over the result sets. If you need more
 control over the process, or want to reduce results you should use
 the [Map/Reduce](orm/retrieving-data-and-resultsets.md#map-reduce) feature instead. If you were querying a list
@@ -645,8 +649,8 @@ $query->formatResults(function (\Cake\Collection\CollectionInterface $results) {
 });
 ```
 As you can see in the example above, formatting callbacks will get a
-``ResultSetDecorator`` as their first argument. The second argument will be
-the Query instance the formatter was attached to. The ``$results`` argument can
+`ResultSetDecorator` as their first argument. The second argument will be
+the Query instance the formatter was attached to. The `$results` argument can
 be traversed and modified as necessary.
 
 Result formatters are required to return an iterator object, which will be used
@@ -678,8 +682,8 @@ to operate only on the data in the association. CakePHP will ensure that
 computed values are inserted into the correct entity.
 
 If you want to replace the results of an association finder with
-``formatResults`` and your replacement data is an associative array, use
-``preserveKeys`` to retain keys when results are mapped to the parent query. For
+`formatResults` and your replacement data is an associative array, use
+`preserveKeys` to retain keys when results are mapped to the parent query. For
 example
 ```php
 public function findSlugged(SelectQuery $query): SelectQuery
@@ -692,16 +696,16 @@ public function findSlugged(SelectQuery $query): SelectQuery
         });
 }
 ```
-The ``preserveKeys`` option can be set as a contain option as well.
+The `preserveKeys` option can be set as a contain option as well.
 
 > [!IMPORTANT]
 > Added in version 5.1.0
-> The ``preserveKeys`` option was added.
+> The `preserveKeys` option was added.
 <a id="advanced-query-conditions"></a>
 ## Advanced Conditions
 
-The query builder makes it simple to build complex ``where`` clauses.
-Grouped conditions can be expressed by providing combining ``where()`` and
+The query builder makes it simple to build complex `where` clauses.
+Grouped conditions can be expressed by providing combining `where()` and
 expression objects. For simple queries, you can build conditions using
 an array of conditions
 ```php
@@ -716,7 +720,7 @@ The above would generate SQL like
 SELECT * FROM articles WHERE author_id = 3 AND (view_count = 2 OR view_count = 3)
 ```
 If you'd prefer to avoid deeply nested arrays, you can use the callback form of
-``where()`` to build your queries. The callback accepts a QueryExpression which allows
+`where()` to build your queries. The callback accepts a QueryExpression which allows
 you to use the expression builder interface to build more complex conditions without arrays.
 For example
 ```php
@@ -744,21 +748,21 @@ WHERE (
     OR promoted = 1
 )
 ```
-The ``QueryExpression`` passed to the callback allows you to use both
+The `QueryExpression` passed to the callback allows you to use both
 **combinators** and **conditions** to build the full expression.
 
 Combinators
-These create new ``QueryExpression`` objects and set how the conditions added
+These create new `QueryExpression` objects and set how the conditions added
 to that expression are joined together.
 
-- ``and()`` creates new expression objects that joins all conditions with ``AND``.
-- ``or()``  creates new expression objects that joins all conditions with ``OR``.
+- `and()` creates new expression objects that joins all conditions with `AND`.
+- `or()`  creates new expression objects that joins all conditions with `OR`.
 
 Conditions
 These are added to the expression and automatically joined together
 depending on which combinator was used.
 
-The ``QueryExpression`` passed to the callback function defaults to ``and()``
+The `QueryExpression` passed to the callback function defaults to `and()`
 ```php
 $query = $articles->find()
     ->where(function (QueryExpression $exp) {
@@ -769,9 +773,9 @@ $query = $articles->find()
             ->gt('view_count', 10);
     });
 ```
-Since we started off using ``where()``, we don't need to call ``and()``, as
+Since we started off using `where()`, we don't need to call `and()`, as
 that happens implicitly. The above shows a few new condition
-methods being combined with ``AND``. The resulting SQL would look like:
+methods being combined with `AND`. The resulting SQL would look like:
 ```sql
 SELECT *
 FROM articles
@@ -781,7 +785,7 @@ AND published = 1
 AND spam != 1
 AND view_count > 10)
 ```
-However, if we wanted to use both ``AND`` & ``OR`` conditions we could do the
+However, if we wanted to use both `AND` & `OR` conditions we could do the
 following
 ```php
 $query = $articles->find()
@@ -821,17 +825,21 @@ $query = $articles->find()
             ->lte('view_count', 10);
     });
 ```
-You can negate sub-expressions using ``not()``::
+You can negate sub-expressions using `not()`
 
-    $query = $articles->find()
-        ->where(function (QueryExpression $exp) {
-            $orConditions = $exp->or(['author_id' => 2])
-                ->eq('author_id', 5);
 
-            return $exp
-                ->not($orConditions)
-                ->lte('view_count', 10);
-        });
+```php
+$query = $articles->find()
+    ->where(function (QueryExpression $exp) {
+        $orConditions = $exp->or(['author_id' => 2])
+            ->eq('author_id', 5);
+
+        return $exp
+            ->not($orConditions)
+            ->lte('view_count', 10);
+    });
+
+```
 
 Which will generate the following SQL looking like:
 ```sql
@@ -867,7 +875,7 @@ WHERE (
 When using the expression objects you can use the following methods to create
 conditions:
 
-- ``eq()`` Creates an equality condition
+- `eq()` Creates an equality condition
 ```php
 $query = $cities->find()
     ->where(function (QueryExpression $exp, SelectQuery $q) {
@@ -875,7 +883,7 @@ $query = $cities->find()
     });
 # WHERE population = 10000
 ```
-- ``notEq()`` Creates an inequality condition::
+- `notEq()` Creates an inequality condition::
 
     $query = $cities->find()
         ->where(function (QueryExpression $exp, SelectQuery $q) {
@@ -883,7 +891,7 @@ $query = $cities->find()
         });
     # WHERE population != 10000
 
-- ``like()`` Creates a condition using the ``LIKE`` operator
+- `like()` Creates a condition using the `LIKE` operator
 ```php
 $query = $cities->find()
     ->where(function (QueryExpression $exp, SelectQuery $q) {
@@ -891,7 +899,7 @@ $query = $cities->find()
     });
 # WHERE name LIKE "%A%"
 ```
-- ``notLike()`` Creates a negated ``LIKE`` condition::
+- `notLike()` Creates a negated `LIKE` condition::
 
     $query = $cities->find()
         ->where(function (QueryExpression $exp, SelectQuery $q) {
@@ -899,7 +907,7 @@ $query = $cities->find()
         });
     # WHERE name NOT LIKE "%A%"
 
-- ``in()`` Create a condition using ``IN``
+- `in()` Create a condition using `IN`
 ```php
 $query = $cities->find()
     ->where(function (QueryExpression $exp, SelectQuery $q) {
@@ -907,15 +915,19 @@ $query = $cities->find()
     });
 # WHERE country_id IN ('AFG', 'USA', 'EST')
 ```
-- ``notIn()`` Create a negated condition using ``IN``::
+- `notIn()` Create a negated condition using `IN`
 
-    $query = $cities->find()
-        ->where(function (QueryExpression $exp, SelectQuery $q) {
-            return $exp->notIn('country_id', ['AFG', 'USA', 'EST']);
-        });
-    # WHERE country_id NOT IN ('AFG', 'USA', 'EST')
 
-- ``gt()`` Create a ``>`` condition
+```php
+$query = $cities->find()
+    ->where(function (QueryExpression $exp, SelectQuery $q) {
+        return $exp->notIn('country_id', ['AFG', 'USA', 'EST']);
+    });
+# WHERE country_id NOT IN ('AFG', 'USA', 'EST')
+
+```
+
+- `gt()` Create a `>` condition
 ```php
 $query = $cities->find()
     ->where(function (QueryExpression $exp, SelectQuery $q) {
@@ -923,7 +935,7 @@ $query = $cities->find()
     });
 # WHERE population > 10000
 ```
-- ``gte()`` Create a ``>=`` condition::
+- `gte()` Create a `>=` condition::
 
     $query = $cities->find()
         ->where(function (QueryExpression $exp, SelectQuery $q) {
@@ -931,7 +943,7 @@ $query = $cities->find()
         });
     # WHERE population >= 10000
 
-- ``lt()`` Create a ``<`` condition
+- `lt()` Create a `<` condition
 ```php
 $query = $cities->find()
     ->where(function (QueryExpression $exp, SelectQuery $q) {
@@ -939,7 +951,7 @@ $query = $cities->find()
     });
 # WHERE population < 10000
 ```
-- ``lte()`` Create a ``<=`` condition::
+- `lte()` Create a `<=` condition::
 
     $query = $cities->find()
         ->where(function (QueryExpression $exp, SelectQuery $q) {
@@ -947,7 +959,7 @@ $query = $cities->find()
         });
     # WHERE population <= 10000
 
-- ``isNull()`` Create an ``IS NULL`` condition
+- `isNull()` Create an `IS NULL` condition
 ```php
 $query = $cities->find()
     ->where(function (QueryExpression $exp, SelectQuery $q) {
@@ -955,7 +967,7 @@ $query = $cities->find()
     });
 # WHERE (population) IS NULL
 ```
-- ``isNotNull()`` Create a negated ``IS NULL`` condition::
+- `isNotNull()` Create a negated `IS NULL` condition::
 
     $query = $cities->find()
         ->where(function (QueryExpression $exp, SelectQuery $q) {
@@ -963,7 +975,7 @@ $query = $cities->find()
         });
     # WHERE (population) IS NOT NULL
 
-- ``between()`` Create a ``BETWEEN`` condition
+- `between()` Create a `BETWEEN` condition
 ```php
 $query = $cities->find()
     ->where(function (QueryExpression $exp, SelectQuery $q) {
@@ -971,22 +983,26 @@ $query = $cities->find()
     });
 # WHERE population BETWEEN 999 AND 5000000,
 ```
-- ``exists()`` Create a condition using ``EXISTS``::
+- `exists()` Create a condition using `EXISTS`
 
-    $subquery = $cities->find()
-        ->select(['id'])
-        ->where(function (QueryExpression $exp, SelectQuery $q) {
-            return $exp->equalFields('countries.id', 'cities.country_id');
-        })
-        ->andWhere(['population >' => 5000000]);
 
-    $query = $countries->find()
-        ->where(function (QueryExpression $exp, SelectQuery $q) use ($subquery) {
-            return $exp->exists($subquery);
-        });
-    # WHERE EXISTS (SELECT id FROM cities WHERE countries.id = cities.country_id AND population > 5000000)
+```php
+$subquery = $cities->find()
+    ->select(['id'])
+    ->where(function (QueryExpression $exp, SelectQuery $q) {
+        return $exp->equalFields('countries.id', 'cities.country_id');
+    })
+    ->andWhere(['population >' => 5000000]);
 
-- ``notExists()`` Create a negated condition using ``EXISTS``
+$query = $countries->find()
+    ->where(function (QueryExpression $exp, SelectQuery $q) use ($subquery) {
+        return $exp->exists($subquery);
+    });
+# WHERE EXISTS (SELECT id FROM cities WHERE countries.id = cities.country_id AND population > 5000000)
+
+```
+
+- `notExists()` Create a negated condition using `EXISTS`
 ```php
 $subquery = $cities->find()
     ->select(['id'])
@@ -1003,7 +1019,7 @@ $query = $countries->find()
 ```
 Expression objects should cover many commonly used functions and expressions. If
 you find yourself unable to create the required conditions with expressions you
-can may be able to use ``bind()`` to manually bind parameters into conditions
+can may be able to use `bind()` to manually bind parameters into conditions
 ```php
 $query = $cities->find()
     ->where([
@@ -1028,7 +1044,7 @@ $query->where(['Categories.parent_id != Parents.id']);
 ### Using Identifiers in Expressions
 
 When you need to reference a column or SQL identifier in your queries you can
-use the ``identifier()`` method
+use the `identifier()` method
 ```php
 $query = $countries->find();
 $query->select([
@@ -1038,7 +1054,7 @@ $query->select([
         return $exp->gt('population', 100000);
     });
 ```
-You can use ``identifier()`` in comparisons to aggregations too::
+You can use `identifier()` in comparisons to aggregations too::
 
     $query = $this->Orders->find();
     $query->select(['Customers.customer_name', 'total_orders' => $query->func()->count('Orders.order_id')])
@@ -1053,8 +1069,8 @@ You can use ``identifier()`` in comparisons to aggregations too::
 ### Collation
 
 In situations that you need to deal with accented characters, multilingual data
-or case-sensitive comparisons, you can use the ``$collation`` parameter of ``IdentifierExpression``
-or ``StringExpression`` to apply a character expression to a certain collation
+or case-sensitive comparisons, you can use the `$collation` parameter of `IdentifierExpression`
+or `StringExpression` to apply a character expression to a certain collation
 ```php
 use Cake\Database\Expression\IdentifierExpression;
 
@@ -1070,7 +1086,7 @@ $query = $cities->find()
 When building queries using the ORM, you will generally not have to indicate the
 data types of the columns you are interacting with, as CakePHP can infer the
 types based on the schema data. If in your queries you'd like CakePHP to
-automatically convert equality to ``IN`` comparisons, you'll need to indicate
+automatically convert equality to `IN` comparisons, you'll need to indicate
 the column data type
 ```php
 $query = $articles->find()
@@ -1080,9 +1096,9 @@ $query = $articles->find()
 $query = $articles->find()
     ->where(['id IN' => $ids]);
 ```
-The above will automatically create ``id IN (...)`` instead of ``id = ?``. This
+The above will automatically create `id IN (...)` instead of `id = ?`. This
 can be useful when you do not know whether you will get a scalar or array of
-parameters. The ``[]`` suffix on any data type name indicates to the query
+parameters. The `[]` suffix on any data type name indicates to the query
 builder that you want the data handled as an array. If the data is not an array,
 it will first be cast to an array. After that, each value in the array will
 be cast using the [type system](orm/database-basics.md#database-data-types). This works with
@@ -1094,25 +1110,25 @@ $query = $articles->find()
 ```
 ### Automatic IS NULL Creation
 
-When a condition value is expected to be ``null`` or any other value, you can
-use the ``IS`` operator to automatically create the correct expression
+When a condition value is expected to be `null` or any other value, you can
+use the `IS` operator to automatically create the correct expression
 ```php
 $query = $categories->find()
     ->where(['parent_id IS' => $parentId]);
 ```
-The above will generate``parent_id = :c1`` or ``parent_id IS NULL`` depending on
-the type of ``$parentId``
+The above will generate`parent_id = :c1` or `parent_id IS NULL` depending on
+the type of `$parentId`
 
 ### Automatic IS NOT NULL Creation
 
-When a condition value is expected not to be ``null`` or any other value, you
-can use the ``IS NOT`` operator to automatically create the correct expression
+When a condition value is expected not to be `null` or any other value, you
+can use the `IS NOT` operator to automatically create the correct expression
 ```php
 $query = $categories->find()
     ->where(['parent_id IS NOT' => $parentId]);
 ```
-The above will generate``parent_id != :c1`` or ``parent_id IS NOT NULL``
-depending on the type of ``$parentId``
+The above will generate`parent_id != :c1` or `parent_id IS NOT NULL`
+depending on the type of `$parentId`
 
 
 ### Raw Expressions
@@ -1124,8 +1140,8 @@ $query = $articles->find();
 $expr = $query->newExpr()->add('1 + 1');
 $query->select(['two' => $expr]);
 ```
-``Expression`` objects can be used with any query builder methods like
-``where()``, ``limit()``, ``groupBy()``, ``select()`` and many other methods.
+`Expression` objects can be used with any query builder methods like
+`where()`, `limit()`, `groupBy()`, `select()` and many other methods.
 
 > [!WARNING]
 > Using expression objects leaves you vulnerable to SQL injection. You should
@@ -1134,7 +1150,7 @@ $query->select(['two' => $expr]);
 ### Using Connection Roles
 
 If you have configured [read-and-write-connections](orm/database-basics.md#read-and-write-connections) in your application,
-you can have a query run on the ``read`` connection using one of the role
+you can have a query run on the `read` connection using one of the role
 methods
 ```php
 // Run a query on the read connection
@@ -1150,7 +1166,7 @@ $query->useWriteRole();
 ### Expression Conjuction
 
 It is possible to change the conjunction used to join conditions in a query
-expression using the method ``setConjunction``
+expression using the method `setConjunction`
 ```php
 $query = $articles->find();
 $expr = $query->newExpr(['1','1'])->setConjunction('+');
@@ -1179,7 +1195,7 @@ And can be used combined with aggregations too::
 ### Tuple Comparison
 
 Tuple comparison involves comparing two rows of data (tuples) element by element,
-typically using comparison operators like ``<, >, =``
+typically using comparison operators like `<, >, =`
 ```php
 $products->find()
     ->where([
@@ -1191,23 +1207,27 @@ $products->find()
 
 # WHERE (unit_price < 20 OR (unit_price = 20 AND tax_percentage <= 5))
 ```
-The same result can be achieved using ``TupleComparison``::
+The same result can be achieved using `TupleComparison`
 
-    use Cake\Database\Expression\TupleComparison;
 
-    $products->find()
-        ->where(
-            new TupleComparison(
-                ['unit_price', 'tax_percentage'],
-                [20, 5],
-                ['integer', 'integer'], # type of each value
-                '<='
-            )
-        );
+```php
+use Cake\Database\Expression\TupleComparison;
 
-    # WHERE (unit_price, tax_percentage) <= (20, 5))
+$products->find()
+    ->where(
+        new TupleComparison(
+            ['unit_price', 'tax_percentage'],
+            [20, 5],
+            ['integer', 'integer'], # type of each value
+            '<='
+        )
+    );
 
-Tuple Comparison can also be used with ``IN`` and the result can be transformed
+# WHERE (unit_price, tax_percentage) <= (20, 5))
+
+```
+
+Tuple Comparison can also be used with `IN` and the result can be transformed
 even on DBMS that does not natively support it
 ```php
 $articles->find()
@@ -1223,7 +1243,7 @@ $articles->find()
 # WHERE (1) = ( SELECT (1) WHERE ( ( articles.id = : 10 AND articles.author_id = : 10 ) OR ( articles.id = : 30 AND articles.author_id = : 30 ) ) )
 ```
 > [!NOTE]
-> Tuple comparison transform only supports the ``IN`` and ``=`` operators
+> Tuple comparison transform only supports the `IN` and `=` operators
 >
 ## Getting Results
 
@@ -1250,8 +1270,8 @@ $maxAge = $query->max(function ($max) {
     return $max->age;
 });
 ```
-You can use ``first`` or ``firstOrFail`` to retrieve a single record. These
-methods will alter the query adding a ``LIMIT 1`` clause
+You can use `first` or `firstOrFail` to retrieve a single record. These
+methods will alter the query adding a `LIMIT 1` clause
 ```php
 // Get just the first row
 $row = $query->first();
@@ -1267,14 +1287,14 @@ found for a set of conditions
 ```php
 $total = $articles->find()->where(['is_active' => true])->count();
 ```
-The ``count()`` method will ignore the ``limit``, ``offset`` and ``page``
+The `count()` method will ignore the `limit`, `offset` and `page`
 clauses, thus the following will return the same result
 ```php
 $total = $articles->find()->where(['is_active' => true])->limit(10)->count();
 ```
 This is useful when you need to know the total result set size in advance,
-without having to construct another ``SelectQuery`` object. Likewise, all result
-formatting and map-reduce routines are ignored when using the ``count()``
+without having to construct another `SelectQuery` object. Likewise, all result
+formatting and map-reduce routines are ignored when using the `count()`
 method.
 
 Moreover, it is possible to return the total count for a query containing group
@@ -1296,7 +1316,7 @@ Sometimes, you may want to provide an alternate method for counting the total
 records of a query. One common use case for this is providing
 a cached value or an estimate of the total rows, or to alter the query to remove
 expensive unneeded parts such as left joins. This becomes particularly handy
-when using the CakePHP built-in pagination system which calls the ``count()``
+when using the CakePHP built-in pagination system which calls the `count()`
 method
 ```php
 $query = $query->where(['is_active' => true])->counter(function ($query) {
@@ -1310,12 +1330,12 @@ will receive the estimated hard-coded number of rows.
 ### Caching Loaded Results
 
 When fetching entities that don't change often you may want to cache the
-results. The ``SelectQuery`` class makes this simple
+results. The `SelectQuery` class makes this simple
 ```php
 $query->cache('recent_articles');
 ```
 Will enable caching on the query's result set. If only one argument is provided
-to ``cache()`` then the 'default' cache configuration will be used. You can
+to `cache()` then the 'default' cache configuration will be used. You can
 control which caching configuration is used with the second parameter
 ```php
 // String config name.
@@ -1324,7 +1344,7 @@ $query->cache('recent_articles', 'dbResults');
 // Instance of CacheEngine
 $query->cache('recent_articles', $memcache);
 ```
-In addition to supporting static keys, the ``cache()`` method accepts a function
+In addition to supporting static keys, the `cache()` method accepts a function
 to generate the key. The function you give it will receive the query as an
 argument. You can then read aspects of the query to dynamically generate the
 cache key
@@ -1343,9 +1363,9 @@ When the results for a cached query are fetched the following happens:
 1. If the query has results set, those will be returned.
 2. The cache key will be resolved and cache data will be read. If the cache data
 is not empty, those results will be returned.
-3. If the cache misses, the query will be executed, the ``Model.beforeFind`` event
-will be triggered, and a new ``ResultSet`` will be created. This
-``ResultSet`` will be written to the cache and returned.
+3. If the cache misses, the query will be executed, the `Model.beforeFind` event
+will be triggered, and a new `ResultSet` will be created. This
+`ResultSet` will be written to the cache and returned.
 
 > [!NOTE]
 > You cannot cache a streaming query result.
@@ -1370,7 +1390,7 @@ to fetch associated data from other tables is called **eager loading**.
 <a id="adding-joins"></a>
 ### Adding Joins
 
-In addition to loading related data with ``contain()``, you can also add
+In addition to loading related data with `contain()`, you can also add
 additional joins with the query builder
 ```php
 $query = $articles->find()
@@ -1417,8 +1437,8 @@ $query = $articles->find()
 When creating joins by hand and using array based conditions, you need to
 provide the datatypes for each column in the join conditions. By providing
 datatypes for the join conditions, the ORM can correctly convert data types into
-SQL. In addition to ``join()`` you can use ``rightJoin()``, ``leftJoin()`` and
-``innerJoin()`` to create joins
+SQL. In addition to `join()` you can use `rightJoin()`, `leftJoin()` and
+`innerJoin()` to create joins
 ```php
 // Join with an alias and string conditions
 $query = $articles->find();
@@ -1441,8 +1461,8 @@ $query->innerJoin(
     ]
 );
 ```
-It should be noted that if you set the ``quoteIdentifiers`` option to ``true`` when
-defining your ``Connection``, join conditions between table fields should be set as follow
+It should be noted that if you set the `quoteIdentifiers` option to `true` when
+defining your `Connection`, join conditions between table fields should be set as follow
 ```php
 $query = $articles->find()
     ->join([
@@ -1460,8 +1480,8 @@ some database Drivers (PostgreSQL notably)
 
 ## Inserting Data
 
-Unlike earlier examples, you should can't use ``find()`` to create insert queries.
-Instead, create a new ``InsertQuery`` object using ``insertQuery()``
+Unlike earlier examples, you should can't use `find()` to create insert queries.
+Instead, create a new `InsertQuery` object using `insertQuery()`
 ```php
 $query = $articles->insertQuery();
 $query->insert(['title', 'body'])
@@ -1471,7 +1491,7 @@ $query->insert(['title', 'body'])
     ])
     ->execute();
 ```
-To insert multiple rows with only one query, you can chain the ``values()``
+To insert multiple rows with only one query, you can chain the `values()`
 method as many times as you need
 ```php
 $query = $articles->insertQuery();
@@ -1487,8 +1507,8 @@ $query->insert(['title', 'body'])
     ->execute();
 ```
 Generally, it is easier to insert data using entities and
-`Cake\ORM\Table::save()`. By composing a ``SELECT`` and
-``INSERT`` query together, you can create ``INSERT INTO ... SELECT`` style
+`Cake\ORM\Table::save()`. By composing a `SELECT` and
+`INSERT` query together, you can create `INSERT INTO ... SELECT` style
 queries
 ```php
 $select = $articles->find()
@@ -1502,13 +1522,13 @@ $query = $articles->insertQuery()
 ```
 > [!NOTE]
 > Inserting records with the query builder will not trigger events such as
-> ``Model.afterSave``. Instead you should use the [ORM to save
+> `Model.afterSave`. Instead you should use the [ORM to save
 > data](orm/saving-data.md).
 <a id="query-builder-updating-data"></a>
 ## Updating Data
 
-As with insert queries, you should not use ``find()`` to create update queries.
-Instead, create new a ``Query`` object using ``updateQuery()``
+As with insert queries, you should not use `find()` to create update queries.
+Instead, create new a `Query` object using `updateQuery()`
 ```php
 $query = $articles->updateQuery();
 $query->set(['published' => true])
@@ -1520,13 +1540,13 @@ Generally, it is easier to update data using entities and
 
 > [!NOTE]
 > Updating records with the query builder will not trigger events such as
-> ``Model.afterSave``. Instead you should use the [ORM to save
+> `Model.afterSave`. Instead you should use the [ORM to save
 > data](orm/saving-data.md).
 >
 ## Deleting Data
 
-As with insert queries, you can't use ``find()`` to create delete queries.
-Instead, create new a query object using ``deleteQuery()``
+As with insert queries, you can't use `find()` to create delete queries.
+Instead, create new a query object using `deleteQuery()`
 ```php
 $query = $articles->deleteQuery();
 $query->where(['id' => $id])
@@ -1596,7 +1616,7 @@ $query
 ```
 > [!NOTE]
 > Unlike `Cake\Database\StatementInterface::bindValue()`,
-> ``Query::bind()`` requires to pass the named placeholders including the
+> `Query::bind()` requires to pass the named placeholders including the
 > colon!
 >
 ## More Complex Queries
@@ -1616,7 +1636,7 @@ $unpublished = $articles->find()
 
 $unpublished->union($inReview);
 ```
-You can create ``UNION ALL`` queries using the ``unionAll()`` method::
+You can create `UNION ALL` queries using the `unionAll()` method::
 
     $inReview = $articles->find()
         ->where(['need_review' => true]);
@@ -1640,7 +1660,7 @@ $unpublished = $articles->find()
 
 $unpublished->intersect($inReview);
 ```
-You can create ``INTERSECT ALL`` queries using the ``intersectAll()`` method::
+You can create `INTERSECT ALL` queries using the `intersectAll()` method::
 
     $inReview = $articles->find()
         ->where(['need_review' => true]);
@@ -1652,7 +1672,7 @@ You can create ``INTERSECT ALL`` queries using the ``intersectAll()`` method::
 
 > [!IMPORTANT]
 > Added in version 5.1.0
-> ``intersect()`` and ``intersectAll()`` were added.
+> `intersect()` and `intersectAll()` were added.
 >
 ### Subqueries
 
@@ -1679,10 +1699,10 @@ $query->from(['matches' => $matchingComment])
     );
 ```
 Subqueries are accepted anywhere a query expression can be used. For example, in
-the ``select()``, ``from()`` and ``join()`` methods. The above example uses a standard
-``ORM\Query\SelectQuery`` object that will generate aliases, these aliases can make
+the `select()`, `from()` and `join()` methods. The above example uses a standard
+`ORM\Query\SelectQuery` object that will generate aliases, these aliases can make
 referencing results in the outer query more complex. As of 4.2.0 you can use
-``Table::subquery()`` to create a specialized query instance that will not
+`Table::subquery()` to create a specialized query instance that will not
 generate aliases
 ```php
 $comments = $articles->getAssociation('Comments')->getTarget();
@@ -1698,13 +1718,13 @@ $query = $articles->find()
 ### Adding Locking Statements
 
 Most relational database vendors support taking out locks when doing select
-operations. You can use the ``epilog()`` method for this
+operations. You can use the `epilog()` method for this
 ```php
 // In MySQL
 $query->epilog('FOR UPDATE');
 ```
-The ``epilog()`` method allows you to append raw SQL to the end of queries. You
-should never put raw user data into ``epilog()``.
+The `epilog()` method allows you to append raw SQL to the end of queries. You
+should never put raw user data into `epilog()`.
 
 ### Window Functions
 
@@ -1739,24 +1759,24 @@ FROM articles AS Articles
 INNER JOIN comments AS Comments
 ```
 Window expressions can be applied to most aggregate functions. Any aggregate function
-that cake abstracts with a wrapper in ``FunctionsBuilder`` will return an ``AggregateExpression``
+that cake abstracts with a wrapper in `FunctionsBuilder` will return an `AggregateExpression`
 which lets you attach window expressions. You can create custom aggregate functions
-through ``FunctionsBuilder::aggregate()``.
+through `FunctionsBuilder::aggregate()`.
 
 These are the most commonly supported window features. Most features are provided
-by ``AggregateExpresion``, but make sure you follow your database documentation on use and restrictions.
+by `AggregateExpresion`, but make sure you follow your database documentation on use and restrictions.
 
-- ``orderBy($fields)`` Order the aggregate group the same as a query ORDER BY.
-- ``partition($expressions)`` Add one or more partitions to the window based on column
+- `orderBy($fields)` Order the aggregate group the same as a query ORDER BY.
+- `partition($expressions)` Add one or more partitions to the window based on column
   names.
-- ``rows($start, $end)`` Define a offset of rows that precede and/or follow the
+- `rows($start, $end)` Define a offset of rows that precede and/or follow the
   current row that should be included in the aggregate function.
-- ``range($start, $end)`` Define a range of row values that precede and/or follow
+- `range($start, $end)` Define a range of row values that precede and/or follow
   the current row that should be included in the aggregate function. This
-  evaluates values based on the ``orderBy()`` field.
+  evaluates values based on the `orderBy()` field.
 
 If you need to re-use the same window expression multiple times you can create
-named windows using the ``window()`` method
+named windows using the `window()` method
 ```php
 $query = $articles->find();
 
@@ -1836,7 +1856,7 @@ To build that query with the ORM query builder we would use::
         ],
     ]);
 
-If you need to build a recursive query (``WITH RECURSIVE …``), chain ``->recursive()`` onto ``return $cte``.
+If you need to build a recursive query (`WITH RECURSIVE …`), chain `->recursive()` onto `return $cte`.
 
 ### Executing Complex Queries
 
@@ -1845,5 +1865,5 @@ very complex queries can be tedious and complicated to build. You may want to
 [execute the desired SQL directly](orm/database-basics.md#running-select-statements).
 
 Executing SQL directly allows you to fine tune the query that will be run.
-However, doing so doesn't let you use ``contain`` or other higher level ORM
+However, doing so doesn't let you use `contain` or other higher level ORM
 features.

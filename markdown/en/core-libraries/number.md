@@ -12,8 +12,8 @@ keywords: "number helper,currency,number format,number precision,format file siz
 ### Class `Cake\I18n\Number`
 
 
-If you need `NumberHelper` functionalities outside of a ``View``,
-use the ``Number`` class
+If you need `NumberHelper` functionalities outside of a `View`,
+use the `Number` class
 
 ```php
 namespace App\Controller;
@@ -58,7 +58,7 @@ echo $this->Number->currency($value, $currency);
 // Called as Number
 echo Number::currency($value, $currency);
 ```
-The first parameter, ``$value``, should be a floating point number
+The first parameter, `$value`, should be a floating point number
 that represents the amount of money you are expressing. The second
 parameter is a string used to choose a predefined currency formatting
 scheme:
@@ -101,11 +101,11 @@ output. The following options are available:
 | pattern             | An ICU number pattern to use for formatting the    |
 |                     | number ie. #,###.00                                |
 +---------------------+----------------------------------------------------+
-| useIntlCode         | Set to ``true`` to replace the currency symbol     |
+| useIntlCode         | Set to `true` to replace the currency symbol     |
 |                     | with the international currency code.              |
 +---------------------+----------------------------------------------------+
 
-If ``$currency`` value is ``null``, the default currency will be retrieved from
+If `$currency` value is `null`, the default currency will be retrieved from
 `Cake\I18n\Number::defaultCurrency()`. To format currencies in an
 accounting format you should set the currency format
 ```php
@@ -118,7 +118,7 @@ Number::setDefaultCurrencyFormat(Number::FORMAT_CURRENCY_ACCOUNTING);
 
 Setter for the default currency. This removes the need to always pass the
 currency to `Cake\I18n\Number::currency()` and change all
-currency outputs by setting other default. If ``$currency`` is set to ``null``,
+currency outputs by setting other default. If `$currency` is set to `null`,
 it will clear the currently stored value.
 
 ## Getting the Default Currency
@@ -127,8 +127,8 @@ it will clear the currently stored value.
 
 
 Getter for the default currency. If default currency was set earlier using
-``setDefaultCurrency()``, then that value will be returned. By default, it will
-retrieve the ``intl.default_locale`` ini value if set and ``'en_US'`` if not.
+`setDefaultCurrency()`, then that value will be returned. By default, it will
+retrieve the `intl.default_locale` ini value if set and `'en_US'` if not.
 
 ## Formatting Floating Point Numbers
 
@@ -215,12 +215,12 @@ $this->Number->format($value, $options);
 // Called as Number
 Number::format($value, $options);
 ```
-The ``$value`` parameter is the number that you are planning on
-formatting for output. With no ``$options`` supplied, the number
+The `$value` parameter is the number that you are planning on
+formatting for output. With no `$options` supplied, the number
 1236.334 would output as 1,236. Note that the default precision is
 zero decimal places.
 
-The ``$options`` parameter is where the real magic for this method
+The `$options` parameter is where the real magic for this method
 resides.
 
 -  If you pass an integer then this becomes the amount of precision
@@ -307,12 +307,12 @@ $this->Number->formatDelta($value, $options);
 // Called as Number
 Number::formatDelta($value, $options);
 ```
-The ``$value`` parameter is the number that you are planning on
-formatting for output. With no ``$options`` supplied, the number
+The `$value` parameter is the number that you are planning on
+formatting for output. With no `$options` supplied, the number
 1236.334 would output as 1,236. Note that the default precision is
 zero decimal places.
 
-The ``$options`` parameter takes the same keys as `Number::format()` itself:
+The `$options` parameter takes the same keys as `Number::format()` itself:
 
 +---------------------+----------------------------------------------------+
 | Option              | Description                                        |

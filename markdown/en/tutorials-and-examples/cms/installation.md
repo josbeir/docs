@@ -10,7 +10,7 @@ Here's what you'll need:
 You'll need to know enough about SQL in order to create a database, and run
 SQL snippets from the tutorial. CakePHP will handle building all the queries
 your application needs. Since we're using MySQL, also make sure that you have
-``pdo_mysql`` enabled in PHP.
+`pdo_mysql` enabled in PHP.
 #. Basic PHP knowledge.
 
 Before starting you should make sure that you're using a supported PHP version:
@@ -32,7 +32,7 @@ have cURL installed, run the following:
 ```bash
 curl -s https://getcomposer.org/installer | php
 ```
-Or, you can download ``composer.phar`` from the
+Or, you can download `composer.phar` from the
 [Composer website](https://getcomposer.org/download/).
 
 Then simply type the following line in your terminal from your
@@ -79,7 +79,7 @@ works: check out the [intro/cakephp-folder-structure](intro/cakephp-folder-struc
 If you get lost during this tutorial, you can see the finished result `on GitHub](https://github.com/cakephp/cms-tutorial.md)_.
 
 > [!TIP]
-> The ``bin/cake`` console utility can build most of the classes and data
+> The `bin/cake` console utility can build most of the classes and data
 > tables in this tutorial automatically. However, we recommend following along
 > with the manual code examples to understand how the pieces fit together and
 > how to add your application logic.
@@ -95,7 +95,7 @@ bin/cake server
 ```
 
 > [!NOTE]
-> For Windows, the command needs to be ``bin\cake server`` (note the backslash).
+> For Windows, the command needs to be `bin\cake server` (note the backslash).
 >
 This will start PHP's built-in webserver on port 8765. Open up
 **http://localhost:8765** in your web browser to see the welcome page. All the

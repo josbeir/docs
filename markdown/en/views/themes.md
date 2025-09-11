@@ -12,7 +12,7 @@ your page quickly. In addition to template files, they can also provide helpers
 and cells if your theming requires that. When using cells and helpers from your
 theme, you will need to continue using the :term:`plugin syntax`.
 
-First ensure your theme plugin is loaded in your application's ``bootstrap``
+First ensure your theme plugin is loaded in your application's `bootstrap`
 method. For example
 
 ```php
@@ -20,7 +20,7 @@ method. For example
 $this->addPlugin('Modern');
 ```
 To use themes, set the theme name in your controller's action or
-``beforeRender()`` callback
+`beforeRender()` callback
 ```php
 class ExamplesController extends AppController
 {
@@ -54,7 +54,7 @@ Because themes are standard CakePHP plugins, they can include any necessary
 assets in their webroot directory. This allows for packaging and
 distribution of themes. Whilst in development, requests for theme assets will be
 handled by `Cake\Routing\Middleware\AssetMiddleware` (which is loaded
-by default in cakephp/app ``Application::middleware()``). To improve
+by default in cakephp/app `Application::middleware()`). To improve
 performance for production environments, it's recommended that you [symlink-assets](deployment.md#symlink-assets).
 
 All of CakePHP's built-in helpers are aware of themes and will create the

@@ -21,8 +21,8 @@ chapter for each component:
 
 Many of the core components require configuration. One example would be
 the [controllers/components/form-protection](controllers/components/form-protection.md). Configuration for these components,
-and for components in general, is usually done via ``loadComponent()`` in your
-Controller's ``initialize()`` method or via the ``$components`` array
+and for components in general, is usually done via `loadComponent()` in your
+Controller's `initialize()` method or via the `$components` array
 
 ```php
 class PostsController extends AppController
@@ -37,8 +37,8 @@ class PostsController extends AppController
     }
 }
 ```
-You can configure components at runtime using the ``setConfig()`` method. Often,
-this is done in your controller's ``beforeFilter()`` method. The above could
+You can configure components at runtime using the `setConfig()` method. Often,
+this is done in your controller's `beforeFilter()` method. The above could
 also be expressed as
 ```php
 public function beforeFilter(EventInterface $event): void
@@ -46,7 +46,7 @@ public function beforeFilter(EventInterface $event): void
     $this->FormProtection->setConfig('unlockedActions', ['index']);
 }
 ```
-Like helpers, components implement ``getConfig()`` and ``setConfig()`` methods
+Like helpers, components implement `getConfig()` and `setConfig()` methods
 to read and write configuration data
 ```php
 // Read config data.
@@ -55,15 +55,15 @@ $this->FormProtection->getConfig('unlockedActions');
 // Set config
 $this->Flash->setConfig('key', 'myFlash');
 ```
-As with helpers, components will automatically merge their ``$_defaultConfig``
-property with constructor configuration to create the ``$_config`` property
-which is accessible with ``getConfig()`` and  ``setConfig()``.
+As with helpers, components will automatically merge their `$_defaultConfig`
+property with constructor configuration to create the `$_config` property
+which is accessible with `getConfig()` and  `setConfig()`.
 
 ### Aliasing Components
 
-One common setting to use is the ``className`` option, which allows you to
+One common setting to use is the `className` option, which allows you to
 alias components. This feature is useful when you want to
-replace ``$this->Flash`` or another common Component reference with a custom
+replace `$this->Flash` or another common Component reference with a custom
 implementation
 ```php
 // src/Controller/PostsController.php
@@ -85,7 +85,7 @@ class MyFlashComponent extends FlashComponent
     // Add your code to override the core FlashComponent
 }
 ```
-The above would *alias* ``MyFlashComponent`` to ``$this->Flash`` in your
+The above would *alias* `MyFlashComponent` to `$this->Flash` in your
 controllers.
 
 > [!NOTE]
@@ -96,7 +96,7 @@ controllers.
 
 You might not need all of your components available on every controller
 action. In situations like this you can load a component at runtime using the
-``loadComponent()`` method in your controller
+`loadComponent()` method in your controller
 ```php
 // In a controller action
 $this->loadComponent('OneTimer');
@@ -104,7 +104,7 @@ $time = $this->OneTimer->getTime();
 ```
 > [!NOTE]
 > Keep in mind that components loaded on the fly will not have missed
-> callbacks called. If you rely on the ``beforeFilter`` or ``startup``
+> callbacks called. If you rely on the `beforeFilter` or `startup`
 > callbacks being called, you may need to call them manually depending on when
 > you load your component.
 >
@@ -191,7 +191,7 @@ DI container support for Components was added.
 ### Including your Component in your Controllers
 
 Once our component is finished, we can use it in the application's
-controllers by loading it during the controller's ``initialize()`` method.
+controllers by loading it during the controller's `initialize()` method.
 Once loaded, the controller will be given a new attribute named after the
 component, through which we can access an instance of it
 ```php
@@ -222,7 +222,7 @@ public function initialize(): void
 }
 ```
 The above would pass the array containing precision and randomGenerator to
-``MathComponent::initialize()`` in the ``$config`` parameter.
+`MathComponent::initialize()` in the `$config` parameter.
 
 ### Using Other Components in your Component
 
@@ -302,14 +302,14 @@ but before the controller renders views and layout.
 #### Method `afterFilter(EventInterface $event)`
 
 
-Is called during the ``Controller.shutdown`` event, before output is sent to the browser.
+Is called during the `Controller.shutdown` event, before output is sent to the browser.
 
 #### Method `beforeRedirect(EventInterface $event, $url, Response $response)`
 
 
 Is invoked when the controller's redirect
 method is called but before any further action. If this method
-returns ``false`` the controller will not continue on to redirect the
+returns `false` the controller will not continue on to redirect the
 request. The $url, and $response parameters allow you to inspect and modify
 the location or any other headers in the response.
 <a id="redirect-component-events"></a>
@@ -330,7 +330,7 @@ public function beforeFilter(EventInterface $event): void
 ```
 By setting a redirect as event result you let CakePHP know that you don't want any other
 component callbacks to run, and that the controller should not handle the action
-any further. As of 4.1.0 you can raise a ``RedirectException`` to signal
+any further. As of 4.1.0 you can raise a `RedirectException` to signal
 a redirect
 ```php
 use Cake\Http\Exception\RedirectException;
@@ -343,7 +343,7 @@ public function beforeFilter(EventInterface $event): void
 ```
 Raising an exception will halt all other event listeners and create a new
 response that doesn't retain or inherit any of the current response's headers.
-When raising a ``RedirectException`` you can include additional headers
+When raising a `RedirectException` you can include additional headers
 ```php
 throw new RedirectException(Router::url('/'), 302, [
     'Header-Key' => 'value',

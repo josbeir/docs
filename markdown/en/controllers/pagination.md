@@ -16,13 +16,13 @@ part of every application and used to cause many headaches for developers.
 CakePHP eases the burden on the developer by providing a terse way to
 paginate data.
 
-Pagination in CakePHP controllers is done through the ``paginate()`` method. You
+Pagination in CakePHP controllers is done through the `paginate()` method. You
 then use `Cake\View\Helper\PaginatorHelper` in your view templates
 to generate pagination controls.
 
 ## Basic Usage
 
-You can call ``paginate()`` using an ORM table instance or ``Query`` object
+You can call `paginate()` using an ORM table instance or `Query` object
 
 ```php
 public function index()
@@ -37,10 +37,10 @@ public function index()
 ```
 ## Advanced Usage
 
-More complex use cases are supported by configuring the ``$paginate``
-controller property or as the ``$settings`` argument to ``paginate()``. These
+More complex use cases are supported by configuring the `$paginate`
+controller property or as the `$settings` argument to `paginate()`. These
 conditions serve as the basis for you pagination queries. They are augmented
-by the ``sort``, ``direction``, ``limit``, and ``page`` parameters passed in
+by the `sort`, `direction`, `limit`, and `page` parameters passed in
 from the URL
 ```php
 class ArticlesController extends AppController
@@ -54,9 +54,9 @@ class ArticlesController extends AppController
 }
 ```
 > [!TIP]
-> Default ``order`` options must be defined as an array.
+> Default `order` options must be defined as an array.
 >
-You can also use [custom-find-methods](orm/retrieving-data-and-resultsets.md#custom-find-methods) in pagination by using the ``finder`` option
+You can also use [custom-find-methods](orm/retrieving-data-and-resultsets.md#custom-find-methods) in pagination by using the `finder` option
 ```php
 class ArticlesController extends AppController
 {
@@ -65,7 +65,7 @@ class ArticlesController extends AppController
     ];
 }
 ```
-Note: This only works with Table as string input in ``$this->paginate('MyTable')``. Once you use ``$this->MyTable->find()`` as input for ``paginate()``, you must directly use that Query object instead.
+Note: This only works with Table as string input in `$this->paginate('MyTable')`. Once you use `$this->MyTable->find()` as input for `paginate()`, you must directly use that Query object instead.
 
 If your finder method requires additional options you can pass those
 as values for the finder
@@ -99,7 +99,7 @@ class ArticlesController extends AppController
 ```
 In addition to defining general pagination values, you can define more than one
 set of pagination defaults in the controller. The name of each model can be used
-as a key in the ``$paginate`` property
+as a key in the `$paginate` property
 ```php
 class ArticlesController extends AppController
 {
@@ -109,18 +109,18 @@ class ArticlesController extends AppController
     ];
 }
 ```
-The values of the ``Articles`` and ``Authors`` keys could contain all the keys
-that a basic ``$paginate`` array would.
+The values of the `Articles` and `Authors` keys could contain all the keys
+that a basic `$paginate` array would.
 
-``Controller::paginate()`` returns an instance of ``Cake\Datasource\Paging\PaginatedResultSet``
-which implements the ``Cake\Datasource\Paging\PaginatedInterface``.
+`Controller::paginate()` returns an instance of `Cake\Datasource\Paging\PaginatedResultSet`
+which implements the `Cake\Datasource\Paging\PaginatedInterface`.
 
 This object contains the paginated records and the paging params.
 
 ## Simple Pagination
 
-By default ``Controller::paginate()`` uses the ``Cake\Datasource\Paging\NumericPaginator``
-class which does a ``COUNT()`` query to calculate the size of the result set so
+By default `Controller::paginate()` uses the `Cake\Datasource\Paging\NumericPaginator`
+class which does a `COUNT()` query to calculate the size of the result set so
 that page number links can be rendered. On very large datasets this count query
 can be very expensive. In situations where you only want to show 'Next' and 'Previous'
 links you can use the 'simple' paginator which does not do a count query
@@ -132,14 +132,14 @@ class ArticlesController extends AppController
     ];
 }
 ```
-When using the ``SimplePaginator`` you will not be able to generate page
+When using the `SimplePaginator` you will not be able to generate page
 numbers, counter data, links to the last page, or total record count controls.
 <a id="paginating-multiple-queries"></a>
 ## Paginating Multiple Queries
 
 You can paginate multiple models in a single controller action, using the
-``scope`` option both in the controller's ``$paginate`` property and in the
-call to the ``paginate()`` method
+`scope` option both in the controller's `$paginate` property and in the
+call to the `paginate()` method
 ```php
 // Paginate property
 protected array $paginate = [
@@ -152,7 +152,7 @@ $articles = $this->paginate($this->Articles, ['scope' => 'article']);
 $tags = $this->paginate($this->Tags, ['scope' => 'tag']);
 $this->set(compact('articles', 'tags'));
 ```
-The ``scope`` option will result in the paginator looking in
+The `scope` option will result in the paginator looking in
 scoped query string parameters. For example, the following URL could be used to
 paginate both tags and articles at the same time
 ```
@@ -207,7 +207,7 @@ $unpublishedArticles = $this->paginate(
 By default sorting can be done on any non-virtual column a table has. This is
 sometimes undesirable as it allows users to sort on un-indexed columns that can
 be expensive to order by. You can set the allowed list of fields that can be sorted
-using the ``sortableFields`` option. This option is required when you want to
+using the `sortableFields` option. This option is required when you want to
 sort on any associated data, or computed fields that may be part of your
 pagination query
 ```php
@@ -223,12 +223,12 @@ ignored.
 ## Limit the Maximum Number of Rows per Page
 
 The number of results that are fetched per page is exposed to the user as the
-``limit`` parameter. It is generally undesirable to allow users to fetch all
-rows in a paginated set. The ``maxLimit`` option asserts that no one can set
+`limit` parameter. It is generally undesirable to allow users to fetch all
+rows in a paginated set. The `maxLimit` option asserts that no one can set
 this limit too high from the outside. By default CakePHP limits the maximum
 number of rows that can be fetched to 100. If this default is not appropriate
 for your application, you can adjust it as part of the pagination options, for
-example reducing it to ``10``
+example reducing it to `10`
 ```php
 protected array $paginate = [
     // Other keys here.
@@ -236,16 +236,16 @@ protected array $paginate = [
 ];
 ```
 If the request's limit param is greater than this value, it will be reduced to
-the ``maxLimit`` value.
+the `maxLimit` value.
 
 ## Out of Range Page Requests
 
-``Controller::paginate()`` will throw a ``NotFoundException`` when trying to
+`Controller::paginate()` will throw a `NotFoundException` when trying to
 access a non-existent page, i.e. page number requested is greater than total
 page count.
 
 So you could either let the normal error page be rendered or use a try catch
-block and take appropriate action when a ``NotFoundException`` is caught
+block and take appropriate action when a `NotFoundException` is caught
 ```php
 use Cake\Http\Exception\NotFoundException;
 

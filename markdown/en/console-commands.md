@@ -32,7 +32,7 @@ $ cd /path/to/app
 $ bin/cake
 ```
 > [!NOTE]
-> For Windows, the command needs to be ``bin\cake`` (note the backslash).
+> For Windows, the command needs to be `bin\cake` (note the backslash).
 >
 Running the Console with no arguments will list out available commands. You
 could then run the any of the listed commands by using its name:
@@ -49,7 +49,7 @@ bin/cake bake.bake -h
 Plugin commands can be invoked without a plugin prefix if the commands's name
 does not overlap with an application or framework command. In the case that two
 plugins provide a command with the same name, the first loaded plugin will get
-the short alias. You can always use the ``plugin.command`` format to
+the short alias. You can always use the `plugin.command` format to
 unambiguously reference a command.
 
 ## Console Applications
@@ -57,7 +57,7 @@ unambiguously reference a command.
 By default CakePHP will automatically discover all the commands in your
 application and its plugins. You may want to reduce the number of exposed
 commands, when building standalone console applications. You can use your
-``Application``'s ``console()`` hook to limit which commands are exposed and
+`Application`'s `console()` hook to limit which commands are exposed and
 rename commands that are exposed
 ```php
 // in src/Application.php
@@ -82,12 +82,12 @@ class Application extends BaseApplication
     }
 }
 ```
-In the above example, the only commands available would be ``help``, ``version``
-and ``user``. See the [plugin-commands](plugins.md#plugin-commands) section for how to add commands in
+In the above example, the only commands available would be `help`, `version`
+and `user`. See the [plugin-commands](plugins.md#plugin-commands) section for how to add commands in
 your plugins.
 
 > [!NOTE]
-> When adding multiple commands that use the same Command class, the ``help``
+> When adding multiple commands that use the same Command class, the `help`
 > command will display the shortest option.
 <a id="renaming-commands"></a>
 .. index:: nested commands, subcommands
@@ -112,12 +112,12 @@ public function console(CommandCollection $commands): CommandCollection
     return $commands;
 }
 ```
-When overriding the ``console()`` hook in your application, remember to
-call ``$commands->autoDiscover()`` to add commands from CakePHP, your
+When overriding the `console()` hook in your application, remember to
+call `$commands->autoDiscover()` to add commands from CakePHP, your
 application, and plugins.
 
 If you need to rename/remove any attached commands, you can use the
-``Console.buildCommands`` event on your application event manager to modify the
+`Console.buildCommands` event on your application event manager to modify the
 available commands.
 
 ## Commands
@@ -130,13 +130,13 @@ command. Then learn more about commands:
 ## Routing in the Console Environment
 
 In command-line interface (CLI), specifically your console commands,
-``env('HTTP_HOST')`` and other webbrowser specific environment variables are not
+`env('HTTP_HOST')` and other webbrowser specific environment variables are not
 set.
 
-If you generate reports or send emails that make use of ``Router::url()`` those
-will contain the default host ``http://localhost/``  and thus resulting in
+If you generate reports or send emails that make use of `Router::url()` those
+will contain the default host `http://localhost/`  and thus resulting in
 invalid URLs. In this case you need to specify the domain manually.
-You can do that using the Configure value ``App.fullBaseUrl`` from your
+You can do that using the Configure value `App.fullBaseUrl` from your
 bootstrap or config, for example.
 
 For sending emails, you should provide Email class with the host you want to

@@ -33,7 +33,7 @@ class HelloCommand extends Command
     }
 }
 ```
-Command classes must implement an ``execute()`` method that does the bulk of
+Command classes must implement an `execute()` method that does the bulk of
 their work. This method is called when a command is invoked. Lets call our first
 command application directory, run:
 ```bash
@@ -43,7 +43,7 @@ You should see the following output::
 
     Hello world.
 
-Our ``execute()`` method isn't very interesting let's read some input from the
+Our `execute()` method isn't very interesting let's read some input from the
 command line
 ```php
 <?php
@@ -85,21 +85,21 @@ Hello jillian
 
 CakePHP will use conventions to generate the name your commands use on the
 command line. If you want to overwrite the generated name implement the
-``defaultName()`` method in your command
+`defaultName()` method in your command
 ```php
 public static function defaultName(): string
 {
     return 'oh_hi';
 }
 ```
-The above would make our ``HelloCommand`` accessible by ``cake oh_hi`` instead
-of ``cake hello``.
+The above would make our `HelloCommand` accessible by `cake oh_hi` instead
+of `cake hello`.
 
 ## Defining Arguments and Options
 
-As we saw in the last example, we can use the ``buildOptionParser()`` hook
+As we saw in the last example, we can use the `buildOptionParser()` hook
 method to define arguments. We can also define options. For example, we could
-add a ``yell`` option to our ``HelloCommand``
+add a `yell` option to our `HelloCommand`
 ```php
 // ...
 protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
@@ -131,11 +131,11 @@ See the [console-commands/option-parsers](console-commands/option-parsers.md) se
 
 ## Creating Output
 
-Commands are provided a ``ConsoleIo`` instance when executed. This object allows
+Commands are provided a `ConsoleIo` instance when executed. This object allows
 you to interact with `Cake\Console\ConsoleIo::out()` and
-`Cake\Console\ConsoleIo::err()` to emit on ``stdout``, and
-``stderr``. Files can be created with overwrite confirmation with
-`Cake\Console\ConsoleIo::createFile()``.  [command-helpers](console-commands/input-output.md#command-helpers)
+`Cake\Console\ConsoleIo::err()` to emit on `stdout`, and
+`stderr`. Files can be created with overwrite confirmation with
+`Cake\Console\ConsoleIo::createFile()`.  [command-helpers](console-commands/input-output.md#command-helpers)
 provide 'macros' for output generation.  See the
 [console-commands/input-output](console-commands/input-output.md) section for more information.
 
@@ -144,7 +144,7 @@ provide 'macros' for output generation.  See the
 
 You'll often need access to your application's business logic in console
 commands.  You can load models in commands, just as you would in a controller
-using ``$this->fetchTable()`` since command use the ``LocatorAwareTrait``
+using `$this->fetchTable()` since command use the `LocatorAwareTrait``
 ```php
 <?php
 declare(strict_types=1);
@@ -187,7 +187,7 @@ stored in the database.
 
 ## Exit Codes and Stopping Execution
 
-When your commands hit an unrecoverable error you can use the ``abort()`` method
+When your commands hit an unrecoverable error you can use the `abort()` method
 to terminate execution
 ```php
 // ...
@@ -203,7 +203,7 @@ public function execute(Arguments $args, ConsoleIo $io): int
     return static::CODE_SUCCESS;
 }
 ```
-You can also use ``abort()`` on the ``$io`` object to emit a message and code::
+You can also use `abort()` on the `$io` object to emit a message and code::
 
     public function execute(Arguments $args, ConsoleIo $io): int
     {
@@ -216,21 +216,21 @@ You can also use ``abort()`` on the ``$io`` object to emit a message and code::
         return static::CODE_SUCCESS;
     }
 
-You can pass any desired exit code into ``abort()``.
+You can pass any desired exit code into `abort()`.
 
 > [!TIP]
 > Avoid exit codes 64 - 78, as they have specific meanings described by
-> ``sysexits.h``. Avoid exit codes above 127, as these are used to indicate
+> `sysexits.h`. Avoid exit codes above 127, as these are used to indicate
 > process exit by signal, such as SIGKILL or SIGSEGV.
 >
 > You can read more about conventional exit codes in the sysexit manual page
-> on most Unix systems (``man sysexits``), or the ``System Error Codes`` help
+> on most Unix systems (`man sysexits`), or the `System Error Codes` help
 > page in Windows.
 >
 ## Calling other Commands
 
 You may need to call other commands from your command. You can use
-``executeCommand`` to do that
+`executeCommand` to do that
 ```php
 // You can pass an array of CLI options and arguments.
 $this->executeCommand(OtherCommand::class, ['--verbose', 'deploy']);
@@ -240,8 +240,8 @@ $command = new OtherCommand($otherArgs);
 $this->executeCommand($command, ['--verbose', 'deploy']);
 ```
 > [!NOTE]
-> When calling ``executeCommand()`` in a loop, it is recommended to pass in the
-> parent command's ``ConsoleIo`` instance as the optional 3rd argument to
+> When calling `executeCommand()` in a loop, it is recommended to pass in the
+> parent command's `ConsoleIo` instance as the optional 3rd argument to
 > avoid a potential "open files" limit that could occur in some environments.
 >
 ## Setting Command Description
@@ -276,12 +276,12 @@ cake user [-h] [-q] [-v]
 ## Testing Commands
 
 To make testing console applications easier, CakePHP comes with a
-``ConsoleIntegrationTestTrait`` trait that can be used to test console applications
+`ConsoleIntegrationTestTrait` trait that can be used to test console applications
 and assert against their results.
 
 To get started testing your console application, create a test case that uses the
-``Cake\TestSuite\ConsoleIntegrationTestTrait`` trait. This trait contains a method
-``exec()`` that is used to execute your command. You can pass the same string
+`Cake\TestSuite\ConsoleIntegrationTestTrait` trait. This trait contains a method
+`exec()` that is used to execute your command. You can pass the same string
 you would use in the CLI to this method.
 
 Let's start with a very simple command, located in
@@ -306,8 +306,8 @@ class UpdateTableCommand extends Command
 ```
 To write an integration test for this command, we would create a test case in
 **tests/TestCase/Command/UpdateTableTest.php** that uses the
-``Cake\TestSuite\ConsoleIntegrationTestTrait`` trait. This command doesn't do much at the
-moment, but let's just test that our command's description is displayed in ``stdout``
+`Cake\TestSuite\ConsoleIntegrationTestTrait` trait. This command doesn't do much at the
+moment, but let's just test that our command's description is displayed in `stdout`
 ```php
 namespace App\Test\TestCase\Command;
 
@@ -406,20 +406,20 @@ class UpdateTableCommandTest extends TestCase
     }
 }
 ```
-As you can see from the ``testUpdateModified`` method, we are testing that our
+As you can see from the `testUpdateModified` method, we are testing that our
 command updates the table that we are passing as the first argument. First, we
-assert that the command exited with the proper status code, ``0``. Then we check
+assert that the command exited with the proper status code, `0`. Then we check
 that our command did its work, that is, updated the table we provided and set
-the ``modified`` column to the current time.
+the `modified` column to the current time.
 
-Remember, ``exec()`` will take the same string you type into your CLI, so you
+Remember, `exec()` will take the same string you type into your CLI, so you
 can include options and arguments in your command string.
 
 ### Testing Interactive Commands
 
 Consoles are often interactive. Testing interactive commands with the
-``Cake\TestSuite\ConsoleIntegrationTestTrait`` trait only requires passing the
-inputs you expect as the second parameter of ``exec()``. They should be
+`Cake\TestSuite\ConsoleIntegrationTestTrait` trait only requires passing the
+inputs you expect as the second parameter of `exec()`. They should be
 included as an array in the order that you expect them.
 
 Continuing with our example command, let's add an interactive confirmation.
@@ -466,7 +466,7 @@ class UpdateTableCommand extends Command
 ```
 Now that we have an interactive command, we can add a test case that tests
 that we receive the proper response, and one that tests that we receive an
-incorrect response. Remove the ``testUpdateModified`` method and, add the following methods to
+incorrect response. Remove the `testUpdateModified` method and, add the following methods to
 **tests/TestCase/Command/UpdateTableCommandTest.php**
 ```php
 public function testUpdateModifiedSure()
@@ -500,11 +500,11 @@ public function testUpdateModifiedUnsure()
 ```
 In the first test case, we confirm the question, and records are updated. In the
 second test we don't confirm and records are not updated, and we can check that
-our error message was written to ``stderr``.
+our error message was written to `stderr`.
 
 ### Assertion methods
 
-The ``Cake\TestSuite\ConsoleIntegrationTestTrait`` trait provides a number of
+The `Cake\TestSuite\ConsoleIntegrationTestTrait` trait provides a number of
 assertion methods that make help assert against console output
 ```php
 // assert that the command exited as success
@@ -530,7 +530,7 @@ $this->assertErrorRegExp($expected);
 ```
 ### Debug Helpers
 
-You can use ``debugOutput()`` to output the exit code, stdout and stderr of the
+You can use `debugOutput()` to output the exit code, stdout and stderr of the
 last run command
 ```php
 $this->exec('update_table Users');
@@ -540,7 +540,7 @@ $this->debugOutput();
 
 > [!IMPORTANT]
 > Added in version 4.2.0
-The ``debugOutput()`` method was added.
+The `debugOutput()` method was added.
 
 
 ## Lifecycle Callbacks
@@ -548,10 +548,10 @@ The ``debugOutput()`` method was added.
 Like Controllers, Commands offer lifecycle events that allow you to observe
 the framework calling your application code. Commands have:
 
-- ``Command.beforeExecute`` Is called before a command's ``execute()`` method
-  is. The event is passed the ``ConsoleArguments`` parameter as ``args``. This
+- `Command.beforeExecute` Is called before a command's `execute()` method
+  is. The event is passed the `ConsoleArguments` parameter as `args`. This
   event cannot be stopped or have its result replaced.
-- ``Command.afterExecute`` Is called after a command's ``execute()`` method is
-  complete. The event contains ``ConsoleArguments`` as ``args`` and the command
-  result as ``result``. This event cannot be stopped or have its result
+- `Command.afterExecute` Is called after a command's `execute()` method is
+  complete. The event contains `ConsoleArguments` as `args` and the command
+  result as `result`. This event cannot be stopped or have its result
   replaced.

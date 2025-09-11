@@ -20,12 +20,12 @@ The behavior offers two strategies for how the translations are stored.
 1. Shadow table Strategy: This strategy uses a separate "shadow table" for each
 Table object to store translation of all translated fields of that table.
 This is the default strategy.
-2. Eav Strategy: This strategy uses a ``i18n`` table where it stores the
+2. Eav Strategy: This strategy uses a `i18n` table where it stores the
 translation for each of the fields of any given Table object that it's bound to.
 
 ## Shadow Table Strategy
 
-Let's assume we have an ``articles`` table and we want it's ``title`` and ``body``
+Let's assume we have an `articles` table and we want it's `title` and `body`
 fields to be translated. For that we create a shadow table ``articles_translations``:
 
 
@@ -38,30 +38,30 @@ CREATE TABLE `articles_translations` (
     PRIMARY KEY (`id`,`locale`)
 );
 ```
-The shadow table needs ``id`` and ``locale`` columns which together
+The shadow table needs `id` and `locale` columns which together
 form the primary key and other columns with same name as primary table which
 need to be translated.
 
 A note on language abbreviations: The Translate Behavior doesn't impose any
 restrictions on the language identifier, the possible values are only restricted
-by the ``locale`` column type/size. ``locale`` is defined as ``varchar(6)`` in
-case you want to use abbreviations like ``es-419`` (Spanish for Latin America,
+by the `locale` column type/size. `locale` is defined as `varchar(6)` in
+case you want to use abbreviations like `es-419` (Spanish for Latin America,
 language abbreviation with area code [UN M.49](https://en.wikipedia.org/wiki/UN_M.49)).
 
 > [!TIP]
 > It's wise to use the same language abbreviations as required for
 > [Internationalization and Localization](core-libraries/internationalization-and-localization.md). Thus you are
 > consistent and switching the language works identical for both, the
-> ``Translate`` behavior and ``Internationalization and Localization``.
+> `Translate` behavior and `Internationalization and Localization`.
 >
 So it's recommended to use either the two letter ISO code of the language like
-``en``, ``fr``, ``de`` or the full locale name such as ``fr_FR``, ``es_AR``,
-``da_DK`` which contains both the language and the country where it is spoken.
+`en`, `fr`, `de` or the full locale name such as `fr_FR`, `es_AR`,
+`da_DK` which contains both the language and the country where it is spoken.
 
 ## Eav Strategy
 
-In order to use the Eav strategy, you need to create a ``i18n`` table with the
-correct schema. Currently the only way of loading the ``i18n`` table is by
+In order to use the Eav strategy, you need to create a `i18n` table with the
+correct schema. Currently the only way of loading the `i18n` table is by
 manually running the following SQL script in your database:
 ```sql
 CREATE TABLE i18n (
@@ -80,7 +80,7 @@ The schema is also available as sql file in **/config/schema/i18n.sql**.
 
 ## Attaching the Translate Behavior to Your Tables
 
-Attaching the behavior can be done in the ``initialize()`` method in your Table
+Attaching the behavior can be done in the `initialize()` method in your Table
 class
 ```php
 class ArticlesTable extends Table
@@ -92,10 +92,10 @@ class ArticlesTable extends Table
     }
 }
 ```
-For shadow table strategy specifying the ``fields`` key is optional as the
+For shadow table strategy specifying the `fields` key is optional as the
 behavior can infer the fields from the shadow table columns.
 
-If you want to use the ``EavStrategy`` then you can configure the behavior
+If you want to use the `EavStrategy` then you can configure the behavior
 as
 ```php
 class ArticlesTable extends Table
@@ -109,12 +109,12 @@ class ArticlesTable extends Table
     }
 }
 ```
-For ``EavStrategy`` you are required to pass the ``fields`` key in the
+For `EavStrategy` you are required to pass the `fields` key in the
 configuration array. This list of fields is needed to tell the behavior what
 columns will be able to store translations.
 
-By default the locale specified in ``App.defaultLocale`` config is used as default
-locale for the ``TranslateBehavior``. You can override that by setting ``defaultLocale``
+By default the locale specified in `App.defaultLocale` config is used as default
+locale for the `TranslateBehavior`. You can override that by setting `defaultLocale`
 config of the behavior
 ```php
 class ArticlesTable extends Table
@@ -183,7 +183,7 @@ behavior for your needs, keep on reading the rest of this chapter.
 
 ### Using a Separate Translations Table for Eav strategy
 
-If you wish to use a table other than ``i18n`` for translating a particular
+If you wish to use a table other than `i18n` for translating a particular
 repository, you can specify the name of the table class name for your custom
 table in the behavior's configuration. This is common when you have multiple
 tables to translate and you want a cleaner separation of the data that is stored
@@ -200,12 +200,12 @@ class ArticlesTable extends Table
     }
 }
 ```
-You need to make sure that any custom table you use has the columns ``field``,
-``foreign_key``, ``locale`` and ``model``.
+You need to make sure that any custom table you use has the columns `field`,
+`foreign_key`, `locale` and `model`.
 
 ## Reading Translated Content
 
-As shown above you can use the ``setLocale()`` method to choose the active
+As shown above you can use the `setLocale()` method to choose the active
 translation for entities that are loaded
 ```php
 // Load I18n core functions at the beginning of your Articles Controller:
@@ -218,7 +218,7 @@ I18n::setLocale('es');
 $results = $this->Articles->find()->all();
 ```
 This method works with any finder in your tables. For example, you can
-use TranslateBehavior with ``find('list')``
+use TranslateBehavior with `find('list')`
 ```php
 I18n::setLocale('es');
 $data = $this->Articles->find('list')->toArray();
@@ -233,13 +233,13 @@ $data = $this->Articles->find('list', locale: 'fr')->toArray();
 
 When building interfaces for updating translated content, it is often helpful to
 show one or more translation(s) at the same time. You can use the
-``translations`` finder for this
+`translations` finder for this
 ```php
 // Find the first article with all corresponding translations
 $article = $this->Articles->find('translations')->first();
 ```
 In the example above you will get a list of entities back that have a
-``_translations`` property set. This property will contain a list of translation
+`_translations` property set. This property will contain a list of translation
 data entities. For example the following properties would be accessible
 ```php
 // Outputs 'en'
@@ -262,7 +262,7 @@ class Article extends Entity
     use TranslateTrait;
 }
 ```
-This trait contains a single method called ``translation``, which lets you
+This trait contains a single method called `translation`, which lets you
 access or create new translation entities on the fly
 ```php
 // Outputs 'title'
@@ -288,7 +288,7 @@ and stored as an empty string ('') the translate behavior will take and use
 this to overwrite the original field value.
 
 If this is undesired, you can ignore translations which are empty using the
-``allowEmptyTranslations`` config key
+`allowEmptyTranslations` config key
 ```php
 class ArticlesTable extends Table
 {
@@ -317,16 +317,16 @@ $article = $this->Articles->find('translations')->contain([
 // Outputs 'Programación'
 echo $article->categories[0]->translation('es')->name;
 ```
-This assumes that ``Categories`` has the TranslateBehavior attached to it. It
-simply uses the query builder function for the ``contain`` clause to use the
-``translations`` custom finder in the association.
+This assumes that `Categories` has the TranslateBehavior attached to it. It
+simply uses the query builder function for the `contain` clause to use the
+`translations` custom finder in the association.
 <a id="retrieving-one-language-without-using-i18n-locale"></a>
 ### Retrieving one language without using I18n::setLocale
 
-calling ``I18n::setLocale('es');`` changes the default locale for all translated
+calling `I18n::setLocale('es');` changes the default locale for all translated
 finds, there may be times you wish to retrieve translated content without
 modifying the application's state. For these scenarios use the behavior's
-``setLocale()`` method
+`setLocale()` method
 ```php
 I18n::setLocale('en'); // reset for illustration
 
@@ -347,13 +347,13 @@ $this->Articles->Categories->setLocale('es');
 
 $data = $this->Articles->find('all', contain: ['Categories']);
 ```
-This example also assumes that ``Categories`` has the TranslateBehavior attached
+This example also assumes that `Categories` has the TranslateBehavior attached
 to it.
 
 ### Querying Translated Fields
 
 TranslateBehavior does not substitute find conditions by default. You need to use
-``translationField()`` method to compose find conditions on translated fields
+`translationField()` method to compose find conditions on translated fields
 ```php
 $this->Articles->setLocale('es');
 $query = $this->Articles->find()->where([
@@ -432,7 +432,7 @@ multiple entities at once.
 
 It is a common requirement to be able to add or edit multiple translations to
 any database record at the same time. This can be done using the
-``TranslateTrait``
+`TranslateTrait`
 ```php
 use Cake\ORM\Behavior\Translate\TranslateTrait;
 use Cake\ORM\Entity;
@@ -476,14 +476,14 @@ In your controller, you can marshal the data as normal::
     $this->Articles->save($article);
 
 This will result in your article, the french and spanish translations all being
-persisted. You'll need to remember to add ``_translations`` into the
-``$_accessible`` fields of your entity as well.
+persisted. You'll need to remember to add `_translations` into the
+`$_accessible` fields of your entity as well.
 
 ### Validating Translated Entities
 
-When attaching ``TranslateBehavior`` to a model, you can define the validator
+When attaching `TranslateBehavior` to a model, you can define the validator
 that should be used when translation records are created/modified by the
-behavior during ``newEntity()`` or ``patchEntity()``
+behavior during `newEntity()` or `patchEntity()`
 ```php
 class ArticlesTable extends Table
 {
@@ -497,5 +497,5 @@ class ArticlesTable extends Table
 }
 ```
 
-The above will use the validator created by ``validationTranslated`` to
+The above will use the validator created by `validationTranslated` to
 validated translated entities.

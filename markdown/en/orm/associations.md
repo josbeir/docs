@@ -17,7 +17,7 @@ many to one   belongsTo             Many articles belong to a user.
 many to many  belongsToMany         Tags belong to many articles.
 ============= ===================== =======================================
 
-Associations are defined during the ``initialize()`` method of your table
+Associations are defined during the `initialize()` method of your table
 object. Methods matching the association type allow you to define the
 associations in your application. For example if we wanted to define a belongsTo
 association in our ArticlesTable
@@ -85,7 +85,7 @@ class ArticlesTable extends Table
     }
 }
 ```
-As you can see, by specifying the ``className`` key, it is possible to use the
+As you can see, by specifying the `className` key, it is possible to use the
 same table as different associations for the same table. You can even create
 self-associated tables to create parent-child relationships
 ```php
@@ -104,7 +104,7 @@ class CategoriesTable extends Table
 }
 ```
 You can also setup associations in mass by making a single call to
-``Table::addAssociations()`` which accepts an array containing a set of
+`Table::addAssociations()` which accepts an array containing a set of
 table names indexed by association type as an argument
 ```php
 class PostsTable extends Table
@@ -146,11 +146,11 @@ Doctors hasOne Mentors mentors.doctor\_id
 
 > [!NOTE]
 > It is not mandatory to follow CakePHP conventions, you can override the name
-> of any ``foreignKey`` in your associations definitions. Nevertheless, sticking
+> of any `foreignKey` in your associations definitions. Nevertheless, sticking
 > to conventions will make your code less repetitive, easier to read and to
 > maintain.
 >
-Once you create the ``UsersTable`` and ``AddressesTable`` classes, you can make
+Once you create the `UsersTable` and `AddressesTable` classes, you can make
 the association with the following code
 ```php
 class UsersTable extends Table
@@ -211,26 +211,26 @@ Possible keys for hasOne association arrays include:
   default value is the underscored, singular name of the current model,
   suffixed with '\_id' such as 'user\_id' in the above example.
 - **bindingKey**: The name of the column in the current table used to match the
-  ``foreignKey``.  The default value is the primary key of the current table
+  `foreignKey`.  The default value is the primary key of the current table
   such as 'id' of Users in the above example.
 - **conditions**: An array of find() compatible conditions such as
-  ``['Addresses.primary' => true]``
+  `['Addresses.primary' => true]`
 - **joinType**: The type of the join used in the SQL query. Accepted values are
   'LEFT' and 'INNER'. You can use 'INNER' to get results only where the
   association is set. The default value is 'LEFT'.
-- **dependent**: When the dependent key is set to ``true``, and an entity is
+- **dependent**: When the dependent key is set to `true`, and an entity is
   deleted, the associated model records are also deleted. In this case we set it
-  to ``true`` so that deleting a User will also delete her associated Address.
-- **cascadeCallbacks**: When this and **dependent** are ``true``, cascaded
+  to `true` so that deleting a User will also delete her associated Address.
+- **cascadeCallbacks**: When this and **dependent** are `true`, cascaded
   deletes will load and delete entities so that callbacks are properly
-  triggered. When ``false``, ``deleteAll()`` is used to remove associated data
+  triggered. When `false`, `deleteAll()` is used to remove associated data
   and no callbacks are triggered.
 - **propertyName**: The property name that should be filled with data from the
   associated table into the source table results. By default this is the
-  underscored & singular name of the association so ``address`` in our example.
+  underscored & singular name of the association so `address` in our example.
 - **strategy**: The query strategy used to load matching record from the other table.
-  Accepted values are ``'join'`` and ``'select'``. Using ``'select'`` will generate a separate query
-  and can be useful when the other table is in different database. The default is ``'join'``.
+  Accepted values are `'join'` and `'select'`. Using `'select'` will generate a separate query
+  and can be useful when the other table is in different database. The default is `'join'`.
 - **finder**: The finder method to use when loading associated records.
 
 Once this association has been defined, find operations on the Users table can
@@ -302,19 +302,19 @@ Possible keys for belongsTo association arrays include:
   default value is the underscored, singular name of the other model,
   suffixed with '\_id' such as 'user\_id' in the above example.
 - **bindingKey**: The name of the column in the other table used to match the
-  ``foreignKey``.  The default value is the primary key of the other table
+  `foreignKey`.  The default value is the primary key of the other table
   such as 'id' of Users in the above example.
 - **conditions**: An array of find() compatible conditions or SQL strings such
-  as ``['Users.active' => true]``
+  as `['Users.active' => true]`
 - **joinType**: The type of the join used in the SQL query. Accepted values are
   'LEFT' and 'INNER'. You can use 'INNER' to get results only where the
   association is set. The default value is 'LEFT'.
 - **propertyName**: The property name that should be filled with data from the
   associated table into the source table results. By default this is the
-  underscored & singular name of the association so ``user`` in our example.
+  underscored & singular name of the association so `user` in our example.
 - **strategy**: The query strategy used to load matching record from the other table.
-  Accepted values are ``'join'`` and ``'select'``. Using ``'select'`` will generate a separate query
-  and can be useful when the other table is in different database. The default is ``'join'``.
+  Accepted values are `'join'` and `'select'`. Using `'select'` will generate a separate query
+  and can be useful when the other table is in different database. The default is `'join'`.
 - **finder**: The finder method to use when loading associated records.
 
 Once this association has been defined, find operations on the Addresses table can
@@ -384,10 +384,10 @@ $this->hasMany('Comments')
     ]);
 ```
 Relying on the example above, we have passed an array containing the desired
-composite keys to ``setForeignKey()``. By default the ``bindingKey`` would be
-automatically defined as ``id`` and ``hash`` respectively, but let's assume that
+composite keys to `setForeignKey()`. By default the `bindingKey` would be
+automatically defined as `id` and `hash` respectively, but let's assume that
 you need to specify different binding fields than the defaults. You can setup it
-manually with ``setBindingKey()``
+manually with `setBindingKey()`
 ```php
 // Within ArticlesTable::initialize() call
 $this->hasMany('Comments')
@@ -400,8 +400,8 @@ $this->hasMany('Comments')
         'whatever_hash',
     ]);
 ```
-Like hasOne associations, ``foreignKey`` is in the other (Comments)
-table and ``bindingKey`` is in the current (Articles) table.
+Like hasOne associations, `foreignKey` is in the other (Comments)
+table and `bindingKey` is in the current (Articles) table.
 
 Possible keys for hasMany association arrays include:
 
@@ -412,30 +412,30 @@ Possible keys for hasMany association arrays include:
   default value is the underscored, singular name of the current model,
   suffixed with '\_id' such as 'article\_id' in the above example.
 - **bindingKey**: The name of the column in the current table used to match the
-  ``foreignKey``.  The default value is the primary key of the current table
+  `foreignKey`.  The default value is the primary key of the current table
   such as 'id' of Articles in the above example.
 - **conditions**: an array of find() compatible conditions or SQL
-  strings such as ``['Comments.visible' => true]``. It is recommended to
-  use the ``finder`` option instead.
+  strings such as `['Comments.visible' => true]`. It is recommended to
+  use the `finder` option instead.
 - **sort**: an array of find() compatible order clauses or SQL
-  strings such as ``['Comments.created' => 'ASC']``
-- **dependent**: When dependent is set to ``true``, recursive model
+  strings such as `['Comments.created' => 'ASC']`
+- **dependent**: When dependent is set to `true`, recursive model
   deletion is possible. In this example, Comment records will be
   deleted when their associated Article record has been deleted.
-- **cascadeCallbacks**: When this and **dependent** are ``true``, cascaded
+- **cascadeCallbacks**: When this and **dependent** are `true`, cascaded
   deletes will load and delete entities so that callbacks are properly
-  triggered. When ``false``, ``deleteAll()`` is used to remove associated data
+  triggered. When `false`, `deleteAll()` is used to remove associated data
   and no callbacks are triggered.
 - **propertyName**: The property name that should be filled with data from the
   associated table into the source table results. By default this is the
-  underscored & plural name of the association so ``comments`` in our example.
+  underscored & plural name of the association so `comments` in our example.
 - **strategy**: Defines the query strategy to use. Defaults to 'select'. The
-  other valid value is 'subquery', which replaces the ``IN`` list with an
+  other valid value is 'subquery', which replaces the `IN` list with an
   equivalent subquery.
 - **saveStrategy**: Either 'append' or 'replace'. Defaults to 'append'. When 'append' the current
   records are appended to any records in the database. When 'replace' associated
   records not in the current set will be removed. If the foreign key is a nullable
-  column or if ``dependent`` is true records will be orphaned.
+  column or if `dependent` is true records will be orphaned.
 - **finder**: The finder method to use when loading associated records. See the
   [association-finder](orm/associations.md#association-finder) section for more information.
 
@@ -484,12 +484,12 @@ Article, doesn't "use up" the tag. I can also use it on the next article
 I write.
 
 Three database tables are required for a BelongsToMany association. In the
-example above we would need tables for ``articles``, ``tags`` and
-``articles_tags``.  The ``articles_tags`` table contains the data that links
+example above we would need tables for `articles`, `tags` and
+`articles_tags`.  The `articles_tags` table contains the data that links
 tags and articles together. The joining table is named after the two tables
 involved, separated with an underscore by convention. In its simplest form, this
-table consists of ``article_id`` and ``tag_id`` and a multi-column
-``PRIMARY KEY`` index spanning both columns.
+table consists of `article_id` and `tag_id` and a multi-column
+`PRIMARY KEY` index spanning both columns.
 
 **belongsToMany** requires a separate join table that includes both *model*
 names.
@@ -551,32 +551,32 @@ Possible keys for belongsToMany association arrays include:
   belongsToMany relationships. The default value for this key is the
   underscored, singular name of the current model, suffixed with '\_id'.
 - **bindingKey**: The name of the column in the current table, that will be used
-  for matching the ``foreignKey``. Defaults to the primary key.
+  for matching the `foreignKey`. Defaults to the primary key.
 - **targetForeignKey**: The name of the foreign key that references the target
   model found on the join model, or list in case of composite foreign keys.
   The default value for this key is the underscored, singular name of
   the target model, suffixed with '\_id'.
-- **conditions**: An array of ``find()`` compatible conditions.  If you have
+- **conditions**: An array of `find()` compatible conditions.  If you have
   conditions on an associated table, you should use a 'through' model, and
   define the necessary belongsTo associations on it. It is recommended to
-  use the ``finder`` option instead.
+  use the `finder` option instead.
 - **sort**: an array of find() compatible order clauses.
-- **dependent**: When the dependent key is set to ``false``, and an entity is
+- **dependent**: When the dependent key is set to `false`, and an entity is
   deleted, the data of the join table will not be deleted.
 - **through**: Allows you to provide either the alias of the Table instance you
   want used on the join table, or the instance itself. This makes customizing
   the join table keys possible, and allows you to customize the behavior of the
   pivot table.
-- **cascadeCallbacks**: When this is ``true``, cascaded deletes will load and
+- **cascadeCallbacks**: When this is `true`, cascaded deletes will load and
   delete entities so that callbacks are properly triggered on join table
-  records. When ``false``, ``deleteAll()`` is used to remove associated data and
-  no callbacks are triggered. This defaults to ``false`` to help reduce
+  records. When `false`, `deleteAll()` is used to remove associated data and
+  no callbacks are triggered. This defaults to `false` to help reduce
   overhead.
 - **propertyName**: The property name that should be filled with data from the
   associated table into the source table results. By default this is the
-  underscored & plural name of the association, so ``tags`` in our example.
+  underscored & plural name of the association, so `tags` in our example.
 - **strategy**: Defines the query strategy to use. Defaults to 'select'. The
-  other valid value is 'subquery', which replaces the ``IN`` list with an
+  other valid value is 'subquery', which replaces the `IN` list with an
   equivalent subquery.
 - **saveStrategy**: Either 'append' or 'replace'. Defaults to 'replace'.
   Indicates the mode to be used for saving associated entities. The former will
@@ -619,7 +619,7 @@ INNER JOIN articles_tags ON (
 
 If you plan on adding extra information to the join/pivot table, or if you need
 to use join columns outside of the conventions, you will need to define the
-``through`` option. The ``through`` option provides you full control over how
+`through` option. The `through` option provides you full control over how
 the belongsToMany association will be created.
 
 It is sometimes desirable to store additional data with a many to many
@@ -675,9 +675,9 @@ class CoursesMembershipsTable extends Table
 The CoursesMemberships join table uniquely identifies a given Student's
 participation on a Course in addition to extra meta-information.
 
-When using a query object with a BelongsToMany relationship with a ``through``
+When using a query object with a BelongsToMany relationship with a `through`
 model, add contain and matching conditions for the association target table into
-your query object. The ``through`` table can then be referenced in other conditions
+your query object. The `through` table can then be referenced in other conditions
 such as a where condition by designating the through table name before the field
 you are filtering on
 ```php
@@ -694,7 +694,7 @@ $query = $this->find(
 
 By default associations will load records based on the foreign key columns. If
 you want to define additional conditions for associations, you can use
-a ``finder``. When an association is loaded the ORM will use your [custom
+a `finder`. When an association is loaded the ORM will use your [custom
 finder](orm/retrieving-data-and-resultsets.md#custom-find-methods) to load, update, or delete associated records.
 Using finders lets you encapsulate your queries and make them more reusable.
 There are some limitations when using finders to load data in associations that

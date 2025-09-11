@@ -21,13 +21,13 @@ Example
 $this->loadComponent('Acl.Acl');
 $this->addHelper('Flash')
 ```
-This will result in the ``Acl`` property and ``Flash`` helper being loaded.
+This will result in the `Acl` property and `Flash` helper being loaded.
 Configuration can also be set on-the-fly. Example
 ```php
 $this->loadComponent('Cookie', ['name' => 'sweet']);
 ```
 Any keys and values provided will be passed to the Component's constructor.  The
-one exception to this rule is ``className``.  Classname is a special key that is
+one exception to this rule is `className`.  Classname is a special key that is
 used to alias objects in a registry.  This allows you to have component names
 that do not reflect the classnames, which can be helpful when extending core
 components
@@ -43,7 +43,7 @@ for your application.
 
 ## Disabling Callbacks
 
-In previous versions, collection objects provided a ``disable()`` method to disable
+In previous versions, collection objects provided a `disable()` method to disable
 objects from receiving callbacks. You should use the features in the events system to
 accomplish this now. For example, you could disable component callbacks in the
 following way

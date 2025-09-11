@@ -33,22 +33,22 @@ class CommentsTable extends Table
 }
 ```
 > [!NOTE]
-> The column ``comment_count`` should exist in the ``articles`` table.
+> The column `comment_count` should exist in the `articles` table.
 >
 The CounterCache configuration should be a map of relation names and the
 specific configuration for that relation.
 
 As you see you need to add the behavior on the "other side" of the association
 where you actually want the field to be updated. In this example the behavior
-is added to the ``CommentsTable`` even though it updates the ``comment_count``
-field in the ``ArticlesTable``.
+is added to the `CommentsTable` even though it updates the `comment_count`
+field in the `ArticlesTable`.
 
 The counter's value will be updated each time an entity is saved or deleted.
 The counter **will not** be updated when you
 
 - save the entity without changing data or
-- use ``updateAll()`` or
-- use ``deleteAll()`` or
+- use `updateAll()` or
+- use `deleteAll()` or
 - execute SQL you have written
 
 ## Advanced Usage
@@ -90,7 +90,7 @@ $this->addBehavior('CounterCache', [
 ]);
 ```
 If you want to calculate the CounterCache field value on your own, you can set
-the ``ignoreDirty`` option to ``true``.
+the `ignoreDirty` option to `true`.
 This will prevent the field from being recalculated if you've set it dirty
 before
 ```php
@@ -113,19 +113,19 @@ $this->addBehavior('CounterCache', [
     ],
 ]);
 ```
-Your function can return ``false`` to skip updating the counter column, or
-a ``SelectQuery`` object that produced the count value. If you return a ``SelectQuery``
+Your function can return `false` to skip updating the counter column, or
+a `SelectQuery` object that produced the count value. If you return a `SelectQuery`
 object, your query will be used as a subquery in the update statement.  The
-``$table`` parameter refers to the table object holding the behavior (not the
+`$table` parameter refers to the table object holding the behavior (not the
 target relation) for convenience. The callback is invoked at least once with
-``$original`` set to ``false``. If the entity-update changes the association
-then the callback is invoked a *second* time with ``true``, the return value
+`$original` set to `false`. If the entity-update changes the association
+then the callback is invoked a *second* time with `true`, the return value
 then updates the counter of the *previously* associated item.
 
 > [!NOTE]
-> The CounterCache behavior works for ``belongsTo`` associations only. For
+> The CounterCache behavior works for `belongsTo` associations only. For
 > example for "Comments belongsTo Articles", you need to add the CounterCache
-> behavior to the ``CommentsTable`` in order to generate ``comment_count`` for
+> behavior to the `CommentsTable` in order to generate `comment_count` for
 > Articles table.
 > **versionchanged:** 5.1.2
 
@@ -137,33 +137,33 @@ setting `useSubQuery` key to `false` in the config
 
 ## Belongs to many Usage
 
-It is possible to use the CounterCache behavior in a ``belongsToMany`` association.
-First, you need to add the ``through`` and ``cascadeCallbacks`` options to the
-``belongsToMany`` association
+It is possible to use the CounterCache behavior in a `belongsToMany` association.
+First, you need to add the `through` and `cascadeCallbacks` options to the
+`belongsToMany` association
 ```
 'through'          => 'CommentsArticles',
 'cascadeCallbacks' => true
 ```
 Also see [using-the-through-option](orm/associations.md#using-the-through-option) how to configure a custom join table.
 
-The ``CommentsArticles`` is the name of the junction table classname.
+The `CommentsArticles` is the name of the junction table classname.
 If you don't have it you should create it with the bake CLI tool.
 
-In this ``src/Model/Table/CommentsArticlesTable.php`` you then need to add the behavior
+In this `src/Model/Table/CommentsArticlesTable.php` you then need to add the behavior
 with the same code as described above.
 ```php
 $this->addBehavior('CounterCache', [
     'Articles' => ['comments_count'],
 ]);
 ```
-Finally clear all caches with ``bin/cake cache clear_all`` and try it out.
+Finally clear all caches with `bin/cake cache clear_all` and try it out.
 
 ## Manually updating counter caches
 
 #### Method `Cake\ORM\Behavior\CounterCacheBehavior::updateCounterCache(?string $assocName = null, int $limit = 100, ?int $page = null): void`
 
 
-The ``updateCounterCache()`` method allows you to update the counter cache values
+The `updateCounterCache()` method allows you to update the counter cache values
 for all records of one or all configured associations in batches. This can be useful,
 for example, to update the counter cache after importing data directly into the database.
 ```php

@@ -3,7 +3,7 @@
 Now that we have CakePHP installed, let's set up the database for our :abbr:`CMS
 (Content Management System)` application. If you haven't already done so, create
 an empty database for use in this tutorial, with the name of your choice such as
-``cake_cms``.
+`cake_cms`.
 If you are using MySQL/MariaDB, you can execute the following SQL to create the
 necessary tables:
 
@@ -58,7 +58,7 @@ INSERT INTO articles (user_id, title, slug, body, published, created, modified)
 VALUES
 (1, 'First Post', 'first-post', 'This is the first post.', 1, NOW(), NOW());
 ```
-If you are using PostgreSQL, connect to the ``cake_cms`` database and execute the
+If you are using PostgreSQL, connect to the `cake_cms` database and execute the
 following SQL instead:
 ```SQL
 CREATE TABLE users (
@@ -106,9 +106,9 @@ INSERT INTO articles (user_id, title, slug, body, published, created, modified)
 VALUES
 (1, 'First Post', 'first-post', 'This is the first post.', TRUE, NOW(), NOW());
 ```
-You may have noticed that the ``articles_tags`` table uses a composite primary
+You may have noticed that the `articles_tags` table uses a composite primary
 key. CakePHP supports composite primary keys almost everywhere, allowing you to
-have simpler schemas that don't require additional ``id`` columns.
+have simpler schemas that don't require additional `id` columns.
 
 The table and column names we used were not arbitrary. By using CakePHP's
 [naming conventions](intro/conventions.md), we can leverage CakePHP more
@@ -120,7 +120,7 @@ CakePHP provides.
 ## Database Configuration
 
 Next, let's tell CakePHP where our database is and how to connect to it. Replace
-the values in the ``Datasources.default`` array in your **config/app_local.php** file
+the values in the `Datasources.default` array in your **config/app_local.php** file
 with those that apply to your setup. A sample completed configuration array
 might look something like the following
 ```php
@@ -161,7 +161,7 @@ bin/cake bake migration CreateArticlesTags article_id:integer:primary tag_id:int
 ```
 > [!NOTE]
 > Some adjustments to the generated code might be necessary. For example, the
-> composite primary key on ``articles_tags`` will be set to auto-increment
+> composite primary key on `articles_tags` will be set to auto-increment
 > both columns
 ```php
 $table->addColumn('article_id', 'integer', [
@@ -187,7 +187,7 @@ Likewise, the starter data records can be done with seeds.
 bin/cake bake seed Users
 bin/cake bake seed Articles
 ```
-Fill the seed data above into the new ``UsersSeed`` and ``ArticlesSeed``
+Fill the seed data above into the new `UsersSeed` and `ArticlesSeed`
 classes, then
 ```bash
 bin/cake migrations seed

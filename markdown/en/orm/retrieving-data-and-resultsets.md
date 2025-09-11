@@ -18,14 +18,14 @@ Since the ORM now returns Collections and Entities, debugging these objects can
 be more complicated than in previous CakePHP versions. There are now various
 ways to inspect the data returned by the ORM.
 
-- ``debug($query)`` Shows the SQL and bound parameters, does not show results.
-- ``sql($query)`` Shows the final rendered SQL when DebugKit is installed.
-- ``debug($query->all())`` Shows the ResultSet properties (not the results).
-- ``debug($query->toList())`` Show results in an array.
-- ``debug(iterator_to_array($query))`` Shows query results in an array format.
-- ``debug(json_encode($query, JSON_PRETTY_PRINT))`` More human readable results.
-- ``debug($query->first())`` Show the properties of a single entity.
-- ``debug((string)$query->first())`` Show the properties of a single entity as JSON.
+- `debug($query)` Shows the SQL and bound parameters, does not show results.
+- `sql($query)` Shows the final rendered SQL when DebugKit is installed.
+- `debug($query->all())` Shows the ResultSet properties (not the results).
+- `debug($query->toList())` Show results in an array.
+- `debug(iterator_to_array($query))` Shows query results in an array format.
+- `debug(json_encode($query, JSON_PRETTY_PRINT))` More human readable results.
+- `debug($query->first())` Show the properties of a single entity.
+- `debug((string)$query->first())` Show the properties of a single entity as JSON.
 
 ## Getting a Single Entity by Primary Key
 
@@ -33,7 +33,7 @@ ways to inspect the data returned by the ORM.
 
 
 It is often convenient to load a single entity from the database when editing or
-viewing entities and their related data. You can do this by using ``get()``
+viewing entities and their related data. You can do this by using `get()`
 
 ```php
 // In a controller or table method.
@@ -45,12 +45,12 @@ $article = $articles->get($id);
 $article = $articles->get($id, contain: ['Comments']);
 ```
 If the get operation does not find any results a
-``Cake\Datasource\Exception\RecordNotFoundException`` will be raised. You can
+`Cake\Datasource\Exception\RecordNotFoundException` will be raised. You can
 either catch this exception yourself, or allow CakePHP to convert it into a 404
 error.
 
-Like ``find()``, ``get()`` also has caching integrated. You can use the
-``cache`` option when calling ``get()`` to perform read-through caching
+Like `find()`, `get()` also has caching integrated. You can use the
+`cache` option when calling `get()` to perform read-through caching
 ```php
 // In a controller or table method.
 
@@ -63,28 +63,28 @@ $article = $articles->get($id, cache: 'custom', key: 'mykey');
 // Explicitly disable caching
 $article = $articles->get($id, cache: false);
 ```
-Optionally you can ``get()`` an entity using [custom-find-methods](orm/retrieving-data-and-resultsets.md#custom-find-methods). For
+Optionally you can `get()` an entity using [custom-find-methods](orm/retrieving-data-and-resultsets.md#custom-find-methods). For
 example you may want to get all translations for an entity. You can achieve that
-by using the ``finder`` option
+by using the `finder` option
 ```php
 $article = $articles->get($id, 'translations');
 ```
 The list of options supported by get() are:
 
--  ``cache`` cache config.
--  ``key`` cache key.
--  ``finder`` custom finder function.
-- ``conditions`` provide conditions for the WHERE clause of your query.
-- ``limit`` Set the number of rows you want.
-- ``offset`` Set the page offset you want. You can also use ``page`` to make
+-  `cache` cache config.
+-  `key` cache key.
+-  `finder` custom finder function.
+- `conditions` provide conditions for the WHERE clause of your query.
+- `limit` Set the number of rows you want.
+- `offset` Set the page offset you want. You can also use `page` to make
   the calculation simpler.
-- ``contain`` define the associations to eager load.
-- ``fields`` limit the fields loaded into the entity. Only loading some fields
+- `contain` define the associations to eager load.
+- `fields` limit the fields loaded into the entity. Only loading some fields
   can cause entities to behave incorrectly.
-- ``group`` add a GROUP BY clause to your query. This is useful when using
+- `group` add a GROUP BY clause to your query. This is useful when using
   aggregating functions.
-- ``having`` add a HAVING clause to your query.
-- ``join`` define additional custom joins.
+- `having` add a HAVING clause to your query.
+- `join` define additional custom joins.
 
 
 ## Using Finders to Load Data
@@ -93,7 +93,7 @@ The list of options supported by get() are:
 
 
 Before you can work with entities, you'll need to load them. The easiest way to
-do this is using the ``find()`` method. The find method provides a short and
+do this is using the `find()` method. The find method provides a short and
 extensible way to find the data you are interested in
 ```php
 // In a controller or table method.
@@ -101,11 +101,11 @@ extensible way to find the data you are interested in
 // Find all the articles
 $query = $articles->find('all');
 ```
-The return value of any ``find()`` method is always
+The return value of any `find()` method is always
 a `Cake\ORM\Query\SelectQuery` object. The SelectQuery class allows you to further
 refine a query after creating it. SelectQuery objects are evaluated lazily, and do not
 execute until you start fetching rows, convert it to an array, or when the
-``all()`` method is called
+`all()` method is called
 ```php
 // In a controller or table method.
 
@@ -134,17 +134,21 @@ $query = $articles->find('all')
     ->contain(['Comments', 'Authors'])
     ->limit(10);
 ```
-You can also provide many commonly used options to ``find()``::
+You can also provide many commonly used options to `find()`
 
-    // In a controller or table method.
-    $query = $articles->find('all',
-        conditions: ['Articles.created >' => new DateTime('-10 days')],
-        contain: ['Authors', 'Comments'],
-        limit: 10
-    );
 
-If your finder options are in an array, you can use the `splat operator](https://www.php.net/manual/en/functions.arguments.php#functions.variable-arg-list.md)_ (``...``)
-to pass them into ``find()``
+```php
+// In a controller or table method.
+$query = $articles->find('all',
+    conditions: ['Articles.created >' => new DateTime('-10 days')],
+    contain: ['Authors', 'Comments'],
+    limit: 10
+);
+
+```
+
+If your finder options are in an array, you can use the `splat operator](https://www.php.net/manual/en/functions.arguments.php#functions.variable-arg-list.md)_ (`...`)
+to pass them into `find()`
 ```php
 $options = [
     'conditions' => ['Articles.created >' => new DateTime('-10 days')],
@@ -155,22 +159,22 @@ $query = $articles->find('all', ...$options);
 ```
 The list of named arguments supported by find() by default are:
 
-- ``conditions`` provide conditions for the WHERE clause of your query.
-- ``limit`` Set the number of rows you want.
-- ``offset`` Set the page offset you want. You can also use ``page`` to make
+- `conditions` provide conditions for the WHERE clause of your query.
+- `limit` Set the number of rows you want.
+- `offset` Set the page offset you want. You can also use `page` to make
   the calculation simpler.
-- ``contain`` define the associations to eager load.
-- ``fields`` limit the fields loaded into the entity. Only loading some fields
+- `contain` define the associations to eager load.
+- `fields` limit the fields loaded into the entity. Only loading some fields
   can cause entities to behave incorrectly.
-- ``group`` add a GROUP BY clause to your query. This is useful when using
+- `group` add a GROUP BY clause to your query. This is useful when using
   aggregating functions.
-- ``having`` add a HAVING clause to your query.
-- ``join`` define additional custom joins.
-- ``order`` order the result set.
+- `having` add a HAVING clause to your query.
+- `join` define additional custom joins.
+- `order` order the result set.
 
-Any options that are not in this list will be passed to ``beforeFind`` listeners
+Any options that are not in this list will be passed to `beforeFind` listeners
 where they can be used to modify the query object. You can use the
-``getOptions()`` method on a query object to retrieve the options used. While
+`getOptions()` method on a query object to retrieve the options used. While
 you can pass query objects to your controllers, we recommend that you package
 your queries up as [custom-find-methods](orm/retrieving-data-and-resultsets.md#custom-find-methods) instead. Using custom finder
 methods will let you re-use your queries and make testing easier.
@@ -186,35 +190,35 @@ $data = $query->all();
 <a id="table-find-first"></a>
 ## Getting the First Result
 
-The ``first()`` method allows you to fetch only the first row from a query. If
-the query has not been executed, a ``LIMIT 1`` clause will be applied
+The `first()` method allows you to fetch only the first row from a query. If
+the query has not been executed, a `LIMIT 1` clause will be applied
 ```php
 // In a controller or table method.
 $query = $articles->find('all', order: ['Articles.created' => 'DESC']);
 $row = $query->first();
 ```
-This approach replaces ``find('first')`` in previous versions of CakePHP. You
-may also want to use the ``get()`` method if you are loading entities by primary
+This approach replaces `find('first')` in previous versions of CakePHP. You
+may also want to use the `get()` method if you are loading entities by primary
 key.
 
 > [!NOTE]
-> The ``first()`` method will return ``null`` if no results are found.
+> The `first()` method will return `null` if no results are found.
 >
 ## Getting a Count of Results
 
-Once you have created a query object, you can use the ``count()`` method to get
+Once you have created a query object, you can use the `count()` method to get
 a result count of that query
 ```php
 // In a controller or table method.
 $query = $articles->find('all', conditions: ['Articles.title LIKE' => '%Ovens%']);
 $number = $query->count();
 ```
-See [query-count](orm/query-builder.md#query-count) for additional usage of the ``count()`` method.
+See [query-count](orm/query-builder.md#query-count) for additional usage of the `count()` method.
 <a id="table-find-list"></a>
 ## Finding Key/Value Pairs
 
 It is often useful to generate an associative array of data from your
-application's data. For example, this is very useful when creating ``<select>``
+application's data. For example, this is very useful when creating `<select>`
 elements. CakePHP provides a simple to use method for generating 'lists' of
 data
 ```php
@@ -228,9 +232,9 @@ $data = [
     2 => 'Second article I wrote',
 ];
 ```
-With no additional options the keys of ``$data`` will be the primary key of your
-table, while the values will be the 'displayField' of the table. The default ‘displayField’ of the table is ``title`` or ``name``. While, you can use the
-``setDisplayField()`` method on a table object to configure the display field of
+With no additional options the keys of `$data` will be the primary key of your
+table, while the values will be the 'displayField' of the table. The default ‘displayField’ of the table is `title` or `name`. While, you can use the
+`setDisplayField()` method on a table object to configure the display field of
 a table
 ```php
 class ArticlesTable extends Table
@@ -241,8 +245,8 @@ class ArticlesTable extends Table
     }
 }
 ```
-When calling ``list`` you can configure the fields used for the key and value
-with the ``keyField`` and ``valueField`` options respectively
+When calling `list` you can configure the fields used for the key and value
+with the `keyField` and `valueField` options respectively
 ```php
 // In a controller or table method.
 $query = $articles->find('list', keyField: 'slug', valueField: 'label');
@@ -255,7 +259,7 @@ $data = [
 ];
 ```
 Results can be grouped into nested sets. This is useful when you want
-bucketed sets, or want to build ``<optgroup>`` elements with ``FormHelper``
+bucketed sets, or want to build `<optgroup>` elements with `FormHelper`
 ```php
 // In a controller or table method.
 $query = $articles->find('list', keyField: 'slug', valueField: 'label', groupField: 'author_id');
@@ -277,9 +281,9 @@ You can also create list data from associations that can be reached with joins::
     $query = $articles->find('list', keyField: 'id', valueField: 'author.name')
         ->contain(['Authors']);
 
-The ``keyField``, ``valueField``, and ``groupField`` expression will operate on
+The `keyField`, `valueField`, and `groupField` expression will operate on
 entity attribute paths not the database columns. This means that you can use
-virtual fields in the results of ``find(list)``.
+virtual fields in the results of `find(list)`.
 
 ### Customize Key-Value Output
 
@@ -293,7 +297,7 @@ protected function _getLabel()
       . ' / ' . __('User ID %s', $this->_fields['user_id']);
 }
 ```
-This example shows using the ``_getLabel()`` accessor method from
+This example shows using the `_getLabel()` accessor method from
 the Author entity.
 ```php
 // In your finders/controller:
@@ -314,10 +318,10 @@ You can also fetch the label in the list directly using. ::
 <a id="finding-threaded-data"></a>
 ## Finding Threaded Data
 
-The ``find('threaded')`` finder returns nested entities that are threaded
-together through a key field. By default this field is ``parent_id``. This
+The `find('threaded')` finder returns nested entities that are threaded
+together through a key field. By default this field is `parent_id`. This
 finder allows you to access data stored in an 'adjacency list' style table. All
-entities matching a given ``parent_id`` are placed under the ``children``
+entities matching a given `parent_id` are placed under the `children`
 attribute
 ```php
 // In a controller or table method.
@@ -333,7 +337,7 @@ $results = $query->toArray();
 echo count($results[0]->children);
 echo $results[0]->children[0]->comment;
 ```
-The ``parentField`` and ``keyField`` keys can be used to define the fields that
+The `parentField` and `keyField` keys can be used to define the fields that
 threading will occur on.
 
 > [!TIP]
@@ -342,12 +346,12 @@ threading will occur on.
 <a id="custom-find-methods"></a>
 ## Custom Finder Methods
 
-The examples above show how to use the built-in ``all`` and ``list`` finders.
+The examples above show how to use the built-in `all` and `list` finders.
 However, it is possible and recommended that you implement your own finder
 methods. Finder methods are the ideal way to package up commonly used queries,
 allowing you to abstract query details into a simple to use method. Finder
-methods are defined by creating methods following the convention of ``findFoo``
-where ``Foo`` is the name of the finder you want to create. For example if we
+methods are defined by creating methods following the convention of `findFoo`
+where `Foo` is the name of the finder you want to create. For example if we
 wanted to add a finder to our articles table for finding articles written by a
 given user, we would do the following
 ```php
@@ -365,7 +369,7 @@ class ArticlesTable extends Table
 
 $query = $articles->find('ownedBy', user: $userEntity);
 ```
-Finder methods can modify the query as required, or use the ``$options`` to
+Finder methods can modify the query as required, or use the `$options` to
 customize the finder operation with relevant application logic. You can also
 'stack' finders, allowing you to express complex queries effortlessly. Assuming
 you have both the 'published' and 'recent' finders, you could do the following
@@ -394,12 +398,12 @@ When using dynamic finders you can constrain on multiple fields::
 
     $query = $users->findAllByUsernameAndApproved('joebob', 1);
 
-You can also create ``OR`` conditions
+You can also create `OR` conditions
 ```php
 $query = $users->findAllByUsernameOrEmail('joebob', 'joe@example.com');
 ```
-While you can use either ``OR`` or ``AND`` conditions, you cannot combine the
-two in a single dynamic finder. Other query options like ``contain`` are also
+While you can use either `OR` or `AND` conditions, you cannot combine the
+two in a single dynamic finder. Other query options like `contain` are also
 not supported with dynamic finders. You should use [custom-find-methods](orm/retrieving-data-and-resultsets.md#custom-find-methods) to
 encapsulate more complex queries.  Lastly, you can also combine dynamic finders
 with custom finders
@@ -411,11 +415,11 @@ The above would translate into the following::
     $users->find('trolls', conditions: ['username' => 'bro']);
 
 Once you have a query object from a dynamic finder, you'll need to call
-``first()`` if you want the first result.
+`first()` if you want the first result.
 
 > [!NOTE]
 > While dynamic finders make it simple to express queries, they add a small
-> amount of overhead. You cannot call ``findBy`` methods from a query object.
+> amount of overhead. You cannot call `findBy` methods from a query object.
 > When using a finder chain the dynamic finder must be called first.
 >
 ## Retrieving Associated Data
@@ -423,18 +427,18 @@ Once you have a query object from a dynamic finder, you'll need to call
 When you want to grab associated data, or filter based on associated data, there
 are two ways:
 
-- use CakePHP ORM query functions like ``contain()`` and ``matching()``
-- use join functions like ``innerJoin()``, ``leftJoin()``, and ``rightJoin()``
+- use CakePHP ORM query functions like `contain()` and `matching()`
+- use join functions like `innerJoin()`, `leftJoin()`, and `rightJoin()`
 
-You should use ``contain()`` when you want to load the primary model, and its
-associated data. While ``contain()`` will let you apply additional conditions to
+You should use `contain()` when you want to load the primary model, and its
+associated data. While `contain()` will let you apply additional conditions to
 the loaded associations, you cannot constrain the primary model based on the
-associations. For more details on the ``contain()``, look at
+associations. For more details on the `contain()`, look at
 [eager-loading-associations](orm/retrieving-data-and-resultsets.md#eager-loading-associations).
 
-You should use ``matching()`` when you want to restrict the primary model based
+You should use `matching()` when you want to restrict the primary model based
 on associations. For example, you want to load all the articles that have
-a specific tag on them. For more details on the ``matching()``, look at
+a specific tag on them. For more details on the `matching()`, look at
 [filtering-by-associated-data](orm/retrieving-data-and-resultsets.md#filtering-by-associated-data).
 
 If you prefer to use join functions, you can look at
@@ -442,7 +446,7 @@ If you prefer to use join functions, you can look at
 <a id="eager-loading-associations"></a>
 ## Eager Loading Associations Via Contain
 
-By default CakePHP does not load **any** associated data when using ``find()``.
+By default CakePHP does not load **any** associated data when using `find()`.
 You need to 'contain' or eager-load each association you want loaded in your
 results.
 
@@ -490,7 +494,7 @@ Which is equivalent to calling::
         'Shops' => ['Cities.Countries', 'Managers']
     ]);
 
-You can select fields from all associations with multiple ``contain()``
+You can select fields from all associations with multiple `contain()`
 statements
 ```php
 $query = $this->find()->select([
@@ -520,23 +524,23 @@ $query = $this->find()->select([
 ->where($condition);
 ```
 If you need to reset the containments on a query you can set the second argument
-to ``true``
+to `true`
 ```php
 $query = $articles->find();
 $query->contain(['Authors', 'Comments'], true);
 ```
 > [!NOTE]
-> Association names in ``contain()`` calls should use the same association casing as
+> Association names in `contain()` calls should use the same association casing as
 > in your association definitions,  not the property name used to hold the association record(s).
-> For example, if you have declared an association as ``belongsTo('Users')`` then you must
-> use ``contain('Users')`` and not ``contain('users')`` or ``contain('user')``.
+> For example, if you have declared an association as `belongsTo('Users')` then you must
+> use `contain('Users')` and not `contain('users')` or `contain('user')`.
 >
 >
 ### Passing Conditions to Contain
 
-When using ``contain()`` you are able to restrict the data returned by the
+When using `contain()` you are able to restrict the data returned by the
 associations and filter them by conditions. To specify conditions, pass an anonymous
-function that receives as the first argument a query object, ``\Cake\ORM\Query\SelectQuery``
+function that receives as the first argument a query object, `\Cake\ORM\Query\SelectQuery`
 ```php
 // In a controller or table method.
 $query = $articles->find()->contain('Comments', function (SelectQuery $q) {
@@ -571,7 +575,7 @@ $query = $articles->find()->contain([
 In the above example, you'll still get authors even if they don't have
 a published profile. To only get authors with a published profile use
 [matching()](orm/retrieving-data-and-resultsets.md#filtering-by-associated-data). If you have defined custom
-finders in your associations, you can use them inside ``contain()``
+finders in your associations, you can use them inside `contain()`
 ```php
 // Bring all articles, but only bring the comments that are approved and
 // popular.
@@ -580,17 +584,17 @@ $query = $articles->find()->contain('Comments', function (SelectQuery $q) {
 });
 ```
 > [!NOTE]
-> With ``BelongsTo`` and ``HasOne`` associations only ``select`` and ``where`` clauses
-> are valid in the ``contain()`` query.  With ``HasMany`` and ``BelongsToMany`` all
-> clauses such as ``order()`` are valid.
+> With `BelongsTo` and `HasOne` associations only `select` and `where` clauses
+> are valid in the `contain()` query.  With `HasMany` and `BelongsToMany` all
+> clauses such as `order()` are valid.
 >
-You can control more than just the query clauses used by ``contain()``.  If you pass an array
-with the association, you can override the ``foreignKey``, ``joinType`` and ``strategy``.
+You can control more than just the query clauses used by `contain()`.  If you pass an array
+with the association, you can override the `foreignKey`, `joinType` and `strategy`.
 See [orm/associations](orm/associations.md) for details on the default value and options for each association
 type.
 
-You can pass ``false`` as the new ``foreignKey`` to disable foreign key constraints entirely.
-Use the ``queryBuilder`` option to customize the query when using an array
+You can pass `false` as the new `foreignKey` to disable foreign key constraints entirely.
+Use the `queryBuilder` option to customize the query when using an array
 ```php
 $query = $articles->find()->contain([
     'Authors' => [
@@ -601,9 +605,9 @@ $query = $articles->find()->contain([
     ]
 ]);
 ```
-If you have limited the fields you are loading with ``select()`` but also want to
+If you have limited the fields you are loading with `select()` but also want to
 load fields off of contained associations, you can pass the association object
-to ``select()``
+to `select()`
 ```php
 // Select id & title from articles, but all fields off of Users.
 $query = $articles->find()
@@ -611,7 +615,7 @@ $query = $articles->find()
     ->select($articles->Users)
     ->contain(['Users']);
 ```
-Alternatively, you can use ``enableAutoFields()`` in an anonymous function::
+Alternatively, you can use `enableAutoFields()` in an anonymous function::
 
     // Select id & title from articles, but all fields off of Users.
     $query = $articles->find()
@@ -622,7 +626,7 @@ Alternatively, you can use ``enableAutoFields()`` in an anonymous function::
 
 ### Sorting Contained Associations
 
-When loading HasMany and BelongsToMany associations, you can use the ``sort``
+When loading HasMany and BelongsToMany associations, you can use the `sort`
 option to sort the data in those associations
 ```php
 $query->contain([
@@ -658,45 +662,49 @@ $query->matching('Articles', function ($q) {
     return $q->where(['Articles.created >=' => new DateTime('-10 days')]);
 });
 ```
-Filtering by deep associations uses the same predictable syntax from ``contain()``::
+Filtering by deep associations uses the same predictable syntax from `contain()`
 
-    // In a controller or table method.
-    $query = $products->find()->matching(
-        'Shops.Cities.Countries', function ($q) {
-            return $q->where(['Countries.name' => 'Japan']);
-        }
-    );
 
-    // Bring unique articles that were commented by `markstory` using passed variable
-    // Dotted matching paths should be used over nested matching() calls
-    $username = 'markstory';
-    $query = $articles->find()->matching('Comments.Users', function ($q) use ($username) {
-        return $q->where(['username' => $username]);
-    });
+```php
+// In a controller or table method.
+$query = $products->find()->matching(
+    'Shops.Cities.Countries', function ($q) {
+        return $q->where(['Countries.name' => 'Japan']);
+    }
+);
+
+// Bring unique articles that were commented by `markstory` using passed variable
+// Dotted matching paths should be used over nested matching() calls
+$username = 'markstory';
+$query = $articles->find()->matching('Comments.Users', function ($q) use ($username) {
+    return $q->where(['username' => $username]);
+});
+
+```
 
 > [!NOTE]
-> As this function will create an ``INNER JOIN``, you might want to consider
-> calling ``distinct`` on the find query as you might get duplicate rows if
+> As this function will create an `INNER JOIN`, you might want to consider
+> calling `distinct` on the find query as you might get duplicate rows if
 > your conditions don't exclude them already. This might be the case, for
 > example, when the same users comments more than once on a single article.
 >
 The data from the association that is 'matched' will be available on the
-``_matchingData`` property of entities. If both match and contain the same
-association, you can expect to get both the ``_matchingData`` and standard
+`_matchingData` property of entities. If both match and contain the same
+association, you can expect to get both the `_matchingData` and standard
 association properties in your results.
 
 ### Using innerJoinWith
 
 Sometimes you need to match specific associated data but without actually
-loading the matching records like ``matching()``. You can create just the
-``INNER JOIN`` that ``matching()`` uses with ``innerJoinWith()``
+loading the matching records like `matching()`. You can create just the
+`INNER JOIN` that `matching()` uses with `innerJoinWith()`
 ```php
 $query = $articles->find();
 $query->innerJoinWith('Tags', function ($q) {
     return $q->where(['Tags.name' => 'CakePHP']);
 });
 ```
-``innerJoinWith()`` allows you to the same parameters and dot notation::
+`innerJoinWith()` allows you to the same parameters and dot notation::
 
     $query = $products->find()->innerJoinWith(
         'Shops.Cities.Countries', function ($q) {
@@ -704,7 +712,7 @@ $query->innerJoinWith('Tags', function ($q) {
         }
     );
 
-You can combine ``innerJoinWith()`` and ``contain()`` with the same association
+You can combine `innerJoinWith()` and `contain()` with the same association
 when you want to match specific records and load the associated data together.
 The example below matches Articles that have specific Tags and loads the same Tags
 ```php
@@ -719,25 +727,25 @@ $query = $articles->find()
     });
 ```
 > [!NOTE]
-> If you use ``innerJoinWith()`` and want to ``select()`` fields from that association,
+> If you use `innerJoinWith()` and want to `select()` fields from that association,
 > you need to use an alias for the field
 ```php
 $query
     ->select(['country_name' => 'Countries.name'])
     ->innerJoinWith('Countries');
 ```
-If you don't use an alias, you will see the data in ``_matchingData`` as described
-by ``matching()`` above.  This is an edge case from ``matching()`` not knowing you
+If you don't use an alias, you will see the data in `_matchingData` as described
+by `matching()` above.  This is an edge case from `matching()` not knowing you
 manually selected the field.
 
 > [!WARNING]
-> You should not combine ``innerJoinWith()`` and ``matching()`` with the same association.
-> This will produce multiple ``INNER JOIN`` statements and might not create the query you
+> You should not combine `innerJoinWith()` and `matching()` with the same association.
+> This will produce multiple `INNER JOIN` statements and might not create the query you
 > expected.
 >
 ### Using notMatching
 
-The opposite of ``matching()`` is ``notMatching()``. This function will change
+The opposite of `matching()` is `notMatching()`. This function will change
 the query so that it filters results that have no relation to the specified
 association
 ```php
@@ -750,7 +758,7 @@ $query = $articlesTable
     });
 ```
 The above example will find all articles that were not tagged with the word
-``boring``.  You can apply this method to HasMany associations as well. You could,
+`boring`.  You can apply this method to HasMany associations as well. You could,
 for example, find all the authors with no published articles in the last 10
 days
 ```php
@@ -771,7 +779,7 @@ $query = $articlesTable
     });
 ```
 Since articles with no comments at all also satisfy the condition above, you may
-want to combine ``matching()`` and ``notMatching()`` in the same query. The
+want to combine `matching()` and `notMatching()` in the same query. The
 following example will find articles having at least one comment, but not
 commented by a certain user
 ```php
@@ -783,19 +791,19 @@ $query = $articlesTable
     ->matching('Comments');
 ```
 > [!NOTE]
-> As ``notMatching()`` will create a ``LEFT JOIN``, you might want to consider
-> calling ``distinct`` on the find query as you can get duplicate rows
+> As `notMatching()` will create a `LEFT JOIN`, you might want to consider
+> calling `distinct` on the find query as you can get duplicate rows
 > otherwise.
 >
-Keep in mind that contrary to the ``matching()`` function, ``notMatching()``
-will not add any data to the ``_matchingData`` property in the results.
+Keep in mind that contrary to the `matching()` function, `notMatching()`
+will not add any data to the `_matchingData` property in the results.
 
 ### Using leftJoinWith
 
 On certain occasions you may want to calculate a result based on an association,
 without having to load all the records for it. For example, if you wanted to
 load the total number of comments an article has along with all the article
-data, you can use the ``leftJoinWith()`` function
+data, you can use the `leftJoinWith()` function
 ```php
 $query = $articlesTable->find();
 $query->select(['total_comments' => $query->func()->count('Comments.id')])
@@ -804,9 +812,9 @@ $query->select(['total_comments' => $query->func()->count('Comments.id')])
     ->enableAutoFields(true);
 ```
 The results for the above query will contain the article data and the
-``total_comments`` property for each of them.
+`total_comments` property for each of them.
 
-``leftJoinWith()`` can also be used with deeply nested associations. This is
+`leftJoinWith()` can also be used with deeply nested associations. This is
 useful, for example, for bringing the count of articles tagged with a certain
 word, per author
 ```php
@@ -826,11 +834,11 @@ result set.
 
 ## Changing Fetching Strategies
 
-As mentioned in earlier, you can customize the ``strategy``
-used by an association in a ``contain()``.
+As mentioned in earlier, you can customize the `strategy`
+used by an association in a `contain()`.
 
-If you look at ``BelongsTo`` and ``HasOne`` [association](orm/associations.md)
-options, the default 'join' strategy and 'INNER' ``joinType`` can be changed to
+If you look at `BelongsTo` and `HasOne` [association](orm/associations.md)
+options, the default 'join' strategy and 'INNER' `joinType` can be changed to
 'select'
 ```php
 $query = $articles->find()->contain([
@@ -844,7 +852,7 @@ work well in a join.  This also makes it possible to query tables
 that are not allowed in joins such as separate databases.
 
 Usually, you set the strategy for an association when defining it
-in ``Table::initialize()``, but you can permanently change the strategy manually
+in `Table::initialize()`, but you can permanently change the strategy manually
 ```php
 $articles->Comments->setStrategy('select');
 ```
@@ -852,8 +860,8 @@ $articles->Comments->setStrategy('select');
 
 As your tables grow in size, fetching associations from them can become
 slower, especially if you are querying big batches at once. A good way of
-optimizing association loading for ``hasMany`` and ``belongsToMany``
-associations is by using the ``subquery`` strategy
+optimizing association loading for `hasMany` and `belongsToMany`
+associations is by using the `subquery` strategy
 ```php
 $query = $articles->find()->contain([
     'Comments' => [
@@ -879,7 +887,7 @@ sections for more information.
 
 ## Working with Result Sets
 
-Once a query is executed with ``all()``, you will get an instance of
+Once a query is executed with `all()`, you will get an instance of
 `Cake\ORM\ResultSet`. This object offers powerful ways to manipulate
 the resulting data from your queries. ResultSets are a [Collection](core-libraries/collections.md)
 and you can use any collection method on ResultSet objects.
@@ -942,7 +950,7 @@ section show how you can add calculated fields, or replace the result set.
 
 ### Getting the First & Last Record From a ResultSet
 
-You can use the ``first()`` and ``last()`` methods to get the respective records
+You can use the `first()` and `last()` methods to get the respective records
 from a result set
 ```php
 $result = $articles->find('all')->all();
@@ -953,7 +961,7 @@ $row = $result->last();
 ```
 ### Getting an Arbitrary Index From a ResultSet
 
-You can use ``skip()`` and ``first()`` to get an arbitrary record from
+You can use `skip()` and `first()` to get an arbitrary record from
 a ResultSet
 ```php
 $result = $articles->find('all')->all();
@@ -963,7 +971,7 @@ $row = $result->skip(4)->first();
 ```
 ### Checking if a ResultSet is Empty
 
-You can use the ``isEmpty()`` method on a ResultSet object to see if it
+You can use the `isEmpty()` method on a ResultSet object to see if it
 has any rows in it.
 ```php
 // Check results
@@ -975,14 +983,14 @@ $results->isEmpty();
 
 Once you've created a result set, you may need to load
 additional associations. This is the perfect time to lazily eager load data. You
-can load additional associations using ``loadInto()``
+can load additional associations using `loadInto()`
 ```php
 $articles = $this->Articles->find()->all();
 $withMore = $this->Articles->loadInto($articles, ['Comments', 'Users']);
 ```
 It is possible to restrict the data returned by the associations and filter them
 by conditions. To specify conditions, pass an anonymous function that receives
-as the first argument a query object, ``\Cake\ORM\Query``
+as the first argument a query object, `\Cake\ORM\Query`
 ```php
 $user = $this->Users->get($id);
 $withMore = $this->Users->loadInto($user, ['Posts' => function (Query $query) {
@@ -999,15 +1007,15 @@ found in the database. While entities' getter methods can take care of most of
 the virtual field generation or special data formatting, sometimes you
 need to change the data structure in a more fundamental way.
 
-For those cases, the ``SelectQuery`` object offers the ``mapReduce()`` method, which
+For those cases, the `SelectQuery` object offers the `mapReduce()` method, which
 is a way of processing results once they are fetched from the database.
 
 A common example of changing the data structure is grouping results together
-based on certain conditions. For this task we can use the ``mapReduce()``
-function. We need two callable functions the ``$mapper`` and the ``$reducer``.
-The ``$mapper`` callable receives the current result from the database as first
+based on certain conditions. For this task we can use the `mapReduce()`
+function. We need two callable functions the `$mapper` and the `$reducer`.
+The `$mapper` callable receives the current result from the database as first
 argument, the iteration key as second argument and finally it receives an
-instance of the ``MapReduce`` routine it is running
+instance of the `MapReduce` routine it is running
 ```php
 $mapper = function ($article, $key, $mapReduce) {
     $status = 'published';
@@ -1017,18 +1025,18 @@ $mapper = function ($article, $key, $mapReduce) {
     $mapReduce->emitIntermediate($article, $status);
 };
 ```
-In the above example ``$mapper`` is calculating the status of an article, either
-published or unpublished, then it calls ``emitIntermediate()`` on the
-``MapReduce`` instance. This method stores the article in the list of articles
+In the above example `$mapper` is calculating the status of an article, either
+published or unpublished, then it calls `emitIntermediate()` on the
+`MapReduce` instance. This method stores the article in the list of articles
 labelled as either published or unpublished.
 
 The next step in the map-reduce process is to consolidate the final results. For
-each status created in the mapper, the ``$reducer`` function will be called so
+each status created in the mapper, the `$reducer` function will be called so
 you can do any extra processing. This function will receive the list of articles
 in a particular "bucket" as the first parameter, the name of the "bucket" it
-needs to process as the second parameter, and again, as in the ``mapper()``
-function, the instance of the ``MapReduce`` routine as the third parameter. In
-our example, we did not have to do any extra processing, so we just ``emit()``
+needs to process as the second parameter, and again, as in the `mapper()`
+function, the instance of the `MapReduce` routine as the third parameter. In
+our example, we did not have to do any extra processing, so we just `emit()`
 the final results
 ```php
 $reducer = function ($articles, $status, $mapReduce) {
@@ -1072,7 +1080,7 @@ $mapper = function ($article, $key, $mapReduce) {
 ```
 It first checks for whether the "cakephp" word is in the article's body, and
 then breaks the body into individual words. Each word will create its own
-``bucket`` where each article id will be stored. Now let's reduce our results to
+`bucket` where each article id will be stored. Now let's reduce our results to
 only extract the count
 ```php
 $reducer = function ($occurrences, $word, $mapReduce) {
@@ -1101,9 +1109,9 @@ look something like this
 ]
 ```
 One last example and you will be a map-reduce expert. Imagine you have
-a ``friends`` table and you want to find "fake friends" in our database, or
+a `friends` table and you want to find "fake friends" in our database, or
 better said, people who do not follow each other. Let's start with our
-``mapper()`` function
+`mapper()` function
 ```php
 $mapper = function ($rel, $key, $mr) {
     $mr->emitIntermediate($rel['target_user_id'], $rel['source_user_id']);
@@ -1158,12 +1166,12 @@ This would return an array similar to this
     ...
 ]
 ```
-The resulting array means, for example, that user with id ``1`` follows users
-``2`` and ``4``, but those do not follow ``1`` back.
+The resulting array means, for example, that user with id `1` follows users
+`2` and `4`, but those do not follow `1` back.
 
 ### Stacking Multiple Operations
 
-Using ``mapReduce`` in a query will not execute it immediately. The operation will
+Using `mapReduce` in a query will not execute it immediately. The operation will
 be registered to be run as soon as the first result is attempted to be fetched.
 This allows you to keep chaining additional methods and filters to the query
 even after adding a map-reduce routine
@@ -1202,7 +1210,7 @@ $commonWords = $articles
     ->find('published')
     ->find('recent');
 ```
-Moreover, it is also possible to stack more than one ``mapReduce`` operation for
+Moreover, it is also possible to stack more than one `mapReduce` operation for
 a single query. For example, if we wanted to have the most commonly used words
 for articles, but then filter it to only return words that were mentioned more
 than 20 times across all articles
@@ -1217,10 +1225,10 @@ $articles->find('commonWords')->mapReduce($mapper)->all();
 ```
 ### Removing All Stacked Map-reduce Operations
 
-Under some circumstances you may want to modify a ``SelectQuery`` object so that no
-``mapReduce`` operations are executed at all. This can be done by
+Under some circumstances you may want to modify a `SelectQuery` object so that no
+`mapReduce` operations are executed at all. This can be done by
 calling the method with both parameters as null and the third parameter
-(overwrite) as ``true``
+(overwrite) as `true`
 ```php
 $query->mapReduce(null, null, true);
 ```

@@ -9,7 +9,7 @@ running:
 ```bash
 bin/cake schema_cache build --connection default
 ```
-This will rebuild the metadata cache for all tables on the ``default``
+This will rebuild the metadata cache for all tables on the `default`
 connection. If you only need to rebuild a single table you can do that by
 providing its name:
 ```bash

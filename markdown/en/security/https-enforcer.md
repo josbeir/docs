@@ -6,7 +6,7 @@ keywords: "security, https, require https"
 # HTTPS Enforcer Middleware
 
 If you want your application to only be available via HTTPS connections you can
-use the ``HttpsEnforcerMiddleware``
+use the `HttpsEnforcerMiddleware`
 
 ```php
 use Cake\Http\Middleware\HttpsEnforcerMiddleware;
@@ -27,7 +27,7 @@ $https = new HttpsEnforcerMiddleware([
     'headers' => ['X-Https-Upgrade' => 1],
 ]);
 
-// Disable HTTPs enforcement when ``debug`` is on.
+// Disable HTTPs enforcement when `debug` is on.
 $https = new HttpsEnforcerMiddleware([
     'disableOnDebug' => true,
 ]);
@@ -37,7 +37,7 @@ $https = new HttpsEnforcerMiddleware([
     'trustProxies' => ['192.168.1.1'],
 ]);
 ```
-If a non-HTTP request is received that does not use GET a ``BadRequestException`` will be raised.
+If a non-HTTP request is received that does not use GET a `BadRequestException` will be raised.
 
 NOTE: The Strict-Transport-Security header is ignored by the browser when your site has only been 
 accessed using HTTP. Once your site is accessed over HTTPS with no certificate errors, the browser 
@@ -46,9 +46,9 @@ knows your site is HTTPS capable and will honor the Strict-Transport-Security he
 ## Adding Strict-Transport-Security
 
 When your application requires SSL it is a good idea to set the
-``Strict-Transport-Security`` header. This header value is cached in the
+`Strict-Transport-Security` header. This header value is cached in the
 browser, and informs browsers that they should always connect with HTTPS connections.
-You can configure this header with the ``hsts`` option
+You can configure this header with the `hsts` option
 ```php
 $https = new HttpsEnforcerMiddleware([
     'hsts' => [

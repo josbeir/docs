@@ -7,8 +7,8 @@ CakePHP features a schema system that is capable of reflecting and generating
 schema information for tables in SQL datastores. The schema system can
 generate/reflect a schema for any SQL platform that CakePHP supports.
 
-The main pieces of the schema system are ``Cake\Database\Schema\Collection`` and
-``Cake\Database\Schema\TableSchema``. These classes give you access to
+The main pieces of the schema system are `Cake\Database\Schema\Collection` and
+`Cake\Database\Schema\TableSchema`. These classes give you access to
 database-wide and individual Table object features respectively.
 
 The primary use of the schema system is for [test-fixtures](development/testing.md#test-fixtures). However, it
@@ -46,7 +46,7 @@ $schema->addColumn('id', [
 // Schema\TableSchema classes could also be created with array data
 $schema = new TableSchema('posts', $columns);
 ```
-``Schema\TableSchema`` objects allow you to build up information about a table's schema. It helps to
+`Schema\TableSchema` objects allow you to build up information about a table's schema. It helps to
 normalize and validate the data used to describe a table. For example, the
 following two forms are equivalent
 ```php
@@ -72,8 +72,8 @@ $cols = $schema->columns();
 ```
 ### Indexes and Constraints
 
-Indexes are added using the ``addIndex()``. Constraints are added using
-``addConstraint()``.  Indexes and constraints cannot be added for columns that do
+Indexes are added using the `addIndex()`. Constraints are added using
+`addConstraint()`.  Indexes and constraints cannot be added for columns that do
 not exist, as it would result in an invalid state. Indexes are different from
 constraints, and exceptions will be raised if you try to mix types between the
 methods. An example of both methods is
@@ -119,7 +119,7 @@ $schema->addColumn('id', 'integer')
     'columns' => ['id']
 ]);
 ```
-In the above example the ``id`` column would generate the following SQL in
+In the above example the `id` column would generate the following SQL in
 MySQL:
 ```sql
 CREATE TABLE `posts` (
@@ -143,13 +143,13 @@ $schema->addColumn('id', [
     'columns' => ['id', 'account_id']
 ]);
 ```
-The ``autoIncrement`` option only works with ``integer`` and ``biginteger``
+The `autoIncrement` option only works with `integer` and `biginteger`
 columns.
 
 ### Reading Indexes and Constraints
 
 Indexes and constraints can be read out of a table object using accessor
-methods. Assuming that ``$schema`` is a populated TableSchema instance you could do the
+methods. Assuming that `$schema` is a populated TableSchema instance you could do the
 following
 ```php
 // Get constraints. Will return the
@@ -169,7 +169,7 @@ $index = $schema->index('author_id_idx')
 ### Adding Table Options
 
 Some drivers (primarily MySQL) support and require additional table metadata. In
-the case of MySQL the ``CHARSET``, ``COLLATE`` and ``ENGINE`` properties are
+the case of MySQL the `CHARSET`, `COLLATE` and `ENGINE` properties are
 required for maintaining a table's structure in MySQL. The following could be
 used to add table options
 ```php
@@ -183,7 +183,7 @@ and ignore the rest. Not all options are supported on all platforms.
 
 ### Converting Tables into SQL
 
-Using the ``createSql()`` or ``dropSql()`` you can get
+Using the `createSql()` or `dropSql()` you can get
 platform specific SQL for creating or dropping a specific table
 ```php
 $db = ConnectionManager::get('default');
@@ -200,7 +200,7 @@ $sql = $schema->dropSql($db);
 $db->execute($sql);
 ```
 By using a connection's driver the schema data can be converted into platform
-specific SQL. The return of ``createSql`` and ``dropSql`` is a list of SQL
+specific SQL. The return of `createSql` and `dropSql` is a list of SQL
 queries required to create a table and the required indexes. Some platforms may
 require multiple statements to create tables with comments and/or indexes. An
 array of queries is always returned.
@@ -210,7 +210,7 @@ array of queries is always returned.
 ### Class `Cake\Database\Schema\Collection`
 
 
-``Collection`` provides access to the various tables available on a connection.
+`Collection` provides access to the various tables available on a connection.
 You can use it to get the list of tables or reflect tables into
 `TableSchema` objects. Basic usage of the class looks like
 ```php

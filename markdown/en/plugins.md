@@ -19,14 +19,14 @@ operate in their own respective spaces, but share the application's
 configuration data (for example, database connections, email transports)
 
 Plugin should define their own top-level namespace. For example:
-``DebugKit``. By convention, plugins use their package name as their namespace.
+`DebugKit`. By convention, plugins use their package name as their namespace.
 If you'd like to use a different namespace, you can configure the plugin
 namespace, when plugins are loaded.
 
 ## Installing a Plugin With Composer
 
 Many plugins are available on [Packagist](https://packagist.org)
-and can be installed with ``Composer``. To install DebugKit, you
+and can be installed with `Composer`. To install DebugKit, you
 would do the following:
 
 
@@ -47,16 +47,16 @@ are the plugin's src, tests and any other directories.
 <a id="autoloading-plugin-classes"></a>
 ### Manually Autoloading Plugin Classes
 
-If you install your plugins via ``composer`` or ``bake`` you shouldn't need to
+If you install your plugins via `composer` or `bake` you shouldn't need to
 configure class autoloading for your plugins.
 
-If you create a plugin manually under the ``plugins`` folder then will need to
-tell ``composer`` to refresh its autoloading cache:
+If you create a plugin manually under the `plugins` folder then will need to
+tell `composer` to refresh its autoloading cache:
 ```bash
 php composer.phar dumpautoload
 ```
 If you are using vendor namespaces for your plugins, you'll have to add the
-namespace to path mapping to the ``composer.json`` resembling the following
+namespace to path mapping to the `composer.json` resembling the following
 before running the above composer command:
 ```json
 {
@@ -86,48 +86,48 @@ line:
 ```bash
 bin/cake plugin load ContactManager
 ```
-This would update the array in your application's ``config/plugins.php`` with
-an entry similar to ``'ContactManager' => []``.
+This would update the array in your application's `config/plugins.php` with
+an entry similar to `'ContactManager' => []`.
 <a id="plugin-configuration"></a>
 ## Plugin Hook Configuration
 
 Plugins offer several hooks that allow a plugin to inject itself into the
 appropriate parts of your application. The hooks are:
 
-- ``bootstrap`` Used to load plugin default configuration files, define
-  constants and other global functions. The ``bootstrap`` method is passed the
-  current ``Application`` instance giving you broad access to the DI container
+- `bootstrap` Used to load plugin default configuration files, define
+  constants and other global functions. The `bootstrap` method is passed the
+  current `Application` instance giving you broad access to the DI container
   and configuration.
-- ``routes`` Used to load routes for a plugin. Fired after application routes
+- `routes` Used to load routes for a plugin. Fired after application routes
   are loaded.
-- ``middleware`` Used to add plugin middleware to an application's middleware
+- `middleware` Used to add plugin middleware to an application's middleware
   queue.
-- ``console`` Used to add console commands to an application's command
+- `console` Used to add console commands to an application's command
   collection.
-- ``services`` Used to register application container service. This is a good
+- `services` Used to register application container service. This is a good
   opportunity to setup additional objects that need acccess to the container.
 
 By default all plugins hooks are enabled. You can disable hooks by using the
-related options of the ``plugin load`` command:
+related options of the `plugin load` command:
 ```bash
 bin/cake plugin load ContactManager --no-routes
 ```
-This would update the array in your application's ``config/plugins.php`` with
-an entry similar to ``'ContactManager' => ['routes' => false]``.
+This would update the array in your application's `config/plugins.php` with
+an entry similar to `'ContactManager' => ['routes' => false]`.
 
 ## Plugin Loading Options
 
-Apart from the options for plugin hooks the ``plugin load`` command has the
+Apart from the options for plugin hooks the `plugin load` command has the
 following options to control plugin loading:
 
-- ``--only-debug`` Load the plugin only when debug mode is enabled.
-- ``--only-cli`` Load the plugin only for CLI.
-- ``--optional`` Do not throw an error if the plugin is not available.
+- `--only-debug` Load the plugin only when debug mode is enabled.
+- `--only-cli` Load the plugin only for CLI.
+- `--optional` Do not throw an error if the plugin is not available.
 
-## Loading plugins through ``Application::bootstrap()``
+## Loading plugins through `Application::bootstrap()`
 
-Apart from the config array in ``config/plugins.php``, plugins can also be
-loaded in your application's ``bootstrap()`` method
+Apart from the config array in `config/plugins.php`, plugins can also be
+loaded in your application's `bootstrap()` method
 ```php
 // In src/Application.php
 use Cake\Http\BaseApplication;
@@ -181,8 +181,8 @@ You can reference a plugin's controllers, models, components, behaviors, and
 helpers by prefixing the name of the plugin.
 
 For example, say you wanted to use the ContactManager plugin's
-``ContactInfoHelper`` to output formatted contact information in
-one of your views. In your controller, using ``addHelper()``
+`ContactInfoHelper` to output formatted contact information in
+one of your views. In your controller, using `addHelper()`
 could look like this
 ```php
 $this->viewBuilder()->addHelper('ContactManager.ContactInfo');
@@ -190,7 +190,7 @@ $this->viewBuilder()->addHelper('ContactManager.ContactInfo');
 > [!NOTE]
 > This dot separated class name is referred to as :term:`plugin syntax`.
 >
-You would then be able to access the ``ContactInfoHelper`` just like
+You would then be able to access the `ContactInfoHelper` just like
 any other helper in your view, such as
 ```php
 echo $this->ContactInfo->address($contact);
@@ -236,8 +236,8 @@ Note the name of the plugin folder, '**ContactManager**'. It is important
 that this folder has the same name as the plugin.
 
 Inside the plugin folder, you'll notice it looks a lot like a CakePHP
-application, and that's basically what it is. Just instead of an ``Application.php``
-you have a ``ContactManagerPlugin.php``. You don't have to
+application, and that's basically what it is. Just instead of an `Application.php`
+you have a `ContactManagerPlugin.php`. You don't have to
 include any of the folders you are not using. Some plugins might
 only define a Component and a Behavior, and in that case they can completely
 omit the 'templates' directory.
@@ -376,7 +376,7 @@ $routes->scope('/', function ($routes) {
     });
 });
 ```
-The above would result in URLs like ``/backend/contact-manager/contacts``.
+The above would result in URLs like `/backend/contact-manager/contacts`.
 
 ## Plugin Controllers
 
@@ -401,7 +401,7 @@ class ContactsController extends AppController
     }
 }
 ```
-Also make the ``AppController`` if you don't have one already::
+Also make the `AppController` if you don't have one already::
 
     // plugins/ContactManager/src/Controller/AppController.php
     namespace ContactManager\Controller;
@@ -412,11 +412,11 @@ Also make the ``AppController`` if you don't have one already::
     {
     }
 
-A plugin's ``AppController`` can hold controller logic common to all controllers
+A plugin's `AppController` can hold controller logic common to all controllers
 in a plugin but is not required if you don't want to use one.
 
 If you want to access what we've got going thus far, visit
-``/contact-manager/contacts``. You should get a "Missing Model" error
+`/contact-manager/contacts`. You should get a "Missing Model" error
 because we don't have a Contact model defined yet.
 
 If your application includes the default routing CakePHP provides you will be
@@ -496,7 +496,7 @@ class ContactsTable extends Table
     }
 }
 ```
-You can use ``Cake\ORM\Locator\LocatorAwareTrait`` to load your plugin tables using the familiar
+You can use `Cake\ORM\Locator\LocatorAwareTrait` to load your plugin tables using the familiar
 :term:`plugin syntax`
 ```php
 // Controllers already use LocatorAwareTrait, so you don't need this.
@@ -507,8 +507,8 @@ $contacts = $this->fetchTable('ContactManager.Contacts');
 ## Plugin Templates
 
 Views behave exactly as they do in normal applications. Just place them in the
-right folder inside of the ``plugins/[PluginName]/templates/`` folder. For our
-ContactManager plugin, we'll need a view for our ``ContactsController::index()``
+right folder inside of the `plugins/[PluginName]/templates/` folder. For our
+ContactManager plugin, we'll need a view for our `ContactsController::index()`
 action, so let's include that as well
 ```html
 // plugins/ContactManager/templates/Contacts/index.php:
@@ -517,7 +517,7 @@ action, so let's include that as well
 <!-- A sortable list of contacts would go here....-->
 ```
 Plugins can provide their own layouts. To add plugin layouts, place your template files inside
-``plugins/[PluginName]/templates/layout``. To use a plugin layout in your controller
+`plugins/[PluginName]/templates/layout`. To use a plugin layout in your controller
 you can do the following
 ```php
 $this->viewBuilder()->setLayout('ContactManager.admin');
@@ -535,7 +535,7 @@ folder
 echo $this->element('Contacts.helpbox');
 ```
 If your view is a part of a plugin, you can omit the plugin name. For example,
-if you are in the ``ContactsController`` of the Contacts plugin, the following
+if you are in the `ContactsController` of the Contacts plugin, the following
 ```php
 echo $this->element('helpbox');
 // and
@@ -591,7 +591,7 @@ templates/plugin/ContactManager/Admin/ContactManager/index.php
 ## Plugin Assets
 
 A plugin's web assets (but not PHP files) can be served through the plugin's
-``webroot`` directory, just like the main application's assets
+`webroot` directory, just like the main application's assets
 ```
 /plugins/ContactManager/webroot/
                                css/
@@ -621,7 +621,7 @@ echo $this->Html->script('ContactManager.widget');
 // Generates a URL of /contact_manager/img/logo.jpg
 echo $this->Html->image('ContactManager.logo');
 ```
-Plugin assets are served using the ``AssetMiddleware`` middleware by default.
+Plugin assets are served using the `AssetMiddleware` middleware by default.
 This is only recommended for development. In production you should
 [symlink plugin assets](deployment.md#symlink-assets) to improve performance.
 
@@ -663,11 +663,11 @@ The same technique applies to Helpers and Behaviors.
 <a id="plugin-commands"></a>
 ## Commands
 
-Plugins can register their commands inside the ``console()`` hook. By default
+Plugins can register their commands inside the `console()` hook. By default
 all console commands in the plugin are auto-discovered and added to the
 application's command list. Plugin commands are prefixed with the plugin name.
-For example, the ``UserCommand`` provided by the ``ContactManager`` plugin would
-be registered as both ``contact_manager.user`` and ``user``. The un-prefixed
+For example, the `UserCommand` provided by the `ContactManager` plugin would
+be registered as both `contact_manager.user` and `user`. The un-prefixed
 name will only be taken by a plugin if it is not used by the application, or
 another plugin.
 
@@ -686,7 +686,7 @@ public function console($commands)
 ## Testing your Plugin
 
 If you are testing controllers or generating URLs, make sure your
-plugin connects routes ``tests/bootstrap.php``.
+plugin connects routes `tests/bootstrap.php`.
 
 For more information see [testing plugins](development/testing.md) page.
 
@@ -714,9 +714,9 @@ When installing plugins via Composer, you may notice that
 **vendor/cakephp-plugins.php** is created. This configuration file contains
 a map of plugin names and their paths on the filesystem. It makes it possible
 for plugins to be installed into the standard vendor directory which is outside
-of the normal search paths. The ``Plugin`` class will use this file to locate
-plugins when they are loaded with ``addPlugin()``. You generally
-won't need to edit this file by hand, as Composer and the ``plugin-installer``
+of the normal search paths. The `Plugin` class will use this file to locate
+plugins when they are loaded with `addPlugin()`. You generally
+won't need to edit this file by hand, as Composer and the `plugin-installer`
 package will manage it for you.
 
 

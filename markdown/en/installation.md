@@ -17,7 +17,7 @@ CakePHP has a few system requirements:
 
 > [!NOTE]
 > In XAMPP, intl extension is included but you have to uncomment
-> ``extension=php_intl.dll`` (or ``extension=intl``) in **php.ini** and restart the server through
+> `extension=php_intl.dll` (or `extension=intl`) in **php.ini** and restart the server through
 > the XAMPP Control Panel.
 >
 > In WAMP, the intl extension is "activated" by default but not working.
@@ -80,7 +80,7 @@ mv composer.phar /usr/local/bin/composer
 
 ### Create a CakePHP Project
 
-You can create a new CakePHP application using composer's ``create-project``
+You can create a new CakePHP application using composer's `create-project`
 command:
 ```bash
 composer create-project --prefer-dist cakephp/app:~5.0 my_app_name
@@ -98,7 +98,7 @@ Although composer is the recommended installation method, there are
 pre-installed downloads available on
 [Github](https://github.com/cakephp/cakephp/tags).
 Those downloads contain the app skeleton with all vendor packages installed.
-Also it includes the ``composer.phar`` so you have everything you need for
+Also it includes the `composer.phar` so you have everything you need for
 further use.
 
 ### Keeping Up To Date with the Latest CakePHP Changes
@@ -109,9 +109,9 @@ By default this is what your application **composer.json** looks like
     "cakephp/cakephp": "5.0.*"
 }
 ```
-Each time you run ``php composer.phar update`` you will receive patch
-releases for this minor version. You can instead change this to ``^5.0`` to
-also receive the latest stable minor releases of the ``5.x`` branch.
+Each time you run `php composer.phar update` you will receive patch
+releases for this minor version. You can instead change this to `^5.0` to
+also receive the latest stable minor releases of the `5.x` branch.
 
 ### Installation using DDEV
 
@@ -146,7 +146,7 @@ Please check [DDEV Docs](https://ddev.readthedocs.io/) for details on how to ins
 CakePHP uses the **tmp** directory for a number of different operations.
 Model descriptions, cached views, and session information are a few
 examples. The **logs** directory is used to write log files by the default
-``FileLog`` engine.
+`FileLog` engine.
 
 As such, make sure the directories **logs**, **tmp** and all its subdirectories
 in your CakePHP installation are writable by the web server user. Composer's
@@ -167,7 +167,7 @@ setfacl -R -m u:${HTTPDUSER}:rwx logs
 setfacl -R -d -m u:${HTTPDUSER}:rwx logs
 ```
 In order to use the CakePHP console tools, you need to ensure that
-``bin/cake`` file is executable. On \*nix or macOS, you can
+`bin/cake` file is executable. On \*nix or macOS, you can
 execute:
 ```bash
 chmod +x bin/cake
@@ -177,7 +177,7 @@ a Vagrant, or any other virtualized environment, any shared directories need to
 be shared with execute permissions (Please refer to your virtualized
 environment's documentation on how to do this).
 
-If, for whatever reason, you cannot change the permissions of the ``bin/cake``
+If, for whatever reason, you cannot change the permissions of the `bin/cake`
 file, you can run the CakePHP console with:
 ```bash
 php bin/cake.php
@@ -206,7 +206,7 @@ That's it! Your CakePHP application is up and running without having to
 configure a web server.
 
 > [!NOTE]
-> Try ``bin/cake server -H 0.0.0.0`` if the server is unreachable from other hosts.
+> Try `bin/cake server -H 0.0.0.0` if the server is unreachable from other hosts.
 >
 > [!WARNING]
 > The development server should *never* be used in a production environment.
@@ -223,7 +223,7 @@ A production installation is a more flexible way to setup CakePHP. Using this
 method allows an entire domain to act as a single CakePHP application. This
 example will help you install CakePHP anywhere on your filesystem and make it
 available at http://www.example.com. Note that this installation may require the
-rights to change the ``DocumentRoot`` on Apache webservers.
+rights to change the `DocumentRoot` on Apache webservers.
 
 After installing your application using one of the methods above into the
 directory of your choosing - we'll assume you chose /cake_install - your
@@ -248,7 +248,7 @@ cake_install/
     phpunit.xml.dist
     README.md
 ```
-Developers using Apache should set the ``DocumentRoot`` directive for the domain
+Developers using Apache should set the `DocumentRoot` directive for the domain
 to:
 ```apacheconf
 DocumentRoot /cake_install/webroot
@@ -336,8 +336,8 @@ bake):
 If your CakePHP site still has problems with mod\_rewrite, you might want to
 try modifying settings for Virtual Hosts. On Ubuntu, edit the file
    **/etc/apache2/sites-available/default** (location is
-distribution-dependent). In this file, ensure that ``AllowOverride None`` is
-changed to ``AllowOverride All``, so you have:
+distribution-dependent). In this file, ensure that `AllowOverride None` is
+changed to `AllowOverride All`, so you have:
 ```apacheconf
 <Directory />
     Options FollowSymLinks
@@ -391,7 +391,7 @@ The above will prevent incorrect assets from being sent to index.php
 and instead display your web server's 404 page.
 
 Additionally you can create a matching HTML 404 page, or use the default
-built-in CakePHP 404 by adding an ``ErrorDocument`` directive:
+built-in CakePHP 404 by adding an `ErrorDocument` directive:
 ```apacheconf
 ErrorDocument 404 /404-not-found
 ```
@@ -399,7 +399,7 @@ ErrorDocument 404 /404-not-found
 
 nginx does not make use of .htaccess files like Apache, so it is necessary to
 create those rewritten URLs in the site-available configuration. This is usually
-found in ``/etc/nginx/sites-available/your_virtual_host_conf_file``. Depending
+found in `/etc/nginx/sites-available/your_virtual_host_conf_file`. Depending
 on your setup, you will have to modify this, but at the very least, you will
 need PHP running as a FastCGI instance.
 The following configuration redirects the request to ``webroot/index.php``:
@@ -445,15 +445,15 @@ server {
 > [!NOTE]
 > Recent configurations of PHP-FPM are set to listen to the unix php-fpm
 > socket instead of TCP port 9000 on address 127.0.0.1. If you get 502 bad
-> gateway errors from the above configuration, try update ``fastcgi_pass`` to
+> gateway errors from the above configuration, try update `fastcgi_pass` to
 > use the unix socket path (eg: fastcgi_pass
 > unix:/var/run/php/php7.1-fpm.sock;) instead of the TCP port.
 >
 ### NGINX Unit
 
 [NGINX Unit](https://unit.nginx.org) is dynamically configurable in runtime;
-the following configuration relies on ``webroot/index.php``, also serving other
-``.php`` scripts if present via ``cakephp_direct``:
+the following configuration relies on `webroot/index.php`, also serving other
+`.php` scripts if present via ``cakephp_direct``:
 ```json
 {
     "listeners": {
@@ -503,7 +503,7 @@ the following configuration relies on ``webroot/index.php``, also serving other
     }
 }
 ```
-To enable this config (assuming it's saved as ``cakephp.json``):
+To enable this config (assuming it's saved as `cakephp.json`):
 ```bash
 # curl -X PUT --data-binary @cakephp.json --unix-socket \
        /path/to/control.unit.sock http://localhost/config
@@ -555,7 +555,7 @@ CakePHP's links, CSS, JavaScript, and rerouting should work correctly.
 
 ### Lighttpd
 Lighttpd does not make use of **.htaccess** files like Apache, so it is
-necessary to add a ``url.rewrite-once`` configuration in **conf/lighttpd.conf**.
+necessary to add a `url.rewrite-once` configuration in **conf/lighttpd.conf**.
 Ensure the following is present in your lighthttpd configuration:
 ```php
 server.modules += (
@@ -577,7 +577,7 @@ url.rewrite-once = (
 )
 ```
 The above lines include PHP CGI configuration and example application
-configuration for an application on the ``/TestCake`` path.
+configuration for an application on the `/TestCake` path.
 
 ### I Can't Use URL Rewriting
 

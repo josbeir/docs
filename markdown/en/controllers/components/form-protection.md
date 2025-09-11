@@ -12,11 +12,11 @@ The FormProtection Component provides protection against form data tampering.
 
 Like all components it is configured through several configurable parameters.
 All of these properties can be set directly or through setter methods of the
-same name in your controller's ``initialize()`` or ``beforeFilter()`` methods.
+same name in your controller's `initialize()` or `beforeFilter()` methods.
 
-If you are using other components that process form data in their ``startup()``
+If you are using other components that process form data in their `startup()`
 callbacks, be sure to place FormProtection Component before those components
-in your ``initialize()`` method.
+in your `initialize()` method.
 
 > [!NOTE]
 > When using the FormProtection Component you **must** use the FormHelper to create
@@ -31,7 +31,7 @@ in your ``initialize()`` method.
 >
 ## Form tampering prevention
 
-By default the ``FormProtectionComponent`` prevents users from tampering with
+By default the `FormProtectionComponent` prevents users from tampering with
 forms in specific ways. It will prevent the following things:
 
 - Form's action (URL) cannot be modified.
@@ -39,11 +39,11 @@ forms in specific ways. It will prevent the following things:
 - Fields cannot be removed from the form.
 - Values in hidden inputs cannot be modified.
 
-Preventing these types of tampering is accomplished by working with the ``FormHelper``
+Preventing these types of tampering is accomplished by working with the `FormHelper`
 and tracking which fields are in a form. The values for hidden fields are
 tracked as well. All of this data is combined and turned into a hash and hidden
 token fields are automatically be inserted into forms. When a form is submitted,
-the ``FormProtectionComponent`` will use the POST data to build the same structure
+the `FormProtectionComponent` will use the POST data to build the same structure
 and compare the hash.
 
 > [!NOTE]
@@ -53,12 +53,12 @@ and compare the hash.
 ## Usage
 
 Configuring the form protection component is generally done in the controller's
-``initialize()`` or ``beforeFilter()`` callbacks
+`initialize()` or `beforeFilter()` callbacks
 
 Available options are:
 
 validate
-Set to ``false`` to completely skip the validation of POST
+Set to `false` to completely skip the validation of POST
 requests, essentially turning off form validation.
 
 unlockedFields
@@ -109,7 +109,7 @@ routes.
 
 There may be cases where you want to disable form tampering prevention for an
 action (ex. AJAX requests).  You may "unlock" these actions by listing them in
-``$this->FormProtection->setConfig('unlockedActions', ['edit']);`` in your ``beforeFilter()``
+`$this->FormProtection->setConfig('unlockedActions', ['edit']);` in your `beforeFilter()`
 ```php
 namespace App\Controller;
 
@@ -137,7 +137,7 @@ This example would disable all security checks for the edit action.
 ## Handling validation failure through callbacks
 
 If form protection validation fails it will result in a 400 error by default.
-You can configure this behavior by setting the ``validationFailureCallback``
+You can configure this behavior by setting the `validationFailureCallback`
 configuration option to a callback function in the controller.
 
 By configuring a callback method you can customize how the failure handling process

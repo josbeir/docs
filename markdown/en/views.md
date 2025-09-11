@@ -26,8 +26,8 @@ rendering scenarios:
 <a id="app-view"></a>
 ## The App View
 
-``AppView`` is your application’s default View class. ``AppView`` itself extends
-the ``Cake\View\View`` class included in CakePHP and is defined in
+`AppView` is your application’s default View class. `AppView` itself extends
+the `Cake\View\View` class included in CakePHP and is defined in
 **src/View/AppView.php** as follows:
 
 
@@ -41,8 +41,8 @@ class AppView extends View
 {
 }
 ```
-You can use your ``AppView`` to load helpers that will be used for every view
-rendered in your application. CakePHP provides an ``initialize()`` method that
+You can use your `AppView` to load helpers that will be used for every view
+rendered in your application. CakePHP provides an `initialize()` method that
 is invoked at the end of a View’s constructor for this kind of use:
 ```php
 <?php
@@ -83,13 +83,13 @@ Using Short Tag support::
 
 ### Alternative Control Structures
 
-Control structures, like ``if``, ``for``, ``foreach``, ``switch``, and ``while``
+Control structures, like `if`, `for`, `foreach`, `switch`, and `while`
 can be written in a simplified format. Notice that there are no braces. Instead,
-the end brace for the ``foreach`` is replaced with ``endforeach``. Each of the
-control structures listed above has a similar closing syntax: ``endif``,
-``endfor``, ``endforeach``, and ``endwhile``. Also notice that instead of using
-a ``semicolon`` after each structure (except the last one), there is a
-``colon``.
+the end brace for the `foreach` is replaced with `endforeach`. Each of the
+control structures listed above has a similar closing syntax: `endif`,
+`endfor`, `endforeach`, and `endwhile`. Also notice that instead of using
+a `semicolon` after each structure (except the last one), there is a
+`colon`.
 
 The following is an example using ``foreach``:
 ```php
@@ -114,7 +114,7 @@ If you'd prefer to use a templating language like
 
 Template files are stored in **templates/**, in a folder named after the
 controller that uses the files, and named after the action it corresponds to.
-For example, the view file for the ``Products`` controller's ``view()`` action, would
+For example, the view file for the `Products` controller's `view()` action, would
 normally be found in **templates/Products/view.php**.
 
 The view layer in CakePHP can be made up of a number of different parts. Each
@@ -136,10 +136,10 @@ part has different uses, and will be covered in this chapter:
 
 ### View Variables
 
-Any variables you set in your controller with ``set()`` will be available in
+Any variables you set in your controller with `set()` will be available in
 both the view and the layout your action renders. In addition, any set variables
 will also be available in any element. If you need to pass additional variables
-from the view to the layout you can either call ``set()`` in the view template,
+from the view to the layout you can either call `set()` in the view template,
 or use [View Blocks](view-blocks.md).
 
 You should remember to **always** escape any user data before outputting it as
@@ -157,16 +157,16 @@ the)`h()`` function
 #### Method `Cake\View\View::set(string $var, mixed $value)`
 
 
-Views have a ``set()`` method that is analogous to the ``set()`` found in
+Views have a `set()` method that is analogous to the `set()` found in
 Controller objects. Using set() from your view file will add the variables to
 the layout and elements that will be rendered later. See
-[setting-view_variables](controllers.md#setting-view_variables) for more information on using ``set()``.
+[setting-view_variables](controllers.md#setting-view_variables) for more information on using `set()`.
 
 In your view file you can do
 ```php
 $this->set('activeMenuButton', 'posts');
 ```
-Then, in your layout, the ``$activeMenuButton`` variable will be available and
+Then, in your layout, the `$activeMenuButton` variable will be available and
 contain the value 'posts'.
 <a id="extending-views"></a>
 ### Extending Views
@@ -190,10 +190,10 @@ parts that change:
 </div>
 ```
 The above view file could be used as a parent view. It expects that the view
-extending it will define the ``sidebar`` and ``title`` blocks. The ``content``
+extending it will define the `sidebar` and `title` blocks. The `content`
 block is a special block that CakePHP creates. It will contain all the
 uncaptured content from the extending view. Assuming our view file has a
-``$post`` variable with the data about our post, the view could look like:
+`$post` variable with the data about our post, the view could look like:
 ```php
 <!-- templates/Posts/view.php -->
 <?php
@@ -219,9 +219,9 @@ echo $this->Html->link('edit', [
 ```
 The post view above shows how you can extend a view, and populate a set of
 blocks. Any content not already in a defined block will be captured and put into
-a special block named ``content``. When a view contains a call to ``extend()``,
+a special block named `content`. When a view contains a call to `extend()`,
 execution continues to the bottom of the current view file. Once it is complete,
-the extended view will be rendered. Calling ``extend()`` more than once in a
+the extended view will be rendered. Calling `extend()` more than once in a
 view file will override the parent view that will be processed next
 ```php
 $this->extend('/Common/view');
@@ -232,15 +232,15 @@ to the current view.
 
 You can nest extended views as many times as necessary. Each view can extend
 another view if desired. Each parent view will get the previous view's content
-as the ``content`` block.
+as the `content` block.
 
 > [!NOTE]
-> You should avoid using ``content`` as a block name in your application.
+> You should avoid using `content` as a block name in your application.
 > CakePHP uses this for uncaptured content in extended views.
 >
 ## Extending Layouts
 
-Just like views, layouts can also be extended. Like views, you use ``extend()``
+Just like views, layouts can also be extended. Like views, you use `extend()`
 to extend layouts. Layout extensions can update or replace blocks, and update or
 replace the content rendered by the child layout. For example if we wanted to
 wrap a block with additional markup you could do
@@ -262,8 +262,8 @@ View blocks provide a flexible API that allows you to define slots or blocks in
 your views/layouts that will be defined elsewhere. For example, blocks are ideal
 for implementing things such as sidebars, or regions to load assets at the
 bottom/top of the layout. Blocks can be defined in two ways: either as a
-capturing block, or by direct assignment. The ``start()``, ``append()``,
-``prepend()``, ``assign()``, ``fetch()``, and ``end()`` methods allow you to
+capturing block, or by direct assignment. The `start()`, `append()`,
+`prepend()`, `assign()`, `fetch()`, and `end()` methods allow you to
 work with capturing blocks
 ```php
 // Create the sidebar block.
@@ -278,18 +278,22 @@ echo $this->fetch('sidebar');
 echo $this->element('sidebar/popular_topics');
 $this->end();
 ```
-You can also append into a block using ``append()``::
+You can also append into a block using `append()`
 
-    $this->append('sidebar');
-    echo $this->element('sidebar/popular_topics');
-    $this->end();
 
-    // The same as the above.
-    $this->append('sidebar', $this->element('sidebar/popular_topics'));
+```php
+$this->append('sidebar');
+echo $this->element('sidebar/popular_topics');
+$this->end();
+
+// The same as the above.
+$this->append('sidebar', $this->element('sidebar/popular_topics'));
+
+```
 
 If you need to clear or overwrite a block there are a couple of alternatives.
-The ``reset()`` method will clear or overwrite a block at any time. The
-``assign()`` method with an empty content string can also be used to clear the
+The `reset()` method will clear or overwrite a block at any time. The
+`assign()` method with an empty content string can also be used to clear the
 specified block.
 ```php
 // Clear the previous content from the sidebar block.
@@ -305,14 +309,14 @@ title, and sometimes assign the title as a view variable in the controller
 // In view file or layout above $this->fetch('title')
 $this->assign('title', $title);
 ```
-The ``prepend()`` method allows you to prepend content to an existing block::
+The `prepend()` method allows you to prepend content to an existing block::
 
     // Prepend to sidebar
     $this->prepend('sidebar', 'this content goes on top of sidebar');
 
 ### Displaying Blocks
 
-You can display blocks using the ``fetch()`` method. ``fetch()`` will output a
+You can display blocks using the `fetch()` method. `fetch()` will output a
 block, returning '' if a block does not exist
 ```php
 <?= $this->fetch('sidebar') ?>
@@ -340,9 +344,9 @@ You can provide a default value using the second argument:
 ```
 ### Using Blocks for Script and CSS Files
 
-The ``HtmlHelper`` ties into view blocks, and its ``script()``, ``css()``, and
-``meta()`` methods each update a block with the same name when used with the
-``block = true`` option:
+The `HtmlHelper` ties into view blocks, and its `script()`, `css()`, and
+`meta()` methods each update a block with the same name when used with the
+`block = true` option:
 ```php
 <?php
 // In your view file
@@ -382,7 +386,7 @@ the default layout when the page is rendered.
 
 Other layout files should be placed in **templates/layout**. When you create
 a layout, you need to tell CakePHP where to place the output of your views. To
-do so, make sure your layout includes a place for ``$this->fetch('content')``
+do so, make sure your layout includes a place for `$this->fetch('content')`
 Here's an example of what a default layout might look like:
 ```php
 <!DOCTYPE html>
@@ -414,27 +418,27 @@ show up on all of your views, include it here -->
 </body>
 </html>
 ```
-The ``script``, ``css`` and ``meta`` blocks contain any content defined in the
+The `script`, `css` and `meta` blocks contain any content defined in the
 views using the built-in HTML helper. Useful for including JavaScript and CSS
 files from views.
 
 > [!NOTE]
-> When using ``HtmlHelper::css()`` or ``HtmlHelper::script()`` in template
-> files, specify ``'block' => true`` to place the HTML source in a block with
+> When using `HtmlHelper::css()` or `HtmlHelper::script()` in template
+> files, specify `'block' => true` to place the HTML source in a block with
 > the same name. (See API for more details on usage).
 >
-The ``content`` block contains the contents of the rendered view.
+The `content` block contains the contents of the rendered view.
 
-You can set the ``title`` block content from inside your view file
+You can set the `title` block content from inside your view file
 ```php
 $this->assign('title', 'View Active Users');
 ```
-Empty values for the ``title`` block will be automatically replaced with
-a representation of the current template path, such as ``'Admin/Articles'``.
+Empty values for the `title` block will be automatically replaced with
+a representation of the current template path, such as `'Admin/Articles'`.
 
 You can create as many layouts as you wish: just place them in the
 **templates/layout** directory, and switch between them inside of your
-controller actions using the controller or view's ``$layout`` property
+controller actions using the controller or view's `$layout` property
 ```php
 // From a controller
 public function view()
@@ -520,18 +524,18 @@ echo $this->element('helpbox', [
 ]);
 ```
 Inside the element file, all the passed variables are available as members of
-the parameter array (in the same way that ``Controller::set()`` in the
+the parameter array (in the same way that `Controller::set()` in the
 controller works with template files). In the above example, the
-**templates/element/helpbox.php** file can use the ``$helptext`` variable
+**templates/element/helpbox.php** file can use the `$helptext` variable
 ```php
 // Inside templates/element/helpbox.php
 echo $helptext; // Outputs `Oh, this text is very helpful.`
 ```
 Keep in mind that in those view vars are merged with the view vars from the view
-itself. So all view vars set using ``Controller::set()`` in the controller and
-``View::set()`` in the view itself are also available inside the element.
+itself. So all view vars set using `Controller::set()` in the controller and
+`View::set()` in the view itself are also available inside the element.
 
-The ``View::element()`` method also supports options for the element.
+The `View::element()` method also supports options for the element.
 The options supported are 'cache' and 'callbacks'. An example
 ```php
 echo $this->element('helpbox', [
@@ -546,7 +550,7 @@ echo $this->element('helpbox', [
     ]
 );
 ```
-Element caching is facilitated through the ``Cache`` class. You can configure
+Element caching is facilitated through the `Cache` class. You can configure
 elements to be stored in any Cache configuration you've set up. This gives you a
 great amount of flexibility to decide where and for how long elements are
 stored. To cache different versions of the same element in an application,
@@ -564,16 +568,16 @@ Cells](views/cells.md).
 ### Caching Elements
 
 You can take advantage of CakePHP view caching if you supply a cache parameter.
-If set to ``true``, it will cache the element in the 'default' Cache
+If set to `true`, it will cache the element in the 'default' Cache
 configuration. Otherwise, you can set which cache configuration should be used.
 See [core-libraries/caching](core-libraries/caching.md) for more information on configuring
-``Cache``. A simple example of caching an element would be
+`Cache`. A simple example of caching an element would be
 ```php
 echo $this->element('helpbox', [], ['cache' => true]);
 ```
 If you render the same element more than once in a view and have caching
 enabled, be sure to set the 'key' parameter to a different name each time. This
-will prevent each successive call from overwriting the previous ``element()`` call's
+will prevent each successive call from overwriting the previous `element()` call's
 cached result. For example
 ```php
 echo $this->element(
@@ -590,7 +594,7 @@ echo $this->element(
 ```
 The above will ensure that both element results are cached separately. If you
 want all element caching to use the same cache configuration, you can avoid some
-repetition by setting ``View::$elementCache`` to the cache configuration you
+repetition by setting `View::$elementCache` to the cache configuration you
 want to use. CakePHP will use this configuration when none is given.
 
 ### Requesting Elements from a Plugin
@@ -605,7 +609,7 @@ folder
 echo $this->element('Contacts.helpbox');
 ```
 If your view is a part of a plugin, you can omit the plugin name. For example,
-if you are in the ``ContactsController`` of the Contacts plugin, the following
+if you are in the `ContactsController` of the Contacts plugin, the following
 ```php
 echo $this->element('helpbox');
 // and
@@ -645,8 +649,8 @@ echo $this->cache(function () use ($user, $article) {
     echo $this->cell('ArticleFull', [$article]);
 }, ['key' => 'my_view_key']);
 ```
-By default cached view content will go into the ``View::$elementCache`` cache
-config, but you can use the ``config`` option to change this.
+By default cached view content will go into the `View::$elementCache` cache
+config, but you can use the `config` option to change this.
 <a id="view-events"></a>
 ## View Events
 
@@ -655,12 +659,12 @@ insert logic around the rendering life-cycle:
 
 ### Event List
 
-- ``View.beforeRender``
-- ``View.beforeRenderFile``
-- ``View.afterRenderFile``
-- ``View.afterRender``
-- ``View.beforeLayout``
-- ``View.afterLayout``
+- `View.beforeRender`
+- `View.beforeRenderFile`
+- `View.afterRenderFile`
+- `View.afterRender`
+- `View.beforeLayout`
+- `View.afterLayout`
 
 You can attach application [event listeners](core-libraries/events.md) to
 these events or use [Helper Callbacks](views/helpers.md#helper-api).
@@ -673,11 +677,11 @@ components of CakePHP, view classes have a few conventions:
 
 - View class files should be put in **src/View**. For example:
   **src/View/PdfView.php**
-- View classes should be suffixed with ``View``. For example: ``PdfView``.
-- When referencing view class names you should omit the ``View`` suffix. For
-  example: ``$this->viewBuilder()->setClassName('Pdf');``.
+- View classes should be suffixed with `View`. For example: `PdfView`.
+- When referencing view class names you should omit the `View` suffix. For
+  example: `$this->viewBuilder()->setClassName('Pdf');`.
 
-You'll also want to extend ``View`` to ensure things work correctly
+You'll also want to extend `View` to ensure things work correctly
 ```php
 // In src/View/PdfView.php
 namespace App\View;

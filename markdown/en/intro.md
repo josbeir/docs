@@ -33,7 +33,7 @@ In the case of a social network, the Model layer would take care of
 tasks such as saving the user data, saving friends' associations, storing
 and retrieving user photos, finding suggestions for new friends, etc.
 The model objects can be thought of as "Friend", "User", "Comment", or
-"Photo". If we wanted to load some data from our ``users`` table we could do
+"Photo". If we wanted to load some data from our `users` table we could do
 
 ```php
 use Cake\ORM\Locator\LocatorAwareTrait;
@@ -110,7 +110,7 @@ public function add()
 
 You may notice that we never explicitly rendered a view. CakePHP's conventions
 will take care of selecting the right view and rendering it with the view data
-we prepared with ``set()``.
+we prepared with `set()`.
 <a id="request-cycle"></a>
 ## CakePHP Request Cycle
 
@@ -126,7 +126,7 @@ resource in your application. At a high level each request goes through the
 following steps:
 
 #. The webserver rewrite rules direct the request to **webroot/index.php**.
-#. Your Application is loaded and bound to an ``HttpServer``.
+#. Your Application is loaded and bound to an `HttpServer`.
 #. Your application's middleware is initialized.
 #. A request and response is dispatched through the PSR-7 Middleware that your
 application uses. Typically this includes error trapping and routing.
@@ -138,7 +138,7 @@ required Models and Components.
 resulting from the model data.
 #. The view uses Helpers and Cells to generate the response body and headers.
 #. The response is sent back out through the [/controllers/middleware`.
-#. The ``HttpServer`` emits the response to the webserver.
+#. The `HttpServer` emits the response to the webserver.
 
 ## Just the Start
 

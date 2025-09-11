@@ -12,7 +12,7 @@ keywords: "collections, cakephp, append, sort, compile, contains, countBy, each,
 
 
 The collection classes provide a set of tools to manipulate arrays or
-``Traversable`` objects. If you have ever used underscore.js,
+`Traversable` objects. If you have ever used underscore.js,
 you have an idea of what you can expect from the collection classes.
 
 Collection instances are immutable; modifying a collection will instead generate
@@ -21,7 +21,7 @@ operations are side-effect free.
 
 ## Quick Example
 
-Collections can be created using an array or ``Traversable`` object. You'll also
+Collections can be created using an array or `Traversable` object. You'll also
 interact with collections every time you interact with the ORM in CakePHP.
 A simple use of a Collection would be
 
@@ -37,8 +37,8 @@ $overOne = $collection->filter(function ($value, $key, $iterator) {
     return $value > 1;
 });
 ```
-You can also use the ``collection()`` helper function instead of ``new
-Collection()``
+You can also use the `collection()` helper function instead of `new
+Collection()`
 ```php
 $items = ['a' => 1, 'b' => 2, 'c' => 3];
 
@@ -47,10 +47,10 @@ $collectionA = new Collection($items);
 $collectionB = collection($items);
 ```
 The benefit of the helper method is that it is easier to chain off of than
-``(new Collection($items))``.
+`(new Collection($items))`.
 
 The :php:trait:`~Cake\\Collection\\CollectionTrait` allows you to integrate
-collection-like features into any ``Traversable`` object you have in your
+collection-like features into any `Traversable` object you have in your
 application as well.
 
 ## List of Methods
@@ -82,7 +82,7 @@ application as well.
 
 
 Collections can be iterated and/or transformed into new collections with the
-``each()`` and ``map()`` methods. The ``each()`` method will not create a new
+`each()` and `map()` methods. The `each()` method will not create a new
 collection, but will allow you to modify any objects within the collection
 ```php
 $collection = new Collection($items);
@@ -90,13 +90,13 @@ $collection = $collection->each(function ($value, $key) {
     echo "Element $key: $value";
 });
 ```
-The return of ``each()`` will be the collection object. Each will iterate the
+The return of `each()` will be the collection object. Each will iterate the
 collection immediately applying the callback to each value in the collection.
 
 #### Method `Cake\Collection\Collection::map($callback)`
 
 
-The ``map()`` method will create a new collection based on the output of the
+The `map()` method will create a new collection based on the output of the
 callback being applied to each object in the original collection
 ```php
 $items = ['a' => 1, 'b' => 2, 'c' => 3];
@@ -112,15 +112,15 @@ $result = $new->toList();
 // $result contains ['a' => 2, 'b' => 4, 'c' => 6];
 $result = $new->toArray();
 ```
-The ``map()`` method will create a new iterator which lazily creates
+The `map()` method will create a new iterator which lazily creates
 the resulting items when iterated.
 
 #### Method `Cake\Collection\Collection::extract($path)`
 
 
-One of the most common uses for a ``map()`` function is to extract a single
+One of the most common uses for a `map()` function is to extract a single
 column from a collection. If you are looking to build a list of elements
-containing the values for a particular property, you can use the ``extract()``
+containing the values for a particular property, you can use the `extract()`
 method
 ```php
 $collection = new Collection($people);
@@ -149,7 +149,7 @@ $names = $collection->extract(function ($article) {
 ```
 Often, the properties you need to extract a common key present in multiple
 arrays or objects that are deeply nested inside other structures. For those
-cases you can use the ``{*}`` matcher in the path key. This matcher is often
+cases you can use the `{*}` matcher in the path key. This matcher is often
 helpful when matching HasMany and BelongsToMany association data
 ```php
 $data = [
@@ -174,12 +174,12 @@ $numbers = (new Collection($data))->extract('phone_numbers.{*}.number');
 $result = $numbers->toList();
 // $result contains ['number-1', 'number-2', 'number-3', 'number-4', 'number-5']
 ```
-This last example uses ``toList()`` unlike other examples, which is important
-when we're getting results with possibly duplicate keys. By using ``toList()``
+This last example uses `toList()` unlike other examples, which is important
+when we're getting results with possibly duplicate keys. By using `toList()`
 we'll be guaranteed to get all values even if there are duplicate keys.
 
 Unlike `Cake\Utility\Hash::extract()` this method only supports the
-``{*}`` wildcard. All other wildcard and attributes matchers are not supported.
+`{*}` wildcard. All other wildcard and attributes matchers are not supported.
 
 #### Method `Cake\Collection\Collection::combine($keyPath, $valuePath, $groupPath = null)`
 
@@ -203,7 +203,7 @@ $result = $combined->toArray();
     3 => 'baz',
 ];
 ```
-You can also optionally use a ``groupPath`` to group results based on a path::
+You can also optionally use a `groupPath` to group results based on a path::
 
     $combined = (new Collection($items))->combine('id', 'name', 'parent');
     $result = $combined->toArray();
@@ -215,7 +215,7 @@ You can also optionally use a ``groupPath`` to group results based on a path::
     ];
 
 Finally you can use *closures* to build keys/values/groups paths dynamically,
-for example when working with entities and dates (converted to ``I18n\DateTime``
+for example when working with entities and dates (converted to `I18n\DateTime`
 instances by the ORM) you may want to group results by date
 ```php
 $combined = (new Collection($entities))->combine(
@@ -234,7 +234,7 @@ $combined = (new Collection($entities))->combine(
 #### Method `Cake\Collection\Collection::stopWhen(callable $c)`
 
 
-You can stop the iteration at any point using the ``stopWhen()`` method. Calling
+You can stop the iteration at any point using the `stopWhen()` method. Calling
 it in a collection will create a new one that will stop yielding results if the
 passed callable returns true for one of the elements
 ```php
@@ -254,7 +254,7 @@ $result = $new->toList();
 
 Sometimes the internal items of a collection will contain arrays or iterators
 with more items. If you wish to flatten the internal structure to iterate once
-over all elements you can use the ``unfold()`` method. It will create a new
+over all elements you can use the `unfold()` method. It will create a new
 collection that will yield every single element nested in the collection
 ```php
 $items = [[1, 2, 3], [4, 5]];
@@ -264,7 +264,7 @@ $new = $collection->unfold();
 // $result contains [1, 2, 3, 4, 5];
 $result = $new->toList();
 ```
-When passing a callable to ``unfold()`` you can control what elements will be
+When passing a callable to `unfold()` you can control what elements will be
 unfolded from each item in the original collection. This is useful for returning
 data from paginated services
 ```php
@@ -277,7 +277,7 @@ $items = $collection->unfold(function ($page, $key) {
 
 $allPagesItems = $items->toList();
 ```
-If you are using PHP 5.5+, you can use the ``yield`` keyword inside ``unfold()``
+If you are using PHP 5.5+, you can use the `yield` keyword inside `unfold()`
 to return as many elements for each item in the collection as you may need
 ```php
 $oddNumbers = [1, 3, 5, 7];
@@ -295,7 +295,7 @@ $result = $new->toList();
 
 When dealing with large amounts of items in a collection, it may make sense to
 process the elements in batches instead of one by one. For splitting
-a collection into multiple arrays of a certain size, you can use the ``chunk()``
+a collection into multiple arrays of a certain size, you can use the `chunk()`
 function
 ```php
 $items = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
@@ -303,7 +303,7 @@ $collection = new Collection($items);
 $chunked = $collection->chunk(2);
 $chunked->toList(); // [[1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11]]
 ```
-The ``chunk`` function is particularly useful when doing batch processing, for
+The `chunk` function is particularly useful when doing batch processing, for
 example with a database result
 ```php
 $collection = new Collection($articles);
@@ -319,7 +319,7 @@ $collection->map(function ($article) {
 #### Method `Cake\Collection\Collection::chunkWithKeys($chunkSize)`
 
 
-Much like `chunk()`, ``chunkWithKeys()`` allows you to slice up
+Much like `chunk()`, `chunkWithKeys()` allows you to slice up
 a collection into smaller batches but with keys preserved. This is useful when
 chunking associative arrays
 ```php
@@ -344,7 +344,7 @@ $result = $chunked->toList();
 
 
 Collections allow you to filter and create new collections based on
-the result of callback functions. You can use ``filter()`` to create a new
+the result of callback functions. You can use `filter()` to create a new
 collection of elements matching a criteria callback
 ```php
 $collection = new Collection($people);
@@ -358,7 +358,7 @@ $guys = $collection->filter(function ($person, $key) {
 #### Method `Cake\Collection\Collection::reject(callable $c)`
 
 
-The inverse of ``filter()`` is ``reject()``. This method does a negative filter,
+The inverse of `filter()` is `reject()`. This method does a negative filter,
 removing elements that match the filter function
 ```php
 $collection = new Collection($people);
@@ -370,7 +370,7 @@ $ladies = $collection->reject(function ($person, $key) {
 
 
 You can do truth tests with filter functions. To see if every element in
-a collection matches a test you can use ``every()``
+a collection matches a test you can use `every()`
 ```php
 $collection = new Collection($people);
 $allYoungPeople = $collection->every(function ($person) {
@@ -381,7 +381,7 @@ $allYoungPeople = $collection->every(function ($person) {
 
 
 You can see if the collection contains at least one element matching a filter
-function using the ``some()`` method
+function using the `some()` method
 ```php
 $collection = new Collection($people);
 $hasYoungPeople = $collection->some(function ($person) {
@@ -392,7 +392,7 @@ $hasYoungPeople = $collection->some(function ($person) {
 
 
 If you need to extract a new collection containing only the elements that
-contain a given set of properties, you should use the ``match()`` method
+contain a given set of properties, you should use the `match()` method
 ```php
 $collection = new Collection($comments);
 $commentsFromMark = $collection->match(['user.name' => 'Mark']);
@@ -402,7 +402,7 @@ $commentsFromMark = $collection->match(['user.name' => 'Mark']);
 
 The property name can be a dot-separated path. You can traverse into nested
 entities and match the values they contain. When you only need the first
-matching element from a collection, you can use ``firstMatch()``
+matching element from a collection, you can use `firstMatch()`
 ```php
 $collection = new Collection($comments);
 $comment = $collection->firstMatch([
@@ -410,7 +410,7 @@ $comment = $collection->firstMatch([
     'active' => true
 ]);
 ```
-As you can see from the above, both ``match()`` and ``firstMatch()`` allow you
+As you can see from the above, both `match()` and `firstMatch()` allow you
 to provide multiple conditions to match on. In addition, the conditions can be
 for different paths, allowing you to express complex conditions to match
 against.
@@ -420,7 +420,7 @@ against.
 #### Method `Cake\Collection\Collection::reduce($callback, $initial)`
 
 
-The counterpart of a ``map()`` operation is usually a ``reduce``. This
+The counterpart of a `map()` operation is usually a `reduce`. This
 function will help you build a single result out of all the elements in a
 collection
 ```php
@@ -428,8 +428,8 @@ $totalPrice = $collection->reduce(function ($accumulated, $orderLine) {
     return $accumulated + $orderLine->price;
 }, 0);
 ```
-In the above example, ``$totalPrice`` will be the sum of all single prices
-contained in the collection. Note the second argument for the ``reduce()``
+In the above example, `$totalPrice` will be the sum of all single prices
+contained in the collection. Note the second argument for the `reduce()`
 function takes the initial value for the reduce operation you are
 performing
 ```php
@@ -441,7 +441,7 @@ $allTags = $collection->reduce(function ($accumulated, $article) {
 
 
 To extract the minimum value for a collection based on a property, just use the
-``min()`` function. This will return the full element from the collection and
+`min()` function. This will return the full element from the collection and
 not just the smallest value found
 ```php
 $collection = new Collection($people);
@@ -462,7 +462,7 @@ $personWithYoungestDad = $collection->min('dad.age');
 #### Method `Cake\Collection\Collection::max(string|callable $callback, $type = SORT_NUMERIC)`
 
 
-The same can be applied to the ``max()`` function, which will return a single
+The same can be applied to the `max()` function, which will return a single
 element from the collection having the highest property value
 ```php
 $collection = new Collection($people);
@@ -477,7 +477,7 @@ $personWithOldestDad = $collection->max('dad.age');
 #### Method `Cake\Collection\Collection::sumOf($path = null)`
 
 
-Finally, the ``sumOf()`` method will return the sum of a property of all
+Finally, the `sumOf()` method will return the sum of a property of all
 elements
 ```php
 $collection = new Collection($people);
@@ -564,7 +564,7 @@ $classResults = $students->groupBy(function ($student) {
 
 
 If you only wish to know the number of occurrences per group, you can do so by
-using the ``countBy()`` method. It takes the same arguments as ``groupBy`` so it
+using the `countBy()` method. It takes the same arguments as `groupBy` so it
 should be already familiar to you
 ```php
 $classResults = $students->countBy(function ($student) {
@@ -579,7 +579,7 @@ $classResults = $students->countBy(function ($student) {
 
 There will be certain cases where you know an element is unique for the property
 you want to group by. If you wish a single result per group, you can use the
-function ``indexBy()``
+function `indexBy()`
 ```php
 $usersById = $users->indexBy('id');
 
@@ -590,7 +590,7 @@ $usersById = $users->indexBy('id');
     4 => 'jrbasso'
 ]
 ```
-As with the ``groupBy()`` function you can also use a property path or
+As with the `groupBy()` function you can also use a property path or
 a callback
 ```php
 $articlesByAuthorId = $articles->indexBy('author.id');
@@ -603,7 +603,7 @@ $filesByHash = $files->indexBy(function ($file) {
 
 
 The elements of different collections can be grouped together using the
-``zip()`` method. It will return a new collection containing an array grouping
+`zip()` method. It will return a new collection containing an array grouping
 the elements from each collection that are placed at the same position
 ```php
 $odds = new Collection([1, 3, 5]);
@@ -627,7 +627,7 @@ You can also zip multiple collections at once::
         [2016, 2300, 300]
     ]
 
-As you can already see, the ``zip()`` method is very useful for transposing
+As you can already see, the `zip()` method is very useful for transposing
 multidimensional arrays
 ```php
 $data = [
@@ -656,7 +656,7 @@ $result = $firstYear->zip($data[0], $data[1])->toList();
 
 Collection values can be sorted in ascending or descending order based on
 a column or custom function. To create a new sorted collection out of the values
-of another one, you can use ``sortBy``
+of another one, you can use `sortBy`
 ```php
 $collection = new Collection($people);
 $sorted = $collection->sortBy('age');
@@ -669,7 +669,7 @@ their author's name
 $collection = new Collection($articles);
 $sorted = $collection->sortBy('author.name');
 ```
-The ``sortBy()`` method is flexible enough to let you specify an extractor
+The `sortBy()` method is flexible enough to let you specify an extractor
 function that will let you dynamically select the value to use for comparing two
 different values in the collection
 ```php
@@ -679,7 +679,7 @@ $sorted = $collection->sortBy(function ($article) {
 });
 ```
 In order to specify in which direction the collection should be sorted, you need
-to provide either ``SORT_ASC`` or ``SORT_DESC`` as the second parameter for
+to provide either `SORT_ASC` or `SORT_DESC` as the second parameter for
 sorting in ascending or descending direction respectively. By default,
 collections are sorted in descending direction
 ```php
@@ -688,7 +688,7 @@ $sorted = $collection->sortBy('age', SORT_ASC);
 ```
 Sometimes you will need to specify which type of data you are trying to compare
 so that you get consistent results. For this purpose, you should supply a third
-argument in the ``sortBy()`` function with one of the following constants:
+argument in the `sortBy()` function with one of the following constants:
 
 - **SORT_NUMERIC**: For comparing numbers
 - **SORT_STRING**: For comparing string values
@@ -696,7 +696,7 @@ argument in the ``sortBy()`` function with one of the following constants:
   numbers to be order in a natural way. For example: showing "10" after "2".
 - **SORT_LOCALE_STRING**: For comparing strings based on the current locale.
 
-By default, ``SORT_NUMERIC`` is used
+By default, `SORT_NUMERIC` is used
 ```php
 $collection = new Collection($articles);
 $sorted = $collection->sortBy('title', SORT_ASC, SORT_NATURAL);
@@ -704,7 +704,7 @@ $sorted = $collection->sortBy('title', SORT_ASC, SORT_NATURAL);
 > [!WARNING]
 > It is often expensive to iterate sorted collections more than once. If you
 > plan to do so, consider converting the collection to an array or simply use
-> the ``compile()`` method on it.
+> the `compile()` method on it.
 >
 ## Working with Tree Data
 
@@ -714,7 +714,7 @@ $sorted = $collection->sortBy('title', SORT_ASC, SORT_NATURAL);
 Not all data is meant to be represented in a linear way. Collections make it
 easier to construct and flatten hierarchical or nested structures. Creating
 a nested structure where children are grouped by a parent identifier property
-can be done with the ``nest()`` method.
+can be done with the `nest()` method.
 
 Two parameters are required for this function. The first one is the property
 representing the item identifier. The second parameter is the name of the
@@ -753,14 +753,14 @@ $result = $nested->toList();
     ],
 ];
 ```
-Children elements are nested inside the ``children`` property inside each of the
+Children elements are nested inside the `children` property inside each of the
 items in the collection. This type of data representation is helpful for
 rendering menus or traversing elements up to certain level in the tree.
 
 #### Method `Cake\Collection\Collection::listNested($order = 'desc', $nestingKey = 'children')`
 
 
-The inverse of ``nest()`` is ``listNested()``. This method allows you to flatten
+The inverse of `nest()` is `listNested()`. This method allows you to flatten
 a tree structure back into a linear structure. It takes two parameters; the
 first one is the traversing mode (asc, desc or leaves), and the second one is
 the name of the property containing the children for each element in the
@@ -794,7 +794,7 @@ $result = $nested->listNested('leaves')->toList();
     ['id' => 5, 'parent_id' => 6, 'name' => 'Clown Fish', 'children' => [], ],
 ]
 ```
-Once you have converted a tree into a nested list, you can use the ``printer()``
+Once you have converted a tree into a nested list, you can use the `printer()`
 method to configure how the list output should be formatted
 ```php
 $result = $nested->listNested()->printer('name', 'id', '--')->toArray();
@@ -809,7 +809,7 @@ $result = $nested->listNested()->printer('name', 'id', '--')->toArray();
     5 => '--Clown Fish',
 ]
 ```
-The ``printer()`` method also lets you use a callback to generate the keys and
+The `printer()` method also lets you use a callback to generate the keys and
 or values
 ```php
 $nested->listNested()->printer(
@@ -840,21 +840,21 @@ $collection->isEmpty();
 
 
 Collections allow you to quickly check if they contain one particular
-value: by using the ``contains()`` method
+value: by using the `contains()` method
 ```php
 $items = ['a' => 1, 'b' => 2, 'c' => 3];
 $collection = new Collection($items);
 $hasThree = $collection->contains(3);
 ```
-Comparisons are performed using the ``===`` operator. If you wish to do looser
-comparison types you can use the ``some()`` method.
+Comparisons are performed using the `===` operator. If you wish to do looser
+comparison types you can use the `some()` method.
 
 #### Method `Cake\Collection\Collection::shuffle()`
 
 
 Sometimes you may wish to show a collection of values in a random order. In
 order to create a new collection that will return each value in a randomized
-position, use the ``shuffle``
+position, use the `shuffle`
 ```php
 $collection = new Collection(['a' => 1, 'b' => 2, 'c' => 3]);
 
@@ -893,21 +893,21 @@ Shuffling a collection is often useful when doing quick statistical analysis.
 Another common operation when doing this sort of task is withdrawing a few
 random values out of a collection so that more tests can be performed on those.
 For example, if you wanted to select 5 random users to which you'd like to apply
-some A/B tests to, you can use the ``sample()`` function
+some A/B tests to, you can use the `sample()` function
 ```php
 $collection = new Collection($people);
 
 // Withdraw maximum 20 random users from this collection
 $testSubjects = $collection->sample(20);
 ```
-``sample()`` will take at most the number of values you specify in the first
+`sample()` will take at most the number of values you specify in the first
 argument. If there are not enough elements in the collection to satisfy the
 sample, the full collection in a random order is returned.
 
 #### Method `Cake\Collection\Collection::take($length, $offset)`
 
 
-Whenever you want to take a slice of a collection use the ``take()`` function,
+Whenever you want to take a slice of a collection use the `take()` function,
 it will create a new collection with at most the number of values you specify in
 the first argument, starting from the position passed in the second argument
 ```php
@@ -916,13 +916,13 @@ $topFive = $collection->sortBy('age')->take(5);
 // Take 5 people from the collection starting from position 4
 $nextTopFive = $collection->sortBy('age')->take(5, 4);
 ```
-Positions are zero-based, therefore the first position number is ``0``.
+Positions are zero-based, therefore the first position number is `0`.
 
 #### Method `Cake\Collection\Collection::skip($length)`
 
 
-While the second argument of ``take()`` can help you skip some elements before
-getting them from the collection, you can also use ``skip()`` for the same
+While the second argument of `take()` can help you skip some elements before
+getting them from the collection, you can also use `skip()` for the same
 purpose as a way to take the rest of the elements after a certain position
 ```php
 $collection = new Collection([1, 2, 3, 4]);
@@ -931,9 +931,9 @@ $allExceptFirstTwo = $collection->skip(2)->toList(); // [3, 4]
 #### Method `Cake\Collection\Collection::first()`
 
 
-One of the most common uses of ``take()`` is getting the first element in the
+One of the most common uses of `take()` is getting the first element in the
 collection. A shortcut method for achieving the same goal is using the
-``first()`` method
+`first()` method
 ```php
 $collection = new Collection([5, 4, 3, 2]);
 $collection->first(); // Returns 5
@@ -941,7 +941,7 @@ $collection->first(); // Returns 5
 #### Method `Cake\Collection\Collection::last()`
 
 
-Similarly, you can get the last element of a collection using the ``last()``
+Similarly, you can get the last element of a collection using the `last()`
 method
 ```php
 $collection = new Collection([5, 4, 3, 2]);
@@ -954,7 +954,7 @@ $collection->last(); // Returns 2
 
 You can compose multiple collections into a single one. This enables you to
 gather data from various sources, concatenate it, and apply other collection
-functions to it very smoothly. The ``append()`` method will return a new
+functions to it very smoothly. The `append()` method will return a new
 collection containing the values from both sources
 ```php
 $cakephpTweets = new Collection($tweets);
@@ -978,7 +978,7 @@ $myTimeline = $cakephpTweets->appendItem($newTweet, 99);
 #### Method `Cake\Collection\Collection::prepend($items)`
 
 
-The ``prepend()`` method will return a new collection containing the values from
+The `prepend()` method will return a new collection containing the values from
 both sources
 ```php
 $cakephpTweets = new Collection($tweets);
@@ -998,9 +998,9 @@ $myTimeline = $cakephpTweets->prependItem($newTweet, 99);
 > When appending from different sources, you can expect some keys from both
 > collections to be the same. For example, when appending two simple arrays.
 > This can present a problem when converting a collection to an array using
-> ``toArray()``. If you do not want values from one collection to override
+> `toArray()`. If you do not want values from one collection to override
 > others in the previous one based on their key, make sure that you call
-> ``toList()`` in order to drop the keys and preserve all values.
+> `toList()` in order to drop the keys and preserve all values.
 >
 ### Modifiying Elements
 
@@ -1012,7 +1012,7 @@ the elements of one set into each of the elements of the other set. This is
 a very common case when you fetch data from a data source that does not support
 data-merging or joins natively.
 
-Collections offer an ``insert()`` method that will allow you to insert each of
+Collections offer an `insert()` method that will allow you to insert each of
 the elements in one collection into a property inside each of the elements of
 another collection
 ```php
@@ -1038,7 +1038,7 @@ $result = $merged->toArray();
     ['username' => 'jose', 'skills' => ['Javascript', 'Prolog']]
 ];
 ```
-The first parameter for the ``insert()`` method is a dot-separated path of
+The first parameter for the `insert()` method is a dot-separated path of
 properties to follow so that the elements can be inserted at that position. The
 second argument is anything that can be converted to a collection object.
 
@@ -1064,8 +1064,8 @@ $result = $merged->toArray();
     ['username' => 'jose']
 ];
 ```
-The ``insert()`` method can operate array elements or objects implementing the
-``ArrayAccess`` interface.
+The `insert()` method can operate array elements or objects implementing the
+`ArrayAccess` interface.
 
 ### Making Collection Methods Reusable
 
@@ -1122,8 +1122,8 @@ This can be refactored by creating another class::
 
 Sometimes a chain of collection method calls can become reusable in other parts
 of your application, but only if they are called in that specific order. In
-those cases you can use ``through()`` in combination with a class implementing
-``__invoke`` to distribute your handy data processing calls
+those cases you can use `through()` in combination with a class implementing
+`__invoke` to distribute your handy data processing calls
 ```php
 $collection
         ->map(new ShippingCostCalculator)
@@ -1177,8 +1177,8 @@ Had the collections not been lazy, we would have executed one million operations
 even though we only wanted to show 30 elements out of it. Instead, our map
 operation was only applied to the 30 elements we used. We can also
 derive benefits from this lazy evaluation for smaller collections when we
-do more than one operation on them. For example: calling ``map()`` twice and
-then ``filter()``.
+do more than one operation on them. For example: calling `map()` twice and
+then `filter()`.
 
 Lazy evaluation comes with its downside too. You could be doing the same
 operations more than once if you optimize a collection prematurely. Consider
@@ -1194,14 +1194,14 @@ $olderThan30 = $ages->filter(function ($item) {
     return $item > 30;
 });
 ```
-If we iterate both ``youngerThan30`` and ``olderThan30``, the collection would
-unfortunately execute the ``extract()`` operation twice. This is because
+If we iterate both `youngerThan30` and `olderThan30`, the collection would
+unfortunately execute the `extract()` operation twice. This is because
 collections are immutable and the lazy-extracting operation would be done for
 both filters.
 
 Luckily we can overcome this issue with a single function. If you plan to reuse
 the values from certain operations more than once, you can compile the results
-into another collection using the ``buffered()`` function
+into another collection using the `buffered()` function
 ```php
 $ages = $collection->extract('age')->buffered();
 $youngerThan30 = ...
@@ -1212,7 +1212,7 @@ extracting operation once.
 
 ### Making Collections Rewindable
 
-The ``buffered()`` method is also useful for converting non-rewindable iterators
+The `buffered()` method is also useful for converting non-rewindable iterators
 into collections that can be iterated more than once
 ```php
 // In PHP 5.5+
@@ -1233,7 +1233,7 @@ $rewindable = (new Collection(results()))->buffered();
 Sometimes you need to get a clone of the elements from another
 collection. This is useful when you need to iterate the same set from different
 places at the same time. In order to clone a collection out of another use the
-``compile()`` method
+`compile()` method
 ```php
 $ages = $collection->extract('age')->compile();
 

@@ -21,7 +21,7 @@ the same way Inflector is called. Example: `Hash::combine()`.
 <a id="hash-path-syntax"></a>
 ## Hash Path Syntax
 
-The path syntax described below is used by all the methods in ``Hash``. Not all
+The path syntax described below is used by all the methods in `Hash`. Not all
 parts of the path syntax are available in all methods. A path expression is
 made of any number of tokens. Tokens are composed of two groups. Expressions,
 are used to traverse the array data, while matchers are used to qualify
@@ -32,62 +32,62 @@ elements. You apply matchers to expression elements.
 +--------------------------------+--------------------------------------------+
 | Expression                     | Definition                                 |
 +================================+============================================+
-| ``{n}``                        | Represents a numeric key. Will match       |
+| `{n}`                        | Represents a numeric key. Will match       |
 |                                | any string or numeric key.                 |
 +--------------------------------+--------------------------------------------+
-| ``{s}``                        | Represents a string. Will match any        |
+| `{s}`                        | Represents a string. Will match any        |
 |                                | string value including numeric string      |
 |                                | values.                                    |
 +--------------------------------+--------------------------------------------+
-| ``{*}``                        | Matches any value.                         |
+| `{*}`                        | Matches any value.                         |
 +--------------------------------+--------------------------------------------+
-| ``Foo``                        | Matches keys with the exact same value.    |
+| `Foo`                        | Matches keys with the exact same value.    |
 +--------------------------------+--------------------------------------------+
 
 All expression elements are supported by all methods. In addition to expression
-elements, you can use attribute matching with certain methods. They are ``extract()``,
-``combine()``, ``format()``, ``check()``, ``map()``, ``reduce()``,
-``apply()``, ``sort()``, ``insert()``, ``remove()`` and ``nest()``.
+elements, you can use attribute matching with certain methods. They are `extract()`,
+`combine()`, `format()`, `check()`, `map()`, `reduce()`,
+`apply()`, `sort()`, `insert()`, `remove()` and `nest()`.
 
 ### Attribute Matching Types
 
 +--------------------------------+--------------------------------------------+
 | Matcher                        | Definition                                 |
 +================================+============================================+
-| ``[id]``                       | Match elements with a given array key.     |
+| `[id]`                       | Match elements with a given array key.     |
 +--------------------------------+--------------------------------------------+
-| ``[id=2]``                     | Match elements with id equal to 2.         |
+| `[id=2]`                     | Match elements with id equal to 2.         |
 +--------------------------------+--------------------------------------------+
-| ``[id!=2]``                    | Match elements with id not equal to 2.     |
+| `[id!=2]`                    | Match elements with id not equal to 2.     |
 +--------------------------------+--------------------------------------------+
-| ``[id>2]``                     | Match elements with id greater than 2.     |
+| `[id>2]`                     | Match elements with id greater than 2.     |
 +--------------------------------+--------------------------------------------+
-| ``[id>=2]``                    | Match elements with id greater than        |
+| `[id>=2]`                    | Match elements with id greater than        |
 |                                | or equal to 2.                             |
 +--------------------------------+--------------------------------------------+
-| ``[id<2]``                     | Match elements with id less than 2         |
+| `[id<2]`                     | Match elements with id less than 2         |
 +--------------------------------+--------------------------------------------+
-| ``[id<=2]``                    | Match elements with id less than           |
+| `[id<=2]`                    | Match elements with id less than           |
 |                                | or equal to 2.                             |
 +--------------------------------+--------------------------------------------+
-| ``[text=/.../]``               | Match elements that have values matching   |
-|                                | the regular expression inside ``...``.     |
+| `[text=/.../]`               | Match elements that have values matching   |
+|                                | the regular expression inside `...`.     |
 +--------------------------------+--------------------------------------------+
 
 #### Static Method `Cake\Utility\Hash::get(array|\ArrayAccess $data, $path, $default = null)`
 
 
-``get()`` is a simplified version of ``extract()``, it only supports direct
-path expressions. Paths with ``{n}``, ``{s}``, ``{*}`` or matchers are not
-supported. Use ``get()`` when you want exactly one value out of an array. If
+`get()` is a simplified version of `extract()`, it only supports direct
+path expressions. Paths with `{n}`, `{s}`, `{*}` or matchers are not
+supported. Use `get()` when you want exactly one value out of an array. If
 a matching path is not found the default value will be returned.
 
 #### Static Method `Cake\Utility\Hash::extract(array|\ArrayAccess $data, $path)`
 
 
-``Hash::extract()`` supports all expression, and matcher components of
+`Hash::extract()` supports all expression, and matcher components of
 [hash-path-syntax](core-libraries/hash.md#hash-path-syntax). You can use extract to retrieve data from arrays
-or object implementing ``ArrayAccess`` interface, along arbitrary paths
+or object implementing `ArrayAccess` interface, along arbitrary paths
 quickly without having to loop through the data structures. Instead you
     use path expressions to qualify which elements you want returned
 
@@ -106,7 +106,7 @@ $results = Hash::extract($users, '{n}.id');
 #### Static Method `Cake\Utility\Hash::Hash::insert(array $data, $path, $values = null)`
 
 
-Inserts ``$values`` into an array as defined by ``$path``
+Inserts `$values` into an array as defined by `$path`
 ```php
 $a = [
     'pages' => ['name' => 'page']
@@ -122,12 +122,12 @@ $result = Hash::insert($a, 'files', ['name' => 'files']);
     ]
 ]
 ```
-   You can use paths using ``{n}``, ``{s}`` and ``{*}`` to insert data into multiple
+   You can use paths using `{n}`, `{s}` and `{*}` to insert data into multiple
 points
 ```php
 $users = Hash::insert($users, '{n}.new', 'value');
 ```
-Attribute matchers work with ``insert()`` as well::
+Attribute matchers work with `insert()` as well::
 
         $data = [
             0 => ['up' => true, 'Item' => ['id' => 1, 'title' => 'first']],
@@ -150,7 +150,7 @@ Attribute matchers work with ``insert()`` as well::
 #### Static Method `Cake\Utility\Hash::remove(array $data, $path)`
 
 
-Removes all elements from an array that match ``$path``.
+Removes all elements from an array that match `$path`.
 ```php
 $a = [
     'pages' => ['name' => 'page'],
@@ -166,8 +166,8 @@ $result = Hash::remove($a, 'files');
     ]
 */
 ```
-Using ``{n}``, ``{s}`` and ``{*}`` will allow you to remove multiple values at once.
-You can also use attribute matchers with ``remove()``
+Using `{n}`, `{s}` and `{*}` will allow you to remove multiple values at once.
+You can also use attribute matchers with `remove()`
 ```php
 $data = [
     0 => ['clear' => true, 'Item' => ['id' => 1, 'title' => 'first']],
@@ -190,11 +190,11 @@ $result = Hash::remove($data, '{n}[clear].Item[id=4]');
 #### Static Method `Cake\Utility\Hash::combine(array $data, $keyPath, $valuePath = null, $groupPath = null)`
 
 
-Creates an associative array using a ``$keyPath`` as the path to build its keys,
-and optionally ``$valuePath`` as path to get the values. If ``$valuePath`` is not
+Creates an associative array using a `$keyPath` as the path to build its keys,
+and optionally `$valuePath` as path to get the values. If `$valuePath` is not
 specified, or doesn't match anything, values will be initialized to null.
 You can optionally group the values by what is obtained when following the
-path specified in ``$groupPath``.
+path specified in `$groupPath`.
 ```php
 $a = [
     [
@@ -296,7 +296,7 @@ $result = Hash::combine($a, null, '{n}.User.Data.name');
     ]
 */
 ```
-You can provide arrays for both ``$keyPath`` and ``$valuePath``. If you do this,
+You can provide arrays for both `$keyPath` and `$valuePath`. If you do this,
 the first value will be used as a format string, for values extracted by the
 other paths
 ```php
@@ -448,8 +448,8 @@ $result = Hash::check($set, 'My Index 1.First.Seconds.Third.Fourth');
 
 
 Filters empty elements out of array, excluding '0'. You can also supply a
-custom ``$callback`` to filter the array elements. The callback should
-    return ``false`` to remove elements from the resulting array
+custom `$callback` to filter the array elements. The callback should
+    return `false` to remove elements from the resulting array
 ```php
 $data = [
     '0',
@@ -536,10 +536,10 @@ $res = Hash::expand($data);
 
 
 This function can be thought of as a hybrid between PHP's
-``array_merge`` and ``array_merge_recursive``. The difference to the two
+`array_merge` and `array_merge_recursive`. The difference to the two
 is that if an array key contains another array then the function
-behaves recursive (unlike ``array_merge``) but does not do if for keys
-containing strings (unlike ``array_merge_recursive``).
+behaves recursive (unlike `array_merge`) but does not do if for keys
+containing strings (unlike `array_merge_recursive`).
 
 > [!NOTE]
 > This function will work with an unlimited amount of arguments and
@@ -638,7 +638,7 @@ $result = Hash::maxDimensions($data);
 #### Static Method `Cake\Utility\Hash::map(array $data, $path, $function)`
 
 
-Creates a new array, by extracting ``$path``, and mapping ``$function``
+Creates a new array, by extracting `$path`, and mapping `$function`
 across the results. You can use both expression and matching elements with
 this method
 ```php
@@ -654,14 +654,14 @@ public function noop(array $array)
 #### Static Method `Cake\Utility\Hash::reduce(array $data, $path, $function)`
 
 
-Creates a single value, by extracting ``$path``, and reducing the extracted
-results with ``$function``. You can use both expression and matching elements
+Creates a single value, by extracting `$path`, and reducing the extracted
+results with `$function`. You can use both expression and matching elements
 with this method.
 
 #### Static Method `Cake\Utility\Hash::apply(array $data, $path, $function)`
 
 
-Apply a callback to a set of extracted values using ``$function``. The function
+Apply a callback to a set of extracted values using `$function`. The function
 will get the extracted values as the first argument
 ```php
 $data = [
@@ -703,14 +703,14 @@ $result = Hash::sort($a, '{n}.Person.name', 'asc');
     ]
 */
 ```
-``$dir`` can be either ``asc`` or ``desc``. ``$type``
+`$dir` can be either `asc` or `desc`. `$type`
 can be one of the following values:
 
-- ``regular`` for regular sorting.
-- ``numeric`` for sorting values as their numeric equivalents.
-- ``string`` for sorting values as their string value.
-- ``natural`` for sorting values in a human friendly way. Will
-sort ``foo10`` below ``foo2`` as an example.
+- `regular` for regular sorting.
+- `numeric` for sorting values as their numeric equivalents.
+- `string` for sorting values as their string value.
+- `natural` for sorting values in a human friendly way. Will
+sort `foo10` below `foo2` as an example.
 
 #### Static Method `Cake\Utility\Hash::diff(array $data, array $compare)`
 
@@ -780,9 +780,9 @@ $res = Hash::mergeDiff($array1, $array2);
 #### Static Method `Cake\Utility\Hash::normalize(array $data, $assoc = true, $default = null)`
 
 
-Normalizes an array. If ``$assoc`` is ``true``, the resulting array will be
+Normalizes an array. If `$assoc` is `true`, the resulting array will be
 normalized to be an associative array. Numeric keys with values, will be
-converted to string keys with ``$default`` values. Normalizing an array,
+converted to string keys with `$default` values. Normalizing an array,
 makes using the results with `Hash::merge()` easier
 ```php
 $a = ['Tree', 'CounterCache',
@@ -828,7 +828,7 @@ $result = Hash::normalize($b);
 */
 ```
 > **versionchanged:** 4.5.0
-The ``$default`` parameter was added.
+The `$default` parameter was added.
 
 #### Static Method `Cake\Utility\Hash::nest(array $data, array $options = [])`
 
@@ -837,13 +837,13 @@ Takes a flat array set, and creates a nested, or threaded data structure.
 
     **Options:**
 
-- ``children`` The key name to use in the result set for children. Defaults
+- `children` The key name to use in the result set for children. Defaults
 to 'children'.
-- ``idPath`` The path to a key that identifies each entry. Should be
-compatible with `Hash::extract()`. Defaults to ``{n}.$alias.id``
-- ``parentPath`` The path to a key that identifies the parent of each entry.
-Should be compatible with `Hash::extract()`. Defaults to ``{n}.$alias.parent_id``
-- ``root`` The id of the desired top-most result.
+- `idPath` The path to a key that identifies each entry. Should be
+compatible with `Hash::extract()`. Defaults to `{n}.$alias.id`
+- `parentPath` The path to a key that identifies the parent of each entry.
+Should be compatible with `Hash::extract()`. Defaults to `{n}.$alias.parent_id`
+- `root` The id of the desired top-most result.
 
 For example, if you had the following array of data
 ```php

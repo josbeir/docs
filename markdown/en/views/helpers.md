@@ -19,7 +19,7 @@ helpers included in CakePHP, check out the chapter for each helper:
 <a id="configuring-helpers"></a>
 ## Configuring Helpers
 
-You configure helpers in CakePHP by declaring them in a view class. An ``AppView``
+You configure helpers in CakePHP by declaring them in a view class. An `AppView`
 class comes with every CakePHP application and is the ideal place to add
 helpers for global use
 
@@ -65,7 +65,7 @@ class AppView extends View
     }
 }
 ```
-You can also use your controller's ``beforeRender`` method to add helpers::
+You can also use your controller's `beforeRender` method to add helpers::
 
     class ArticlesController extends AppController
     {
@@ -94,7 +94,7 @@ class AwesomeHelper extends Helper
     }
 }
 ```
-By default all configuration options will be merged with the ``$_defaultConfig``
+By default all configuration options will be merged with the `$_defaultConfig`
 property. This property should define the default values of any configuration
 your helper requires. For example
 ```php
@@ -119,7 +119,7 @@ class AwesomeHelper extends Helper
 ```
 Any configuration provided to your helper's constructor will be merged with the
 default values during construction and the merged data will be set to
-``_config``. You can use the ``getConfig()`` method to read runtime configuration
+`_config`. You can use the `getConfig()` method to read runtime configuration
 ```php
 // Read the autoSetCustomValidity config option.
 $class = $this->Awesome->getConfig('autoSetCustomValidity');
@@ -144,9 +144,9 @@ class PostsController extends AppController
 <a id="aliasing-helpers"></a>
 ### Aliasing Helpers
 
-One common setting to use is the ``className`` option, which allows you to
+One common setting to use is the `className` option, which allows you to
 create aliased helpers in your views. This feature is useful when you want to
-replace ``$this->Html`` or another common Helper reference with a custom
+replace `$this->Html` or another common Helper reference with a custom
 implementation
 ```php
 // src/View/AppView.php
@@ -170,7 +170,7 @@ class MyHtmlHelper extends HtmlHelper
     // Add your code to override the core HtmlHelper
 }
 ```
-The above would *alias* ``MyHtmlHelper`` to ``$this->Html`` in your views.
+The above would *alias* `MyHtmlHelper` to `$this->Html` in your views.
 
 > [!NOTE]
 > Aliasing a helper replaces that instance anywhere that helper is used,
@@ -185,8 +185,8 @@ doing the following
 ```php
 echo $this->Html->css('styles');
 ```
-The above would call the ``css()`` method on the HtmlHelper. You can
-access any loaded helper using ``$this->{$helperName}``.
+The above would call the `css()` method on the HtmlHelper. You can
+access any loaded helper using `$this->{$helperName}`.
 
 ### Loading Helpers On The Fly
 
@@ -214,11 +214,11 @@ Like most components of CakePHP, helper classes have a few conventions:
 
 - Helper class files should be put in **src/View/Helper**. For example:
   **src/View/Helper/LinkHelper.php**
-- Helper classes should be suffixed with ``Helper``. For example: ``LinkHelper``.
-- When referencing helper names you should omit the ``Helper`` suffix. For
-  example: ``$this->addHelper('Link');`` or ``$this->loadHelper('Link');``.
+- Helper classes should be suffixed with `Helper`. For example: `LinkHelper`.
+- When referencing helper names you should omit the `Helper` suffix. For
+  example: `$this->addHelper('Link');` or `$this->loadHelper('Link');`.
 
-You'll also want to extend ``Helper`` to ensure things work correctly
+You'll also want to extend `Helper` to ensure things work correctly
 ```php
 /* src/View/Helper/LinkHelper.php */
 namespace App\View\Helper;
@@ -236,7 +236,7 @@ class LinkHelper extends Helper
 ### Including Other Helpers
 
 You may wish to use some functionality already existing in another helper. To do
-so, you can specify helpers you wish to use with a ``$helpers`` array, formatted
+so, you can specify helpers you wish to use with a `$helpers` array, formatted
 just as you would in a controller
 ```php
 /* src/View/Helper/LinkHelper.php (using other helpers) */
@@ -282,13 +282,13 @@ matching view property
 <?= $this->Link->makeEdit('Change this Recipe', '/recipes/edit/5') ?>
 ```
 > [!NOTE]
-> The ``HelperRegistry`` will attempt to lazy load any helpers not
-> specifically identified in your ``Controller``.
+> The `HelperRegistry` will attempt to lazy load any helpers not
+> specifically identified in your `Controller`.
 >
 ### Accessing View Variables Inside Your Helper
 
 If you would like to access a View variable inside a helper, you can use
-``$this->getView()->get()`` like
+`$this->getView()->get()` like
 ```php
 class AwesomeHelper extends Helper
 {
@@ -306,7 +306,7 @@ class AwesomeHelper extends Helper
 ### Rendering A View Element Inside Your Helper
 
 If you would like to render an Element inside your Helper you can use
-``$this->getView()->element()`` like
+`$this->getView()->element()` like
 ```php
 class AwesomeHelper extends Helper
 {
@@ -330,7 +330,7 @@ class AwesomeHelper extends Helper
 
 By implementing a callback method in a helper, CakePHP will automatically
 subscribe your helper to the relevant event. Unlike previous versions of CakePHP
-you should *not* call ``parent`` in your callbacks, as the base Helper class
+you should *not* call `parent` in your callbacks, as the base Helper class
 does not implement any of the callback methods.
 
 #### Method `beforeRenderFile(EventInterface $event, $viewFile)`
@@ -343,7 +343,7 @@ views, parent views and layouts.
 
 
 Is called after each view file is rendered. This includes elements, views,
-parent views and layouts. A callback can modify and return ``$content`` to
+parent views and layouts. A callback can modify and return `$content` to
 change how the rendered content will be displayed in the browser.
 
 #### Method `beforeRender(EventInterface $event, $viewFile)`

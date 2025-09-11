@@ -85,7 +85,7 @@ objects that focus on those concerns.
 ## Accessing Event Managers
 
 In CakePHP events are triggered against event managers. Event managers are
-available in every Table, View and Controller using ``getEventManager()``
+available in every Table, View and Controller using `getEventManager()`
 ```php
 $events = $this->getEventManager();
 ```
@@ -120,13 +120,13 @@ global manager, some additional complexity is incurred.
 `Cake\Event\EventManager::dispatch()` method accepts the event
 object as an argument and notifies all listener and callbacks passing this
 object along. The listeners will handle all the extra logic around the
-``afterPlace`` event, you can log the time, send emails, update user statistics
+`afterPlace` event, you can log the time, send emails, update user statistics
 possibly in separate objects and even delegating it to offline tasks if you have
 the need.
 <a id="tracking-events"></a>
 ### Tracking Events
 
-To keep a list of events that are fired on a particular ``EventManager``, you
+To keep a list of events that are fired on a particular `EventManager`, you
 can enable event tracking. To do so, simply attach an
 `Cake\Event\EventList` to the manager
 ```php
@@ -150,9 +150,9 @@ application.
 - [Controller events](controllers.md#controller-life-cycle)
 - [View events](views.md#view-events)
 
-### ``Server.terminate``
+### `Server.terminate`
 
-The ``Server.terminate`` event is triggered after the response has been sent to the
+The `Server.terminate` event is triggered after the response has been sent to the
 client. This event is useful for performing tasks that should be done after the
 response has been sent, such as logging or sending emails.
 
@@ -165,7 +165,7 @@ EventManager::instance()->on('Server.terminate', function ($event) {
     // sent to the client.
 });
 ```
-Or using the ``events`` hook in your Application/Plugin class::
+Or using the `events` hook in your Application/Plugin class::
 
     use Cake\Event\EventManagerInterface;
 
@@ -183,18 +183,18 @@ Or using the ``events`` hook in your Application/Plugin class::
 > This is called even if an exception is thrown during the request, e.g. on 404 pages.
 >
 > [!NOTE]
-> The ``Server.terminate`` event only works for PHP-FPM implementations which
-> support the ``fastcgi_finish_request`` function.
+> The `Server.terminate` event only works for PHP-FPM implementations which
+> support the `fastcgi_finish_request` function.
 >
-### ``Command.beforeExecute`` & ``Command.afterExecute``
+### `Command.beforeExecute` & `Command.afterExecute`
 
 > [!IMPORTANT]
 > Added in version 5.0.0
-The ``Command.beforeExecute`` & ``Command.afterExecute`` events were added in 5.0
+The `Command.beforeExecute` & `Command.afterExecute` events were added in 5.0
 
-The ``Command.beforeExecute`` & ``Command.afterExecute`` events are triggered before and after
-a command has been executed. Both events contain the ``args`` which are passed to the command
-and the ``afterExecute`` event also contains the ``exitCode`` which is returned by the command.
+The `Command.beforeExecute` & `Command.afterExecute` events are triggered before and after
+a command has been executed. Both events contain the `args` which are passed to the command
+and the `afterExecute` event also contains the `exitCode` which is returned by the command.
 
 You can listen to this event using an event manager instance
 ```php
@@ -210,7 +210,7 @@ EventManager::instance()->on('Command.afterExecute', function ($event, $args, $r
     // Do stuff here
 });
 ```
-Or using the ``events`` hook in your Application/Plugin class::
+Or using the `events` hook in your Application/Plugin class::
 
     use Cake\Event\EventManagerInterface;
 
@@ -234,14 +234,14 @@ Or using the ``events`` hook in your Application/Plugin class::
 Listeners are the preferred way to register callbacks for an event. This is done
 by implementing the `Cake\Event\EventListenerInterface` interface
 in any class you wish to register some callbacks. Classes implementing it need
-to provide the ``implementedEvents()`` method. This method must return an
+to provide the `implementedEvents()` method. This method must return an
 associative array with all event names that the class will handle.
 
 To continue our previous example, let's imagine we have a UserStatistic class
 responsible for calculating a user's purchasing history, and compiling into
 global site statistics. This is a great place to use a listener class. Doing so
 allows you to concentrate the statistics logic in one place and react to events
-as necessary. Our ``UserStatistics`` listener might start out like
+as necessary. Our `UserStatistics` listener might start out like
 ```php
 namespace App\Event;
 
@@ -268,15 +268,15 @@ class UserStatistic implements EventListenerInterface
 $statistics = new UserStatistic();
 $this->Orders->getEventManager()->on($statistics);
 ```
-As you can see in the above code, the ``on()`` function will accept instances
-of the ``EventListener`` interface. Internally, the event manager will use
-``implementedEvents()`` to attach the correct callbacks.
+As you can see in the above code, the `on()` function will accept instances
+of the `EventListener` interface. Internally, the event manager will use
+`implementedEvents()` to attach the correct callbacks.
 
 > [!IMPORTANT]
 > Added in version 5.1.0
-> The ``events`` hook was added to the ``BaseApplication`` as well as the ``BasePlugin`` class
+> The `events` hook was added to the `BaseApplication` as well as the `BasePlugin` class
 >
-As of CakePHP 5.1 it is recommended to register event listeners by adding them via the ``events`` hook in your application or plugin class
+As of CakePHP 5.1 it is recommended to register event listeners by adding them via the `events` hook in your application or plugin class
 ```php
 namespace App;
 
@@ -300,7 +300,7 @@ class Application extends BaseApplication
 ### Registering Anonymous Listeners
 
 While event listener objects are generally a better way to implement listeners,
-you can also bind any ``callable`` as an event listener. For example if we
+you can also bind any `callable` as an event listener. For example if we
 wanted to put any orders into the log files, we could use a simple anonymous
 function to do so
 ```php
@@ -329,7 +329,7 @@ When working with plugins that don't trigger specific events, you can leverage
 event listeners on the default events. Lets take an example  'UserFeedback'
 plugin which handles feedback forms from users. From your application you would
 like to know when a Feedback record has been saved and ultimately act on it. You
-can listen to the global ``Model.afterSave`` event.  However, you can take
+can listen to the global `Model.afterSave` event.  However, you can take
 a more direct approach and only listen to the event you really need
 ```php
 // You can create the following before the
@@ -373,7 +373,7 @@ if (!empty($events)) {
 }
 ```
 > [!NOTE]
-> The pattern passed to the ``matchingListeners`` method is case sensitive.
+> The pattern passed to the `matchingListeners` method is case sensitive.
 <a id="event-priorities"></a>
 ### Establishing Priorities
 
@@ -387,13 +387,13 @@ object.
 
 Priorities are defined as an integer when adding a listener. The higher the
 number, the later the method will be fired. The default priority for all
-listeners is ``10``. If you need your method to be run earlier, using any value
+listeners is `10`. If you need your method to be run earlier, using any value
 below this default will work. On the other hand if you desire to run the
-callback after the others, using a number above ``10`` will do.
+callback after the others, using a number above `10` will do.
 
 If two callbacks happen to have the same priority value, they will be executed
-with a the order they were attached. You set priorities using the ``on()``
-method for callbacks, and declaring it in the ``implementedEvents()`` function
+with a the order they were attached. You set priorities using the `on()`
+method for callbacks, and declaring it in the `implementedEvents()` function
 for event listeners
 ```php
 // Setting priority for a callback
@@ -418,9 +418,9 @@ class UserStatistic implements EventListenerInterface
     }
 }
 ```
-As you see, the main difference for ``EventListener`` objects is that you need
+As you see, the main difference for `EventListener` objects is that you need
 to use an array for specifying the callable method and the priority preference.
-The ``callable`` key is a special array entry that the manager will read to know
+The `callable` key is a special array entry that the manager will read to know
 what function in the class it should be calling.
 
 ### Getting Event Data as Function Parameters
@@ -432,14 +432,14 @@ the afterRender callback
 $this->getEventManager()
     ->dispatch(new Event('View.afterRender', $this, ['view' => $viewFileName]));
 ```
-The listeners of the ``View.afterRender`` callback should have the following
+The listeners of the `View.afterRender` callback should have the following
 signature
 ```php
 function (EventInterface $event, $viewFileName)
 ```
 Each value provided to the Event constructor will be converted into function
 parameters in the order they appear in the data array. If you use an associative
-array, the result of ``array_values`` will determine the function argument
+array, the result of `array_values` will determine the function argument
 order.
 
 > [!NOTE]
@@ -463,14 +463,14 @@ $this->getEventManager()->dispatch($event);
 `Cake\Event\Event` accepts 3 arguments in its constructor. The
 first one is the event name, you should try to keep this name as unique as
 possible, while making it readable. We suggest a convention as follows:
-``Layer.eventName`` for general events happening at a layer level (for example,
-``Controller.startup``, ``View.beforeRender``) and ``Layer.Class.eventName`` for
+`Layer.eventName` for general events happening at a layer level (for example,
+`Controller.startup`, `View.beforeRender`) and `Layer.Class.eventName` for
 events happening in specific classes on a layer, for example
-``Model.User.afterRegister`` or ``Controller.Courses.invalidAccess``.
+`Model.User.afterRegister` or `Controller.Courses.invalidAccess`.
 
-The second argument is the ``subject``, meaning the object associated to the
+The second argument is the `subject`, meaning the object associated to the
 event, usually when it is the same class triggering events about itself, using
-``$this`` will be the most common case. Although a Component could trigger
+`$this` will be the most common case. Although a Component could trigger
 controller events too. The subject class is important because listeners will get
 immediate access to the object properties and have the chance to inspect or
 change them on the fly.
@@ -489,8 +489,8 @@ listeners from being notified. You can see this in action during model callbacks
 (for example, beforeSave) in which it is possible to stop the saving operation if
 the code detects it cannot proceed any further.
 
-In order to stop events you can either return ``false`` in your callbacks or
-call the ``stopPropagation()`` method on the event object
+In order to stop events you can either return `false` in your callbacks or
+call the `stopPropagation()` method on the event object
 ```php
 public function doSomething($event)
 {
@@ -510,7 +510,7 @@ event being stopped or not. Generally it does not make sense to stop 'after'
 events, but stopping 'before' events is often used to prevent the entire
 operation from occurring.
 
-To check if an event was stopped, you call the ``isStopped()`` method in the
+To check if an event was stopped, you call the `isStopped()` method in the
 event object
 ```php
 public function place($order)
@@ -527,14 +527,14 @@ public function place($order)
 }
 ```
 In the previous example the order would not get saved if the event is stopped
-during the ``beforePlace`` process.
+during the `beforePlace` process.
 
 ### Getting Event Results
 
 Every time a callback returns a non-null non-false value, it gets stored in the
-``$result`` property of the event object. This is useful when you want to allow
-callbacks to modify the event execution. Let's take again our ``beforePlace``
-example and let callbacks modify the ``$order`` data.
+`$result` property of the event object. This is useful when you want to allow
+callbacks to modify the event execution. Let's take again our `beforePlace`
+example and let callbacks modify the `$order` data.
 
 Event results can be altered either using the event object result property
 directly or returning the value in the callback itself

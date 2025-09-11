@@ -10,8 +10,8 @@ Once your app is ready to be deployed there are a few things you should do.
 ## Moving files
 
 You can clone your repository onto your production server and then checkout the
-commit/tag you want to run. Then, run ``composer install``.  While this requires
-some knowledge about git and an existing install of ``git`` and ``composer``
+commit/tag you want to run. Then, run `composer install`.  While this requires
+some knowledge about git and an existing install of `git` and `composer`
 this process will take care about library dependencies and file and folder
 permissions.
 
@@ -24,8 +24,8 @@ You can also use this deployment technique to setup a staging or demo-server
 ## Adjusting Configuration
 
 You'll want to make a few adjustments to your application's configuration for
-a production environment. The value of ``debug`` is extremely important.
-Turning debug = ``false`` disables a number of development features that should
+a production environment. The value of `debug` is extremely important.
+Turning debug = `false` disables a number of development features that should
 never be exposed to the Internet at large. Disabling debug changes the following
 features:
 
@@ -37,12 +37,12 @@ features:
   instead of detailed error messages with stack traces.
 - PHP Warnings and Errors are not displayed.
 
-In addition to the above, many plugins and application extensions use ``debug``
+In addition to the above, many plugins and application extensions use `debug`
 to modify their behavior.
 
 You can check against an environment variable to set the debug level dynamically
 between environments. This will avoid deploying an application with debug
-``true`` and also save yourself from having to change the debug level each time
+`true` and also save yourself from having to change the debug level each time
 before deploying to a production environment.
 
 For example, you can set an environment variable in your Apache configuration
@@ -75,7 +75,7 @@ sure it doesn't have any obvious leaks:
   of mass-assignment issues.
 - Ensure your models have the correct [core-libraries/validation](core-libraries/validation.md) rules
   enabled.
-- Check that only your ``webroot`` directory is publicly visible, and that your
+- Check that only your `webroot` directory is publicly visible, and that your
   secrets (such as your app salt, and any security keys) are private and unique
   as well.
 
@@ -83,14 +83,14 @@ sure it doesn't have any obvious leaks:
 
 Setting the document root correctly on your application is an important step to
 keeping your code secure and your application safer. CakePHP applications
-should have the document root set to the application's ``webroot``. This
+should have the document root set to the application's `webroot`. This
 makes the application and configuration files inaccessible through a URL.
 Setting the document root is different for different webservers. See the
 [url-rewriting](installation.md#url-rewriting) documentation for webserver specific
 information.
 
 In all cases you will want to set the virtual host/domain's document to be
-``webroot/``. This removes the possibility of files outside of the webroot
+`webroot/`. This removes the possibility of files outside of the webroot
 directory being executed.
 <a id="symlink-assets"></a>
 ## Improve Your Application's Performance
@@ -102,14 +102,14 @@ your production server once the application is deployed
 php composer.phar dumpautoload -o
 ```
 Since handling static assets, such as images, JavaScript and CSS files of
-plugins, through the ``Dispatcher`` is incredibly inefficient, it is strongly
+plugins, through the `Dispatcher` is incredibly inefficient, it is strongly
 recommended to symlink them for production. This can be done by using
-the ``plugin`` command
+the `plugin` command
 ```bash
 bin/cake plugin assets symlink
 ```
-The above command will symlink the ``webroot`` directory of all loaded plugins
-to appropriate path in the app's ``webroot`` directory.
+The above command will symlink the `webroot` directory of all loaded plugins
+to appropriate path in the app's `webroot` directory.
 
 If your filesystem doesn't allow creating symlinks the directories will be
 copied instead of being symlinked. You can also explicitly copy the directories
@@ -117,15 +117,15 @@ using
 ```bash
 bin/cake plugin assets copy
 ```
-CakePHP uses ``assert()`` internally to provide runtime type checking and
+CakePHP uses `assert()` internally to provide runtime type checking and
 provide better error messages during development. You can have PHP skip these
-assertions by updating your ``php.ini`` to include:
+assertions by updating your `php.ini` to include:
 ```ini
 ; Turn off assert() code generation.
 zend.assertions = -1
 ```
 
-Skipping code generation for ``assert()`` will yield faster runtime performance,
+Skipping code generation for `assert()` will yield faster runtime performance,
 and is recommended for applications that have good test coverage or that are
 using a static analyzer.
 
@@ -134,9 +134,9 @@ using a static analyzer.
 On each deploy you'll likely have a few tasks to co-ordinate on your web server. Some typical ones
 are:
 
-1. Install dependencies with ``composer install``. Avoid using ``composer
-update`` when doing deploys as you could get unexpected versions of packages.
+1. Install dependencies with `composer install`. Avoid using `composer
+update` when doing deploys as you could get unexpected versions of packages.
 2. Run database [migrations](migrations/) with either the Migrations plugin
 or another tool.
-3. Clear model schema cache with ``bin/cake schema_cache clear``. The [console-commands/schema-cache](console-commands/schema-cache.md)
+3. Clear model schema cache with `bin/cake schema_cache clear`. The [console-commands/schema-cache](console-commands/schema-cache.md)
 has more information on this command.

@@ -16,8 +16,8 @@ composer require "cakephp/authentication:~3.0"
 ```
 ### Adding Password Hashing
 
-You need to have created the ``Controller``, ``Table``, ``Entity`` and
-templates for the ``users`` table in your database. You can do this manually
+You need to have created the `Controller`, `Table`, `Entity` and
+templates for the `users` table in your database. You can do this manually
 like you did before for the ArticlesController, or you can use the bake shell
 to generate the classes for you using:
 ```bash
@@ -29,8 +29,8 @@ of view, so lets fix that.
 
 This is also a good time to talk about the model layer in CakePHP. In CakePHP,
 we use different classes to operate on collections of records and single records.
-Methods that operate on the collection of entities are put in the ``Table`` class,
-while features belonging to a single record are put on the ``Entity`` class.
+Methods that operate on the collection of entities are put in the `Table` class,
+while features belonging to a single record are put on the `Entity` class.
 
 For example, password hashing is done on the individual record, so we'll
 implement this behavior on the entity object. Because we want to hash the
@@ -61,7 +61,7 @@ class User extends Entity
 ```
 Now, point your browser to **http://localhost:8765/users** to see a list of users.
 Remember you'll need to have your local server running. Start a standalone PHP
-server using ``bin/cake server``.
+server using `bin/cake server`.
 
 You can edit the default user that was created during
 [Installation](installation.md). If you change that user's password,
@@ -82,12 +82,12 @@ is the [recommended password hash algorithm for PHP](https://www.php.net/manual/
 Now it's time to configure the Authentication Plugin.
 The Plugin will handle the authentication process using 3 different classes:
 
-- ``Application`` will use the Authentication Middleware and provide an
+- `Application` will use the Authentication Middleware and provide an
   AuthenticationService, holding all the configuration we want to define how are
   we going to check the credentials, and where to find them.
-- ``AuthenticationService`` will be a utility class to allow you configure the
+- `AuthenticationService` will be a utility class to allow you configure the
   authentication process.
-- ``AuthenticationMiddleware`` will be executed as part of the middleware queue,
+- `AuthenticationMiddleware` will be executed as part of the middleware queue,
   this is before your Controllers are processed by the framework, and will pick the
   credentials and process them to check if the user is authenticated.
 
@@ -107,7 +107,7 @@ use Authentication\Middleware\AuthenticationMiddleware;
 use Cake\Routing\Router;
 use Psr\Http\Message\ServerRequestInterface;
 ```
-Then implement the authentication interface on your ``Application`` class::
+Then implement the authentication interface on your `Application` class::
 
     // in src/Application.php
     class Application extends BaseApplication
@@ -158,7 +158,7 @@ public function getAuthenticationService(ServerRequestInterface $request): Authe
     return $authenticationService;
 }
 ```
-In your ``AppController`` class add the following code::
+In your `AppController` class add the following code::
 
     // src/Controller/AppController.php
     public function initialize(): void
@@ -169,17 +169,17 @@ In your ``AppController`` class add the following code::
         // Add this line to check authentication result and lock your site
         $this->loadComponent('Authentication.Authentication');
 
-Now, on every request, the ``AuthenticationMiddleware`` will inspect
-the request session to look for an authenticated user. If we are loading the ``/users/login``
+Now, on every request, the `AuthenticationMiddleware` will inspect
+the request session to look for an authenticated user. If we are loading the `/users/login`
 page, it will also inspect the posted form data (if any) to extract the credentials.
-By default the credentials will be extracted from the ``username`` and ``password``
+By default the credentials will be extracted from the `username` and `password`
 fields in the request data.
 The authentication result will be injected in a request attribute named
-``authentication``. You can inspect the result at any time using
-``$this->request->getAttribute('authentication')`` from your controller actions.
-All your pages will be restricted as the ``AuthenticationComponent`` is checking the
+`authentication`. You can inspect the result at any time using
+`$this->request->getAttribute('authentication')` from your controller actions.
+All your pages will be restricted as the `AuthenticationComponent` is checking the
 result on every request. When it fails to find any authenticated user, it will redirect the
-user to the ``/users/login`` page.
+user to the `/users/login` page.
 Note at this point, the site won't work as we don't have a login page yet.
 If you visit your site, you'll get an "infinite redirect loop" so let's fix that.
 
@@ -189,7 +189,7 @@ If you visit your site, you'll get an "infinite redirect loop" so let's fix that
 > access by setting session.cookie_secure to false in your config config/app.php or config/app_local.php.
 > (See [CakePHP’s defaults on session.cookie_secure](development/sessions.md))
 >
-In your ``UsersController``, add the following code
+In your `UsersController`, add the following code
 ```php
 public function beforeFilter(\Cake\Event\EventInterface $event): void
 {
@@ -239,12 +239,12 @@ Add the template logic for your login action::
 
 Now login page will allow us to correctly login into the application.
 Test it by requesting any page of your site. After being redirected
-to the ``/users/login`` page, enter the email and password you
+to the `/users/login` page, enter the email and password you
 picked previously when creating your user. You should be redirected
 successfully after login.
 
 We need to add a couple more details to configure our application.
-We want all ``view`` and ``index`` pages accessible without logging in so we'll add this specific
+We want all `view` and `index` pages accessible without logging in so we'll add this specific
 configuration in AppController
 ```php
 // in src/Controller/AppController.php
@@ -258,18 +258,18 @@ public function beforeFilter(\Cake\Event\EventInterface $event): void
 ```
 > [!NOTE]
 > If you don't have a user with a hashed password yet, comment the
-> ``$this->loadComponent('Authentication.Authentication')`` line in your
+> `$this->loadComponent('Authentication.Authentication')` line in your
 > AppController and all other lines where Authentication is used. Then go to
-> ``/users/add`` to create a new user picking email and password. Afterward,
+> `/users/add` to create a new user picking email and password. Afterward,
 > make sure to uncomment the lines we just temporarily commented!
 >
-Try it out by visiting ``/articles/add`` before logging in! Since this action is not
+Try it out by visiting `/articles/add` before logging in! Since this action is not
 allowed, you will be redirected to the login page. After logging in
-successfully, CakePHP will automatically redirect you back to ``/articles/add``.
+successfully, CakePHP will automatically redirect you back to `/articles/add`.
 
 ## Logout
 
-Add the logout action to the ``UsersController`` class
+Add the logout action to the `UsersController` class
 ```php
 // in src/Controller/UsersController.php
 public function logout()
@@ -283,21 +283,21 @@ public function logout()
     }
 }
 ```
-Now you can visit ``/users/logout`` to log out. You should then be sent to the login
+Now you can visit `/users/logout` to log out. You should then be sent to the login
 page.
 
 ## Enabling Registrations
 
 If you try to visit **/users/add** without being logged in, you will be
 redirected to the login page. We should fix that as we want to allow people to
-sign up for our application. In the ``UsersController`` fix the following line
+sign up for our application. In the `UsersController` fix the following line
 ```php
 // Add to the beforeFilter method of UsersController
 $this->Authentication->addUnauthenticatedActions(['login', 'add']);
 ```
 
-The above tells ``AuthenticationComponent`` that the ``add()`` action of the
-``UsersController`` does *not* require authentication or authorization. You may
+The above tells `AuthenticationComponent` that the `add()` action of the
+`UsersController` does *not* require authentication or authorization. You may
 want to take the time to clean up the **Users/add.php** and remove the
 misleading links, or continue on to the next section. We won't be building out
 user editing, viewing or listing in this tutorial, but that is an exercise you

@@ -26,19 +26,19 @@ trivial to setup, for example
 You can see more info here: https://en.wikipedia.org/wiki/Cron
 
 > [!TIP]
-> Use ``-q`` (or `--quiet`) to silence any output for cronjobs.
+> Use `-q` (or `--quiet`) to silence any output for cronjobs.
 >
 ### Cron Jobs on Shared Hosting
 
-On some shared hostings ``cd /full/path/to/root && bin/cake mycommand myparam``
+On some shared hostings `cd /full/path/to/root && bin/cake mycommand myparam`
 might not work. Instead you can use
-``php /full/path/to/root/bin/cake.php mycommand myparam``.
+`php /full/path/to/root/bin/cake.php mycommand myparam`.
 
 > [!NOTE]
-> register_argc_argv has to be turned on by including ``register_argc_argv
-> = 1`` in your php.ini.  If you cannot change register_argc_argv globally,
+> register_argc_argv has to be turned on by including `register_argc_argv
+> = 1` in your php.ini.  If you cannot change register_argc_argv globally,
 > you can tell the cron job to use your own configuration by
-> specifying it with ``-d register_argc_argv=1`` parameter. Example: ``php
+> specifying it with `-d register_argc_argv=1` parameter. Example: `php
 > -d register_argc_argv=1 /full/path/to/root/bin/cake.php myshell
-> myparam``
+> myparam`
 >

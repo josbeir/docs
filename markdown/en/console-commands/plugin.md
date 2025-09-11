@@ -14,7 +14,7 @@ bin/cake plugin --help
 ```
 ### Loading Plugins
 
-Via the ``Load`` task you are able to load plugins in your
+Via the `Load` task you are able to load plugins in your
 **config/bootstrap.php**. You can do this by running:
 ```bash
 bin/cake plugin load MyPlugin
@@ -31,12 +31,12 @@ You can unload a plugin by specifying its name:
 ```bash
 bin/cake plugin unload MyPlugin
 ```
-This will remove the line ``$this->addPlugin('MyPlugin',...)`` from
+This will remove the line `$this->addPlugin('MyPlugin',...)` from
 **src/Application.php**.
 
 ### Plugin Assets
 
-CakePHP by default serves plugins assets using the ``AssetMiddleware`` middleware.
+CakePHP by default serves plugins assets using the `AssetMiddleware` middleware.
 While this is a good convenience, it is recommended to symlink / copy
 the plugin assets under app's webroot so that they can be directly served by the
 web server without invoking PHP. You can do this by running:

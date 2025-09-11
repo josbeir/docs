@@ -23,9 +23,9 @@ overriding the core helper with an application one. See the
 
 
 Returns a URL pointing to a combination of controller and action.
-If ``$url`` is empty, it returns the ``REQUEST_URI``, otherwise it
-generates the URL for the controller and action combo. If ``fullBase`` is
-``true``, the full base URL will be prepended to the result
+If `$url` is empty, it returns the `REQUEST_URI`, otherwise it
+generates the URL for the controller and action combo. If `fullBase` is
+`true`, the full base URL will be prepended to the result
 
 ```php
 echo $this->Url->build([
@@ -80,8 +80,8 @@ URL with GET parameters and fragment anchor::
     // Output
     /posts/search?foo=bar#first
 
-The above example uses the ``?`` special key for specifying query string
-parameters and ``#`` key for URL fragment.
+The above example uses the `?` special key for specifying query string
+parameters and `#` key for URL fragment.
 
 URL for named route
 ```php
@@ -120,9 +120,9 @@ echo $this->Url->buildFromPath('Articles::index');
 echo $this->Url->buildFromPath('MyBackend.Admin/Articles::view', [3]);
 // outputs: /admin/my-backend/articles/view/3
 ```
-URL with asset timestamp wrapped by a ``<link rel="preload"/>``, here pre-loading
-a font. Note: The file must exist and ``Configure::read('Asset.timestamp')``
-must return ``true`` or ``'force'`` for the timestamp to be appended
+URL with asset timestamp wrapped by a `<link rel="preload"/>`, here pre-loading
+a font. Note: The file must exist and `Configure::read('Asset.timestamp')`
+must return `true` or `'force'` for the timestamp to be appended
 ```php
 echo $this->Html->meta([
     'rel' => 'preload',
@@ -153,14 +153,14 @@ $this->Url->css('app.css', ['timestamp' => false]);
 ## Customizing Asset URL generation
 
 If you need to customize how asset URLs are generated, or want to use custom
-asset cache busting parameters you can use the ``assetUrlClassName`` option
+asset cache busting parameters you can use the `assetUrlClassName` option
 ```php
 // In view initialize
 $this->loadHelper('Url', ['assetUrlClassName' => AppAsset::class]);
 ```
 
-When using the ``assetUrlClassName`` you must implement the same methods as
-``Cake\Routing\Asset`` does.
+When using the `assetUrlClassName` you must implement the same methods as
+`Cake\Routing\Asset` does.
 
 For further information check
 [Router::url](https://api.cakephp.org/5.x/class-Cake.Routing.Router.html#_url)

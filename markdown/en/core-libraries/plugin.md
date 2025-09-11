@@ -18,7 +18,7 @@ The Plugin class is responsible for resource location and path management of plu
 #### Static Method `Cake\Core\Plugin::path(string $plugin)`
 
 
-Plugins can be located with Plugin. Using ``Plugin::path('DebugKit');``
+Plugins can be located with Plugin. Using `Plugin::path('DebugKit');`
 for example, will give you the full path to the DebugKit plugin
 
 ```php
@@ -30,7 +30,7 @@ You can check dynamically inside your code if a specific plugin has been loaded
 ```php
 $isLoaded = Plugin::isLoaded('DebugKit');
 ```
-Use ``Plugin::loaded()`` if you want to get a list of all currently loaded plugins.
+Use `Plugin::loaded()` if you want to get a list of all currently loaded plugins.
 
 ## Finding Paths to Namespaces
 

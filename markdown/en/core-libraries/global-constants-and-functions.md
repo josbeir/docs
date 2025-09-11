@@ -25,7 +25,7 @@ however you can optionally load global aliases by adding
 ```php
 require CAKE . 'functions.php';
 ```
-To your application's ``config/bootstrap.php``. Doing this will load global
+To your application's `config/bootstrap.php`. Doing this will load global
 aliases for *all* functions listed below.
 
 **Namespace:** `Cake\I18n`
@@ -35,7 +35,7 @@ aliases for *all* functions listed below.
 
 
 This function handles localization in CakePHP applications. The
-``$string_id`` identifies the ID for a translation. You can supply
+`$string_id` identifies the ID for a translation. You can supply
 additional arguments to replace placeholders in your string
 ```php
 __('You have {0} unread messages', $number);
@@ -56,7 +56,7 @@ You can also provide a name-indexed array of replacements::
 Allows you to override the current domain for a single message lookup.
 
 Useful when internationalizing a plugin:
-``echo __d('plugin_name', 'This is my plugin');``
+`echo __d('plugin_name', 'This is my plugin');`
 
 > [!NOTE]
 > Make sure to use the underscored version of the plugin name here as domain.
@@ -65,8 +65,8 @@ Useful when internationalizing a plugin:
 
 
 Allows you to override the current domain for a single plural message
-lookup. Returns correct plural form of message identified by ``$singular``
-and ``$plural`` for count ``$count`` from domain ``$domain``.
+lookup. Returns correct plural form of message identified by `$singular`
+and `$plural` for count `$count` from domain `$domain`.
 
 #### Function `__dx(string $domain, string $context, string $msg, mixed $args = null)`
 
@@ -82,8 +82,8 @@ unique within the same domain.
 
 Allows you to override the current domain for a single plural message
 lookup. It also allows you to specify a context. Returns correct plural
-form of message identified by ``$singular`` and ``$plural`` for count
-``$count`` from domain ``$domain``. Some languages have more than one form
+form of message identified by `$singular` and `$plural` for count
+`$count` from domain `$domain`. Some languages have more than one form
     for plural messages dependent on the count.
 
 The context is a unique identifier for the translations string that makes it
@@ -92,8 +92,8 @@ unique within the same domain.
 #### Function `__n(string $singular, string $plural, integer $count, mixed $args = null)`
 
 
-Returns correct plural form of message identified by ``$singular`` and
-``$plural`` for count ``$count``. Some languages have more than one form for
+Returns correct plural form of message identified by `$singular` and
+`$plural` for count `$count`. Some languages have more than one form for
 plural messages dependent on the count.
 
 #### Function `__x(string $context, string $msg, mixed $args = null)`
@@ -105,8 +105,8 @@ unique within the same domain.
 #### Function `__xn(string $context, string $singular, string $plural, integer $count, mixed $args = null)`
 
 
-Returns correct plural form of message identified by ``$singular`` and
-``$plural`` for count ``$count`` from domain ``$domain``. It also allows you
+Returns correct plural form of message identified by `$singular` and
+`$plural` for count `$count` from domain `$domain`. It also allows you
 to specify a context. Some languages have more than one form for plural
 messages dependent on the count.
 
@@ -120,8 +120,8 @@ unique within the same domain.
 
 
 Convenience wrapper for instantiating a new `Cake\Collection\Collection`
-object, wrapping the passed argument. The ``$items`` parameter takes either
-a ``Traversable`` object or an array.
+object, wrapping the passed argument. The `$items` parameter takes either
+a `Traversable` object or an array.
 
 **Namespace:** `Cake\Core`
 
@@ -129,31 +129,31 @@ a ``Traversable`` object or an array.
 #### Function `debug(mixed $var, boolean $showHtml = null, $showFrom = true)`
 
 
-If the core ``$debug`` variable is ``true``, ``$var`` is printed out.
-If ``$showHTML`` is ``true`` or left as ``null``, the data is rendered to be
-browser-friendly. If ``$showFrom`` is not set to ``false``, the debug output
+If the core `$debug` variable is `true`, `$var` is printed out.
+If `$showHTML` is `true` or left as `null`, the data is rendered to be
+browser-friendly. If `$showFrom` is not set to `false`, the debug output
 will start with the line from which it was called. Also see
 [development/debugging](development/debugging.md)
 
 #### Function `dd(mixed $var, boolean $showHtml = null)`
 
 
-It behaves like ``debug()``, but execution is also halted.
-If the core ``$debug`` variable is ``true``, ``$var`` is printed.
-If ``$showHTML`` is ``true`` or left as ``null``, the data is rendered to be
+It behaves like `debug()`, but execution is also halted.
+If the core `$debug` variable is `true`, `$var` is printed.
+If `$showHTML` is `true` or left as `null`, the data is rendered to be
 browser-friendly. Also see [development/debugging](development/debugging.md)
 
 #### Function `pr(mixed $var)`
 
 
-Convenience wrapper for ``print_r()``, with the addition of
+Convenience wrapper for `print_r()`, with the addition of
 wrapping ``](pre.md)` tags around the output.
 
 #### Function `pj(mixed $var)`
 
 
 JSON pretty print convenience function, with the addition of
-wrapping ``<pre>`` tags around the output.
+wrapping `<pre>` tags around the output.
 
 It is meant for debugging the JSON representation of objects and arrays.
 
@@ -161,32 +161,32 @@ It is meant for debugging the JSON representation of objects and arrays.
 
 
 Gets an environment variable from available sources. Used as a backup if
-``$_SERVER`` or ``$_ENV`` are disabled.
+`$_SERVER` or `$_ENV` are disabled.
 
-This function also emulates ``PHP_SELF`` and ``DOCUMENT_ROOT`` on
-unsupporting servers. In fact, it's a good idea to always use ``env()``
-instead of ``$_SERVER`` or ``getenv()`` (especially if you plan to
+This function also emulates `PHP_SELF` and `DOCUMENT_ROOT` on
+unsupporting servers. In fact, it's a good idea to always use `env()`
+instead of `$_SERVER` or `getenv()` (especially if you plan to
 distribute the code), since it's a full emulation wrapper.
 
 #### Function `h(string $text, boolean $double = true, string $charset = null)`
 
 
-Convenience wrapper for ``htmlspecialchars()``.
+Convenience wrapper for `htmlspecialchars()`.
 
 #### Function `pluginSplit(string $name, boolean $dotAppend = false, string $plugin = null)`
 
 
-Splits a dot syntax plugin name into its plugin and class name. If ``$name``
-does not have a dot, then index 0 will be ``null``.
+Splits a dot syntax plugin name into its plugin and class name. If `$name`
+does not have a dot, then index 0 will be `null`.
 
-Commonly used like ``list($plugin, $name) = pluginSplit('Users.User');``
+Commonly used like `list($plugin, $name) = pluginSplit('Users.User');`
 
 #### Function `namespaceSplit(string $class)`
 
 
 Split the namespace from the classname.
 
-Commonly used like ``list($namespace, $className) = namespaceSplit('Cake\Core\App');``
+Commonly used like `list($namespace, $className) = namespaceSplit('Cake\Core\App');`
 
 ## Core Definition Constants
 
@@ -198,7 +198,7 @@ Absolute path to your application directory, including a trailing slash.
 
 .. php:const:: APP_DIR
 
-Equals ``app`` or the name of your application directory.
+Equals `app` or the name of your application directory.
 
 .. php:const:: CACHE
 
@@ -223,7 +223,7 @@ Path to the CakePHP directory with ending directory slash.
 
 .. php:const:: DS
 
-Short for PHP's ``DIRECTORY_SEPARATOR``, which is ``/`` on Linux and ``\``
+Short for PHP's `DIRECTORY_SEPARATOR`, which is `/` on Linux and `\`
 on Windows.
 
 .. php:const:: LOGS

@@ -24,7 +24,7 @@ A common use of the TimeHelper is to offset the date and time to match a
 user's time zone. Lets use a forum as an example. Your forum has many users who
 may post messages at any time from any part of the world. A way to
 manage the time is to save all dates and times as GMT+0 or UTC. Uncomment the
-line ``date_default_timezone_set('UTC');`` in **config/bootstrap.php** to ensure
+line `date_default_timezone_set('UTC');` in **config/bootstrap.php** to ensure
 your application's time zone is set to GMT+0.
 
 Next add a time zone field to your users table and make the necessary
@@ -47,7 +47,7 @@ echo $this->Time->format(
 
 Most of TimeHelper's features are intended as backwards compatible interfaces
 for applications that are upgrading from older versions of CakePHP. Because the
-ORM returns `Cake\I18n\Time` instances for every ``timestamp``
-and ``datetime`` column, you can use the methods there to do most tasks.
+ORM returns `Cake\I18n\Time` instances for every `timestamp`
+and `datetime` column, you can use the methods there to do most tasks.
 For example, to read about the accepted formatting strings take a look at the
 [Cake\\I18n\\Time::i18nFormat()](https://api.cakephp.org/5.x/class-Cake.I18n.Time.html#i18nFormat()) method.

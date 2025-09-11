@@ -23,9 +23,9 @@ tree data for finding and displaying processes.
 
 This behavior requires the following columns in your table:
 
-- ``parent_id`` (nullable) The column holding the ID of the parent row. This column should be indexed.
-- ``lft`` (integer, signed) Used to maintain the tree structure. This column should be indexed.
-- ``rght`` (integer, signed) Used to maintain the tree structure.
+- `parent_id` (nullable) The column holding the ID of the parent row. This column should be indexed.
+- `lft` (integer, signed) Used to maintain the tree structure. This column should be indexed.
+- `rght` (integer, signed) Used to maintain the tree structure.
 
 You can configure the name of those fields should you need to customize them.
 More information on the meaning of the fields and how they are used can be found
@@ -95,8 +95,8 @@ foreach ($children as $child) {
     echo "{$child->name} has " . count($child->children) . " direct children";
 }
 ```
-While, if you're using custom ``parent_id`` you need to pass it in the
-'threaded' finder option (i.e. ``parentField``) .
+While, if you're using custom `parent_id` you need to pass it in the
+'threaded' finder option (i.e. `parentField`) .
 
 > [!NOTE]
 > For more information on 'threaded' finder options see [Finding Threaded Data logic](orm/retrieving-data-and-resultsets.md#finding-threaded-data)
@@ -106,7 +106,7 @@ While, if you're using custom ``parent_id`` you need to pass it in the
 Traversing threaded results usually requires recursive functions in, but if you
 only require a result set containing a single field from each level so you can
 display a list, in an HTML select for example, it is better to use the
-``treeList`` finder
+`treeList` finder
 ```php
 $list = $categories->find('treeList')->toArray();
 
@@ -129,13 +129,13 @@ The output will be similar to::
     __National
     __International
 
-The ``treeList`` finder takes a number of options:
+The `treeList` finder takes a number of options:
 
-- ``keyPath``: A dot separated path to fetch the field to use for the array key,
+- ``keyPath`: A dot separated path to fetch the field to use for the array key,
   or a closure to return the key out of the provided row.
-- ``valuePath``: A dot separated path to fetch the field to use for the array
+- `valuePath`: A dot separated path to fetch the field to use for the array
   value, or a closure to return the value out of the provided row.
-- ``spacer``: A string to be used as prefix for denoting the depth in the tree
+- `spacer``: A string to be used as prefix for denoting the depth in the tree
   for each item
 
 An example of all options in use is
@@ -168,7 +168,7 @@ foreach ($crumbs as $crumb) {
 }
 ```
 Trees constructed with the TreeBehavior cannot be sorted by any column other
-than ``lft``, this is because the internal representation of the tree depends on
+than `lft`, this is because the internal representation of the tree depends on
 this sorting. Luckily, you can reorder the nodes inside the same level without
 having to change their parent
 ```php
@@ -201,14 +201,14 @@ public function initialize(array $config): void
 
 Knowing the depth of tree nodes can be useful when you want to retrieve nodes
 only up to a certain level, for example, when generating menus. You can use the
-``level`` option to specify the field that will save level of each node
+`level` option to specify the field that will save level of each node
 ```php
 $this->addBehavior('Tree', [
     'level' => 'level', // Defaults to null, i.e. no level saving
 ]);
 ```
 If you don't want to cache the level using a db field you can use
-``TreeBehavior::getLevel()`` method to get level of a node.
+`TreeBehavior::getLevel()` method to get level of a node.
 
 ### Scoping and Multi Trees
 
@@ -227,7 +227,7 @@ class LocationsTable extends Table
 }
 ```
 In the previous example, all tree operations will be scoped to only the rows
-having the column ``country_name`` set to 'Brazil'. You can change the scoping
+having the column `country_name` set to 'Brazil'. You can change the scoping
 on the fly by using the 'config' function
 ```php
 $this->behaviors()->Tree->setConfig('scope', ['country_name' => 'France']);
@@ -242,9 +242,9 @@ $this->behaviors()->Tree->setConfig('scope', function ($query) {
 ```
 ### Deletion Behavior
 
-By enabling the ``cascadeCallbacks`` option, ``TreeBehavior`` will load all of
+By enabling the `cascadeCallbacks` option, `TreeBehavior` will load all of
 the entities that are going to be deleted. Once loaded, these entities will be
-deleted individually using ``Table::delete()``. This enables ORM callbacks to be
+deleted individually using `Table::delete()`. This enables ORM callbacks to be
 fired when tree nodes are deleted
 ```php
 $this->addBehavior('Tree', [
@@ -253,7 +253,7 @@ $this->addBehavior('Tree', [
 ```
 ## Recovering with custom sort field
 
-By default, ``recover()`` sorts the items using the primary key. This works great
+By default, `recover()` sorts the items using the primary key. This works great
 if this is a numeric (auto increment) column, but can lead to weird results if you
 use UUIDs.
 
@@ -268,7 +268,7 @@ $this->addBehavior('Tree', [
 
 When using the Tree behavior, you usually don't need to worry about the
 internal representation of the hierarchical structure. The positions where nodes
-are placed in the tree are deduced from the ``parent_id`` column in each of your
+are placed in the tree are deduced from the `parent_id` column in each of your
 entities
 ```php
 $aCategory = $categoriesTable->get(10);
@@ -278,7 +278,7 @@ $categoriesTable->save($aCategory);
 Providing inexistent parent ids when saving or attempting to create a loop in
 the tree (making a node child of itself) will throw an exception.
 
-You can make a node into a root in the tree by setting the ``parent_id`` column to
+You can make a node into a root in the tree by setting the `parent_id` column to
 null
 ```php
 $aCategory = $categoriesTable->get(10);
@@ -305,7 +305,7 @@ $categoriesTable->delete($aCategory);
 ```
 All children nodes will be kept and a new parent will be assigned to them.
 
-The deletion of a node is based off of the ``lft`` and ``rght`` values of the entity. This
+The deletion of a node is based off of the `lft` and `rght` values of the entity. This
 is important to note when looping through the various children of a node for
 conditional deletes
 ```php
@@ -319,10 +319,10 @@ foreach ($descendants as $descendant) {
 }
 ```
 
-TreeBehavior will reorder the ``lft`` and ``rght`` values of records in the
+TreeBehavior will reorder the `lft` and `rght` values of records in the
 table when a node is deleted.
 
-In our example above, the ``lft`` and ``rght`` values of the entities inside
-``$descendants`` will be inaccurate. You will need to reload existing entity
+In our example above, the `lft` and `rght` values of the entities inside
+`$descendants` will be inaccurate. You will need to reload existing entity
 objects if you need an accurate shape of the tree.
 

@@ -17,14 +17,14 @@ application over time. What search terms are being used? What sorts
 of errors are my users being shown? How often is a particular query
 being executed?
 
-Logging data in CakePHP is done with the ``log()`` function. It is provided by the
-``LogTrait``, which is the common ancestor for many CakePHP classes. If the
+Logging data in CakePHP is done with the `log()` function. It is provided by the
+`LogTrait`, which is the common ancestor for many CakePHP classes. If the
 context is a CakePHP class (Controller, Component, View,...), you can log your
-data.  You can also use ``Log::write()`` directly.  See [writing-to-logs](core-libraries/logging.md#writing-to-logs).
+data.  You can also use `Log::write()` directly.  See [writing-to-logs](core-libraries/logging.md#writing-to-logs).
 <a id="log-configuration"></a>
 ## Logging Configuration
 
-Configuring ``Log`` should be done during your application's bootstrap phase.
+Configuring `Log` should be done during your application's bootstrap phase.
 The **config/app.php** file is intended for just this.  You can define
 as many or as few loggers as your application needs.  Loggers should be
 configured using `Cake\Log\Log`. An example would be
@@ -57,7 +57,7 @@ Log::setConfig('error', [
     'file' => 'error',
 ]);
 ```
-The above creates three loggers, named ``info``, ``debug`` and ``error``.
+The above creates three loggers, named `info`, `debug` and `error`.
 Each is configured to handle different levels of messages. They also store their
 log messages in separate files, so we can separate debug/notice/info logs
 from more serious errors. See the section on [logging-levels](core-libraries/logging.md#logging-levels) for more
@@ -89,8 +89,8 @@ Log::setConfig('error', [
 
 Errors and Exceptions can also be logged. By configuring the corresponding
 values in your **config/app.php** file.  Errors will be displayed when debug is
-``true`` and logged when debug is ``false``. To log uncaught exceptions, set the
-``log`` option to ``true``. See [development/configuration](development/configuration.md) for more
+`true` and logged when debug is `false`. To log uncaught exceptions, set the
+`log` option to `true`. See [development/configuration](development/configuration.md) for more
 information.
 <a id="writing-to-logs"></a>
 ## Writing to Logs
@@ -100,22 +100,22 @@ is to use the static `Cake\Log\Log::write()` method
 ```php
 Log::write('debug', 'Something did not work');
 ```
-The second is to use the ``log()`` shortcut function available on any
-class using the ``LogTrait``. Calling ``log()`` will internally call
-``Log::write()``
+The second is to use the `log()` shortcut function available on any
+class using the `LogTrait`. Calling `log()` will internally call
+`Log::write()`
 ```php
 // Executing this inside a class using LogTrait
 $this->log('Something did not work!', 'debug');
 ```
 All configured log streams are written to sequentially each time
 `Cake\Log\Log::write()` is called. If you have not configured any
-logging engines ``log()`` will return ``false`` and no log messages will be
+logging engines `log()` will return `false` and no log messages will be
 written.
 
 ### Using Placeholders in Messages
 
 If you need to log dynamically defined data, you can use placeholders in your
-log messages and provide an array of key/value pairs in the ``$context``
+log messages and provide an array of key/value pairs in the `$context`
 parameter
 ```php
 // Will log `Could not process for userid=1`
@@ -130,9 +130,9 @@ Log::write('error', 'No \\{replace}', ['replace' => 'no']);
 If you include objects in your logging placeholders those objects must implement
 one of the following methods:
 
-- ``__toString()``
-- ``toArray()``
-- ``__debugInfo()``
+- `__toString()`
+- `toArray()`
+- `__debugInfo()`
 <a id="logging-levels"></a>
 ### Using Levels
 
@@ -155,7 +155,7 @@ level. Using a level that is not in the above levels will result in an
 exception.
 
 > [!NOTE]
-> When ``levels`` is set to an empty value in a logger's configuration, it
+> When `levels` is set to an empty value in a logger's configuration, it
 > will take messages of any level.
 <a id="logging-scopes"></a>
 ### Logging Scopes
@@ -201,13 +201,13 @@ Log::warning('This is a warning', ['orders']);
 Log::warning('This is a warning', 'payments');
 ```
 > [!NOTE]
-> When ``scopes`` is set to an empty array or ``null`` in a logger's
-> configuration, it will take messages of any scope. Setting it to ``false``
+> When `scopes` is set to an empty array or `null` in a logger's
+> configuration, it will take messages of any scope. Setting it to `false`
 > will only match messages without scope.
 <a id="file-log"></a>
 ## Logging to Files
 
-As its name implies ``FileLog`` writes log messages to files. The level of log
+As its name implies `FileLog` writes log messages to files. The level of log
 message being written determines the name of the file the message is stored in.
 If a level is not supplied, `LOG_ERR` is used which writes to the
 error log. The default log location is **logs/$level.log**
@@ -222,7 +222,7 @@ The configured directory must be writable by the web server user in
 order for logging to work correctly.
 
 You can configure additional/alternate FileLog locations when configuring
-a logger. FileLog accepts a ``path`` which allows for
+a logger. FileLog accepts a `path` which allows for
 custom paths to be used
 ```php
 Log::setConfig('custom_path', [
@@ -230,15 +230,15 @@ Log::setConfig('custom_path', [
     'path' => '/path/to/custom/place/'
 ]);
 ```
-``FileLog`` engine takes the following options:
+`FileLog` engine takes the following options:
 
-- ``size`` Used to implement basic log file rotation. If log file size
+- `size` Used to implement basic log file rotation. If log file size
   reaches specified size the existing file is renamed by appending timestamp
   to filename and new log file is created. Can be integer bytes value or
   human readable string values like '10MB', '100KB' etc. Defaults to 10MB.
-- ``rotate`` Log files are rotated specified times before being removed.
+- `rotate` Log files are rotated specified times before being removed.
   If value is 0, old versions are removed rather then rotated. Defaults to 10.
-- ``mask`` Set the file permissions for created files. If left empty the default
+- `mask` Set the file permissions for created files. If left empty the default
   permissions are used.
 
 > [!NOTE]
@@ -254,7 +254,7 @@ logger can be configured separately to rotate files, pre-process writes or use
 a completely different storage for your logs.
 
 Using syslog is pretty much like using the default FileLog engine, you just need
-to specify ``Syslog`` as the engine to be used for logging. The following
+to specify `Syslog` as the engine to be used for logging. The following
 configuration snippet will replace the default logger with syslog, this should
 be done in the **config/bootstrap.php** file
 ```php
@@ -265,25 +265,25 @@ Log::setConfig('default', [
 The configuration array accepted for the Syslog logging engine understands the
 following keys:
 
-- ``format``: An sprintf template string with two placeholders, the first one
+- ``format`: An sprintf template string with two placeholders, the first one
   for the error level, and the second for the message itself. This key is
   useful to add additional information about the server or process in the
-  logged message. For example: ``%s - Web Server 1 - %s`` will look like
-  ``error - Web Server 1 - An error occurred in this request`` after
+  logged message. For example: `%s - Web Server 1 - %s` will look like
+  `error - Web Server 1 - An error occurred in this request` after
   replacing the placeholders. This option is deprecated. You should use
   [logging-formatters](core-libraries/logging.md#logging-formatters) instead.
-- ``prefix``: An string that will be prefixed to every logged message.
-- ``flag``: An integer flag to be used for opening the connection to the
-  logger, by default ``LOG_ODELAY`` will be used. See ``openlog`` documentation
+- `prefix`: An string that will be prefixed to every logged message.
+- `flag`: An integer flag to be used for opening the connection to the
+  logger, by default `LOG_ODELAY` will be used. See `openlog` documentation
   for more options
-- ``facility``: The logging slot to use in syslog. By default ``LOG_USER`` is
-  used. See ``syslog`` documentation for more options
+- `facility`: The logging slot to use in syslog. By default `LOG_USER` is
+  used. See `syslog` documentation for more options
 
 ## Creating Log Engines
 
 Log engines can be part of your application, or part of
 plugins. If for example you had a database logger called
-``DatabaseLog``. As part of your application it would be placed in
+`DatabaseLog``. As part of your application it would be placed in
 **src/Log/Engine/DatabaseLog.php**. As part of a plugin it would be placed in
 **plugins/LoggingPack/src/Log/Engine/DatabaseLog.php**. To configure log
 engine you should use `Cake\Log\Log::setConfig()`.  For example
@@ -303,7 +303,7 @@ Log::setConfig('otherFile', [
     // ...
 ]);
 ```
-When configuring a log engine the ``className`` parameter is used to
+When configuring a log engine the `className` parameter is used to
 locate and load the log handler. All of the other configuration
 properties are passed to the log engine's constructor as an array.
 ```php
@@ -324,9 +324,9 @@ class DatabaseLog extends BaseLog
     }
 }
 ```
-CakePHP requires that all logging engine implement ``Psr\Log\LoggerInterface``.
+CakePHP requires that all logging engine implement `Psr\Log\LoggerInterface`.
 The class `Cake\Log\Engine\BaseLog` is an easy way to satisfy the
-interface as it only requires you to implement the ``log()`` method.
+interface as it only requires you to implement the `log()` method.
 <a id="logging-formatters"></a>
 ## Logging Formatters
 
@@ -355,14 +355,14 @@ Log::setConfig('error', [
 ]);
 ```
 To implement your own logging formatter you need to extend
-``Cake\Log\Format\AbstractFormatter`` or one of its subclasses. The primary
-method you need to implement is ``format($level, $message, $context)`` which is
+`Cake\Log\Format\AbstractFormatter` or one of its subclasses. The primary
+method you need to implement is `format($level, $message, $context)` which is
 responsible for formatting log messages.
 <a id="log-testing"></a>
 ## Testing Logs
 
-To test logging, add ``Cake\TestSuite\LogTestTrait`` to your test case. The
-``LogTestTrait`` uses PHPUnit hooks to attach log engines that intercept the log
+To test logging, add `Cake\TestSuite\LogTestTrait` to your test case. The
+`LogTestTrait` uses PHPUnit hooks to attach log engines that intercept the log
 messages your application is making. Once you have captured logs you can perform
 assertions on log messages your application is emitting. For example
 ```php
@@ -390,19 +390,19 @@ class UsersControllerTest extends TestCase
     }
 }
 ```
-You use ``setupLog()`` to define the log messages you wish to capture and
+You use `setupLog()` to define the log messages you wish to capture and
 perform assertions on. After logs have been emitted you can make assertions on
 the contents of logs, or the absence of them:
 
-- ``assertLogMessage(string $level, string $expectedMessage, ?string $scope
-  = null, string $failMsg = '')`` Assert that a log message was found.
-- ``assertLogMessageContains(string $level, string $expectedMessage, ?string
-  $scope = null, string $failMsg = '')`` Assert that a log message contains the
+- `assertLogMessage(string $level, string $expectedMessage, ?string $scope
+  = null, string $failMsg = '')` Assert that a log message was found.
+- `assertLogMessageContains(string $level, string $expectedMessage, ?string
+  $scope = null, string $failMsg = '')` Assert that a log message contains the
   substring.
-- ``assertLogAbsent(string $level, ?string $failMsg = '')`` Assert that no log
+- `assertLogAbsent(string $level, ?string $failMsg = '')` Assert that no log
   messages of the given level were captured.
 
-The ``LogTestTrait`` will automatically clean up any loggers that were
+The `LogTestTrait` will automatically clean up any loggers that were
 configured.
 
 ## Log API
@@ -443,9 +443,9 @@ messages.
 
 
 Write a message into all the configured loggers.
-``$level`` indicates the level of log message being created.
-``$message`` is the message of the log entry being written to.
-``$scope`` is the scope(s) a log message is being created in.
+`$level` indicates the level of log message being created.
+`$message` is the message of the log entry being written to.
+`$scope` is the scope(s) a log message is being created in.
 
 #### Static Method `Cake\Log\Log::levels()`
 
@@ -494,7 +494,7 @@ the CakePHP loggers, you can use them in your application as the default
 logger.
 
 After installing Monolog using composer, configure the logger using the
-``Log::setConfig()`` method
+`Log::setConfig()` method
 ```php
 // config/bootstrap.php
 

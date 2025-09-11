@@ -14,7 +14,7 @@ keywords: "apple orange,word variations,apple pie,person man,latin versions,prof
 The Inflector class takes a string and can manipulate it to handle word
 variations such as pluralization or camelizing and is normally accessed
 statically. Example:
-``Inflector::pluralize('example')`` returns "examples".
+`Inflector::pluralize('example')` returns "examples".
 
 You can try out the inflections online at [inflector.cakephp.org](https://inflector.cakephp.org/) or [sandbox.dereuromark.de](https://sandbox.dereuromark.de/sandbox/inflector).
 <a id="inflector-methods-summary"></a>
@@ -26,39 +26,39 @@ when provided a multi-word argument:
 +-------------------+---------------+---------------+
 | Method            | Argument      | Output        |
 +===================+===============+===============+
-| ``pluralize()``   | BigApple      | BigApples     |
+| `pluralize()`   | BigApple      | BigApples     |
 +                   +---------------+---------------+
 |                   | big_apple     | big_apples    |
 +-------------------+---------------+---------------+
-| ``singularize()`` | BigApples     | BigApple      |
+| `singularize()` | BigApples     | BigApple      |
 +                   +---------------+---------------+
 |                   | big_apples    | big_apple     |
 +-------------------+---------------+---------------+
-| ``camelize()``    | big_apples    | BigApples     |
+| `camelize()`    | big_apples    | BigApples     |
 +                   +---------------+---------------+
 |                   | big apple     | BigApple      |
 +-------------------+---------------+---------------+
-| ``underscore()``  | BigApples     | big_apples    |
+| `underscore()`  | BigApples     | big_apples    |
 +                   +---------------+---------------+
 |                   | Big Apples    | big apples    |
 +-------------------+---------------+---------------+
-| ``humanize()``    | big_apples    | Big Apples    |
+| `humanize()`    | big_apples    | Big Apples    |
 +                   +---------------+---------------+
 |                   | bigApple      | BigApple      |
 +-------------------+---------------+---------------+
-| ``classify()``    | big_apples    | BigApple      |
+| `classify()`    | big_apples    | BigApple      |
 +                   +---------------+---------------+
 |                   | big apple     | BigApple      |
 +-------------------+---------------+---------------+
-| ``dasherize()``   | BigApples     | big-apples    |
+| `dasherize()`   | BigApples     | big-apples    |
 +                   +---------------+---------------+
 |                   | big apple     | big apple     |
 +-------------------+---------------+---------------+
-| ``tableize()``    | BigApple      | big_apples    |
+| `tableize()`    | BigApple      | big_apples    |
 +                   +---------------+---------------+
 |                   | Big Apple     | big apples    |
 +-------------------+---------------+---------------+
-| ``variable()``    | big_apple     | bigApple      |
+| `variable()`    | big_apple     | bigApple      |
 +                   +---------------+---------------+
 |                   | big apples    | bigApples     |
 +-------------------+---------------+---------------+
@@ -70,7 +70,7 @@ when provided a multi-word argument:
 #### Static Method `Cake\Utility\Inflector::pluralize($singular)`
 
 
-Both ``pluralize`` and ``singularize()`` work on most English nouns. If you need
+Both `pluralize` and `singularize()` work on most English nouns. If you need
 to support other languages, you can use [inflection-configuration](core-libraries/inflector.md#inflection-configuration) to
 customize the rules used
 
@@ -79,13 +79,13 @@ customize the rules used
 echo Inflector::pluralize('Apple');
 ```
 > [!NOTE]
-> ``pluralize()`` should not be used on a noun that is already in its plural form.
+> `pluralize()` should not be used on a noun that is already in its plural form.
 ```php
 // Person
 echo Inflector::singularize('People');
 ```
 > [!NOTE]
-> ``singularize()`` should not be used on a noun that is already in its singular form.
+> `singularize()` should not be used on a noun that is already in its singular form.
 >
 ## Creating CamelCase and under_scored Forms
 
@@ -153,8 +153,8 @@ Inflector::variable('apple_pie');
 ## Inflection Configuration
 
 CakePHP's naming conventions can be really nice - you can name your database
-table ``big_boxes``, your model ``BigBoxes``, your controller
-``BigBoxesController``, and everything just works together automatically. The
+table `big_boxes`, your model `BigBoxes`, your controller
+`BigBoxesController`, and everything just works together automatically. The
 way CakePHP knows how to tie things together is by *inflecting* the words
 between their singular and plural forms.
 
@@ -178,6 +178,6 @@ Inflector::rules('irregular', ['phylum' => 'phyla']); // The key is singular for
 ```
 
 The supplied rules will be merged into the respective inflection sets defined in
-``Cake/Utility/Inflector``, with the added rules taking precedence over the core
-rules. You can use ``Inflector::reset()`` to clear rules and restore the
+`Cake/Utility/Inflector`, with the added rules taking precedence over the core
+rules. You can use `Inflector::reset()` to clear rules and restore the
 original Inflector state.

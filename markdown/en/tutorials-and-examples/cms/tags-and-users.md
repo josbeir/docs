@@ -6,7 +6,7 @@ controllers by hand. This time around we're going to use
 [bake](bake.md) to create our skeleton code. Bake is a powerful
 code generation :abbr:`CLI (Command Line Interface)` tool that leverages the
 conventions CakePHP uses to create skeleton :abbr:`CRUD (Create, Read, Update,
-Delete)` applications very efficiently. We're going to use ``bake`` to build our
+Delete)` applications very efficiently. We're going to use `bake` to build our
 users code:
 
 
@@ -33,7 +33,7 @@ validation your models have.
 With multiple users able to access our small :abbr:`CMS` it would be nice to
 have a way to categorize our content. We'll use tags and tagging to allow users
 to create free-form categories and labels for their content. Again, we'll use
-``bake`` to quickly generate some skeleton code for our application:
+`bake` to quickly generate some skeleton code for our application:
 ```bash
 # Generate all the code at once.
 bin/cake bake all tags
@@ -42,8 +42,8 @@ Once you have the scaffold code created, create a few sample tags by going to
 **http://localhost:8765/tags/add**.
 
 Now that we have a Tags table, we can create an association between Articles and
-Tags. We can do so by adding the following to the ``initialize`` method on the
-``ArticlesTable``
+Tags. We can do so by adding the following to the `initialize` method on the
+`ArticlesTable`
 ```php
 public function initialize(array $config): void
 {
@@ -58,7 +58,7 @@ CakePHP conventions when creating our tables. For more information, read
 ## Updating Articles to Enable Tagging
 
 Now that our application has tags, we need to enable users to tag their
-articles. First, update the ``add`` action to look like
+articles. First, update the `add` action to look like
 ```php
 <?php
 // in src/Controller/ArticlesController.php
@@ -97,18 +97,18 @@ class ArticlesController extends AppController
     // Other actions
 }
 ```
-The added lines load a list of tags as an associative array of ``id => title``.
+The added lines load a list of tags as an associative array of `id => title`.
 This format will let us create a new tag input in our template.
 Add the following to the PHP block of controls in **templates/Articles/add.php**
 ```php
 echo $this->Form->control('tags._ids', ['options' => $tags]);
 ```
-This will render a multiple select element that uses the ``$tags`` variable to
+This will render a multiple select element that uses the `$tags` variable to
 generate the select box options. You should now create a couple new articles
 that have tags, as in the following section we'll be adding the ability to find
 articles by tags.
 
-You should also update the ``edit`` method to allow adding or editing tags. The
+You should also update the `edit` method to allow adding or editing tags. The
 edit method should now look like
 ```php
 public function edit($slug)
@@ -173,7 +173,7 @@ $routes->scope('/', function (RouteBuilder $builder) {
 });
 ```
 The above defines a new 'route' which connects the **/articles/tagged/** path,
-to ``ArticlesController::tags()``. By defining routes, you can isolate how your
+to `ArticlesController::tags()`. By defining routes, you can isolate how your
 URLs look, from how they are implemented. If we were to visit
 **http://localhost:8765/articles/tagged**, we would see a helpful error page
 from CakePHP informing you that the controller action does not exist. Let's
@@ -220,7 +220,7 @@ public function tags(...$tags)
 
 In CakePHP we like to keep our controller actions slim, and put most of our
 application's logic in the model layer. If you were to visit the
-**/articles/tagged** URL now you would see an error that the ``findTagged()``
+**/articles/tagged** URL now you would see an error that the `findTagged()`
 method has not been implemented yet, so let's do that. In
 **src/Model/Table/ArticlesTable.php** add the following
 ```php
@@ -261,15 +261,15 @@ a very powerful concept in CakePHP that allows you to package up re-usable
 queries. Finder methods always get a [orm/query-builder](orm/query-builder.md) object and an
 array of options as parameters. Finders can manipulate the query and add any
 required conditions or criteria. When complete, finder methods must return
-a modified query object. In our finder we've leveraged the ``distinct()`` and
-``leftJoin()`` methods which allow us to find distinct articles that have
+a modified query object. In our finder we've leveraged the `distinct()` and
+`leftJoin()` methods which allow us to find distinct articles that have
 a 'matching' tag.
 
 ### Creating the View
 
 Now if you visit the **/articles/tagged** URL again, CakePHP will show a new error
 letting you know that you have not made a view file. Next, let's build the
-view file for our ``tags()`` action
+view file for our `tags()` action
 ```php
 <!-- In templates/Articles/tags.php -->
 <h1>
@@ -293,15 +293,15 @@ view file for our ``tags()`` action
 In the above code we use the [views/helpers/html](views/helpers/html.md) and
 [views/helpers/text](views/helpers/text.md) helpers to assist in generating our view output. We
 also use the `h` shortcut function to HTML encode output. You should
-remember to always use ``h()`` when outputting data to prevent HTML injection
+remember to always use `h()` when outputting data to prevent HTML injection
 issues.
 
 The **tags.php** file we just created follows the CakePHP conventions for view
 template files. The convention is to have the template use the lower case and
 underscored version of the controller action name.
 
-You may notice that we were able to use the ``$tags`` and ``$articles``
-variables in our view template. When we use the ``set()`` method in our
+You may notice that we were able to use the `$tags` and `$articles`
+variables in our view template. When we use the `set()` method in our
 controller, we set specific variables to be sent to the view. The View will make
 all passed variables available in the template scope as local variables.
 
@@ -347,14 +347,14 @@ protected function _getTagString()
     return trim($str, ', ');
 }
 ```
-This will let us access the ``$article->tag_string`` computed property. We'll
+This will let us access the `$article->tag_string` computed property. We'll
 use this property in controls later on.
 
 ### Updating the Views
 
 With the entity updated we can add a new control for our tags. In
 **templates/Articles/add.php** and **templates/Articles/edit.php**,
-replace the existing ``tags._ids`` control with the following
+replace the existing `tags._ids` control with the following
 ```php
 echo $this->Form->control('tag_string', ['type' => 'text']);
 ```
@@ -385,8 +385,8 @@ You should also update the view method to allow retrieving existing tags::
 ### Persisting the Tag String
 
 Now that we can view existing tags as a string, we'll want to save that data as
-well. Because we marked the ``tag_string`` as accessible, the ORM will copy that
-data from the request into our entity. We can use a ``beforeSave()`` hook method
+well. Because we marked the `tag_string` as accessible, the ORM will copy that
+data from the request into our entity. We can use a `beforeSave()` hook method
 to parse the tag string and find/build the related entities. Add the following
 to **src/Model/Table/ArticlesTable.php**
 ```php
@@ -486,7 +486,7 @@ public function view($slug = null)
 }
 ```
 
-The ``contain()`` method tells the ``ArticlesTable`` object to also populate the
+The `contain()` method tells the `ArticlesTable` object to also populate the
 Tags association when the article is loaded. Now when tag_string is called for
 an Article entity, there will be data present to create the string!
 

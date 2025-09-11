@@ -20,18 +20,18 @@ responses from your controllers.
 ### Class `Cake\Http\ServerRequest`
 
 
-``ServerRequest`` is the default request object used in CakePHP. It centralizes a
+`ServerRequest` is the default request object used in CakePHP. It centralizes a
 number of features for interrogating and interacting with request data.
 On each request one Request is created and then passed by reference to the
 various layers of an application that use request data. By default the request
-is assigned to ``$this->request``, and is available in Controllers, Cells, Views
+is assigned to `$this->request`, and is available in Controllers, Cells, Views
 and Helpers. You can also access it in Components using the controller
 reference.
 > **versionchanged:** 4.4.0
-The ``ServerRequest`` is available via DI.
+The `ServerRequest` is available via DI.
 So you can get it from container or use it as a dependency for your service.
 
-Some of the duties ``ServerRequest`` performs include:
+Some of the duties `ServerRequest` performs include:
 
 - Processing the GET, POST, and FILES arrays into the data structures you are
   familiar with.
@@ -47,14 +47,18 @@ use libraries from outside of CakePHP.
 <a id="request-parameters"></a>
 ### Request Parameters
 
-The request exposes routing parameters through the ``getParam()`` method
+The request exposes routing parameters through the `getParam()` method
 
 ```php
 $controllerName = $this->request->getParam('controller');
 ```
-To get all routing parameters as an array use ``getAttribute()``::
+To get all routing parameters as an array use `getAttribute()`
 
-    $parameters = $this->request->getAttribute('params');
+
+```php
+$parameters = $this->request->getAttribute('params');
+
+```
 
 All [route-elements](development/routing.md#route-elements) are accessed through this interface.
 
@@ -69,11 +73,11 @@ Will all provide you access to the passed arguments. There
 are several important/useful parameters that CakePHP uses internally, these
 are also all found in the routing parameters:
 
-- ``plugin`` The plugin handling the request. Will be null when there is no
+- `plugin` The plugin handling the request. Will be null when there is no
   plugin.
-- ``controller`` The controller handling the current request.
-- ``action`` The action handling the current request.
-- ``prefix`` The prefix for the current action. See [prefix-routing](development/routing.md#prefix-routing) for
+- `controller` The controller handling the current request.
+- `action` The action handling the current request.
+- `prefix` The prefix for the current action. See [prefix-routing](development/routing.md#prefix-routing) for
   more information.
 
 ### Query String Parameters
@@ -81,14 +85,14 @@ are also all found in the routing parameters:
 #### Method `Cake\Http\ServerRequest::getQuery($name, $default = null)`
 
 
-Query string parameters can be read using the ``getQuery()`` method
+Query string parameters can be read using the `getQuery()` method
 ```php
 // URL is /posts/index?page=1&sort=title
 $page = $this->request->getQuery('page');
 ```
 You can either directly access the query property, or you can use
-``getQuery()`` method to read the URL query array in an error-free manner.
-Any keys that do not exist will return ``null``
+`getQuery()` method to read the URL query array in an error-free manner.
+Any keys that do not exist will return `null`
 ```php
 $foo = $this->request->getQuery('value_that_does_not_exist');
 // $foo === null
@@ -97,7 +101,7 @@ $foo = $this->request->getQuery('value_that_does_not_exist');
 $foo = $this->request->getQuery('does_not_exist', 'default val');
 ```
 If you want to access all the query parameters you can use
-``getQueryParams()``
+`getQueryParams()`
 ```php
 $query = $this->request->getQueryParams();
 ```
@@ -134,7 +138,7 @@ $date = toDateTime($this->request->getQuery('datetime'), 'Y-m-d H:i:s');
 #### Method `Cake\Http\ServerRequest::getData($name, $default = null)`
 
 
-All POST data normally available through PHP's ``$_POST`` global variable can be
+All POST data normally available through PHP's `$_POST` global variable can be
 accessed using `Cake\Http\ServerRequest::getData()`. For example
 ```php
 // An input with a name attribute equal to 'title' is accessible at
@@ -144,16 +148,16 @@ You can use a dot separated names to access nested data. For example::
 
     $value = $this->request->getData('address.street_name');
 
-For non-existent names the ``$default`` value will be returned
+For non-existent names the `$default` value will be returned
 ```php
 $foo = $this->request->getData('value.that.does.not.exist');
 // $foo == null
 ```
 You can also use [body-parser-middleware](controllers/middleware.md#body-parser-middleware) to parse request body of different
-content types into an array, so that it's accessible through ``ServerRequest::getData()``.
+content types into an array, so that it's accessible through `ServerRequest::getData()`.
 
 If you want to access all the data parameters you can use
-``getParsedBody()``
+`getParsedBody()`
 ```php
 $data = $this->request->getParsedBody();
 ```
@@ -161,15 +165,15 @@ $data = $this->request->getParsedBody();
 ### File Uploads
 
 Uploaded files can be accessed through the request body data, using the `Cake\Http\ServerRequest::getData()`
-method described above. For example, a file from an input element with a name attribute of ``attachment``, can
+method described above. For example, a file from an input element with a name attribute of `attachment`, can
 be accessed like this
 ```php
 $attachment = $this->request->getData('attachment');
 ```
 By default file uploads are represented in the request data as objects that implement
 [\\Psr\\Http\\Message\\UploadedFileInterface](https://www.php-fig.org/psr/psr-7/#16-uploaded-files). In the current
-implementation, the ``$attachment`` variable in the above example would by default hold an instance of
-``\Laminas\Diactoros\UploadedFile``.
+implementation, the `$attachment` variable in the above example would by default hold an instance of
+`\Laminas\Diactoros\UploadedFile`.
 
 Accessing the uploaded file details is fairly simple, here's how you can obtain the same data as provided by the old
 style file upload array
@@ -182,11 +186,11 @@ $error = $attachment->getError();
 ```
 Moving the uploaded file from its temporary location to the desired target
 location, doesn't require manually accessing the temporary file, instead it can
-be easily done by using the objects ``moveTo()`` method
+be easily done by using the objects `moveTo()` method
 ```php
 $attachment->moveTo($targetPath);
 ```
-In an HTTP environment, the ``moveTo()`` method will automatically validate
+In an HTTP environment, the `moveTo()` method will automatically validate
 whether the file is an actual uploaded file, and throw an exception in case
 necessary. In an CLI environment, where the concept of uploading files doesn't
 exist, it will allow to move the file that you've referenced irrespective of its
@@ -202,13 +206,13 @@ $attachment = $this->request->getUploadedFile('attachment');
 ```
 Unlike `Cake\Http\ServerRequest::getData()`, `Cake\Http\ServerRequest::getUploadedFile()` would
 only return data when an actual file upload exists for the given path, if there is regular, non-file request body data
-present at the given path, then this method will return ``null``, just like it would for any non-existent path.
+present at the given path, then this method will return `null`, just like it would for any non-existent path.
 
 #### Method `Cake\Http\ServerRequest::getUploadedFiles()`
 
 
 Returns all uploaded files in a normalized array structure. For the above example with the file input name of
-``attachment``, the structure would look like
+`attachment`, the structure would look like
 ```php
 [
       'attachment' => object(Laminas\Diactoros\UploadedFile) {
@@ -255,11 +259,11 @@ $this->request = $this->request->withUploadedFiles($files);
 #### Method `Cake\Http\ServerRequest::getBody()`
 
 
-When building REST services, you often accept request data on ``PUT`` and
-``DELETE`` requests. Any ``application/x-www-form-urlencoded`` request body data
-will automatically be parsed and available via ``$request->getData()`` for ``PUT`` and
-``DELETE`` requests. If you are accepting JSON or XML data, you can
-access the raw data with ``getBody()``
+When building REST services, you often accept request data on `PUT` and
+`DELETE` requests. Any `application/x-www-form-urlencoded` request body data
+will automatically be parsed and available via `$request->getData()` for `PUT` and
+`DELETE` requests. If you are accepting JSON or XML data, you can
+access the raw data with `getBody()`
 ```php
 // Get the stream wrapper on the request body
 $body = $request->getBody();
@@ -269,29 +273,33 @@ $bodyString = (string)$request->getBody();
 ```
 If your requests contain XML or JSON request content, you should consider using
 [body-parser-middleware](controllers/middleware.md#body-parser-middleware) to have CakePHP automatically parse those content
-types making the parsed data available in ``$request->getData()`` and
-``$request->getParsedBody()``.
+types making the parsed data available in `$request->getData()` and
+`$request->getParsedBody()`.
 
 ### Environment Variables (from $_SERVER and $_ENV)
 
 #### Method `Cake\Http\ServerRequest::getEnv($key, $default = null)`
 
 
-``ServerRequest::getEnv()`` is a wrapper for ``getenv()`` global function and acts as
+`ServerRequest::getEnv()` is a wrapper for `getenv()` global function and acts as
 a getter for environment variables without possible undefined keys
 ```php
 $host = $this->request->getEnv('HTTP_HOST');
 ```
-To access all the environment variables in a request use ``getServerParams()``::
+To access all the environment variables in a request use `getServerParams()`
 
-    $env = $this->request->getServerParams();
+
+```php
+$env = $this->request->getServerParams();
+
+```
 
 #### Method `Cake\Http\ServerRequest::withEnv($key, $value)`
 
 
-``ServerRequest::withEnv()`` is a wrapper for ``putenv()`` global function and acts as
+`ServerRequest::withEnv()` is a wrapper for `putenv()` global function and acts as
 a setter for environment variables without having to modify globals
-``$_SERVER`` and ``$_ENV``
+`$_SERVER` and `$_ENV`
 ```php
 // Set a value, generally helpful in testing.
 $this->request->withEnv('REQUEST_METHOD', 'POST');
@@ -307,7 +315,7 @@ you can receive the content in a deserialized format
 $jsonData = $this->request->input('json_decode');
 ```
 Some deserializing methods require additional parameters when called, such as
-the 'as array' parameter on ``json_decode``. If you want XML converted into a
+the 'as array' parameter on `json_decode`. If you want XML converted into a
 DOMDocument object, `Cake\Http\ServerRequest::input()` supports
 passing in additional parameters as well
 ```php
@@ -317,7 +325,7 @@ $data = $this->request->input('Cake\Utility\Xml::build', ['return' => 'domdocume
 ### Path Information
 
 The request object also provides useful information about the paths in your
-application. The ``base`` and ``webroot`` attributes are useful for
+application. The `base` and `webroot` attributes are useful for
 generating URLs, and determining whether or not your application is in a
 subdirectory. The attributes you can use are
 ```php
@@ -339,7 +347,7 @@ $base = $request->getAttribute('webroot');
 
 
 The request object provides a way to inspect certain conditions in a given
-request. By using the ``is()`` method you can check a number of common
+request. By using the `is()` method you can check a number of common
 conditions, as well as inspect other application specific request criteria
 ```php
 $isPost = $this->request->is('post');
@@ -419,23 +427,23 @@ $this->request->addDetector(
 ```
 There are several built-in detectors that you can use:
 
-- ``is('get')`` Check to see whether the current request is a GET.
-- ``is('put')`` Check to see whether the current request is a PUT.
-- ``is('patch')`` Check to see whether the current request is a PATCH.
-- ``is('post')`` Check to see whether the current request is a POST.
-- ``is('delete')`` Check to see whether the current request is a DELETE.
-- ``is('head')`` Check to see whether the current request is HEAD.
-- ``is('options')`` Check to see whether the current request is OPTIONS.
-- ``is('ajax')`` Check to see whether the current request came with
+- `is('get')` Check to see whether the current request is a GET.
+- `is('put')` Check to see whether the current request is a PUT.
+- `is('patch')` Check to see whether the current request is a PATCH.
+- `is('post')` Check to see whether the current request is a POST.
+- `is('delete')` Check to see whether the current request is a DELETE.
+- `is('head')` Check to see whether the current request is HEAD.
+- `is('options')` Check to see whether the current request is OPTIONS.
+- `is('ajax')` Check to see whether the current request came with
   X-Requested-With = XMLHttpRequest.
-- ``is('ssl')`` Check to see whether the request is via SSL.
-- ``is('flash')`` Check to see whether the request has a User-Agent of Flash.
-- ``is('json')`` Check to see whether the request URL has 'json' extension or the
+- `is('ssl')` Check to see whether the request is via SSL.
+- `is('flash')` Check to see whether the request has a User-Agent of Flash.
+- `is('json')` Check to see whether the request URL has 'json' extension or the
   `Accept` header is set to 'application/json'.
-- ``is('xml')`` Check to see whether the request URL has 'xml' extension or the `Accept` header is set to
+- `is('xml')` Check to see whether the request URL has 'xml' extension or the `Accept` header is set to
   'application/xml' or 'text/xml'.
 
-``ServerRequest`` also includes methods like
+`ServerRequest` also includes methods like
 `Cake\Http\ServerRequest::domain()`,
 `Cake\Http\ServerRequest::subdomains()` and
 `Cake\Http\ServerRequest::host()` to make applications that use
@@ -443,7 +451,7 @@ subdomains simpler.
 
 ### Session Data
 
-To access the session for a given request use the ``getSession()`` method or use the ``session`` attribute
+To access the session for a given request use the `getSession()` method or use the `session` attribute
 ```php
 $session = $this->request->getSession();
 $session = $this->request->getAttribute('session');
@@ -495,8 +503,8 @@ echo $request->getMethod();
 
 
 Set allowed HTTP methods. If not matched, will throw
-``MethodNotAllowedException``. The 405 response will include the required
-``Allow`` header with the passed methods
+`MethodNotAllowedException`. The 405 response will include the required
+`Allow` header with the passed methods
 ```php
 public function delete()
 {
@@ -507,7 +515,7 @@ public function delete()
 ```
 ### Reading HTTP Headers
 
-Allows you to access any of the ``HTTP_*`` headers that were used
+Allows you to access any of the `HTTP_*` headers that were used
 for the request. For example
 ```php
 // Get the header as a string
@@ -519,7 +527,7 @@ $acceptHeader = $this->request->getHeader('Accept');
 // Check if a header exists
 $hasAcceptHeader = $this->request->hasHeader('Accept');
 ```
-While some apache installs don't make the ``Authorization`` header accessible,
+While some apache installs don't make the `Authorization` header accessible,
 CakePHP will make it available through apache specific methods as required.
 
 #### Method `Cake\Http\ServerRequest::referer($local = true)`
@@ -536,10 +544,10 @@ Returns the current visitor's IP address.
 
 If your application is behind a load balancer or running on a cloud service, you
 will often get the load balancer host, port and scheme in your requests. Often
-load balancers will also send ``HTTP-X-Forwarded-*`` headers with the original
+load balancers will also send `HTTP-X-Forwarded-*` headers with the original
 values. The forwarded headers will not be used by CakePHP out of the box. To
-have the request object use these headers set the ``trustProxy`` property to
-``true``
+have the request object use these headers set the `trustProxy` property to
+`true`
 ```php
 $this->request->trustProxy = true;
 
@@ -549,15 +557,15 @@ $host = $this->request->host();
 $scheme = $this->request->scheme();
 $clientIp = $this->request->clientIp();
 ```
-Once proxies are trusted the ``clientIp()`` method will use the *last* IP
-address in the ``X-Forwarded-For`` header. If your application is behind
-multiple proxies, you can use ``setTrustedProxies()`` to define the IP addresses
+Once proxies are trusted the `clientIp()` method will use the *last* IP
+address in the `X-Forwarded-For` header. If your application is behind
+multiple proxies, you can use `setTrustedProxies()` to define the IP addresses
 of proxies in your control
 ```php
 $request->setTrustedProxies(['127.1.1.1', '127.8.1.3']);
 ```
-After proxies are trusted ``clientIp()`` will use the first IP address in the
-``X-Forwarded-For`` header providing it is the only value that isn't from a trusted
+After proxies are trusted `clientIp()` will use the first IP address in the
+`X-Forwarded-For` header providing it is the only value that isn't from a trusted
 proxy.
 
 ### Checking Accept Headers
@@ -612,8 +620,8 @@ to work with cookie collection.
 
 ### Uploaded Files
 
-Requests expose the uploaded file data in ``getData()`` or
-``getUploadedFiles()`` as ``UploadedFileInterface`` objects
+Requests expose the uploaded file data in `getData()` or
+`getUploadedFiles()` as `UploadedFileInterface` objects
 ```php
 // Get a list of UploadedFile objects
 $files = $request->getUploadedFiles();
@@ -651,7 +659,7 @@ It encapsulates a number of features and functionality for generating HTTP
 responses in your application. It also assists in testing, as it can be
 mocked/stubbed allowing you to inspect headers that will be sent.
 
-``Response`` provides an interface to wrap the common response-related
+`Response` provides an interface to wrap the common response-related
 tasks such as:
 
 - Sending headers for redirects.
@@ -667,7 +675,7 @@ tasks such as:
 You can control the Content-Type of your application's responses with
 `Cake\Http\Response::withType()`. If your application needs to deal
 with content types that are not built into Response, you can map them with
-``setTypeMap()`` as well
+`setTypeMap()` as well
 ```php
 // Add a vCard type
 $this->response->setTypeMap('vcf', ['text/v-card']);
@@ -762,7 +770,7 @@ $response = $response->withHeader('X-Extra', 'My header')
 $response = $response->withAddedHeader('Set-Cookie', 'remember_me=1');
 ```
 Headers are not sent when set. Instead, they are held until the response is
-emitted by ``Cake\Http\Server``.
+emitted by `Cake\Http\Server`.
 
 You can now use the convenience method
 `Cake\Http\Response::withLocation()` to directly set or get the
@@ -785,12 +793,12 @@ $response = $response->withType('application/json')
 #### Method `Cake\Http\Response::withBody($body)`
 
 
-To set the response body, use the ``withBody()`` method, which is provided by the
+To set the response body, use the `withBody()` method, which is provided by the
 `Laminas\Diactoros\MessageTrait`
 ```php
 $response = $response->withBody($stream);
 ```
-Be sure that ``$stream`` is a `Psr\Http\Message\StreamInterface` object.
+Be sure that `$stream` is a `Psr\Http\Message\StreamInterface` object.
 See below on how to create a new stream.
 
 You can also stream responses from files using `Laminas\Diactoros\Stream` streams
@@ -801,7 +809,7 @@ use Laminas\Diactoros\Stream;
 $stream = new Stream('/path/to/file', 'rb');
 $response = $response->withBody($stream);
 ```
-You can also stream responses from a callback using the ``CallbackStream``. This
+You can also stream responses from a callback using the `CallbackStream`. This
 is useful when you have resources like images, CSV files or PDFs you need to
 stream to the client
 ```php
@@ -859,9 +867,9 @@ public function index()
 ```
 The above would tell clients to cache the resulting response for 5 days,
 hopefully speeding up your visitors' experience.
-The ``withCache()`` method sets the ``Last-Modified`` value to the first
-argument. ``Expires`` header and the ``max-age`` directive are set based on the
-second parameter. Cache-Control's ``public`` directive is set as well.
+The `withCache()` method sets the `Last-Modified` value to the first
+argument. `Expires` header and the `max-age` directive are set based on the
+second parameter. Cache-Control's `public` directive is set as well.
 <a id="cake-response-caching"></a>
 ### Fine Tuning HTTP Cache
 
@@ -885,19 +893,19 @@ or reverse proxy caching.
 
 Used under the expiration model, this header contains multiple indicators that
 can change the way browsers or proxies use the cached content. A
-``Cache-Control`` header can look like this
+`Cache-Control` header can look like this
 ```
 Cache-Control: private, max-age=3600, must-revalidate
 ```
-``Response`` class helps you set this header with some utility methods that will
-produce a final valid ``Cache-Control`` header. The first is the
-``withSharable()`` method, which indicates whether a response is to be
+`Response` class helps you set this header with some utility methods that will
+produce a final valid `Cache-Control` header. The first is the
+`withSharable()` method, which indicates whether a response is to be
 considered sharable across different users or clients. This method actually
-controls the ``public`` or ``private`` part of this header.  Setting a response
+controls the `public` or `private` part of this header.  Setting a response
 as private indicates that all or part of it is intended for a single user. To
 take advantage of shared caches, the control directive must be set as public.
 
-The second parameter of this method is used to specify a ``max-age`` for the
+The second parameter of this method is used to specify a `max-age` for the
 cache, which is the number of seconds after which the response is no longer
 considered fresh
 ```php
@@ -915,17 +923,17 @@ public function my_data()
     $this->response = $this->response->withSharable(false, 3600);
 }
 ```
-``Response`` exposes separate methods for setting each of the directives in
-the ``Cache-Control`` header.
+`Response` exposes separate methods for setting each of the directives in
+the `Cache-Control` header.
 
 #### The Expiration Header
 
 #### Method `Cake\Http\Response::withExpires($time)`
 
 
-You can set the ``Expires`` header to a date and time after which the response
+You can set the `Expires` header to a date and time after which the response
 is no longer considered fresh. This header can be set using the
-``withExpires()`` method
+`withExpires()` method
 ```php
 public function view()
 {
@@ -947,12 +955,12 @@ cache, but it asks the application every time
 whether the resource has changed, instead of using it directly.
 This is commonly used with static resources such as images and other assets.
 
-The ``withEtag()`` method (called entity tag) is a string
+The `withEtag()` method (called entity tag) is a string
 that uniquely identifies the requested resource, as a checksum does for a file,
 in order to determine whether it matches a cached resource.
 
 To take advantage of this header, you must either call the
-``isNotModified()`` method manually or include the
+`isNotModified()` method manually or include the
 [controllers/components/check-http-cache](controllers/components/check-http-cache.md) in your controller
 ```php
 public function index()
@@ -982,13 +990,13 @@ public function index()
 #### Method `Cake\Http\Response::withModified($time)`
 
 
-Also, under the HTTP cache validation model, you can set the ``Last-Modified``
+Also, under the HTTP cache validation model, you can set the `Last-Modified`
 header to indicate the date and time at which the resource was modified for the
 last time. Setting this header helps CakePHP tell caching clients whether the
 response was modified or not based on their cache.
 
 To take advantage of this header, you must either call the
-``isNotModified()`` method manually or include the
+`isNotModified()` method manually or include the
 [controllers/components/check-http-cache](controllers/components/check-http-cache.md) in your controller
 ```php
 public function view()
@@ -1009,7 +1017,7 @@ public function view()
 
 In some cases, you might want to serve different content using the same URL.
 This is often the case if you have a multilingual page or respond with different
-HTML depending on the browser. Under such circumstances you can use the ``Vary``
+HTML depending on the browser. Under such circumstances you can use the `Vary`
 header
 ```php
 $response = $this->response->withVary('User-Agent');
@@ -1055,7 +1063,7 @@ $this->response = $this->response->withCookie(Cookie::create(
 ));
 ```
 See the [creating-cookies](controllers/request-response.md#creating-cookies) section for how to use the cookie object. You
-can use ``withExpiredCookie()`` to send an expired cookie in the response. This
+can use `withExpiredCookie()` to send an expired cookie in the response. This
 will make the browser remove its local cookie
 ```php
 $this->response = $this->response->withExpiredCookie(new Cookie('remember_me'));
@@ -1063,7 +1071,7 @@ $this->response = $this->response->withExpiredCookie(new Cookie('remember_me'));
 <a id="cors-headers"></a>
 ### Setting Cross Origin Request Headers (CORS)
 
-The ``cors()`` method returns a ``CorsBuilder`` instance which provides a fluent
+The `cors()` method returns a `CorsBuilder` instance which provides a fluent
 interface for defining [HTTP Access Control](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS)
 related headers
 ```php
@@ -1079,21 +1087,21 @@ $this->response = $this->response->cors($this->request)
 CORS related headers will only be applied to the response if the following
 criteria are met:
 
-#. The request has an ``Origin`` header.
-#. The request's ``Origin`` value matches one of the allowed Origin values.
+#. The request has an `Origin` header.
+#. The request's `Origin` value matches one of the allowed Origin values.
 
 #### CorsBuilder Methods
 
 ### Class `Cake\Http\CorsBuilder`
 
 
-The ``CorsBuilder`` provides the following methods for configuring CORS:
+The `CorsBuilder` provides the following methods for configuring CORS:
 
 #### Method `Cake\Http\CorsBuilder::allowOrigin(array|string $domains)`
 
 
-Set the list of allowed domains. You can use wildcards ``*.example.com`` to
-accept subdomains, or ``*`` to allow all domains
+Set the list of allowed domains. You can use wildcards `*.example.com` to
+accept subdomains, or `*` to allow all domains
 ```php
 // Allow a specific domain
 ->allowOrigin('https://example.com')
@@ -1125,7 +1133,7 @@ Define which headers can be sent in CORS requests
 
 
 Enable cookies to be sent in CORS requests. This sets the
-``Access-Control-Allow-Credentials`` header to ``true``
+`Access-Control-Allow-Credentials` header to `true`
 ```
 ->allowCredentials()
 ```
@@ -1238,33 +1246,37 @@ class CorsMiddleware implements MiddlewareInterface
     }
 }
 ```
-Then add it to your application middleware stack in ``src/Application.php``::
+Then add it to your application middleware stack in `src/Application.php`
 
-    public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
-    {
-        $middlewareQueue
-            // Add CORS middleware early in the stack
-            ->add(new \App\Middleware\CorsMiddleware())
-            // ... other middleware
-            ->add(new ErrorHandlerMiddleware(Configure::read('Error')))
-            ->add(new AssetMiddleware([
-                'cacheTime' => Configure::read('Asset.cacheTime'),
-            ]))
-            ->add(new RoutingMiddleware($this));
 
-        return $middlewareQueue;
-    }
+```php
+public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
+{
+    $middlewareQueue
+        // Add CORS middleware early in the stack
+        ->add(new \App\Middleware\CorsMiddleware())
+        // ... other middleware
+        ->add(new ErrorHandlerMiddleware(Configure::read('Error')))
+        ->add(new AssetMiddleware([
+            'cacheTime' => Configure::read('Asset.cacheTime'),
+        ]))
+        ->add(new RoutingMiddleware($this));
+
+    return $middlewareQueue;
+}
+
+```
 
 ### Running logic after the Response has been sent
 
-In fastcgi based environments you can listen to the ``Server.terminate`` event
+In fastcgi based environments you can listen to the `Server.terminate` event
 to run logic **after** the response has been sent to the client. The
-``terminate`` event will be passed a ``request`` and ``response``. The
-``request`` is fetched from the applications' DI container, or from
-``Router::getRequest()`` if the DI container does not have a request registered.
+`terminate` event will be passed a `request` and `response`. The
+`request` is fetched from the applications' DI container, or from
+`Router::getRequest()` if the DI container does not have a request registered.
 
 > [!WARNING]
-In non fastcgi environments the ``Server.terminate`` event is fired before
+In non fastcgi environments the `Server.terminate` event is fired before
 the response is sent.
 
 > [!IMPORTANT]
@@ -1277,14 +1289,14 @@ responses as immutable objects. Immutable objects help prevent difficult to
 track accidental side-effects, and reduce mistakes caused by method calls caused
 by refactoring that change ordering. While they offer a number of benefits,
 immutable objects can take some getting used to. Any method that starts with
-``with`` operates on the response in an immutable fashion, and will **always**
+`with` operates on the response in an immutable fashion, and will **always**
 return a **new** instance. Forgetting to retain the modified instance is the most
 frequent mistake people make when working with immutable objects
 ```php
 $this->response->withHeader('X-CakePHP', 'yes!');
 ```
-In the above code, the response will be lacking the ``X-CakePHP`` header, as the
-return value of the ``withHeader()`` method was not retained. To correct the
+In the above code, the response will be lacking the `X-CakePHP` header, as the
+return value of the `withHeader()` method was not retained. To correct the
 above code you would write
 ```php
 $this->response = $this->response->withHeader('X-CakePHP', 'yes!');
@@ -1297,7 +1309,7 @@ $this->response = $this->response->withHeader('X-CakePHP', 'yes!');
 ### Class `Cake\Http\Cookie\CookieCollection`
 
 
-``CookieCollection`` objects are accessible from the request and response objects.
+`CookieCollection` objects are accessible from the request and response objects.
 They let you interact with groups of cookies using immutable patterns, which
 allow the immutability of the request and response to be preserved.
 <a id="creating-cookies"></a>
@@ -1306,7 +1318,7 @@ allow the immutability of the request and response to be preserved.
 ### Class `Cake\Http\Cookie\Cookie`
 
 
-``Cookie`` objects can be defined through constructor objects, or by using the
+`Cookie` objects can be defined through constructor objects, or by using the
 fluent interface that follows immutable patterns
 ```php
 use Cake\Http\Cookie\Cookie;
@@ -1332,7 +1344,7 @@ $cookie = (new Cookie('remember_me'))
     ->withHttpOnly(true);
 ```
 Once you have created a cookie, you can add it to a new or existing
-``CookieCollection``
+`CookieCollection`
 ```php
 use Cake\Http\Cookie\CookieCollection;
 
@@ -1362,7 +1374,7 @@ Cookies set to responses can be encrypted using the
 
 ### Reading Cookies
 
-Once you have a ``CookieCollection`` instance, you can access the cookies it
+Once you have a `CookieCollection` instance, you can access the cookies it
 contains
 ```php
 // Check if a cookie exists
@@ -1380,7 +1392,7 @@ $cookie = $cookies->remember_me;
 // Check if a cookie exists
 $exists = isset($cookies->remember_me)
 ```
-Once you have a ``Cookie`` object you can interact with it's state and modify
+Once you have a `Cookie` object you can interact with it's state and modify
 it. Keep in mind that cookies are immutable, so you'll need to update the
 collection if you modify a cookie
 ```php

@@ -68,7 +68,7 @@ domain). To use these files, link or copy them into their expected location:
 please submit a PR in this repository to fix it.
 
 Plugins can also contain translation files, the convention is to use the
-``under_scored`` version of the plugin name as the domain for the translation
+`under_scored` version of the plugin name as the domain for the translation
 messages
 ```
 MyPlugin/
@@ -81,13 +81,13 @@ MyPlugin/
                 my_plugin.po
 ```
 Translation folders can be the two or three letter ISO code of the language or
-the full ICU locale name such as ``fr_FR``, ``es_AR``, ``da_DK`` which contains
+the full ICU locale name such as `fr_FR`, `es_AR`, `da_DK` which contains
 both the language and the country where it is spoken.
 
 See https://www.localeplanet.com/icu/ for the full list of locales.
 > **versionchanged:** 4.5.0
 As of 4.5.0 plugins can contain multiple translation domains. Use
-``MyPlugin.additional`` to reference plugin domains.
+`MyPlugin.additional` to reference plugin domains.
 
 An example translation file could look like this:
 ```pot
@@ -101,7 +101,7 @@ msgstr "J'ai {0,number} ans"
 > Translations are cached - Make sure that you always clear the cache after
 > making changes to translations! You can either use the
 > [cache tool](console-commands/cache.md) and run for example
-> ``bin/cake cache clear _cake_core_``, or manually clear the ``tmp/cache/persistent``
+> `bin/cake cache clear _cake_core_`, or manually clear the `tmp/cache/persistent`
 > folder (if using file based caching).
 >
 ### Extract Pot Files with I18n Shell
@@ -114,7 +114,7 @@ learn more.
 ### Setting the Default Locale
 
 The default locale can be set in your **config/app.php** file by setting
-``App.defaultLocale``
+`App.defaultLocale`
 ```php
 'App' => [
     ...
@@ -154,8 +154,8 @@ echo __d('my_plugin', 'Trending right now');
 ```
 > [!NOTE]
 > If you want to translate plugins that are vendor namespaced, you must use
-> the domain string ``vendor/plugin_name``. But the related language file
-> will become ``plugins/<Vendor>/<PluginName>/resources/locales/<locale>/plugin_name.po``
+> the domain string `vendor/plugin_name`. But the related language file
+> will become `plugins/<Vendor>/<PluginName>/resources/locales/<locale>/plugin_name.po`
 > inside your plugin folder.
 >
 Sometimes translations strings can be ambiguous for people translating them.
@@ -192,7 +192,7 @@ All translation functions support placeholder replacements::
 
     __x('alphabet', 'He read the letter {0}', 'Z');
 
-The ``'`` (single quote) character acts as an escape code in translation
+The `'` (single quote) character acts as an escape code in translation
 messages. Any variables between single quotes will not be replaced and is
 treated as literal text. For example
 ```php
@@ -231,24 +231,24 @@ echo __('There are {0,number,#,###} people on earth', 6.1 * pow(10, 8));
 // Returns
 There are 6,100,000,000 people on earth
 ```
-This is the list of formatter specifiers you can put after the word ``number``:
+This is the list of formatter specifiers you can put after the word ``number`:
 
-- ``integer``: Removes the decimal part
-- ``currency``: Puts the locale currency symbol and rounds decimals
-- ``percent``: Formats the number as a percentage
+- `integer`: Removes the decimal part
+- `currency`: Puts the locale currency symbol and rounds decimals
+- `percent`: Formats the number as a percentage
 
-Dates can also be formatted by using the word ``date`` after the placeholder
+Dates can also be formatted by using the word `date` after the placeholder
 number. A list of extra options follows:
 
-- ``short``
-- ``medium``
-- ``long``
-- ``full``
+- `short`
+- `medium`
+- `long`
+- `full`
 
-The word ``time`` after the placeholder number is also accepted and it
-understands the same options as ``date``.
+The word `time` after the placeholder number is also accepted and it
+understands the same options as `date`.
 
-You can also use named placeholders like ``{name}`` in the message strings.
+You can also use named placeholders like `{name}`` in the message strings.
 When using named placeholders, pass the placeholder and replacement in an array using key/value pairs,
 for example
 ```php
@@ -263,7 +263,7 @@ a couple ways to correctly select plurals in your messages.
 
 #### Using ICU Plural Selection
 
-The first one is taking advantage of the ``ICU`` message format that comes by
+The first one is taking advantage of the `ICU` message format that comes by
 default in the translation functions. In the translations file you could have
 the following strings
 ```pot
@@ -294,12 +294,12 @@ built
 ```css
 { [count placeholder],plural, case1{message} case2{message} case3{...} ... }
 ```
-The ``[count placeholder]`` can be the array key number of any of the variables
+The `[count placeholder]` can be the array key number of any of the variables
 you pass to the translation function. It will be used for selecting the correct
 plural form.
 
-Note that to reference ``[count placeholder]`` within ``{message}`` you have to
-use ``#``.
+Note that to reference `[count placeholder]` within `{message}` you have to
+use `#`.
 
 You can of course use simpler message ids if you don't want to type the full
 plural selection sequence in your code
@@ -336,7 +336,7 @@ to get a complete overview of the aliases you can use for each language.
 #### Using Gettext Plural Selection
 
 The second plural selection format accepted is using the built-in capabilities
-of Gettext. In this case, plurals will be stored in the ``.po``
+of Gettext. In this case, plurals will be stored in the `.po`
 file by creating a separate message translation line per plural form:
 ```pot
 # One message identifier for singular
@@ -358,7 +358,7 @@ __n('One file removed', '{0} files removed', $count, $count);
 // It is also possible to use it inside a domain
 __dn('my_plugin', 'One file removed', '{0} files removed', $count, $count);
 ```
-The number inside ``msgstr[]`` is the number assigned by Gettext for the plural
+The number inside `msgstr[]` is the number assigned by Gettext for the plural
 form of the language. Some languages have more than two plural forms, for
 example Croatian:
 ```pot
@@ -399,14 +399,14 @@ I18n::setTranslator('animals', function () {
 The above code can be added to your **config/bootstrap.php** so that
 translations can be found before any translation function is used. The absolute
 minimum that is required for creating a translator is that the loader function
-should return a ``Cake\I18n\Package`` object (prior to 4.2 it should be an ``Aura\Intl\Package`` object).
+should return a `Cake\I18n\Package` object (prior to 4.2 it should be an `Aura\Intl\Package` object).
 Once the code is in place you can use the translation functions as usual
 ```php
 I18n::setLocale('fr_FR');
 __d('animals', 'Dog'); // Returns "Chien"
 ```
-As you see, ``Package`` objects take translation messages as an array. You can
-pass the ``setMessages()`` method however you like: with inline code, including
+As you see, `Package` objects take translation messages as an array. You can
+pass the `setMessages()` method however you like: with inline code, including
 another file, calling another function, etc. CakePHP provides a few loader
 functions you can reuse if you just need to change where messages are loaded.
 For example, you can still use **.po** files, but loaded from another location
@@ -423,8 +423,8 @@ I18n::setTranslator(
 ### Creating Message Parsers
 
 It is possible to continue using the same conventions CakePHP uses, but use
-a message parser other than ``PoFileParser``. For example, if you wanted to load
-translation messages using ``YAML``, you will first need to created the parser
+a message parser other than `PoFileParser`. For example, if you wanted to load
+translation messages using `YAML`, you will first need to created the parser
 class
 ```php
 namespace App\I18n\Parser;
@@ -457,7 +457,7 @@ And finally, configure the translation loader for the domain and locale::
 <a id="creating-generic-translators"></a>
 ### Creating Generic Translators
 
-Configuring translators by calling ``I18n::setTranslator()`` for each domain and
+Configuring translators by calling `I18n::setTranslator()` for each domain and
 locale you need to support can be tedious, specially if you need to support more
 than a few different locales. To avoid this problem, CakePHP lets you define
 generic translator loaders for each domain.
@@ -481,12 +481,12 @@ I18n::config('default', function ($domain, $locale) {
 });
 ```
 The above example calls an example external service to load a JSON file with the
-translations and then just build a ``Package`` object for any locale that is
+translations and then just build a `Package` object for any locale that is
 requested in the application.
 
 If you'd like to change how packages are loaded for all packages, that don't
 have specific loaders set you can replace the fallback package loader by using
-the ``_fallback`` package
+the `_fallback` package
 ```php
 I18n::config('_fallback', function ($domain, $locale) {
     // Custom code that yields a package here.
@@ -494,7 +494,7 @@ I18n::config('_fallback', function ($domain, $locale) {
 ```
 ### Plurals and Context in Custom Translators
 
-The arrays used for ``setMessages()`` can be crafted to instruct the translator
+The arrays used for `setMessages()` can be crafted to instruct the translator
 to store messages under different domains or to trigger Gettext-style plural
 selection. The following is an example of storing translations for the same key
 in different contexts
@@ -519,24 +519,24 @@ having a nested array key per plural form
 ```
 ### Using Different Formatters
 
-In previous examples we have seen that Packages are built using ``default`` as
+In previous examples we have seen that Packages are built using `default` as
 first argument, and it was indicated with a comment that it corresponded to the
 formatter to be used. Formatters are classes responsible for interpolating
 variables in translation messages and selecting the correct plural form.
 
 If you're dealing with a legacy application, or you don't need the power offered
-by the ICU message formatting, CakePHP also provides the ``sprintf`` formatter
+by the ICU message formatting, CakePHP also provides the `sprintf` formatter
 ```php
 return Package('sprintf', 'fallback_domain', $messages);
 ```
-The messages to be translated will be passed to the ``sprintf()`` function for
+The messages to be translated will be passed to the `sprintf()` function for
 interpolating the variables
 ```
 __('Hello, my name is %s and I am %d years old', 'José', 29);
 ```
 It is possible to set the default formatter for all translators created by
 CakePHP before they are used for the first time. This does not include manually
-created translators using the ``setTranslator()`` and ``config()`` methods
+created translators using the `setTranslator()` and `config()` methods
 ```php
 I18n::setDefaultFormatter('sprintf');
 ```
@@ -564,7 +564,7 @@ echo Number::format(524.23); // Displays 524,23
 Make sure you read the [core-libraries/time](core-libraries/time.md) and [core-libraries/number](core-libraries/number.md)
 sections to learn more about formatting options.
 
-By default dates returned for the ORM results use the ``Cake\I18n\DateTime`` class,
+By default dates returned for the ORM results use the `Cake\I18n\DateTime` class,
 so displaying them directly in you application will be affected by changing the
 current locale.
 <a id="parsing-localized-dates"></a>
@@ -593,7 +593,7 @@ The default parsing format is the same as the default string format.
 
 When handling data from users in different timezones you will need to convert
 the datetimes in request data into your application's timezone. You can use
-``setUserTimezone()`` from a controller or [/controllers/middleware` to
+`setUserTimezone()` from a controller or [/controllers/middleware` to
 make this process simpler
 ```php
 // Set the user's timezone
@@ -602,7 +602,7 @@ TypeFactory::build('datetime')->setUserTimezone($user->timezone);
 Once set, when your application creates or updates entities from request data,
 the ORM will automatically convert datetime values from the user's timezone into
 your application's timezone. This ensures that your application is always
-working in the timezone defined in ``App.defaultTimezone``.
+working in the timezone defined in `App.defaultTimezone`.
 
 If your application handles datetime information in a number of actions you can
 use a middleware to define both timezone conversion and locale parsing
@@ -636,7 +636,7 @@ class DatetimeMiddleware implements MiddlewareInterface
 ```
 ## Automatically Choosing the Locale Based on Request Data
 
-By using the ``LocaleSelectorMiddleware`` in your application, CakePHP will
+By using the `LocaleSelectorMiddleware` in your application, CakePHP will
 automatically set the locale based on the current user
 ```php
 // in src/Application.php
@@ -652,7 +652,7 @@ public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
 }
 ```
 
-The ``LocaleSelectorMiddleware`` will use the ``Accept-Language`` header to
+The `LocaleSelectorMiddleware` will use the `Accept-Language` header to
 automatically set the user's preferred locale. You can use the locale list
 option to restrict which locales will automatically be used.
 

@@ -44,7 +44,7 @@ properties used by application code and outside of major releases backwards
 compatibility is ensured.
 
 > [!NOTE]
-> Some classes in CakePHP are marked with the ``@internal`` API doc tag. These
+> Some classes in CakePHP are marked with the `@internal` API doc tag. These
 > classes are **not** stable and do not have any backwards compatibility
 > promises.
 >
@@ -169,7 +169,7 @@ the migration guide.
 In each minor release, features may be deprecated. If features are deprecated,
 API documentation and runtime warnings will be added. Runtime errors help you
 locate code that needs to be updated before it breaks. If you wish to disable
-runtime warnings you can do so using the ``Error.errorLevel`` configuration
+runtime warnings you can do so using the `Error.errorLevel` configuration
 value
 
 ```php
@@ -188,7 +188,7 @@ Will disable runtime deprecation warnings.
 Experimental features are **not included** in the above backwards compatibility
 promises. Experimental features can have breaking changes made in minor releases
 as long as they remain experimental. Experimental features can be identified by
-the warning in the book and the usage of ``@experimental`` in the API
+the warning in the book and the usage of `@experimental` in the API
 documentation.
 
 Experimental features are intended to help gather feedback on how a feature

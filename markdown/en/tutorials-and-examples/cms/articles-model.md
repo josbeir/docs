@@ -5,7 +5,7 @@ modify our data. They allow us to build relations between our data, validate
 data, and apply application rules. Models provide the foundation necessary to
 create our controller actions and templates.
 
-CakePHP's models are composed of ``Table`` and ``Entity`` objects. ``Table``
+CakePHP's models are composed of `Table` and `Entity` objects. `Table`
 objects provide access to the collection of entities stored in a specific table.
 They are stored in **src/Model/Table**. The file we'll be creating will be saved
 to **src/Model/Table/ArticlesTable.php**. The completed file should look like
@@ -30,10 +30,10 @@ class ArticlesTable extends Table
 }
 ```
 We've attached the [orm/behaviors/timestamp](orm/behaviors/timestamp.md) behavior, which will
-automatically populate the ``created`` and ``modified`` columns of our table.
-By naming our Table object ``ArticlesTable``, CakePHP can use naming conventions
-to know that our model uses the ``articles`` table. CakePHP also uses
-conventions to know that the ``id`` column is our table's primary key.
+automatically populate the `created` and `modified` columns of our table.
+By naming our Table object `ArticlesTable`, CakePHP can use naming conventions
+to know that our model uses the `articles` table. CakePHP also uses
+conventions to know that the `id` column is our table's primary key.
 
 > [!NOTE]
 > CakePHP will dynamically create a model object for you if it
@@ -70,12 +70,12 @@ class Article extends Entity
     ];
 }
 ```
-Right now, our entity is quite slim; we've only set up the ``_accessible``
+Right now, our entity is quite slim; we've only set up the `_accessible`
 property, which controls how properties can be modified by
 [entities-mass-assignment](orm/entities.md#entities-mass-assignment).
 
 > [!TIP]
-> The ``ArticlesTable`` and ``Article`` Entity classes can be generated from a
+> The `ArticlesTable` and `Article` Entity classes can be generated from a
 > terminal:
 ```bash
 bin/cake bake model articles

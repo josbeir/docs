@@ -26,8 +26,8 @@ database connections](orm/database-basics.md#database-configuration).
 
 To get started you don't have to write any code. If you've followed the
 [CakePHP conventions for your database tables](intro/conventions.md#model-and-database-conventions) you can just start using the ORM. For example
-if we wanted to load some data from our ``articles`` table we would start off
-creating our ``Articles`` table class. Create
+if we wanted to load some data from our `articles` table we would start off
+creating our `Articles` table class. Create
 **src/Model/Table/ArticlesTable.php** with the following code
 
 ```php
@@ -51,7 +51,7 @@ Then in a controller or command we can have CakePHP create an instance for us::
         }
     }
 
-In other contexts, you can use the ``LocatorAwareTrait`` which add accessor methods for ORM tables
+In other contexts, you can use the `LocatorAwareTrait` which add accessor methods for ORM tables
 ```php
 use Cake\ORM\Locator\LocatorAwareTrait;
 
@@ -70,7 +70,7 @@ Table classes represent **collections** of **entities**. Next, lets create an
 entity class for our Articles. Entity classes let you define accessor and
 mutator methods, define custom logic for individual records and much more. We'll
 start off by adding the following to **src/Model/Entity/Article.php** after the
-``<?php`` opening tag
+`<?php` opening tag
 ```php
 namespace App\Model\Entity;
 
@@ -97,7 +97,7 @@ foreach ($resultset as $row) {
 
 CakePHP uses naming conventions to link the Table and Entity class together. If
 you need to customize which entity a table uses you can use the
-``entityClass()`` method to set a specific classname.
+`entityClass()` method to set a specific classname.
 
 See the chapters on [orm/table-objects](orm/table-objects.md) and [orm/entities](orm/entities.md) for more
 information on how to use table objects and entities in your application.

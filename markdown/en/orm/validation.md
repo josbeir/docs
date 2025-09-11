@@ -26,9 +26,9 @@ if ($article->getErrors()) {
 When building an entity with validation enabled the following occurs:
 
 1. The validator object is created.
-2. The ``table`` and ``default`` validation provider are attached.
-3. The named validation method is invoked. For example ``validationDefault``.
-4. The ``Model.buildValidator`` event will be triggered.
+2. The `table` and `default` validation provider are attached.
+3. The named validation method is invoked. For example `validationDefault`.
+4. The `Model.buildValidator` event will be triggered.
 5. Request data will be validated.
 6. Request data will be type-cast into types that match the column types.
 7. Errors will be set into the entity.
@@ -36,14 +36,14 @@ When building an entity with validation enabled the following occurs:
 will be excluded.
 
 If you'd like to disable validation when converting request data, set the
-``validate`` option to false
+`validate` option to false
 ```php
 $article = $articles->newEntity(
     $this->request->getData(),
     ['validate' => false]
 );
 ```
-The same can be said about the ``patchEntity()`` method::
+The same can be said about the `patchEntity()` method::
 
     $article = $articles->patchEntity($article, $newData, [
         'validate' => false
@@ -55,7 +55,7 @@ Validation rules are defined in the Table classes for convenience. This defines
 what data should be validated in conjunction with where it will be saved.
 
 To create a default validation object in your table, create the
-``validationDefault()`` function
+`validationDefault()` function
 ```php
 use Cake\ORM\Table;
 use Cake\Validation\Validator;
@@ -78,7 +78,7 @@ class ArticlesTable extends Table
     }
 }
 ```
-The available validation methods and rules come from the ``Validator`` class and
+The available validation methods and rules come from the `Validator` class and
 are documented in the [creating-validators](core-libraries/validation.md#creating-validators) section.
 
 > [!NOTE]
@@ -95,8 +95,8 @@ $article = $articles->newEntity(
     ['validate' => 'update']
 );
 ```
-The above would call the ``validationUpdate()`` method on the table instance to
-build the required rules. By default the ``validationDefault()`` method will be
+The above would call the `validationUpdate()` method on the table instance to
+build the required rules. By default the `validationDefault()` method will be
 used. An example validator for our articles table would be
 ```php
 class ArticlesTable extends Table
@@ -118,7 +118,7 @@ validation rule-sets.
 ### Using A Different Validation Set For Associations
 
 Validation sets can also be defined per association. When using the
-``newEntity()`` or ``patchEntity()`` methods, you can pass extra options to each
+`newEntity()` or `patchEntity()` methods, you can pass extra options to each
 of the associations to be converted
 ```php
 $data = [
@@ -168,21 +168,21 @@ public function validationHardened(Validator $validator): Validator
     return $validator;
 }
 ```
-Given the above setup, when using the ``hardened`` validation set, it will also
-contain the validation rules declared in the ``default`` set.
+Given the above setup, when using the `hardened` validation set, it will also
+contain the validation rules declared in the `default` set.
 
 ## Validation Providers
 
 Validation rules can use functions defined on any known providers. By default
 CakePHP sets up a few providers:
 
-1. Methods on the table class or its behaviors are available on the ``table``
+1. Methods on the table class or its behaviors are available on the `table`
 provider.
 2. The core `Cake\Validation\Validation` class is setup as the
-``default`` provider.
+`default` provider.
 
 When a validation rule is created you can name the provider of that rule. For
-example, if your table has an ``isValidRole`` method you can use it as
+example, if your table has an `isValidRole` method you can use it as
 a validation rule
 ```php
 use Cake\ORM\Table;
@@ -236,8 +236,8 @@ $hardenedValidator = $usersTable->getValidator('hardened');
 ## Default Validator Class
 
 As stated above, by default the validation methods receive an instance of
-``Cake\Validation\Validator``. Instead, if you want your custom validator's
-instance to be used each time, you can use table's ``$_validatorClass`` property
+`Cake\Validation\Validator`. Instead, if you want your custom validator's
+instance to be used each time, you can use table's `$_validatorClass` property
 ```php
 // In your table class
 public function initialize(array $config): void
@@ -265,13 +265,13 @@ before entities are persisted. Some example application rules are:
 - Preventing the modification of soft deleted items.
 - Enforcing usage/rate limit caps.
 
-Application rules are checked when calling the Table ``save()`` and ``delete()`` methods.
+Application rules are checked when calling the Table `save()` and `delete()` methods.
 <a id="creating-a-rules-checker"></a>
 ### Creating a Rules Checker
 
-Rules checker classes are generally defined by the ``buildRules()`` method in your
+Rules checker classes are generally defined by the `buildRules()` method in your
 table class. Behaviors and other event subscribers can use the
-``Model.buildRules`` event to augment the rules checker for a given Table
+`Model.buildRules` event to augment the rules checker for a given Table
 class
 ```php
 use Cake\ORM\RulesChecker;
@@ -303,9 +303,9 @@ public function buildRules(RulesChecker $rules): RulesChecker
 }
 ```
 Your rules functions can expect to get the Entity being checked and an array of
-options. The options array will contain ``errorField``, ``message``, and
-``repository``. The ``repository`` option will contain the table class the rules
-are attached to. Because rules accept any ``callable``, you can also use
+options. The options array will contain `errorField`, `message`, and
+`repository`. The `repository` option will contain the table class the rules
+are attached to. Because rules accept any `callable`, you can also use
 instance functions
 ```php
 $rules->addCreate([$this, 'uniqueEmail'], 'uniqueEmail');
@@ -322,7 +322,7 @@ $rules->add([$this, 'isValidState'], 'validState', [
     'message' => 'This invoice cannot be moved to that status.'
 ]);
 ```
-The error will be visible when calling the ``getErrors()`` method on the entity::
+The error will be visible when calling the `getErrors()` method on the entity::
 
     $entity->getErrors(); // Contains the domain rules error messages
 
@@ -344,11 +344,11 @@ $rules->add($rules->isUnique(
 ```
 When setting rules on foreign key fields it is important to remember, that only
 the fields listed are used in the rule. The unique set of rules will be found
-with ``find('all')``. This means that setting ``$user->account->id`` will not
+with `find('all')`. This means that setting `$user->account->id` will not
 trigger the above rule.
 
 Many database engines allow NULLs to be unique values in UNIQUE indexes.
-To simulate this, set the ``allowMultipleNulls`` options to true
+To simulate this, set the `allowMultipleNulls` options to true
 ```php
 $rules->add($rules->isUnique(
     ['username', 'account_id'],
@@ -359,7 +359,7 @@ $rules->add($rules->isUnique(
 
 While you could rely on database errors to enforce constraints, using rules code
 can help provide a nicer user experience. Because of this CakePHP includes an
-``ExistsIn`` rule class
+`ExistsIn` rule class
 ```php
 // A single field.
 $rules->add($rules->existsIn('article_id', 'Articles'));
@@ -370,7 +370,7 @@ $rules->add($rules->existsIn(['site_id', 'article_id'], 'Articles'));
 The fields to check existence against in the related table must be part of the
 primary key.
 
-You can enforce ``existsIn`` to pass when nullable parts of your composite foreign key
+You can enforce `existsIn` to pass when nullable parts of your composite foreign key
 are null
 ```php
 // Example: A composite primary key within NodesTable is (parent_id, site_id).
@@ -385,10 +385,10 @@ $rules->add($rules->existsIn(
 // A Node however should in addition also always reference a Site.
 $rules->add($rules->existsIn(['site_id'], 'Sites'));
 ```
-In most SQL databases multi-column ``UNIQUE`` indexes allow multiple null values
-to exist as ``NULL`` is not equal to itself. While, allowing multiple null
+In most SQL databases multi-column `UNIQUE` indexes allow multiple null values
+to exist as `NULL` is not equal to itself. While, allowing multiple null
 values is the default behavior of CakePHP, you can include null values in your
-unique checks using ``allowMultipleNulls``
+unique checks using `allowMultipleNulls`
 ```php
 // Only one null value can exist in `parent_id` and `site_id`
 $rules->add($rules->existsIn(
@@ -400,14 +400,14 @@ $rules->add($rules->existsIn(
 ### Association Count Rules
 
 If you need to validate that a property or association contains the correct
-number of values, you can use the ``validCount()`` rule
+number of values, you can use the `validCount()` rule
 ```php
 // In the ArticlesTable.php file
 // No more than 5 tags on an article.
 $rules->add($rules->validCount('tags', 5, '<=', 'You can only have 5 tags'));
 ```
 When defining count based rules, the third parameter lets you define the
-comparison operator to use. ``==``, ``>=``, ``<=``, ``>``, ``<``, and ``!=``
+comparison operator to use. `==`, `>=`, `<=`, `>`, `<`, and `!=`
 are the accepted operators. To ensure a property's count is within a range, use
 two rules
 ```php
@@ -416,14 +416,14 @@ two rules
 $rules->add($rules->validCount('tags', 3, '>=', 'You must have at least 3 tags'));
 $rules->add($rules->validCount('tags', 5, '<=', 'You must have at most 5 tags'));
 ```
-Note that ``validCount`` returns ``false`` if the property is not countable or does not exist::
+Note that `validCount` returns `false` if the property is not countable or does not exist::
 
     // The save operation will fail if tags is null.
     $rules->add($rules->validCount('tags', 0, '<=', 'You must not have any tags'));
 
 ### Association Link Constraint Rule
 
-The ``LinkConstraint`` lets you emulate SQL constraints in databases that don't
+The `LinkConstraint` lets you emulate SQL constraints in databases that don't
 support them, or when you want to provide more user friendly error messages when
 constraints would fail. This rule enables you to check if an association does or does not
 have related records depending on the mode used
@@ -476,7 +476,7 @@ Rules, being it [custom callables](orm/validation.md#creating-a-rules-checker), 
 whether they passed, or they can return a string, which means that the rule did not pass,
 and that the returned string should be used as the error message.
 
-Possible existing error messages defined via the ``message`` option will be overwritten
+Possible existing error messages defined via the `message` option will be overwritten
 by the ones returned from the rule
 ```php
 $rules->add(
@@ -502,7 +502,7 @@ $rules->add(
     ]
  );
 ```
-As of 5.2.0, you can also provide a ``Closure`` for the ``message`` key. When
+As of 5.2.0, you can also provide a `Closure` for the `message` key. When
 the validation rule fails, you can create dynamic error messages based on the
 entity and options
 ```php
@@ -521,7 +521,7 @@ $rules->add(
 ```
 > [!NOTE]
 > Note that in order for the returned message to be actually used, you *must* also supply the
-> ``errorField`` option, otherwise the rule will just silently fail to pass, ie without an
+> `errorField` option, otherwise the rule will just silently fail to pass, ie without an
 > error message being set on the entity.
 >
 ### Creating Custom re-usable Rules
@@ -589,8 +589,8 @@ check stateful properties of your entities. For example, validation rules could
 ensure that an email address is valid, while an application rule could ensure
 that the email address is unique.
 
-As you already discovered, the first layer is done through the ``Validator``
-objects when calling ``newEntity()`` or ``patchEntity()``
+As you already discovered, the first layer is done through the `Validator`
+objects when calling `newEntity()` or `patchEntity()`
 ```php
 $validatedEntity = $articlesTable->newEntity(
     $unsafeData,
@@ -603,7 +603,7 @@ $validatedEntity = $articlesTable->patchEntity(
 );
 ```
 In the above example, we'll use a 'custom' validator, which is defined using the
-``validationCustomName()`` method
+`validationCustomName()` method
 ```php
 public function validationCustomName($validator)
 {
@@ -637,11 +637,11 @@ $userEntity->email = 'not an email!!';
 $usersTable->save($userEntity);
 ```
 In the above example the entity will be saved as validation is only
-triggered for the ``newEntity()`` and ``patchEntity()`` methods. The second
+triggered for the `newEntity()` and `patchEntity()` methods. The second
 level of validation is meant to address this situation.
 
-Application rules as explained above will be checked whenever ``save()`` or
-``delete()`` are called
+Application rules as explained above will be checked whenever `save()` or
+`delete()` are called
 ```php
 // In src/Model/Table/UsersTable.php
 public function buildRules(RulesChecker $rules): RulesChecker
@@ -727,15 +727,15 @@ $userEntity->email = 'not an email!!!';
 $usersTable->save($userEntity);
 $userEntity->getError('email'); // Invalid email
 ```
-The same result can be expected when using ``newEntity()`` or
-``patchEntity()``
+The same result can be expected when using `newEntity()` or
+`patchEntity()`
 ```php
 $userEntity = $usersTable->newEntity(['email' => 'not an email!!']);
 $userEntity->getError('email'); // Invalid email
 ```
 ### Removing Rules
 
-If you need to remove rules from a ``RulesChecker`` use a remove method
+If you need to remove rules from a `RulesChecker` use a remove method
 ```php
 // Remove a general rule by name
 $rules->remove('ruleName');
