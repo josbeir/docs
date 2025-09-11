@@ -250,7 +250,7 @@ cake_install/
 ```
 Developers using Apache should set the `DocumentRoot` directive for the domain
 to:
-```apacheconf
+```apache
 DocumentRoot /cake_install/webroot
 ```
 If your web server is configured correctly, you should now find your CakePHP
@@ -283,7 +283,7 @@ further information.
 
 #. Make sure that an .htaccess override is allowed and that AllowOverride is set
 to All for the correct DocumentRoot. You should see something similar to:
-```apacheconf
+```apache
 # Each directory to which Apache has access can be configured with respect
 # to which services and features are allowed and/or disabled in that
 # directory (and its subdirectories).
@@ -299,7 +299,7 @@ to All for the correct DocumentRoot. You should see something similar to:
 ```
 #. Make sure you are loading mod\_rewrite correctly. You should see something
    like:
-```apacheconf
+```apache
 LoadModule rewrite_module libexec/apache2/mod_rewrite.so
 ```
 In many systems these will be commented out by default, so you may just need
@@ -317,7 +317,7 @@ or our Git repository, and has been unpacked correctly, by checking for
 
 CakePHP app directory (will be copied to the top directory of your
 application by bake):
-```apacheconf
+```apache
 <IfModule mod_rewrite.c>
    RewriteEngine on
    RewriteRule    ^$    webroot/    [L]
@@ -326,7 +326,7 @@ application by bake):
 ```
 CakePHP webroot directory (will be copied to your application's web root by
 bake):
-```apacheconf
+```apache
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteCond %{REQUEST_FILENAME} !-f
@@ -338,7 +338,7 @@ try modifying settings for Virtual Hosts. On Ubuntu, edit the file
    **/etc/apache2/sites-available/default** (location is
 distribution-dependent). In this file, ensure that `AllowOverride None` is
 changed to `AllowOverride All`, so you have:
-```apacheconf
+```apache
 <Directory />
     Options FollowSymLinks
     AllowOverride All
@@ -363,7 +363,7 @@ the .htaccess files CakePHP uses (.htaccess, webroot/.htaccess).
 
 This can be added to the same section with the RewriteEngine directive, so
    for example, your webroot .htaccess file would look like:
-```apacheconf
+```apache
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /path/to/app
@@ -378,7 +378,7 @@ online documentation for more information.
 #. (Optional) To improve production setup, you should prevent invalid assets
 from being parsed by CakePHP. Modify your webroot .htaccess to something
    like:
-```apacheconf
+```apache
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /path/to/app/
@@ -392,7 +392,7 @@ and instead display your web server's 404 page.
 
 Additionally you can create a matching HTML 404 page, or use the default
 built-in CakePHP 404 by adding an `ErrorDocument` directive:
-```apacheconf
+```apache
 ErrorDocument 404 /404-not-found
 ```
 ### nginx

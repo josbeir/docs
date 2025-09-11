@@ -135,15 +135,15 @@ key in the $attributes parameter to `true`, ie - `['block' => true]`.
 If you set the "type" attribute using the $attributes parameter,
 CakePHP contains a few shortcuts:
 
-=========  ======================
- type       translated value
-=========  ======================
-html       text/html
-rss        application/rss+xml
-atom       application/atom+xml
-icon       image/x-icon
-csrfToken  The current CSRF token
-=========  ======================
+
+| type | translated value |
+| --- | --- |
+| html | text/html |
+| rss | application/rss+xml |
+| atom | application/atom+xml |
+| icon | image/x-icon |
+| csrfToken | The current CSRF token |
+
 ```php
 echo $this->Html->meta(
     'favicon.ico',

@@ -82,30 +82,26 @@ $data = [
 $io->helper('Table')->output($data);
 
 // Outputs
-+--------------+---------------+---------------+
-| Header 1     | Header        | Long Header   |
-+--------------+---------------+---------------+
-| short        | Longish thing | short         |
-| Longer thing | short         | Longest Value |
-+--------------+---------------+---------------+
-```
-You can use the `<text-right>` formatting tag in tables to right align
-content
-```php
-$data = [
-    ['Name', 'Total Price'],
-    ['Cake Mix', '<text-right>1.50</text-right>'],
-];
-$io->helper('Table')->output($data);
 
-// Outputs
-+----------+-------------+
-| Name 1   | Total Price |
-+----------+-------------+
-| Cake Mix |        1.50 |
-+----------+-------------+
-```
-### Progress Helper
+| Header 1 | Header | Long Header |
+| --- | --- | --- |
+| short | Longish thing | short |
+| Longer thing | short | Longest Value |
+| `` |  |  |
+| ou can use th | `<text-right>` | ormatting tag |
+| ontent |  |  |
+| ``php |  |  |
+| data = [ |  |  |
+| ['Name', ' | tal Price'], |  |
+| ['Cake Mix | '<text-right> | 50</text-right |
+| ; |  |  |
+| io->helper('T | le')->output($ | ta); |
+| / Outputs |  |  |
+| Name 1   | T | al Price | |  |
+| Cake Mix | | 1.50 | |  |
+| `` |  |  |
+| ## Progress H | per |  |
+
 
 The ProgressHelper can be used in two different ways. The simple mode lets you
 provide a callback that is invoked until the progress is complete
@@ -127,9 +123,9 @@ You can control the progress bar more by providing additional options:
 An example of all the options in use would be
 ```php
 $io->helper('Progress')->output([
-    'total' => 10,
-    'width' => 20,
-    'callback' => function ($progress) {
+'total' => 10,
+'width' => 20,
+'callback' => function ($progress) {
         $progress->increment(2);
         $progress->draw();
     }
@@ -140,8 +136,8 @@ progress bar as necessary
 ```php
 $progress = $io->helper('Progress');
 $progress->init([
-    'total' => 10,
-    'width' => 20,
+'total' => 10,
+'width' => 20,
 ]);
 
 $progress->increment(4);
@@ -159,7 +155,7 @@ $io->helper('Banner')
 ```
 > [!IMPORTANT]
 > Added in version 5.1.0
-The `BannerHelper` was added in 5.1
+   The `BannerHelper` was added in 5.1
 
 ## Getting User Input
 
@@ -343,7 +339,7 @@ truthy value enables them.
 Adding a style makes it available on all instances of ConsoleOutput as well,
 so you don't have to redeclare styles for both stdout and stderr objects.
 > **versionchanged:** 5.1.0
-The `info.bg`, `warning.bg`, `error.bg`, and `success.bg` were added.
+    The `info.bg`, `warning.bg`, `error.bg`, and `success.bg` were added.
 
 ## Turning Off Coloring
 

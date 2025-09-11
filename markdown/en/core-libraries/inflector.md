@@ -23,45 +23,37 @@ You can try out the inflections online at [inflector.cakephp.org](https://inflec
 Quick summary of the Inflector built-in methods and the results they output
 when provided a multi-word argument:
 
-+-------------------+---------------+---------------+
-| Method            | Argument      | Output        |
-+===================+===============+===============+
-| `pluralize()`   | BigApple      | BigApples     |
-+                   +---------------+---------------+
-|                   | big_apple     | big_apples    |
-+-------------------+---------------+---------------+
-| `singularize()` | BigApples     | BigApple      |
-+                   +---------------+---------------+
-|                   | big_apples    | big_apple     |
-+-------------------+---------------+---------------+
-| `camelize()`    | big_apples    | BigApples     |
-+                   +---------------+---------------+
-|                   | big apple     | BigApple      |
-+-------------------+---------------+---------------+
-| `underscore()`  | BigApples     | big_apples    |
-+                   +---------------+---------------+
-|                   | Big Apples    | big apples    |
-+-------------------+---------------+---------------+
-| `humanize()`    | big_apples    | Big Apples    |
-+                   +---------------+---------------+
-|                   | bigApple      | BigApple      |
-+-------------------+---------------+---------------+
-| `classify()`    | big_apples    | BigApple      |
-+                   +---------------+---------------+
-|                   | big apple     | BigApple      |
-+-------------------+---------------+---------------+
-| `dasherize()`   | BigApples     | big-apples    |
-+                   +---------------+---------------+
-|                   | big apple     | big apple     |
-+-------------------+---------------+---------------+
-| `tableize()`    | BigApple      | big_apples    |
-+                   +---------------+---------------+
-|                   | Big Apple     | big apples    |
-+-------------------+---------------+---------------+
-| `variable()`    | big_apple     | bigApple      |
-+                   +---------------+---------------+
-|                   | big apples    | bigApples     |
-+-------------------+---------------+---------------+
+
+| Method | Argument | Output |
+| --- | --- | --- |
+| `pluralize()`   | | igApple      | | igApples     | |
+|  | -------------- | -------------- |
+|  | big_apple | big_apples |
+| `singularize()` | | igApples     | | igApple      | |
+|  | -------------- | -------------- |
+|  | big_apples | big_apple |
+| `camelize()`    | | ig_apples    | | igApples     | |
+|  | -------------- | -------------- |
+|  | big apple | BigApple |
+| `underscore()`  | | igApples     | | ig_apples    | |
+|  | -------------- | -------------- |
+|  | Big Apples | big apples |
+| `humanize()`    | | ig_apples    | | ig Apples    | |
+|  | -------------- | -------------- |
+|  | bigApple | BigApple |
+| `classify()`    | | ig_apples    | | igApple      | |
+|  | -------------- | -------------- |
+|  | big apple | BigApple |
+| `dasherize()`   | | igApples     | | ig-apples    | |
+|  | -------------- | -------------- |
+|  | big apple | big apple |
+| `tableize()`    | | igApple      | | ig_apples    | |
+|  | -------------- | -------------- |
+|  | Big Apple | big apples |
+| `variable()`    | | ig_apple     | | igApple      | |
+|  | -------------- | -------------- |
+|  | big apples | bigApples |
+
 
 ## Creating Plural & Singular Forms
 

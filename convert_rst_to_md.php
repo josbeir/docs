@@ -264,6 +264,7 @@ class RSTToMarkdownConverter
                 $language = match($language) {
                     'console' => 'bash',
                     'mysql' => 'sql',
+                    'apacheconf' => 'apache',
                     default => $language
                 };
                 
@@ -924,6 +925,242 @@ class RSTToMarkdownConverter
         return $content;
     }
 
+    public function convertTables(string $content): string
+    {
+        $lines = explode("\n", $content);
+        $result = [];
+        $i = 0;
+
+        while ($i < count($lines)) {
+            $line = $lines[$i];
+
+            // Check for RST table patterns
+            if ($this->isTableBorderLine($line)) {
+                $tableResult = $this->processTable($lines, $i);
+                if ($tableResult !== null) {
+                    $result = array_merge($result, $tableResult['content']);
+                    $i = $tableResult['nextIndex'];
+                    continue;
+                }
+            }
+
+            $result[] = $line;
+            $i++;
+        }
+
+        return implode("\n", $result);
+    }
+
+    private function isTableBorderLine(string $line): bool
+    {
+        // Check for RST table border lines like +---+---+ or ===== ===== 
+        return preg_match('/^\s*\+[-=]+(\+[-=]+)*\+\s*$/', $line) || 
+               preg_match('/^\s*=+\s+=+(\s+=+)*\s*$/', $line);
+    }
+
+    private function processTable(array $lines, int $startIndex): ?array
+    {
+        $line = $lines[$startIndex];
+        $result = [];
+        $i = $startIndex;
+
+        // Handle grid tables (+---+---+)
+        if (preg_match('/^\s*\+[-=]+(\+[-=]+)*\+\s*$/', $line)) {
+            return $this->processGridTable($lines, $i);
+        }
+        
+        // Handle simple tables (=== ===)
+        if (preg_match('/^\s*=+\s+=+(\s+=+)*\s*$/', $line)) {
+            return $this->processSimpleTable($lines, $i);
+        }
+
+        return null;
+    }
+
+    private function processGridTable(array $lines, int $startIndex): ?array
+    {
+        $result = [];
+        $i = $startIndex;
+        $headerRow = null;
+        $dataRows = [];
+        $columns = [];
+
+        // Find column positions from the first border line
+        $borderLine = $lines[$i];
+        $columnPositions = $this->extractColumnPositions($borderLine);
+        
+        if (empty($columnPositions)) {
+            return null;
+        }
+
+        $i++; // Move past first border
+
+        // Process table content
+        while ($i < count($lines)) {
+            $line = $lines[$i];
+            
+            // Check if this is another border line
+            if ($this->isTableBorderLine($line)) {
+                if ($headerRow === null && !empty($dataRows)) {
+                    // First data row becomes header
+                    $headerRow = array_shift($dataRows);
+                }
+                $i++;
+                continue;
+            }
+            
+            // Check if we've reached the end of the table
+            if (trim($line) === '' && $i > $startIndex + 2) {
+                // Look ahead to see if we have more table content
+                $hasMoreTableContent = false;
+                for ($j = $i + 1; $j < count($lines) && $j < $i + 3; $j++) {
+                    if ($this->isTableBorderLine($lines[$j]) || preg_match('/^\s*\|/', $lines[$j])) {
+                        $hasMoreTableContent = true;
+                        break;
+                    }
+                }
+                if (!$hasMoreTableContent) {
+                    break;
+                }
+            }
+
+            // Extract cell content from grid table row
+            if (preg_match('/^\s*\|/', $line) || !empty(trim($line))) {
+                $cells = $this->extractGridTableCells($line, $columnPositions);
+                if (!empty($cells)) {
+                    $dataRows[] = $cells;
+                }
+            }
+
+            $i++;
+        }
+
+        // Convert to Markdown table
+        if ($headerRow === null && !empty($dataRows)) {
+            $headerRow = array_shift($dataRows);
+        }
+
+        if ($headerRow !== null) {
+            $result[] = '';
+            $result[] = '| ' . implode(' | ', $headerRow) . ' |';
+            $result[] = '|' . str_repeat(' --- |', count($headerRow));
+            
+            foreach ($dataRows as $row) {
+                // Pad row to match header length
+                while (count($row) < count($headerRow)) {
+                    $row[] = '';
+                }
+                $result[] = '| ' . implode(' | ', array_slice($row, 0, count($headerRow))) . ' |';
+            }
+            $result[] = '';
+        }
+
+        return ['content' => $result, 'nextIndex' => $i];
+    }
+
+    private function processSimpleTable(array $lines, int $startIndex): ?array
+    {
+        $result = [];
+        $i = $startIndex;
+        $headerRow = null;
+        $dataRows = [];
+
+        // Skip the first border line
+        $i++;
+
+        // Collect header row
+        if ($i < count($lines) && !$this->isTableBorderLine($lines[$i])) {
+            $headerRow = $this->parseSimpleTableRow($lines[$i]);
+            $i++;
+        }
+
+        // Skip separator line
+        if ($i < count($lines) && $this->isTableBorderLine($lines[$i])) {
+            $i++;
+        }
+
+        // Collect data rows
+        while ($i < count($lines)) {
+            $line = $lines[$i];
+            
+            if ($this->isTableBorderLine($line)) {
+                $i++;
+                break;
+            }
+            
+            if (trim($line) === '') {
+                break;
+            }
+
+            $row = $this->parseSimpleTableRow($line);
+            if (!empty($row)) {
+                $dataRows[] = $row;
+            }
+            
+            $i++;
+        }
+
+        // Convert to Markdown table
+        if ($headerRow !== null && !empty($headerRow)) {
+            $result[] = '';
+            $result[] = '| ' . implode(' | ', $headerRow) . ' |';
+            $result[] = '|' . str_repeat(' --- |', count($headerRow));
+            
+            foreach ($dataRows as $row) {
+                // Pad row to match header length
+                while (count($row) < count($headerRow)) {
+                    $row[] = '';
+                }
+                $result[] = '| ' . implode(' | ', array_slice($row, 0, count($headerRow))) . ' |';
+            }
+            $result[] = '';
+        }
+
+        return ['content' => $result, 'nextIndex' => $i];
+    }
+
+    private function extractColumnPositions(string $borderLine): array
+    {
+        $positions = [];
+        preg_match_all('/\+/', $borderLine, $matches, PREG_OFFSET_CAPTURE);
+        
+        foreach ($matches[0] as $match) {
+            $positions[] = $match[1];
+        }
+        
+        return $positions;
+    }
+
+    private function extractGridTableCells(string $line, array $columnPositions): array
+    {
+        $cells = [];
+        $line = rtrim($line);
+        
+        for ($i = 0; $i < count($columnPositions) - 1; $i++) {
+            $start = $columnPositions[$i] + 1;
+            $end = $columnPositions[$i + 1];
+            
+            if ($start < strlen($line) && $end <= strlen($line)) {
+                $cellContent = substr($line, $start, $end - $start - 1);
+                $cells[] = trim($cellContent);
+            } elseif ($start < strlen($line)) {
+                $cellContent = substr($line, $start);
+                $cells[] = trim($cellContent);
+            } else {
+                $cells[] = '';
+            }
+        }
+        
+        return $cells;
+    }
+
+    private function parseSimpleTableRow(string $line): array
+    {
+        // Split by multiple spaces (RST simple table column separator)
+        $cells = preg_split('/\s{2,}/', trim($line));
+        return array_map('trim', $cells);
+    }
+
     public function normalizeIndentation(string $content): string
     {
         $lines = explode("\n", $content);
@@ -1119,6 +1356,7 @@ class RSTToMarkdownConverter
         $content = $this->convertRstInlineCode($content);
         $content = $this->convertAdmonitions($content);
         $content = $this->convertContainers($content);
+        $content = $this->convertTables($content);
         $content = $this->convertImages($content);
         $content = $this->convertLinks($content);
         $content = $this->convertLists($content);
