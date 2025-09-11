@@ -520,6 +520,71 @@ class RSTToMarkdownConverter
         return implode("\n", $result);
     }
 
+    public function convertContainers(string $content): string
+    {
+        $lines = explode("\n", $content);
+        $result = [];
+        $i = 0;
+
+        while ($i < count($lines)) {
+            $line = $lines[$i];
+
+            // Check for container directive
+            if (preg_match('/^(\s*)\.\.\s+container::\s*(.*)$/', $line, $matches)) {
+                [$_, $indent, $containerClass] = $matches;
+                
+                // Add a horizontal rule to separate the container content
+                $result[] = $indent . '---';
+                $result[] = '';
+
+                // Process indented content that follows
+                $i++;
+                $hasContent = false;
+                while ($i < count($lines)) {
+                    $nextLine = $lines[$i];
+                    if (!trim($nextLine)) {
+                        // Only add blank lines if we've seen content and it's not at the start
+                        if ($hasContent) {
+                            $result[] = '';
+                        }
+                    } elseif (str_starts_with($nextLine, $indent . '    ') || str_starts_with($nextLine, $indent . "\t")) {
+                        // Remove extra indentation
+                        $contentText = ltrim(substr($nextLine, strlen($indent)));
+                        if (str_starts_with($contentText, '    ')) {
+                            $contentText = substr($contentText, 4);
+                        } elseif (str_starts_with($contentText, "\t")) {
+                            $contentText = substr($contentText, 1);
+                        }
+                        $result[] = $indent . $contentText;
+                        $hasContent = true;
+                    } else {
+                        break;
+                    }
+                    $i++;
+                }
+                
+                // Add closing horizontal rule and line break
+                $result[] = '';
+                $result[] = $indent . '---';
+                $result[] = '';
+                continue;
+            }
+
+            $result[] = $line;
+            $i++;
+        }
+
+        return implode("\n", $result);
+    }
+
+    public function convertImages(string $content): string
+    {
+        // Convert .. image:: path to ![alt](path)
+        $content = preg_replace('/^\s*\.\.\s+image::\s*(.+)$/m', '![]($1)', $content);
+        
+        return $content;
+    }
+
     public function convertLinks(string $content): string
     {
         // Convert RST-style inline links with double underscore: `link text <URL>`__ to [link text](URL)
@@ -619,7 +684,7 @@ class RSTToMarkdownConverter
         return implode("\n", $result);
     }
 
-    public function convertFile(string $rstFile, string $outputDir): void
+    public function convertFile(string $rstFile, string $outputDir, string $inputBaseDir = null): void
     {
         $content = file_get_contents($rstFile);
 
@@ -632,12 +697,20 @@ class RSTToMarkdownConverter
         $content = $this->convertCrossReferences($content);
         $content = $this->convertCodeBlocks($content);
         $content = $this->convertAdmonitions($content);
+        $content = $this->convertContainers($content);
+        $content = $this->convertImages($content);
         $content = $this->convertLinks($content);
         $content = $this->convertLists($content);
 
         // Calculate output file path
-        $inputDir = dirname($rstFile);
-        $relativePath = str_replace(dirname($inputDir) . '/', '', $rstFile);
+        if ($inputBaseDir !== null) {
+            // Remove the input base directory from the file path to get relative path
+            $relativePath = str_replace($inputBaseDir . '/', '', $rstFile);
+        } else {
+            // Fallback to old logic if no base directory provided
+            $inputDir = dirname($rstFile);
+            $relativePath = str_replace(dirname($inputDir) . '/', '', $rstFile);
+        }
         $mdFile = $outputDir . '/' . preg_replace('/\.rst$/', '.md', $relativePath);
 
         // Ensure output directory exists
@@ -677,7 +750,7 @@ class RSTToMarkdownConverter
 
         foreach ($rstFiles as $rstFile) {
             try {
-                $this->convertFile($rstFile, $outputDir);
+                $this->convertFile($rstFile, $outputDir, $inputDir);
             } catch (Exception $e) {
                 echo "Error converting $rstFile: " . $e->getMessage() . "\n";
             }
@@ -686,7 +759,7 @@ class RSTToMarkdownConverter
         echo "Conversion complete. Processed " . count($rstFiles) . " files.\n";
     }
 
-    private function findRstFiles(string $dir): array
+    public function findRstFiles(string $dir): array
     {
         $files = [];
         $iterator = new RecursiveIteratorIterator(

@@ -14,18 +14,20 @@ project. Notice the pencil icon button fixated against the right wall; it will
 direct you to the GitHub online editor of the active page, allowing you to
 contribute any additions, deletions, or corrections to the documentation.
 
-.. container:: offline-download
+---
 
-    **Read the Book Anywhere**
+**Read the Book Anywhere**
+![](_static/img/read-the-book.jpg)
 
-    .. image:: /_static/img/read-the-book.jpg
+Enjoy the CakePHP book almost anywhere. Available as both a PDF and
+EPUB, you can now read it on more devices, as well as offline.
 
-    Enjoy the CakePHP book almost anywhere. Available as both a PDF and
-    EPUB, you can now read it on more devices, as well as offline.
+- [PDF](../_downloads/en/CakePHPBook.pdf)
+- [EPUB](../_downloads/en/CakePHP.epub)
+- [Original Source](https://github.com/cakephp/docs)
 
-    - [PDF](../_downloads/en/CakePHPBook.pdf)
-    - [EPUB](../_downloads/en/CakePHP.epub)
-    - [Original Source](https://github.com/cakephp/docs)
+
+---
 
 ### Getting Help
 
