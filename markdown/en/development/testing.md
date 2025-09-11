@@ -704,7 +704,7 @@ The plugin uses the [test suite light plugin](https://github.com/vierge-noire/ca
 in order to truncate all dirty tables before each test.
 
 The following command will help you bake your factories
-```
+```bash
 bin/cake bake fixture_factory -h
 ```
 Once your factories are

@@ -43,7 +43,7 @@ in the docs. Now, create the file **templates/cell/Inbox/display.php**. This
 will be our template for our new cell.
 
 You can generate this stub code quickly using ``bake``
-```
+```bash
 bin/cake bake cell Inbox
 ```
 Would generate the code we created above.

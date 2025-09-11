@@ -179,7 +179,7 @@ $table->addColumn('tag_id', 'integer', [
 ```
 Remove those lines to prevent foreign key problems. Once adjustments are
 done
-```
+```bash
 bin/cake migrations migrate
 ```
 Likewise, the starter data records can be done with seeds.
@@ -189,7 +189,7 @@ bin/cake bake seed Articles
 ```
 Fill the seed data above into the new ``UsersSeed`` and ``ArticlesSeed``
 classes, then
-```
+```bash
 bin/cake migrations seed
 ```
 

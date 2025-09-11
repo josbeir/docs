@@ -98,14 +98,14 @@ directory being executed.
 Class loading can take a big share of your application's processing time.
 In order to avoid this problem, it is recommended that you run this command in
 your production server once the application is deployed
-```
+```bash
 php composer.phar dumpautoload -o
 ```
 Since handling static assets, such as images, JavaScript and CSS files of
 plugins, through the ``Dispatcher`` is incredibly inefficient, it is strongly
 recommended to symlink them for production. This can be done by using
 the ``plugin`` command
-```
+```bash
 bin/cake plugin assets symlink
 ```
 The above command will symlink the ``webroot`` directory of all loaded plugins
@@ -114,7 +114,7 @@ to appropriate path in the app's ``webroot`` directory.
 If your filesystem doesn't allow creating symlinks the directories will be
 copied instead of being symlinked. You can also explicitly copy the directories
 using
-```
+```bash
 bin/cake plugin assets copy
 ```
 CakePHP uses ``assert()`` internally to provide runtime type checking and

@@ -445,15 +445,19 @@ class RSTToMarkdownConverter
             return 'json';
         }
         
+        // Shell/Bash detection (check before SQL to avoid conflicts)
+        if (preg_match('/^\s*[\$#]/', $codeText) ||
+            preg_match('/\b(cd|ls|mkdir|cp|mv|rm|grep|find)\b/', $codeText) ||
+            preg_match('/bin\/cake\b/', $codeText) ||
+            preg_match('/php\s+composer\b/', $codeText) ||
+            preg_match('/composer\s+(install|require|update|create-project|dump-autoload)\b/', $codeText) ||
+            preg_match('/\.\/bin\/cake/', $codeText)) {
+            return 'bash';
+        }
+        
         // SQL detection
         if (preg_match('/\b(SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER)\b/i', $codeText)) {
             return 'sql';
-        }
-        
-        // Shell/Bash detection
-        if (preg_match('/^\s*[\$#]/', $codeText) ||
-            preg_match('/\b(cd|ls|mkdir|cp|mv|rm|grep|find)\b/', $codeText)) {
-            return 'bash';
         }
         
         // XML detection

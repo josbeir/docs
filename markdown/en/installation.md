@@ -119,7 +119,7 @@ Another quick way to install CakePHP is via [DDEV](https://ddev.com/).
 It is an open source tool for launching local web development environments.
 
 If you want to configure a new project, you just need
-```sql
+```bash
 mkdir my-cakephp-app
 cd my-cakephp-app
 ddev config --project-type=cakephp --docroot=webroot
